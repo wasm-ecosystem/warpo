@@ -50,19 +50,26 @@ describe("optional-chain syntax", () => {
   });
 
   test("keeps optional and ordinary property links in one chain", () => {
-    let outer = parseOptionalChain("a?.b.c;").expression;
+    let chain = parseOptionalChain("a.b?.c.d;");
+    expect(chain.isInOptionalChain).equal(false);
+    let outer = chain.expression;
     assert(outer instanceof PropertyAccessExpression);
     expect((<PropertyAccessExpression>outer).isOptional).equal(false);
+    expect(outer.isInOptionalChain).equal(true);
     let inner = (<PropertyAccessExpression>outer).expression;
     assert(inner instanceof PropertyAccessExpression);
     expect((<PropertyAccessExpression>inner).isOptional).equal(true);
+    expect(inner.isInOptionalChain).equal(true);
+    expect((<PropertyAccessExpression>inner).expression.isInOptionalChain).equal(false);
     expect(assert((<PropertyAccessExpression>inner).questionDotRange).toString()).equal("?.");
   });
 
   test("keeps ordinary indexing inside a property chain", () => {
     let expression = parseOptionalChain("a?.b[i];").expression;
     assert(expression instanceof ElementAccessExpression);
+    expect(expression.isInOptionalChain).equal(true);
     expect((<ElementAccessExpression>expression).expression.kind).equal(NodeKind.PropertyAccess);
+    expect((<ElementAccessExpression>expression).elementExpression.isInOptionalChain).equal(false);
     expect((<ElementAccessExpression>expression).elementExpression.range.toString()).equal("i");
   });
 
@@ -70,7 +77,9 @@ describe("optional-chain syntax", () => {
     let expression = parseOptionalChain("a?.b<Ref>(arg);").expression;
     assert(expression instanceof CallExpression);
     let call = <CallExpression>expression;
+    expect(call.isInOptionalChain).equal(true);
     expect(call.expression.kind).equal(NodeKind.PropertyAccess);
+    expect(call.args[0].isInOptionalChain).equal(false);
     expect(assert(call.typeArguments)[0].range.toString()).equal("Ref");
     expect(call.args[0].range.toString()).equal("arg");
     let direct = parseOptionalChain("a?.b();").expression;
@@ -81,6 +90,7 @@ describe("optional-chain syntax", () => {
   test("ends a chain at parentheses", () => {
     let outer = parseExpression("(a?.b).c;");
     assert(outer instanceof PropertyAccessExpression);
+    expect(outer.isInOptionalChain).equal(false);
     let receiver = (<PropertyAccessExpression>outer).expression;
     assert(receiver instanceof ParenthesizedExpression);
     expect((<ParenthesizedExpression>receiver).expression.kind).equal(NodeKind.OptionalChain);
@@ -92,6 +102,7 @@ describe("optional-chain syntax", () => {
     expect((<BinaryExpression>expression).left.kind).equal(NodeKind.OptionalChain);
     let assertion = parseOptionalChain("a?.b!;").expression;
     assert(assertion instanceof AssertionExpression);
+    expect(assertion.isInOptionalChain).equal(true);
     expect((<AssertionExpression>assertion).expression.kind).equal(NodeKind.PropertyAccess);
   });
 

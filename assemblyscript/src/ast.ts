@@ -1090,7 +1090,10 @@ export class CommentNode extends Node {
 // expressions
 
 /** Base class of all expression nodes. */
-export abstract class Expression extends Node {}
+export abstract class Expression extends Node {
+  /** Whether this is a link inside an optional chain, not necessarily an explicit `?.` link. */
+  isInOptionalChain: bool = false;
+}
 
 /** Represents an identifier expression. */
 export class IdentifierExpression extends Expression implements IPropertyName {
@@ -1176,6 +1179,7 @@ export class AssertionExpression extends Expression {
     range: Range
   ) {
     super(NodeKind.Assertion, range);
+    this.isInOptionalChain = assertionKind == AssertionKind.NonNull && expression.isInOptionalChain;
   }
 
   accept(visitor: IVisitor): void {
@@ -1216,6 +1220,7 @@ export class CallExpression extends Expression {
     range: Range
   ) {
     super(NodeKind.Call, range);
+    this.isInOptionalChain = expression.isInOptionalChain;
   }
 
   accept(visitor: IVisitor): void {
@@ -1301,6 +1306,7 @@ export class ElementAccessExpression extends Expression {
     range: Range
   ) {
     super(NodeKind.ElementAccess, range);
+    this.isInOptionalChain = expression.isInOptionalChain;
   }
 
   accept(visitor: IVisitor): void {
@@ -1506,6 +1512,7 @@ export class PropertyAccessExpression extends Expression {
     public questionDotRange: Range | null = null
   ) {
     super(NodeKind.PropertyAccess, range);
+    this.isInOptionalChain = isOptional || expression.isInOptionalChain;
   }
 
   accept(visitor: IVisitor): void {
