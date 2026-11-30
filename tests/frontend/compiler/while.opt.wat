@@ -134,7 +134,7 @@
      end
      global.set $~lib/rt/itcms/iter
     end
-    block $__inlined_func$~lib/rt/itcms/Object#unlink$91
+    block $__inlined_func$~lib/rt/itcms/Object#unlink$41
      local.get $0
      i32.load offset=4
      i32.const -4
@@ -158,7 +158,7 @@
        call $~lib/builtins/abort
        unreachable
       end
-      br $__inlined_func$~lib/rt/itcms/Object#unlink$91
+      br $__inlined_func$~lib/rt/itcms/Object#unlink$41
      end
      local.get $0
      i32.load offset=8
@@ -1150,7 +1150,7 @@
   global.get $~lib/rt/itcms/threshold
   i32.ge_u
   if
-   block $__inlined_func$~lib/rt/itcms/interrupt$67
+   block $__inlined_func$~lib/rt/itcms/interrupt$25
     i32.const 2048
     local.set $0
     loop $do-loop|0
@@ -1167,7 +1167,7 @@
       i32.const 1024
       i32.add
       global.set $~lib/rt/itcms/threshold
-      br $__inlined_func$~lib/rt/itcms/interrupt$67
+      br $__inlined_func$~lib/rt/itcms/interrupt$25
      end
      local.get $0
      i32.const 0
@@ -1374,6 +1374,7 @@
   (local $0 i32)
   (local $1 i32)
   (local $2 i32)
+  (local $3 i32)
   i32.const 10
   local.set $0
   loop $while-continue|0
@@ -1536,28 +1537,26 @@
    call $~lib/builtins/abort
    unreachable
   end
-  i32.const 0
-  local.set $0
   loop $while-continue|02
-   local.get $0
+   local.get $3
    i32.const 1
    i32.add
-   local.tee $0
+   local.tee $3
    i32.const 10
    i32.ne
    br_if $while-continue|02
   end
   i32.const 0
-  local.set $0
-  loop $while-continue|03 (result i32)
-   local.get $0
+  local.set $3
+  loop $while-continue|003 (result i32)
+   local.get $3
    i32.const 1
    i32.add
-   local.tee $0
+   local.tee $3
    i32.const 10
    i32.ne
-   br_if $while-continue|03
-   local.get $0
+   br_if $while-continue|003
+   local.get $3
   end
   i32.const 10
   i32.ne
@@ -1749,7 +1748,7 @@
   global.get $~lib/memory/__stack_pointer
   local.get $1
   i32.store align=1
-  loop $while-continue|06
+  loop $while-continue|03
    call $~lib/rt/itcms/__new
    if
     block $while-break|0
@@ -1764,7 +1763,7 @@
       local.set $1
       br $while-break|0
      end
-     br $while-continue|06
+     br $while-continue|03
     end
    end
   end
@@ -1818,23 +1817,23 @@
   i32.const 0
   i32.gt_s
   if
-   loop $while-continue|09
+   loop $while-continue|07
     global.get $~lib/rt/itcms/state
     if
      call $~lib/rt/itcms/step
      drop
-     br $while-continue|09
+     br $while-continue|07
     end
    end
   end
   call $~lib/rt/itcms/step
   drop
-  loop $while-continue|110
+  loop $while-continue|18
    global.get $~lib/rt/itcms/state
    if
     call $~lib/rt/itcms/step
     drop
-    br $while-continue|110
+    br $while-continue|18
    end
   end
   global.get $~lib/rt/itcms/total

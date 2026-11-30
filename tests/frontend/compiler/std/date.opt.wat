@@ -451,7 +451,7 @@
    end
    global.set $~lib/rt/itcms/iter
   end
-  block $__inlined_func$~lib/rt/itcms/Object#unlink$250
+  block $__inlined_func$~lib/rt/itcms/Object#unlink$212
    local.get $0
    i32.load offset=4
    i32.const -4
@@ -475,7 +475,7 @@
      call $~lib/builtins/abort
      unreachable
     end
-    br $__inlined_func$~lib/rt/itcms/Object#unlink$250
+    br $__inlined_func$~lib/rt/itcms/Object#unlink$212
    end
    local.get $0
    i32.load offset=8
@@ -1305,12 +1305,12 @@
   global.get $~lib/rt/itcms/threshold
   i32.ge_u
   if
-   block $__inlined_func$~lib/rt/itcms/interrupt$70
+   block $__inlined_func$~lib/rt/itcms/interrupt$27
     i32.const 2048
     local.set $2
     loop $do-loop|0
      local.get $2
-     block $__inlined_func$~lib/rt/itcms/step$255 (result i32)
+     block $__inlined_func$~lib/rt/itcms/step$223 (result i32)
       block $break|0
        block $case2|0
         block $case1|0
@@ -1326,7 +1326,7 @@
          global.get $~lib/rt/itcms/toSpace
          global.set $~lib/rt/itcms/iter
          global.get $~lib/rt/itcms/visitCount
-         br $__inlined_func$~lib/rt/itcms/step$255
+         br $__inlined_func$~lib/rt/itcms/step$223
         end
         global.get $~lib/rt/itcms/white
         i32.eqz
@@ -1365,7 +1365,7 @@
            i32.add
            call $~lib/rt/__visit_members
            global.get $~lib/rt/itcms/visitCount
-           br $__inlined_func$~lib/rt/itcms/step$255
+           br $__inlined_func$~lib/rt/itcms/step$223
           end
           local.get $2
           i32.load offset=4
@@ -1457,7 +1457,7 @@
          global.set $~lib/rt/itcms/state
         end
         global.get $~lib/rt/itcms/visitCount
-        br $__inlined_func$~lib/rt/itcms/step$255
+        br $__inlined_func$~lib/rt/itcms/step$223
        end
        global.get $~lib/rt/itcms/iter
        local.tee $2
@@ -1556,7 +1556,7 @@
          end
         end
         i32.const 10
-        br $__inlined_func$~lib/rt/itcms/step$255
+        br $__inlined_func$~lib/rt/itcms/step$223
        end
        global.get $~lib/rt/itcms/toSpace
        global.get $~lib/rt/itcms/toSpace
@@ -1580,7 +1580,7 @@
       i32.const 1024
       i32.add
       global.set $~lib/rt/itcms/threshold
-      br $__inlined_func$~lib/rt/itcms/interrupt$70
+      br $__inlined_func$~lib/rt/itcms/interrupt$27
      end
      local.get $2
      i32.const 0
@@ -1605,7 +1605,7 @@
    call $~lib/rt/tlsf/initialize
   end
   global.get $~lib/rt/tlsf/ROOT
-  local.set $4
+  local.tee $4
   local.get $0
   i32.const 16
   i32.add
@@ -1620,7 +1620,6 @@
    call $~lib/builtins/abort
    unreachable
   end
-  local.get $4
   i32.const 12
   local.get $2
   i32.const 19
@@ -2448,37 +2447,41 @@
    select
    local.tee $2
    i32.store offset=8 align=1
-   local.get $1
-   local.get $1
-   i32.const 31
-   i32.shr_s
-   local.tee $3
-   i32.add
-   local.get $3
-   i32.xor
-   i32.const 6
-   call $~lib/date/stringify
-   local.set $1
-   global.get $~lib/memory/__stack_pointer
-   local.get $1
-   i32.store offset=4 align=1
-   local.get $2
-   i32.const 20
-   i32.sub
-   i32.load offset=16
-   i32.const -2
-   i32.and
-   local.tee $3
-   local.get $1
-   i32.const 20
-   i32.sub
-   i32.load offset=16
-   i32.const -2
-   i32.and
-   local.tee $5
-   i32.add
-   local.tee $4
-   if (result i32)
+   block $__inlined_func$~lib/string/String#concat$217 (result i32)
+    local.get $1
+    local.get $1
+    i32.const 31
+    i32.shr_s
+    local.tee $3
+    i32.add
+    local.get $3
+    i32.xor
+    i32.const 6
+    call $~lib/date/stringify
+    local.set $1
+    global.get $~lib/memory/__stack_pointer
+    local.get $1
+    i32.store offset=4 align=1
+    i32.const 2432
+    local.get $2
+    i32.const 20
+    i32.sub
+    i32.load offset=16
+    i32.const -2
+    i32.and
+    local.tee $3
+    local.get $1
+    i32.const 20
+    i32.sub
+    i32.load offset=16
+    i32.const -2
+    i32.and
+    local.tee $5
+    i32.add
+    local.tee $4
+    i32.eqz
+    br_if $__inlined_func$~lib/string/String#concat$217
+    drop
     local.get $4
     i32.const 2
     call $~lib/rt/itcms/__new
@@ -2493,8 +2496,6 @@
     local.get $5
     memory.copy
     local.get $4
-   else
-    i32.const 2432
    end
   else
    local.get $1
@@ -3585,7 +3586,7 @@
   i32.load16_u
   local.set $1
   loop $while-continue|0
-   block $__inlined_func$~lib/util/string/isSpace$114 (result i32)
+   block $__inlined_func$~lib/util/string/isSpace$74 (result i32)
     local.get $1
     i32.const 128
     i32.or
@@ -3600,7 +3601,7 @@
     local.get $1
     i32.const 5760
     i32.lt_u
-    br_if $__inlined_func$~lib/util/string/isSpace$114
+    br_if $__inlined_func$~lib/util/string/isSpace$74
     drop
     i32.const 1
     local.get $1
@@ -3608,7 +3609,7 @@
     i32.add
     i32.const 10
     i32.le_u
-    br_if $__inlined_func$~lib/util/string/isSpace$114
+    br_if $__inlined_func$~lib/util/string/isSpace$74
     drop
     i32.const 1
     local.get $1
@@ -3638,7 +3639,7 @@
     i32.eq
     i32.or
     i32.or
-    br_if $__inlined_func$~lib/util/string/isSpace$114
+    br_if $__inlined_func$~lib/util/string/isSpace$74
     drop
     i32.const 0
    end
@@ -3960,7 +3961,7 @@
    local.get $0
    i32.load
    local.tee $3
-   block $__inlined_func$~lib/rt/itcms/__renew$259 (result i32)
+   block $__inlined_func$~lib/rt/itcms/__renew$78 (result i32)
     i32.const 1073741820
     local.get $2
     i32.const 1
@@ -4000,7 +4001,7 @@
      local.get $1
      i32.store offset=16
      local.get $3
-     br $__inlined_func$~lib/rt/itcms/__renew$259
+     br $__inlined_func$~lib/rt/itcms/__renew$78
     end
     local.get $1
     local.get $2
@@ -4093,14 +4094,14 @@
     local.set $1
    end
    i32.const 2147483647
-   local.set $5
+   local.set $2
   end
-  block $__inlined_func$~lib/string/String#split$271 (result i32)
+  block $__inlined_func$~lib/string/String#split$218 (result i32)
    i32.const 12
    call $~lib/rt/__decrease_sp
    block $folding-inner1
     block $folding-inner0
-     local.get $5
+     local.get $2
      i32.eqz
      br_if $folding-inner0
      local.get $1
@@ -4136,7 +4137,7 @@
       i32.add
       global.set $~lib/memory/__stack_pointer
       local.get $1
-      br $__inlined_func$~lib/string/String#split$271
+      br $__inlined_func$~lib/string/String#split$218
      end
      local.get $0
      i32.const 20
@@ -4144,7 +4145,7 @@
      i32.load offset=16
      i32.const 1
      i32.shr_u
-     local.set $3
+     local.set $5
      local.get $1
      i32.const 20
      i32.sub
@@ -4153,7 +4154,7 @@
      i32.shr_u
      local.tee $8
      if
-      local.get $3
+      local.get $5
       i32.eqz
       if
        i32.const 1
@@ -4167,19 +4168,19 @@
        i32.add
        global.set $~lib/memory/__stack_pointer
        local.get $0
-       br $__inlined_func$~lib/string/String#split$271
+       br $__inlined_func$~lib/string/String#split$218
       end
      else
-      local.get $3
+      local.get $5
       i32.eqz
       br_if $folding-inner0
-      local.get $3
       local.get $5
-      local.get $3
+      local.get $2
+      local.get $2
       local.get $5
-      i32.lt_s
+      i32.gt_s
       select
-      local.tee $3
+      local.tee $4
       call $~lib/rt/__newArray
       local.set $2
       global.get $~lib/memory/__stack_pointer
@@ -4192,13 +4193,13 @@
       local.set $1
       loop $for-loop|0
        local.get $1
-       local.get $3
+       local.get $4
        i32.lt_s
        if
         i32.const 2
         i32.const 2
         call $~lib/rt/itcms/__new
-        local.tee $4
+        local.tee $3
         local.get $0
         local.get $1
         i32.const 1
@@ -4211,10 +4212,10 @@
         i32.const 2
         i32.shl
         i32.add
-        local.get $4
+        local.get $3
         i32.store
         local.get $2
-        local.get $4
+        local.get $3
         i32.const 1
         call $~lib/rt/itcms/__link
         local.get $1
@@ -4229,13 +4230,13 @@
       i32.add
       global.set $~lib/memory/__stack_pointer
       local.get $2
-      br $__inlined_func$~lib/string/String#split$271
+      br $__inlined_func$~lib/string/String#split$218
      end
      i32.const 0
      call $~lib/rt/__newArray
-     local.set $2
+     local.set $3
      global.get $~lib/memory/__stack_pointer
-     local.get $2
+     local.get $3
      i32.store offset=4 align=1
      loop $while-continue|1
       local.get $0
@@ -4271,11 +4272,11 @@
         i32.add
         local.get $9
         memory.copy
-        local.get $2
+        local.get $3
         local.get $6
         call $~lib/array/Array<~lib/string/String>#push
        else
-        local.get $2
+        local.get $3
         i32.const 2432
         call $~lib/array/Array<~lib/string/String>#push
        end
@@ -4283,7 +4284,7 @@
        i32.const 1
        i32.add
        local.tee $10
-       local.get $5
+       local.get $2
        i32.eq
        br_if $folding-inner1
        local.get $7
@@ -4296,12 +4297,12 @@
      local.get $4
      i32.eqz
      if
-      local.get $2
+      local.get $3
       local.get $0
       call $~lib/array/Array<~lib/string/String>#push
       br $folding-inner1
      end
-     local.get $3
+     local.get $5
      local.get $4
      i32.sub
      local.tee $1
@@ -4311,7 +4312,7 @@
       local.get $1
       i32.const 1
       i32.shl
-      local.tee $3
+      local.tee $2
       i32.const 2
       call $~lib/rt/itcms/__new
       local.set $1
@@ -4324,13 +4325,13 @@
       i32.const 1
       i32.shl
       i32.add
-      local.get $3
-      memory.copy
       local.get $2
+      memory.copy
+      local.get $3
       local.get $1
       call $~lib/array/Array<~lib/string/String>#push
      else
-      local.get $2
+      local.get $3
       i32.const 2432
       call $~lib/array/Array<~lib/string/String>#push
      end
@@ -4344,13 +4345,13 @@
     i32.add
     global.set $~lib/memory/__stack_pointer
     local.get $0
-    br $__inlined_func$~lib/string/String#split$271
+    br $__inlined_func$~lib/string/String#split$218
    end
    global.get $~lib/memory/__stack_pointer
    i32.const 12
    i32.add
    global.set $~lib/memory/__stack_pointer
-   local.get $2
+   local.get $3
   end
   local.set $0
   global.get $~lib/memory/__stack_pointer
@@ -4929,7 +4930,7 @@
   if
    i32.const 1
    global.set $~started
-   block $__inlined_func$start:std/date$266
+   block $__inlined_func$start:std/date$221
     block $folding-inner0
      i32.const 1970
      i32.const 1
@@ -7216,7 +7217,7 @@
       call $~lib/builtins/abort
       unreachable
      end
-     br $__inlined_func$start:std/date$266
+     br $__inlined_func$start:std/date$221
     end
     i32.const 32
     i32.const 80

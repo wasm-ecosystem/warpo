@@ -12,3 +12,5 @@ uint32_t warpo::common::getOptimizationLevel() { return ConfigProvider::instance
 
 /// @brief merge shrink level from CLI and config file
 uint32_t warpo::common::getShrinkLevel() { return ConfigProvider::instance().shrinkLevel(); }
+
+uint32_t warpo::common::getInlineLevel() { return ConfigProvider::instance().inlineLevel(); }

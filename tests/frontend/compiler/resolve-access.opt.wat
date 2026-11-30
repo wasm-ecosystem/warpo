@@ -137,7 +137,7 @@
    end
    global.set $~lib/rt/itcms/iter
   end
-  block $__inlined_func$~lib/rt/itcms/Object#unlink$89
+  block $__inlined_func$~lib/rt/itcms/Object#unlink$44
    local.get $0
    i32.load offset=4
    i32.const -4
@@ -161,7 +161,7 @@
      call $~lib/builtins/abort
      unreachable
     end
-    br $__inlined_func$~lib/rt/itcms/Object#unlink$89
+    br $__inlined_func$~lib/rt/itcms/Object#unlink$44
    end
    local.get $0
    i32.load offset=8
@@ -991,12 +991,12 @@
   global.get $~lib/rt/itcms/threshold
   i32.ge_u
   if
-   block $__inlined_func$~lib/rt/itcms/interrupt$66
+   block $__inlined_func$~lib/rt/itcms/interrupt$26
     i32.const 2048
     local.set $2
     loop $do-loop|0
      local.get $2
-     block $__inlined_func$~lib/rt/itcms/step$94 (result i32)
+     block $__inlined_func$~lib/rt/itcms/step$48 (result i32)
       block $break|0
        block $case2|0
         block $case1|0
@@ -1012,7 +1012,7 @@
          global.get $~lib/rt/itcms/toSpace
          global.set $~lib/rt/itcms/iter
          global.get $~lib/rt/itcms/visitCount
-         br $__inlined_func$~lib/rt/itcms/step$94
+         br $__inlined_func$~lib/rt/itcms/step$48
         end
         global.get $~lib/rt/itcms/white
         i32.eqz
@@ -1051,7 +1051,7 @@
            i32.add
            call $~lib/rt/__visit_members
            global.get $~lib/rt/itcms/visitCount
-           br $__inlined_func$~lib/rt/itcms/step$94
+           br $__inlined_func$~lib/rt/itcms/step$48
           end
           local.get $2
           i32.load offset=4
@@ -1143,7 +1143,7 @@
          global.set $~lib/rt/itcms/state
         end
         global.get $~lib/rt/itcms/visitCount
-        br $__inlined_func$~lib/rt/itcms/step$94
+        br $__inlined_func$~lib/rt/itcms/step$48
        end
        global.get $~lib/rt/itcms/iter
        local.tee $2
@@ -1242,7 +1242,7 @@
          end
         end
         i32.const 10
-        br $__inlined_func$~lib/rt/itcms/step$94
+        br $__inlined_func$~lib/rt/itcms/step$48
        end
        global.get $~lib/rt/itcms/toSpace
        global.get $~lib/rt/itcms/toSpace
@@ -1266,7 +1266,7 @@
       i32.const 1024
       i32.add
       global.set $~lib/rt/itcms/threshold
-      br $__inlined_func$~lib/rt/itcms/interrupt$66
+      br $__inlined_func$~lib/rt/itcms/interrupt$26
      end
      local.get $2
      i32.const 0
@@ -1291,7 +1291,7 @@
    call $~lib/rt/tlsf/initialize
   end
   global.get $~lib/rt/tlsf/ROOT
-  local.set $4
+  local.tee $4
   local.get $0
   i32.const 16
   i32.add
@@ -1306,7 +1306,6 @@
    call $~lib/builtins/abort
    unreachable
   end
-  local.get $4
   i32.const 12
   local.get $2
   i32.const 19
@@ -1638,7 +1637,6 @@
   if
    local.get $0
    i32.wrap_i64
-   local.tee $2
    local.tee $1
    i32.const 10
    i32.ge_u
@@ -1679,14 +1677,14 @@
    i32.const 100000
    i32.lt_u
    select
-   local.tee $3
+   local.tee $2
    i32.const 1
    i32.shl
    i32.const 2
    call $~lib/rt/itcms/__new
-   local.tee $1
+   local.tee $3
+   local.get $1
    local.get $2
-   local.get $3
    call $~lib/util/number/utoa32_dec_lut
   else
    local.get $0
@@ -1733,22 +1731,22 @@
    i64.const 1000000000000000
    i64.lt_u
    select
-   local.tee $2
+   local.tee $1
    i32.const 1
    i32.shl
    i32.const 2
    call $~lib/rt/itcms/__new
-   local.set $1
+   local.set $3
    loop $while-continue|0
     local.get $0
     i64.const 100000000
     i64.ge_u
     if
+     local.get $3
      local.get $1
-     local.get $2
      i32.const 4
      i32.sub
-     local.tee $2
+     local.tee $1
      i32.const 1
      i32.shl
      i32.add
@@ -1761,7 +1759,7 @@
      i64.mul
      i64.sub
      i32.wrap_i64
-     local.tee $3
+     local.tee $2
      i32.const 10000
      i32.rem_u
      local.tee $4
@@ -1784,18 +1782,18 @@
      i64.load32_u
      i64.or
      i64.store
+     local.get $3
      local.get $1
-     local.get $2
      i32.const 4
      i32.sub
-     local.tee $2
+     local.tee $1
      i32.const 1
      i32.shl
      i32.add
-     local.get $3
+     local.get $2
      i32.const 10000
      i32.div_u
-     local.tee $3
+     local.tee $2
      i32.const 100
      i32.rem_u
      i32.const 2
@@ -1805,7 +1803,7 @@
      i64.load32_u
      i64.const 32
      i64.shl
-     local.get $3
+     local.get $2
      i32.const 100
      i32.div_u
      i32.const 2
@@ -1818,13 +1816,13 @@
      br $while-continue|0
     end
    end
-   local.get $1
+   local.get $3
    local.get $0
    i32.wrap_i64
-   local.get $2
+   local.get $1
    call $~lib/util/number/utoa32_dec_lut
   end
-  local.get $1
+  local.get $3
  )
  (func $resolve-access/arrayAccess (result i32)
   (local $0 i32)

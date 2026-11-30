@@ -1,9 +1,9 @@
 (module
  (type $0 (func))
- (type $1 (func (param i32)))
- (type $2 (func (param i32 i32)))
- (type $3 (func (result i32)))
- (type $4 (func (param i32) (result i32)))
+ (type $1 (func (param i32) (result i32)))
+ (type $2 (func (param i32)))
+ (type $3 (func (param i32 i32)))
+ (type $4 (func (result i32)))
  (type $5 (func (param i32 i32 i32 i32)))
  (type $6 (func (param i32 i32 i32)))
  (type $7 (func (param i32 i32 i64)))
@@ -137,7 +137,7 @@
      end
      global.set $~lib/rt/itcms/iter
     end
-    block $__inlined_func$~lib/rt/itcms/Object#unlink$85
+    block $__inlined_func$~lib/rt/itcms/Object#unlink$31
      local.get $0
      i32.load offset=4
      i32.const -4
@@ -161,7 +161,7 @@
        call $~lib/builtins/abort
        unreachable
       end
-      br $__inlined_func$~lib/rt/itcms/Object#unlink$85
+      br $__inlined_func$~lib/rt/itcms/Object#unlink$31
      end
      local.get $0
      i32.load offset=8
@@ -1153,7 +1153,7 @@
   global.get $~lib/rt/itcms/threshold
   i32.ge_u
   if
-   block $__inlined_func$~lib/rt/itcms/interrupt$68
+   block $__inlined_func$~lib/rt/itcms/interrupt$25
     i32.const 2048
     local.set $1
     loop $do-loop|0
@@ -1170,7 +1170,7 @@
       i32.const 1024
       i32.add
       global.set $~lib/rt/itcms/threshold
-      br $__inlined_func$~lib/rt/itcms/interrupt$68
+      br $__inlined_func$~lib/rt/itcms/interrupt$25
      end
      local.get $1
      i32.const 0
@@ -1354,30 +1354,8 @@
   i32.store align=1
   local.get $0
  )
- (func $incremental-gc/call-indirect/issue_2923 (result i32)
-  (local $0 i32)
+ (func $incremental-gc/call-indirect/foo (param $0 i32) (result i32)
   (local $1 i32)
-  global.get $~lib/memory/__stack_pointer
-  i32.const 4
-  i32.sub
-  global.set $~lib/memory/__stack_pointer
-  global.get $~lib/memory/__stack_pointer
-  i32.const 0
-  i32.store align=1
-  global.get $~lib/memory/__stack_pointer
-  i32.const 576
-  i32.lt_s
-  if
-   unreachable
-  end
-  i32.const 4
-  call $~lib/rt/itcms/__new
-  local.tee $0
-  i32.const 10
-  i32.store
-  global.get $~lib/memory/__stack_pointer
-  local.get $0
-  i32.store align=1
   global.get $~lib/rt/itcms/state
   i32.const 0
   i32.gt_s
@@ -1421,6 +1399,32 @@
   local.get $1
   i32.load
   i32.add
+ )
+ (func $incremental-gc/call-indirect/issue_2923 (result i32)
+  (local $0 i32)
+  global.get $~lib/memory/__stack_pointer
+  i32.const 4
+  i32.sub
+  global.set $~lib/memory/__stack_pointer
+  global.get $~lib/memory/__stack_pointer
+  i32.const 0
+  i32.store align=1
+  global.get $~lib/memory/__stack_pointer
+  i32.const 576
+  i32.lt_s
+  if
+   unreachable
+  end
+  i32.const 4
+  call $~lib/rt/itcms/__new
+  local.tee $0
+  i32.const 10
+  i32.store
+  global.get $~lib/memory/__stack_pointer
+  local.get $0
+  i32.store align=1
+  local.get $0
+  call $incremental-gc/call-indirect/foo
   local.set $0
   global.get $~lib/memory/__stack_pointer
   i32.const 4

@@ -845,12 +845,12 @@
   global.get $~lib/rt/itcms/threshold
   i32.ge_u
   if
-   block $__inlined_func$~lib/rt/itcms/interrupt$67
+   block $__inlined_func$~lib/rt/itcms/interrupt$26
     i32.const 2048
     local.set $2
     loop $do-loop|0
      local.get $2
-     block $__inlined_func$~lib/rt/itcms/step$87 (result i32)
+     block $__inlined_func$~lib/rt/itcms/step$43 (result i32)
       block $break|0
        block $case2|0
         block $case1|0
@@ -866,7 +866,7 @@
          global.get $~lib/rt/itcms/toSpace
          global.set $~lib/rt/itcms/iter
          global.get $~lib/rt/itcms/visitCount
-         br $__inlined_func$~lib/rt/itcms/step$87
+         br $__inlined_func$~lib/rt/itcms/step$43
         end
         global.get $~lib/rt/itcms/white
         i32.eqz
@@ -905,7 +905,7 @@
            i32.add
            call $~lib/rt/__visit_members
            global.get $~lib/rt/itcms/visitCount
-           br $__inlined_func$~lib/rt/itcms/step$87
+           br $__inlined_func$~lib/rt/itcms/step$43
           end
           local.get $2
           i32.load offset=4
@@ -976,7 +976,7 @@
          global.set $~lib/rt/itcms/state
         end
         global.get $~lib/rt/itcms/visitCount
-        br $__inlined_func$~lib/rt/itcms/step$87
+        br $__inlined_func$~lib/rt/itcms/step$43
        end
        global.get $~lib/rt/itcms/iter
        local.tee $2
@@ -1075,7 +1075,7 @@
          end
         end
         i32.const 10
-        br $__inlined_func$~lib/rt/itcms/step$87
+        br $__inlined_func$~lib/rt/itcms/step$43
        end
        global.get $~lib/rt/itcms/toSpace
        global.get $~lib/rt/itcms/toSpace
@@ -1099,7 +1099,7 @@
       i32.const 1024
       i32.add
       global.set $~lib/rt/itcms/threshold
-      br $__inlined_func$~lib/rt/itcms/interrupt$67
+      br $__inlined_func$~lib/rt/itcms/interrupt$26
      end
      local.get $2
      i32.const 0
@@ -1124,7 +1124,7 @@
    call $~lib/rt/tlsf/initialize
   end
   global.get $~lib/rt/tlsf/ROOT
-  local.set $4
+  local.tee $4
   local.get $0
   i32.const 16
   i32.add
@@ -1139,7 +1139,6 @@
    call $~lib/builtins/abort
    unreachable
   end
-  local.get $4
   i32.const 12
   local.get $2
   i32.const 19
@@ -1397,7 +1396,7 @@
       end
       global.set $~lib/rt/itcms/iter
      end
-     block $__inlined_func$~lib/rt/itcms/Object#unlink$82
+     block $__inlined_func$~lib/rt/itcms/Object#unlink$37
       local.get $0
       i32.load offset=4
       i32.const -4
@@ -1421,7 +1420,7 @@
         call $~lib/builtins/abort
         unreachable
        end
-       br $__inlined_func$~lib/rt/itcms/Object#unlink$82
+       br $__inlined_func$~lib/rt/itcms/Object#unlink$37
       end
       local.get $0
       i32.load offset=8
@@ -1547,16 +1546,17 @@
   i32.store
   i32.const 480
   global.set $~lib/rt/itcms/fromSpace
-  block $__inlined_func$~lib/string/String.__eq$89 (result i32)
+  block $__inlined_func$~lib/string/String.__eq$41 (result i32)
    i32.const 32
-   local.tee $0
+   local.set $0
    i32.const 28
    i32.load
-   local.tee $2
+   local.tee $1
    i32.const 32
    i32.add
-   local.tee $6
-   i32.gt_u
+   local.tee $4
+   i32.const 32
+   i32.lt_u
    if
     i32.const 0
     i32.const 144
@@ -1565,129 +1565,129 @@
     call $~lib/builtins/abort
     unreachable
    end
-   local.get $2
+   local.get $1
    i32.const 1
    i32.shl
    i32.const 2
    call $~lib/rt/itcms/__new
-   local.tee $3
-   local.set $5
+   local.tee $5
+   local.set $1
    loop $while-continue|0
     local.get $0
-    local.get $6
+    local.get $4
     i32.lt_u
     if
      block $while-break|0
       local.get $0
       i32.load8_u
-      local.set $1
+      local.set $2
       local.get $0
       i32.const 1
       i32.add
       local.set $0
-      local.get $1
+      local.get $2
       i32.const 128
       i32.and
       if
        local.get $0
-       local.get $6
+       local.get $4
        i32.eq
        br_if $while-break|0
        local.get $0
        i32.load8_u
        i32.const 63
        i32.and
-       local.set $4
+       local.set $3
        local.get $0
        i32.const 1
        i32.add
        local.set $0
-       local.get $1
+       local.get $2
        i32.const 224
        i32.and
        i32.const 192
        i32.eq
        if
-        local.get $5
         local.get $1
+        local.get $2
         i32.const 31
         i32.and
         i32.const 6
         i32.shl
-        local.get $4
+        local.get $3
         i32.or
         i32.store16
        else
         local.get $0
-        local.get $6
+        local.get $4
         i32.eq
         br_if $while-break|0
         local.get $0
         i32.load8_u
         i32.const 63
         i32.and
-        local.set $2
+        local.set $6
         local.get $0
         i32.const 1
         i32.add
         local.set $0
-        local.get $1
+        local.get $2
         i32.const 240
         i32.and
         i32.const 224
         i32.eq
         if
-         local.get $1
+         local.get $2
          i32.const 15
          i32.and
          i32.const 12
          i32.shl
-         local.get $4
+         local.get $3
          i32.const 6
          i32.shl
          i32.or
-         local.get $2
+         local.get $6
          i32.or
-         local.set $1
+         local.set $3
         else
          local.get $0
-         local.get $6
+         local.get $4
          i32.eq
          br_if $while-break|0
          local.get $0
          i32.load8_u
          i32.const 63
          i32.and
-         local.get $1
+         local.get $2
          i32.const 7
          i32.and
          i32.const 18
          i32.shl
-         local.get $4
+         local.get $3
          i32.const 12
          i32.shl
          i32.or
-         local.get $2
+         local.get $6
          i32.const 6
          i32.shl
          i32.or
          i32.or
-         local.set $1
+         local.set $3
          local.get $0
          i32.const 1
          i32.add
          local.set $0
         end
-        local.get $1
+        local.get $3
         i32.const 65536
         i32.lt_u
         if
-         local.get $5
          local.get $1
+         local.get $3
          i32.store16
         else
-         local.get $5
          local.get $1
+         local.get $3
          i32.const 65536
          i32.sub
          local.tee $2
@@ -1704,35 +1704,35 @@
          i32.or
          i32.or
          i32.store
-         local.get $5
+         local.get $1
          i32.const 2
          i32.add
-         local.set $5
+         local.set $1
         end
        end
       else
-       local.get $1
+       local.get $2
        i32.eqz
        br_if $while-break|0
-       local.get $5
        local.get $1
+       local.get $2
        i32.store16
       end
-      local.get $5
+      local.get $1
       i32.const 2
       i32.add
-      local.set $5
+      local.set $1
       br $while-continue|0
      end
     end
    end
    i32.const 1
-   block $__inlined_func$~lib/rt/itcms/__renew$88 (result i32)
+   block $__inlined_func$~lib/rt/itcms/__renew$28 (result i32)
+    local.get $1
     local.get $5
-    local.get $3
     i32.sub
-    local.tee $4
-    local.get $3
+    local.tee $1
+    local.get $5
     i32.const 20
     i32.sub
     local.tee $2
@@ -1744,84 +1744,84 @@
     i32.le_u
     if
      local.get $2
-     local.get $4
+     local.get $1
      i32.store offset=16
-     local.get $3
-     br $__inlined_func$~lib/rt/itcms/__renew$88
+     local.get $5
+     br $__inlined_func$~lib/rt/itcms/__renew$28
     end
-    local.get $4
+    local.get $1
     local.get $2
     i32.load offset=12
     call $~lib/rt/itcms/__new
     local.tee $0
-    local.get $3
-    local.get $4
+    local.get $5
+    local.get $1
     local.get $2
     i32.load offset=16
     local.tee $2
+    local.get $1
     local.get $2
-    local.get $4
-    i32.gt_u
+    i32.lt_u
     select
     memory.copy
     local.get $0
    end
-   local.tee $1
+   local.tee $0
    i32.const 592
    i32.eq
-   br_if $__inlined_func$~lib/string/String.__eq$89
+   br_if $__inlined_func$~lib/string/String.__eq$41
    drop
    i32.const 0
-   local.get $1
+   local.get $0
    i32.eqz
-   br_if $__inlined_func$~lib/string/String.__eq$89
+   br_if $__inlined_func$~lib/string/String.__eq$41
    drop
    i32.const 0
-   local.get $1
+   local.get $0
    i32.const 20
    i32.sub
    i32.load offset=16
    i32.const 1
    i32.shr_u
-   local.tee $0
+   local.tee $1
    i32.const 588
    i32.load
    i32.const 1
    i32.shr_u
    i32.ne
-   br_if $__inlined_func$~lib/string/String.__eq$89
+   br_if $__inlined_func$~lib/string/String.__eq$41
    drop
-   block $__inlined_func$~lib/util/string/compareImpl$78 (result i32)
+   block $__inlined_func$~lib/util/string/compareImpl$31 (result i32)
     i32.const 592
     local.set $3
-    local.get $1
+    local.get $0
     i32.const 7
     i32.and
     i32.eqz
-    local.get $0
+    local.get $1
     i32.const 4
     i32.ge_u
     i32.and
     if
      loop $do-loop|0
-      local.get $1
+      local.get $0
       i64.load
       local.get $3
       i64.load
       i64.eq
       if
-       local.get $1
+       local.get $0
        i32.const 8
        i32.add
-       local.set $1
+       local.set $0
        local.get $3
        i32.const 8
        i32.add
        local.set $3
-       local.get $0
+       local.get $1
        i32.const 4
        i32.sub
-       local.tee $0
+       local.tee $1
        i32.const 4
        i32.ge_u
        br_if $do-loop|0
@@ -1829,30 +1829,30 @@
      end
     end
     loop $while-continue|1
-     local.get $0
+     local.get $1
      local.tee $2
      i32.const 1
      i32.sub
-     local.set $0
+     local.set $1
      local.get $2
      if
-      local.get $1
-      i32.load16_u
-      local.tee $4
-      local.get $3
+      local.get $0
       i32.load16_u
       local.tee $2
+      local.get $3
+      i32.load16_u
+      local.tee $4
       i32.ne
       if
-       local.get $4
        local.get $2
+       local.get $4
        i32.sub
-       br $__inlined_func$~lib/util/string/compareImpl$78
+       br $__inlined_func$~lib/util/string/compareImpl$31
       end
-      local.get $1
+      local.get $0
       i32.const 2
       i32.add
-      local.set $1
+      local.set $0
       local.get $3
       i32.const 2
       i32.add

@@ -991,7 +991,7 @@
    end
    global.set $~lib/rt/itcms/iter
   end
-  block $__inlined_func$~lib/rt/itcms/Object#unlink$268
+  block $__inlined_func$~lib/rt/itcms/Object#unlink$351
    local.get $0
    i32.load offset=4
    i32.const -4
@@ -1015,7 +1015,7 @@
      call $~lib/builtins/abort
      unreachable
     end
-    br $__inlined_func$~lib/rt/itcms/Object#unlink$268
+    br $__inlined_func$~lib/rt/itcms/Object#unlink$351
    end
    local.get $0
    i32.load offset=8
@@ -2107,7 +2107,7 @@
   global.get $~lib/rt/itcms/threshold
   i32.ge_u
   if
-   block $__inlined_func$~lib/rt/itcms/interrupt$68
+   block $__inlined_func$~lib/rt/itcms/interrupt$30
     i32.const 2048
     local.set $2
     loop $do-loop|0
@@ -2124,7 +2124,7 @@
       i32.const 1024
       i32.add
       global.set $~lib/rt/itcms/threshold
-      br $__inlined_func$~lib/rt/itcms/interrupt$68
+      br $__inlined_func$~lib/rt/itcms/interrupt$30
      end
      local.get $2
      i32.const 0
@@ -2149,7 +2149,7 @@
    call $~lib/rt/tlsf/initialize
   end
   global.get $~lib/rt/tlsf/ROOT
-  local.set $5
+  local.tee $5
   local.get $0
   i32.const 16
   i32.add
@@ -2164,7 +2164,6 @@
    call $~lib/builtins/abort
    unreachable
   end
-  local.get $5
   i32.const 12
   local.get $2
   i32.const 19
@@ -3419,270 +3418,271 @@
   i64.const 28429475166421108
   i64.eq
  )
- (func $~lib/string/parseInt (param $0 i32) (param $1 i32) (result f64)
+ (func $~lib/util/string/strtol<f64> (param $0 i32) (param $1 i32) (result f64)
   (local $2 i32)
   (local $3 i32)
-  (local $4 i32)
+  (local $4 f64)
   (local $5 f64)
-  (local $6 f64)
-  block $__inlined_func$~lib/util/string/strtol<f64>$76 (result f64)
-   local.get $1
-   local.set $3
+  (local $6 i32)
+  local.get $0
+  i32.const 20
+  i32.sub
+  i32.load offset=16
+  i32.const 1
+  i32.shr_u
+  local.tee $3
+  i32.eqz
+  if
    f64.const nan:0x8000000000000
-   local.get $0
-   i32.const 20
-   i32.sub
-   i32.load offset=16
-   i32.const 1
-   i32.shr_u
-   local.tee $1
-   i32.eqz
-   br_if $__inlined_func$~lib/util/string/strtol<f64>$76
-   drop
-   local.get $0
-   i32.load16_u
-   local.set $2
-   loop $while-continue|0
-    local.get $2
-    call $~lib/util/string/isSpace
-    if
-     local.get $0
-     i32.const 2
-     i32.add
-     local.tee $0
-     i32.load16_u
-     local.set $2
-     local.get $1
-     i32.const 1
-     i32.sub
-     local.set $1
-     br $while-continue|0
-    end
-   end
-   f64.const 1
-   local.set $5
+   return
+  end
+  local.get $0
+  i32.load16_u
+  local.set $2
+  loop $while-continue|0
    local.get $2
-   i32.const 45
-   i32.eq
-   local.tee $4
-   local.get $2
-   i32.const 43
-   i32.eq
-   i32.or
+   call $~lib/util/string/isSpace
    if
-    f64.const nan:0x8000000000000
-    local.get $1
-    i32.const 1
-    i32.sub
-    local.tee $1
-    i32.eqz
-    br_if $__inlined_func$~lib/util/string/strtol<f64>$76
-    drop
-    f64.const -1
-    f64.const 1
-    local.get $4
-    select
-    local.set $5
     local.get $0
     i32.const 2
     i32.add
     local.tee $0
     i32.load16_u
     local.set $2
+    local.get $3
+    i32.const 1
+    i32.sub
+    local.set $3
+    br $while-continue|0
    end
+  end
+  f64.const 1
+  local.set $4
+  local.get $2
+  i32.const 43
+  i32.eq
+  local.get $2
+  i32.const 45
+  i32.eq
+  i32.or
+  if
    local.get $3
+   i32.const 1
+   i32.sub
+   local.tee $3
+   i32.eqz
    if
     f64.const nan:0x8000000000000
-    local.get $3
-    i32.const 2
-    i32.lt_s
-    local.get $3
-    i32.const 36
-    i32.gt_s
-    i32.or
-    br_if $__inlined_func$~lib/util/string/strtol<f64>$76
-    drop
-    local.get $3
-    i32.const 16
-    i32.eq
-    if
-     local.get $2
-     i32.const 48
-     i32.eq
-     local.get $1
-     i32.const 2
-     i32.gt_s
-     i32.and
-     if (result i32)
-      local.get $0
-      i32.load16_u offset=2
-      i32.const 32
-      i32.or
-      i32.const 120
-      i32.eq
-     else
-      i32.const 0
-     end
-     if
-      local.get $1
-      i32.const 2
-      i32.sub
-      local.set $1
-      local.get $0
-      i32.const 4
-      i32.add
-      local.set $0
-     end
-    end
-   else
+    return
+   end
+   f64.const -1
+   f64.const 1
+   local.get $2
+   i32.const 45
+   i32.eq
+   select
+   local.set $4
+   local.get $0
+   i32.const 2
+   i32.add
+   local.tee $0
+   i32.load16_u
+   local.set $2
+  end
+  local.get $1
+  if
+   local.get $1
+   i32.const 2
+   i32.lt_s
+   local.get $1
+   i32.const 36
+   i32.gt_s
+   i32.or
+   if
+    f64.const nan:0x8000000000000
+    return
+   end
+   local.get $1
+   i32.const 16
+   i32.eq
+   if
     local.get $2
     i32.const 48
     i32.eq
-    local.get $1
+    local.get $3
     i32.const 2
     i32.gt_s
     i32.and
+    if (result i32)
+     local.get $0
+     i32.load16_u offset=2
+     i32.const 32
+     i32.or
+     i32.const 120
+     i32.eq
+    else
+     i32.const 0
+    end
     if
-     block $break|1
-      block $case2|1
-       block $case1|1
-        local.get $0
-        i32.load16_u offset=2
-        i32.const 32
-        i32.or
-        local.tee $2
-        i32.const 98
-        i32.ne
-        if
-         local.get $2
-         i32.const 111
-         i32.eq
-         br_if $case1|1
-         local.get $2
-         i32.const 120
-         i32.eq
-         br_if $case2|1
-         br $break|1
-        end
-        local.get $0
-        i32.const 4
-        i32.add
-        local.set $0
-        local.get $1
-        i32.const 2
-        i32.sub
-        local.set $1
-        i32.const 2
-        local.set $3
+     local.get $3
+     i32.const 2
+     i32.sub
+     local.set $3
+     local.get $0
+     i32.const 4
+     i32.add
+     local.set $0
+    end
+   end
+  else
+   local.get $2
+   i32.const 48
+   i32.eq
+   local.get $3
+   i32.const 2
+   i32.gt_s
+   i32.and
+   if
+    block $break|1
+     block $case2|1
+      block $case1|1
+       local.get $0
+       i32.load16_u offset=2
+       i32.const 32
+       i32.or
+       local.tee $2
+       i32.const 98
+       i32.ne
+       if
+        local.get $2
+        i32.const 111
+        i32.eq
+        br_if $case1|1
+        local.get $2
+        i32.const 120
+        i32.eq
+        br_if $case2|1
         br $break|1
        end
        local.get $0
        i32.const 4
        i32.add
        local.set $0
-       local.get $1
+       local.get $3
        i32.const 2
        i32.sub
-       local.set $1
-       i32.const 8
        local.set $3
+       i32.const 2
+       local.set $1
        br $break|1
       end
       local.get $0
       i32.const 4
       i32.add
       local.set $0
-      local.get $1
+      local.get $3
       i32.const 2
       i32.sub
-      local.set $1
-      i32.const 16
       local.set $3
+      i32.const 8
+      local.set $1
+      br $break|1
      end
+     local.get $0
+     i32.const 4
+     i32.add
+     local.set $0
+     local.get $3
+     i32.const 2
+     i32.sub
+     local.set $3
+     i32.const 16
+     local.set $1
     end
-    local.get $3
-    i32.const 10
-    local.get $3
-    select
-    local.set $3
    end
    local.get $1
-   i32.const 1
-   i32.sub
-   local.set $4
-   loop $while-continue|2
-    block $while-break|2
-     local.get $1
+   i32.const 10
+   local.get $1
+   select
+   local.set $1
+  end
+  local.get $3
+  i32.const 1
+  i32.sub
+  local.set $6
+  loop $while-continue|2
+   block $while-break|2
+    local.get $3
+    local.tee $2
+    i32.const 1
+    i32.sub
+    local.set $3
+    local.get $2
+    if
+     local.get $0
+     i32.load16_u
      local.tee $2
-     i32.const 1
+     i32.const 48
      i32.sub
-     local.set $1
-     local.get $2
-     if
-      local.get $0
-      i32.load16_u
-      local.tee $2
+     i32.const 10
+     i32.lt_u
+     if (result i32)
+      local.get $2
       i32.const 48
       i32.sub
-      i32.const 10
-      i32.lt_u
-      if (result i32)
-       local.get $2
-       i32.const 48
-       i32.sub
-      else
-       local.get $2
-       i32.const 55
-       i32.sub
-       local.get $2
-       i32.const 87
-       i32.sub
-       local.get $2
-       local.get $2
-       i32.const 97
-       i32.sub
-       i32.const 25
-       i32.le_u
-       select
-       local.get $2
-       i32.const 65
-       i32.sub
-       i32.const 25
-       i32.le_u
-       select
-      end
-      local.tee $2
+     else
+      local.get $2
+      i32.const 55
+      i32.sub
+      local.get $2
+      i32.const 87
+      i32.sub
+      local.get $2
+      local.get $2
+      i32.const 97
+      i32.sub
+      i32.const 25
+      i32.le_u
+      select
+      local.get $2
+      i32.const 65
+      i32.sub
+      i32.const 25
+      i32.le_u
+      select
+     end
+     local.tee $2
+     local.get $1
+     i32.ge_u
+     if
       local.get $3
-      i32.ge_u
+      local.get $6
+      i32.eq
       if
        f64.const nan:0x8000000000000
-       local.get $1
-       local.get $4
-       i32.eq
-       br_if $__inlined_func$~lib/util/string/strtol<f64>$76
-       drop
-       br $while-break|2
+       return
       end
-      local.get $6
-      local.get $3
-      f64.convert_i32_s
-      f64.mul
-      local.get $2
-      f64.convert_i32_u
-      f64.add
-      local.set $6
-      local.get $0
-      i32.const 2
-      i32.add
-      local.set $0
-      br $while-continue|2
+      br $while-break|2
      end
+     local.get $5
+     local.get $1
+     f64.convert_i32_s
+     f64.mul
+     local.get $2
+     f64.convert_i32_u
+     f64.add
+     local.set $5
+     local.get $0
+     i32.const 2
+     i32.add
+     local.set $0
+     br $while-continue|2
     end
    end
-   local.get $5
-   local.get $6
-   f64.mul
   end
+  local.get $4
+  local.get $5
+  f64.mul
  )
  (func $~lib/math/ipow32 (param $0 i32) (result i32)
   (local $1 i32)
@@ -7660,7 +7660,7 @@
   i64.const 1
   i64.sub
   local.set $16
-  block $__inlined_func$~lib/util/number/prettify$94 (result i32)
+  block $__inlined_func$~lib/util/number/prettify$95 (result i32)
    local.get $15
    i32.const 1
    i32.shl
@@ -7709,7 +7709,7 @@
    i64.add
    i64.add
    local.set $13
-   block $__inlined_func$~lib/util/number/genDigits$93 (result i32)
+   block $__inlined_func$~lib/util/number/genDigits$94 (result i32)
     local.get $16
     local.get $9
     global.get $~lib/util/number/_frc_minus
@@ -7996,7 +7996,7 @@
        local.get $2
        i32.store16
        local.get $1
-       br $__inlined_func$~lib/util/number/genDigits$93
+       br $__inlined_func$~lib/util/number/genDigits$94
       end
       br $while-continue|0
      end
@@ -8128,7 +8128,7 @@
     local.get $1
     i32.const 2
     i32.add
-    br $__inlined_func$~lib/util/number/prettify$94
+    br $__inlined_func$~lib/util/number/prettify$95
    end
    local.get $1
    local.get $4
@@ -8599,7 +8599,7 @@
    call $~lib/builtins/abort
    unreachable
   end
-  block $__inlined_func$~lib/string/String#codePointAt$96 (result i32)
+  block $__inlined_func$~lib/string/String#codePointAt$355 (result i32)
    i32.const -1
    global.get $std/string/str
    local.tee $2
@@ -8611,7 +8611,7 @@
    local.tee $0
    i32.const 1
    i32.le_u
-   br_if $__inlined_func$~lib/string/String#codePointAt$96
+   br_if $__inlined_func$~lib/string/String#codePointAt$355
    drop
    local.get $0
    i32.const 2
@@ -8628,7 +8628,7 @@
    i32.or
    if
     local.get $0
-    br $__inlined_func$~lib/string/String#codePointAt$96
+    br $__inlined_func$~lib/string/String#codePointAt$355
    end
    local.get $0
    local.get $2
@@ -8640,7 +8640,7 @@
    i32.and
    i32.const 56320
    i32.ne
-   br_if $__inlined_func$~lib/string/String#codePointAt$96
+   br_if $__inlined_func$~lib/string/String#codePointAt$355
    drop
    local.get $0
    i32.const 10
@@ -10027,7 +10027,7 @@
   end
   i32.const 2368
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   f64.const 0
   f64.ne
   if
@@ -10040,7 +10040,7 @@
   end
   i32.const 2400
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   f64.const 0
   f64.ne
   if
@@ -10053,7 +10053,7 @@
   end
   i32.const 2432
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   f64.const 1
   f64.ne
   if
@@ -10066,7 +10066,7 @@
   end
   i32.const 2464
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   f64.const 1
   f64.ne
   if
@@ -10079,7 +10079,7 @@
   end
   i32.const 2496
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   f64.const 5
   f64.ne
   if
@@ -10092,7 +10092,7 @@
   end
   i32.const 2528
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   f64.const 455
   f64.ne
   if
@@ -10105,7 +10105,7 @@
   end
   i32.const 2560
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   f64.const 3855
   f64.ne
   if
@@ -10118,7 +10118,7 @@
   end
   i32.const 2592
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   f64.const 3855
   f64.ne
   if
@@ -10131,7 +10131,7 @@
   end
   i32.const 2624
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   f64.const 11
   f64.ne
   if
@@ -10144,7 +10144,7 @@
   end
   i32.const 2656
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   f64.const 1
   f64.ne
   if
@@ -10157,7 +10157,7 @@
   end
   i32.const 2688
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   f64.const -123
   f64.ne
   if
@@ -10170,7 +10170,7 @@
   end
   i32.const 2720
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   f64.const 123
   f64.ne
   if
@@ -10183,7 +10183,7 @@
   end
   i32.const 2752
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   f64.const -12
   f64.ne
   if
@@ -10196,7 +10196,7 @@
   end
   i32.const 2368
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   f64.const 0
   f64.ne
   if
@@ -10209,7 +10209,7 @@
   end
   i32.const 2784
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   f64.const 0
   f64.ne
   if
@@ -10222,7 +10222,7 @@
   end
   i32.const 2816
   i32.const 16
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   f64.const 2833
   f64.ne
   if
@@ -10235,7 +10235,7 @@
   end
   i32.const 2848
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   f64.const 1
   f64.ne
   if
@@ -10248,7 +10248,7 @@
   end
   i32.const 2880
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   f64.const 1
   f64.ne
   if
@@ -10261,7 +10261,7 @@
   end
   i32.const 2912
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   f64.const 1
   f64.ne
   if
@@ -10274,7 +10274,7 @@
   end
   i32.const 2944
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   i64.reinterpret_f64
   i64.const 63
   i64.shr_u
@@ -10289,10 +10289,10 @@
   end
   i32.const 2976
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   i32.const 3024
   i32.const 16
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   f64.ne
   if
    i32.const 0
@@ -10304,7 +10304,7 @@
   end
   i32.const 3056
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   f64.const 36893488147419103232
   f64.ne
   if
@@ -10317,7 +10317,7 @@
   end
   i32.const 3056
   i32.const 13
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   f64.const 5135857308667095285760
   f64.ne
   if
@@ -10330,7 +10330,7 @@
   end
   i32.const 3120
   i32.const 10
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   f64.const -1.e+24
   f64.ne
   if
@@ -10343,7 +10343,7 @@
   end
   i32.const 3200
   i32.const 16
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   f64.const 75557863725914323419136
   f64.ne
   if
@@ -10356,7 +10356,7 @@
   end
   i32.const 3264
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   f64.const 1
   f64.ne
   if
@@ -10369,7 +10369,7 @@
   end
   i32.const 3296
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   f64.const 2
   f64.ne
   if
@@ -10382,7 +10382,7 @@
   end
   i32.const 3344
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   f64.const 1
   f64.ne
   if
@@ -10395,7 +10395,7 @@
   end
   i32.const 3376
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   f64.const 2
   f64.ne
   if
@@ -10408,7 +10408,7 @@
   end
   i32.const 3424
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   f64.const 0
   f64.ne
   if
@@ -10421,7 +10421,7 @@
   end
   i32.const 3456
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   f64.const 1
   f64.ne
   if
@@ -10434,7 +10434,7 @@
   end
   i32.const 3488
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   f64.const 0
   f64.ne
   if
@@ -10447,7 +10447,7 @@
   end
   i32.const 688
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   local.tee $1
   local.get $1
   f64.eq
@@ -10461,7 +10461,7 @@
   end
   i32.const 3536
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   local.tee $1
   local.get $1
   f64.eq
@@ -10475,7 +10475,7 @@
   end
   i32.const 3568
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   local.tee $1
   local.get $1
   f64.eq
@@ -10489,7 +10489,7 @@
   end
   i32.const 1376
   i32.const 37
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   local.tee $1
   local.get $1
   f64.eq
@@ -10503,7 +10503,7 @@
   end
   i32.const 3600
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   local.tee $1
   local.get $1
   f64.eq
@@ -10517,7 +10517,7 @@
   end
   i32.const 3632
   i32.const 0
-  call $~lib/string/parseInt
+  call $~lib/util/string/strtol<f64>
   local.tee $1
   local.get $1
   f64.eq

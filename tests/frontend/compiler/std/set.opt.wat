@@ -141,7 +141,7 @@
    end
    global.set $~lib/rt/itcms/iter
   end
-  block $__inlined_func$~lib/rt/itcms/Object#unlink$574
+  block $__inlined_func$~lib/rt/itcms/Object#unlink$154
    local.get $0
    i32.load offset=4
    i32.const -4
@@ -165,7 +165,7 @@
      call $~lib/builtins/abort
      unreachable
     end
-    br $__inlined_func$~lib/rt/itcms/Object#unlink$574
+    br $__inlined_func$~lib/rt/itcms/Object#unlink$154
    end
    local.get $0
    i32.load offset=8
@@ -1257,7 +1257,7 @@
   global.get $~lib/rt/itcms/threshold
   i32.ge_u
   if
-   block $__inlined_func$~lib/rt/itcms/interrupt$66
+   block $__inlined_func$~lib/rt/itcms/interrupt$26
     i32.const 2048
     local.set $2
     loop $do-loop|0
@@ -1274,7 +1274,7 @@
       i32.const 1024
       i32.add
       global.set $~lib/rt/itcms/threshold
-      br $__inlined_func$~lib/rt/itcms/interrupt$66
+      br $__inlined_func$~lib/rt/itcms/interrupt$26
      end
      local.get $2
      i32.const 0
@@ -1299,7 +1299,7 @@
    call $~lib/rt/tlsf/initialize
   end
   global.get $~lib/rt/tlsf/ROOT
-  local.set $5
+  local.tee $5
   local.get $0
   i32.const 16
   i32.add
@@ -1314,7 +1314,6 @@
    call $~lib/builtins/abort
    unreachable
   end
-  local.get $5
   i32.const 12
   local.get $2
   i32.const 19
@@ -1983,7 +1982,7 @@
    local.get $0
    i32.load
    local.tee $2
-   block $__inlined_func$~lib/rt/itcms/__renew$579 (result i32)
+   block $__inlined_func$~lib/rt/itcms/__renew$34 (result i32)
     local.get $3
     if
      i32.const 1073741820
@@ -2019,7 +2018,7 @@
      local.get $1
      i32.store offset=16
      local.get $2
-     br $__inlined_func$~lib/rt/itcms/__renew$579
+     br $__inlined_func$~lib/rt/itcms/__renew$34
     end
     local.get $1
     local.get $3
@@ -5248,6 +5247,7 @@
   (local $8 i32)
   (local $9 i32)
   (local $10 i32)
+  (local $11 i32)
   memory.size
   i32.const 16
   i32.shl
@@ -5289,3048 +5289,3045 @@
   local.get $1
   i32.store offset=8 align=1
   block $folding-inner17
-   block $__inlined_func$start:std/set$677
-    block $folding-inner16
-     block $folding-inner15
-      block $folding-inner14
-       block $folding-inner13
-        block $folding-inner12
-         block $folding-inner11
-          block $folding-inner10
-           block $folding-inner9
-            block $folding-inner8
-             block $folding-inner7
-              block $folding-inner6
-               block $folding-inner5
-                block $folding-inner4
-                 block $folding-inner3
-                  block $folding-inner2
-                   block $folding-inner1
-                    block $folding-inner0
-                     loop $for-loop|0
-                      local.get $0
-                      i32.const 100
-                      i32.lt_s
-                      if
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i8>#has
-                       br_if $folding-inner0
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i8>#add
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i8>#has
-                       i32.eqz
-                       br_if $folding-inner1
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|0
-                      end
-                     end
-                     local.get $1
-                     i32.load offset=20
+   block $folding-inner16
+    block $folding-inner15
+     block $folding-inner14
+      block $folding-inner13
+       block $folding-inner12
+        block $folding-inner11
+         block $folding-inner10
+          block $folding-inner9
+           block $folding-inner8
+            block $folding-inner7
+             block $folding-inner6
+              block $folding-inner5
+               block $folding-inner4
+                block $folding-inner3
+                 block $folding-inner2
+                  block $folding-inner1
+                   block $folding-inner0
+                    loop $for-loop|0
+                     local.get $0
                      i32.const 100
-                     i32.ne
-                     br_if $folding-inner2
-                     i32.const 50
-                     local.set $0
-                     loop $for-loop|1
-                      local.get $0
-                      i32.const 100
-                      i32.lt_s
-                      if
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i8>#has
-                       i32.eqz
-                       br_if $folding-inner3
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i8>#add
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i8>#has
-                       i32.eqz
-                       br_if $folding-inner4
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|1
-                      end
-                     end
-                     local.get $1
-                     i32.load offset=20
-                     i32.const 100
-                     i32.ne
-                     br_if $folding-inner5
-                     i32.const 4
-                     call $~lib/rt/__decrease_sp
-                     local.get $1
-                     i32.load offset=8
-                     local.set $10
-                     local.get $1
-                     i32.load offset=16
-                     local.set $8
-                     i32.const 16
-                     i32.const 5
-                     call $~lib/rt/itcms/__new
-                     local.set $0
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $0
-                     i32.store align=1
-                     local.get $0
-                     local.get $8
-                     call $~lib/array/Array<i8>#constructor
-                     local.set $2
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $2
-                     i32.store align=1
-                     i32.const 0
-                     local.set $0
-                     loop $for-loop|00
-                      local.get $3
-                      local.get $8
-                      i32.lt_s
-                      if
-                       local.get $10
-                       local.get $3
-                       i32.const 3
-                       i32.shl
-                       i32.add
-                       local.tee $9
-                       i32.load offset=4
-                       i32.const 1
-                       i32.and
-                       i32.eqz
-                       if
-                        local.get $0
-                        local.tee $4
-                        i32.const 1
-                        i32.add
-                        local.set $0
-                        local.get $2
-                        local.get $4
-                        local.get $9
-                        i32.load8_s
-                        call $~lib/array/Array<i8>#__set
-                       end
-                       local.get $3
-                       i32.const 1
-                       i32.add
-                       local.set $3
-                       br $for-loop|00
-                      end
-                     end
-                     local.get $2
-                     local.get $0
-                     i32.const 0
-                     i32.const 0
-                     call $~lib/array/ensureCapacity
-                     local.get $2
-                     local.get $0
-                     i32.store offset=12
-                     global.get $~lib/memory/__stack_pointer
-                     i32.const 4
-                     i32.add
-                     global.set $~lib/memory/__stack_pointer
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $2
-                     i32.store offset=4 align=1
-                     i32.const 4
-                     call $byn$mgfn-shared$~lib/set/Set<i8>#constructor@new
-                     local.set $4
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $4
-                     i32.store align=1
-                     i32.const 0
-                     local.set $0
-                     loop $for-loop|2
-                      local.get $0
-                      local.get $2
-                      i32.load offset=12
-                      i32.lt_s
-                      if
-                       local.get $0
-                       local.get $2
-                       i32.load offset=12
-                       i32.ge_u
-                       br_if $folding-inner17
-                       local.get $1
-                       local.get $0
-                       local.get $2
-                       i32.load offset=4
-                       i32.add
-                       i32.load8_s
-                       call $~lib/set/Set<i8>#has
-                       i32.eqz
-                       br_if $folding-inner6
-                       local.get $0
-                       local.get $2
-                       i32.load offset=12
-                       i32.ge_u
-                       br_if $folding-inner17
-                       local.get $4
-                       local.get $0
-                       local.get $2
-                       i32.load offset=4
-                       i32.add
-                       i32.load8_s
-                       call $~lib/set/Set<i8>#add
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|2
-                      end
-                     end
-                     local.get $4
-                     i32.load offset=20
-                     local.get $1
-                     i32.load offset=20
-                     i32.ne
-                     br_if $folding-inner7
-                     i32.const 0
-                     local.set $0
-                     loop $for-loop|3
-                      local.get $0
-                      i32.const 50
-                      i32.lt_s
-                      if
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i8>#has
-                       i32.eqz
-                       br_if $folding-inner8
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i8>#delete
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i8>#has
-                       br_if $folding-inner9
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|3
-                      end
-                     end
-                     local.get $1
-                     i32.load offset=20
-                     i32.const 50
-                     i32.ne
-                     br_if $folding-inner10
-                     i32.const 0
-                     local.set $0
-                     loop $for-loop|4
-                      local.get $0
-                      i32.const 50
-                      i32.lt_s
-                      if
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i8>#has
-                       br_if $folding-inner11
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i8>#add
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i8>#has
-                       i32.eqz
-                       br_if $folding-inner12
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i8>#delete
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i8>#has
-                       br_if $folding-inner13
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|4
-                      end
-                     end
-                     local.get $1
-                     i32.load offset=20
-                     i32.const 50
-                     i32.ne
-                     br_if $folding-inner14
-                     local.get $1
-                     i32.const 32
-                     call $byn$mgfn-shared$~lib/set/Set<i8>#clear
-                     local.get $1
-                     i32.load offset=20
-                     br_if $folding-inner15
-                     global.get $~lib/memory/__stack_pointer
-                     i32.const 12
-                     i32.add
-                     global.set $~lib/memory/__stack_pointer
-                     i32.const 0
-                     local.set $0
-                     i32.const 12
-                     call $~lib/rt/__decrease_sp
-                     i32.const 6
-                     call $byn$mgfn-shared$~lib/set/Set<i8>#constructor@new
-                     local.set $1
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $1
-                     i32.store offset=8 align=1
-                     loop $for-loop|001
-                      local.get $0
-                      i32.const 100
-                      i32.lt_u
-                      if
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u8>#has
-                       br_if $folding-inner0
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u8>#add
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u8>#has
-                       i32.eqz
-                       br_if $folding-inner1
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|001
-                      end
-                     end
-                     local.get $1
-                     i32.load offset=20
-                     i32.const 100
-                     i32.ne
-                     br_if $folding-inner2
-                     i32.const 50
-                     local.set $0
-                     loop $for-loop|11
-                      local.get $0
-                      i32.const 100
-                      i32.lt_u
-                      if
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u8>#has
-                       i32.eqz
-                       br_if $folding-inner3
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u8>#add
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u8>#has
-                       i32.eqz
-                       br_if $folding-inner4
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|11
-                      end
-                     end
-                     local.get $1
-                     i32.load offset=20
-                     i32.const 100
-                     i32.ne
-                     br_if $folding-inner5
-                     i32.const 0
-                     local.set $3
-                     i32.const 4
-                     call $~lib/rt/__decrease_sp
-                     local.get $1
-                     i32.load offset=8
-                     local.set $10
-                     local.get $1
-                     i32.load offset=16
-                     local.set $8
-                     i32.const 16
-                     i32.const 7
-                     call $~lib/rt/itcms/__new
-                     local.set $0
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $0
-                     i32.store align=1
-                     local.get $0
-                     local.get $8
-                     call $~lib/array/Array<i8>#constructor
-                     local.set $2
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $2
-                     i32.store align=1
-                     i32.const 0
-                     local.set $0
-                     loop $for-loop|02
-                      local.get $3
-                      local.get $8
-                      i32.lt_s
-                      if
-                       local.get $10
-                       local.get $3
-                       i32.const 3
-                       i32.shl
-                       i32.add
-                       local.tee $9
-                       i32.load offset=4
-                       i32.const 1
-                       i32.and
-                       i32.eqz
-                       if
-                        local.get $0
-                        local.tee $4
-                        i32.const 1
-                        i32.add
-                        local.set $0
-                        local.get $2
-                        local.get $4
-                        local.get $9
-                        i32.load8_u
-                        call $~lib/array/Array<i8>#__set
-                       end
-                       local.get $3
-                       i32.const 1
-                       i32.add
-                       local.set $3
-                       br $for-loop|02
-                      end
-                     end
-                     local.get $2
-                     local.get $0
-                     i32.const 0
-                     i32.const 0
-                     call $~lib/array/ensureCapacity
-                     local.get $2
-                     local.get $0
-                     i32.store offset=12
-                     global.get $~lib/memory/__stack_pointer
-                     i32.const 4
-                     i32.add
-                     global.set $~lib/memory/__stack_pointer
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $2
-                     i32.store offset=4 align=1
-                     i32.const 6
-                     call $byn$mgfn-shared$~lib/set/Set<i8>#constructor@new
-                     local.set $4
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $4
-                     i32.store align=1
-                     i32.const 0
-                     local.set $0
-                     loop $for-loop|22
-                      local.get $0
-                      local.get $2
-                      i32.load offset=12
-                      i32.lt_s
-                      if
-                       local.get $0
-                       local.get $2
-                       i32.load offset=12
-                       i32.ge_u
-                       br_if $folding-inner17
-                       local.get $1
-                       local.get $0
-                       local.get $2
-                       i32.load offset=4
-                       i32.add
-                       i32.load8_u
-                       call $~lib/set/Set<u8>#has
-                       i32.eqz
-                       br_if $folding-inner6
-                       local.get $0
-                       local.get $2
-                       i32.load offset=12
-                       i32.ge_u
-                       br_if $folding-inner17
-                       local.get $4
-                       local.get $0
-                       local.get $2
-                       i32.load offset=4
-                       i32.add
-                       i32.load8_u
-                       call $~lib/set/Set<u8>#add
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|22
-                      end
-                     end
-                     local.get $4
-                     i32.load offset=20
-                     local.get $1
-                     i32.load offset=20
-                     i32.ne
-                     br_if $folding-inner7
-                     i32.const 0
-                     local.set $0
-                     loop $for-loop|33
-                      local.get $0
-                      i32.const 50
-                      i32.lt_u
-                      if
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u8>#has
-                       i32.eqz
-                       br_if $folding-inner8
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u8>#delete
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u8>#has
-                       br_if $folding-inner9
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|33
-                      end
-                     end
-                     local.get $1
-                     i32.load offset=20
-                     i32.const 50
-                     i32.ne
-                     br_if $folding-inner10
-                     i32.const 0
-                     local.set $0
-                     loop $for-loop|44
-                      local.get $0
-                      i32.const 50
-                      i32.lt_u
-                      if
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u8>#has
-                       br_if $folding-inner11
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u8>#add
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u8>#has
-                       i32.eqz
-                       br_if $folding-inner12
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u8>#delete
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u8>#has
-                       br_if $folding-inner13
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|44
-                      end
-                     end
-                     local.get $1
-                     i32.load offset=20
-                     i32.const 50
-                     i32.ne
-                     br_if $folding-inner14
-                     local.get $1
-                     i32.const 32
-                     call $byn$mgfn-shared$~lib/set/Set<i8>#clear
-                     local.get $1
-                     i32.load offset=20
-                     br_if $folding-inner15
-                     global.get $~lib/memory/__stack_pointer
-                     i32.const 12
-                     i32.add
-                     global.set $~lib/memory/__stack_pointer
-                     i32.const 0
-                     local.set $0
-                     i32.const 12
-                     call $~lib/rt/__decrease_sp
-                     i32.const 8
-                     call $byn$mgfn-shared$~lib/set/Set<i8>#constructor@new
-                     local.set $1
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $1
-                     i32.store offset=8 align=1
-                     loop $for-loop|05
-                      local.get $0
-                      i32.const 100
-                      i32.lt_s
-                      if
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i16>#has
-                       br_if $folding-inner0
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i16>#add
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i16>#has
-                       i32.eqz
-                       br_if $folding-inner1
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|05
-                      end
-                     end
-                     local.get $1
-                     i32.load offset=20
-                     i32.const 100
-                     i32.ne
-                     br_if $folding-inner2
-                     i32.const 50
-                     local.set $0
-                     loop $for-loop|16
-                      local.get $0
-                      i32.const 100
-                      i32.lt_s
-                      if
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i16>#has
-                       i32.eqz
-                       br_if $folding-inner3
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i16>#add
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i16>#has
-                       i32.eqz
-                       br_if $folding-inner4
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|16
-                      end
-                     end
-                     local.get $1
-                     i32.load offset=20
-                     i32.const 100
-                     i32.ne
-                     br_if $folding-inner5
-                     i32.const 0
-                     local.set $3
-                     i32.const 4
-                     call $~lib/rt/__decrease_sp
-                     local.get $1
-                     i32.load offset=8
-                     local.set $10
-                     local.get $1
-                     i32.load offset=16
-                     local.set $8
-                     i32.const 16
-                     i32.const 9
-                     call $~lib/rt/itcms/__new
-                     local.set $0
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $0
-                     i32.store align=1
-                     local.get $0
-                     local.get $8
-                     i32.const 1
-                     i32.const 536870910
-                     call $byn$mgfn-shared$~lib/array/Array<i16>#constructor
-                     local.set $2
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $2
-                     i32.store align=1
-                     i32.const 0
-                     local.set $0
-                     loop $for-loop|03
-                      local.get $3
-                      local.get $8
-                      i32.lt_s
-                      if
-                       local.get $10
-                       local.get $3
-                       i32.const 3
-                       i32.shl
-                       i32.add
-                       local.tee $9
-                       i32.load offset=4
-                       i32.const 1
-                       i32.and
-                       i32.eqz
-                       if
-                        local.get $0
-                        local.tee $4
-                        i32.const 1
-                        i32.add
-                        local.set $0
-                        local.get $2
-                        local.get $4
-                        local.get $9
-                        i32.load16_s
-                        call $~lib/array/Array<i16>#__set
-                       end
-                       local.get $3
-                       i32.const 1
-                       i32.add
-                       local.set $3
-                       br $for-loop|03
-                      end
-                     end
-                     local.get $2
-                     local.get $0
-                     i32.const 1
-                     i32.const 0
-                     call $~lib/array/ensureCapacity
-                     local.get $2
-                     local.get $0
-                     i32.store offset=12
-                     global.get $~lib/memory/__stack_pointer
-                     i32.const 4
-                     i32.add
-                     global.set $~lib/memory/__stack_pointer
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $2
-                     i32.store offset=4 align=1
-                     i32.const 8
-                     call $byn$mgfn-shared$~lib/set/Set<i8>#constructor@new
-                     local.set $4
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $4
-                     i32.store align=1
-                     i32.const 0
-                     local.set $0
-                     loop $for-loop|27
-                      local.get $0
-                      local.get $2
-                      i32.load offset=12
-                      i32.lt_s
-                      if
-                       local.get $0
-                       local.get $2
-                       i32.load offset=12
-                       i32.ge_u
-                       br_if $folding-inner17
-                       local.get $1
-                       local.get $2
-                       i32.load offset=4
-                       local.get $0
-                       i32.const 1
-                       i32.shl
-                       i32.add
-                       i32.load16_s
-                       call $~lib/set/Set<i16>#has
-                       i32.eqz
-                       br_if $folding-inner6
-                       local.get $0
-                       local.get $2
-                       i32.load offset=12
-                       i32.ge_u
-                       br_if $folding-inner17
-                       local.get $4
-                       local.get $2
-                       i32.load offset=4
-                       local.get $0
-                       i32.const 1
-                       i32.shl
-                       i32.add
-                       i32.load16_s
-                       call $~lib/set/Set<i16>#add
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|27
-                      end
-                     end
-                     local.get $4
-                     i32.load offset=20
-                     local.get $1
-                     i32.load offset=20
-                     i32.ne
-                     br_if $folding-inner7
-                     i32.const 0
-                     local.set $0
-                     loop $for-loop|38
-                      local.get $0
-                      i32.const 50
-                      i32.lt_s
-                      if
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i16>#has
-                       i32.eqz
-                       br_if $folding-inner8
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i16>#delete
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i16>#has
-                       br_if $folding-inner9
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|38
-                      end
-                     end
-                     local.get $1
-                     i32.load offset=20
-                     i32.const 50
-                     i32.ne
-                     br_if $folding-inner10
-                     i32.const 0
-                     local.set $0
-                     loop $for-loop|49
-                      local.get $0
-                      i32.const 50
-                      i32.lt_s
-                      if
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i16>#has
-                       br_if $folding-inner11
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i16>#add
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i16>#has
-                       i32.eqz
-                       br_if $folding-inner12
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i16>#delete
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i16>#has
-                       br_if $folding-inner13
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|49
-                      end
-                     end
-                     local.get $1
-                     i32.load offset=20
-                     i32.const 50
-                     i32.ne
-                     br_if $folding-inner14
-                     local.get $1
-                     i32.const 32
-                     call $byn$mgfn-shared$~lib/set/Set<i8>#clear
-                     local.get $1
-                     i32.load offset=20
-                     br_if $folding-inner15
-                     global.get $~lib/memory/__stack_pointer
-                     i32.const 12
-                     i32.add
-                     global.set $~lib/memory/__stack_pointer
-                     i32.const 0
-                     local.set $0
-                     i32.const 12
-                     call $~lib/rt/__decrease_sp
-                     i32.const 10
-                     call $byn$mgfn-shared$~lib/set/Set<i8>#constructor@new
-                     local.set $1
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $1
-                     i32.store offset=8 align=1
-                     loop $for-loop|010
-                      local.get $0
-                      i32.const 100
-                      i32.lt_u
-                      if
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u16>#has
-                       br_if $folding-inner0
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u16>#add
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u16>#has
-                       i32.eqz
-                       br_if $folding-inner1
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|010
-                      end
-                     end
-                     local.get $1
-                     i32.load offset=20
-                     i32.const 100
-                     i32.ne
-                     br_if $folding-inner2
-                     i32.const 50
-                     local.set $0
-                     loop $for-loop|111
-                      local.get $0
-                      i32.const 100
-                      i32.lt_u
-                      if
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u16>#has
-                       i32.eqz
-                       br_if $folding-inner3
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u16>#add
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u16>#has
-                       i32.eqz
-                       br_if $folding-inner4
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|111
-                      end
-                     end
-                     local.get $1
-                     i32.load offset=20
-                     i32.const 100
-                     i32.ne
-                     br_if $folding-inner5
-                     i32.const 0
-                     local.set $3
-                     i32.const 4
-                     call $~lib/rt/__decrease_sp
-                     local.get $1
-                     i32.load offset=8
-                     local.set $10
-                     local.get $1
-                     i32.load offset=16
-                     local.set $8
-                     i32.const 16
-                     i32.const 11
-                     call $~lib/rt/itcms/__new
-                     local.set $0
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $0
-                     i32.store align=1
-                     local.get $0
-                     local.get $8
-                     i32.const 1
-                     i32.const 536870910
-                     call $byn$mgfn-shared$~lib/array/Array<i16>#constructor
-                     local.set $2
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $2
-                     i32.store align=1
-                     i32.const 0
-                     local.set $0
-                     loop $for-loop|04
-                      local.get $3
-                      local.get $8
-                      i32.lt_s
-                      if
-                       local.get $10
-                       local.get $3
-                       i32.const 3
-                       i32.shl
-                       i32.add
-                       local.tee $9
-                       i32.load offset=4
-                       i32.const 1
-                       i32.and
-                       i32.eqz
-                       if
-                        local.get $0
-                        local.tee $4
-                        i32.const 1
-                        i32.add
-                        local.set $0
-                        local.get $2
-                        local.get $4
-                        local.get $9
-                        i32.load16_u
-                        call $~lib/array/Array<i16>#__set
-                       end
-                       local.get $3
-                       i32.const 1
-                       i32.add
-                       local.set $3
-                       br $for-loop|04
-                      end
-                     end
-                     local.get $2
-                     local.get $0
-                     i32.const 1
-                     i32.const 0
-                     call $~lib/array/ensureCapacity
-                     local.get $2
-                     local.get $0
-                     i32.store offset=12
-                     global.get $~lib/memory/__stack_pointer
-                     i32.const 4
-                     i32.add
-                     global.set $~lib/memory/__stack_pointer
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $2
-                     i32.store offset=4 align=1
-                     i32.const 10
-                     call $byn$mgfn-shared$~lib/set/Set<i8>#constructor@new
-                     local.set $4
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $4
-                     i32.store align=1
-                     i32.const 0
-                     local.set $0
-                     loop $for-loop|212
-                      local.get $0
-                      local.get $2
-                      i32.load offset=12
-                      i32.lt_s
-                      if
-                       local.get $0
-                       local.get $2
-                       i32.load offset=12
-                       i32.ge_u
-                       br_if $folding-inner17
-                       local.get $1
-                       local.get $2
-                       i32.load offset=4
-                       local.get $0
-                       i32.const 1
-                       i32.shl
-                       i32.add
-                       i32.load16_u
-                       call $~lib/set/Set<u16>#has
-                       i32.eqz
-                       br_if $folding-inner6
-                       local.get $0
-                       local.get $2
-                       i32.load offset=12
-                       i32.ge_u
-                       br_if $folding-inner17
-                       local.get $4
-                       local.get $2
-                       i32.load offset=4
-                       local.get $0
-                       i32.const 1
-                       i32.shl
-                       i32.add
-                       i32.load16_u
-                       call $~lib/set/Set<u16>#add
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|212
-                      end
-                     end
-                     local.get $4
-                     i32.load offset=20
-                     local.get $1
-                     i32.load offset=20
-                     i32.ne
-                     br_if $folding-inner7
-                     i32.const 0
-                     local.set $0
-                     loop $for-loop|313
-                      local.get $0
-                      i32.const 50
-                      i32.lt_u
-                      if
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u16>#has
-                       i32.eqz
-                       br_if $folding-inner8
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u16>#delete
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u16>#has
-                       br_if $folding-inner9
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|313
-                      end
-                     end
-                     local.get $1
-                     i32.load offset=20
-                     i32.const 50
-                     i32.ne
-                     br_if $folding-inner10
-                     i32.const 0
-                     local.set $0
-                     loop $for-loop|414
-                      local.get $0
-                      i32.const 50
-                      i32.lt_u
-                      if
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u16>#has
-                       br_if $folding-inner11
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u16>#add
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u16>#has
-                       i32.eqz
-                       br_if $folding-inner12
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u16>#delete
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u16>#has
-                       br_if $folding-inner13
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|414
-                      end
-                     end
-                     local.get $1
-                     i32.load offset=20
-                     i32.const 50
-                     i32.ne
-                     br_if $folding-inner14
-                     local.get $1
-                     i32.const 32
-                     call $byn$mgfn-shared$~lib/set/Set<i8>#clear
-                     local.get $1
-                     i32.load offset=20
-                     br_if $folding-inner15
-                     global.get $~lib/memory/__stack_pointer
-                     i32.const 12
-                     i32.add
-                     global.set $~lib/memory/__stack_pointer
-                     i32.const 0
-                     local.set $0
-                     i32.const 12
-                     call $~lib/rt/__decrease_sp
-                     i32.const 12
-                     call $byn$mgfn-shared$~lib/set/Set<i8>#constructor@new
-                     local.set $1
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $1
-                     i32.store offset=8 align=1
-                     loop $for-loop|015
-                      local.get $0
-                      i32.const 100
-                      i32.lt_s
-                      if
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i32>#has
-                       br_if $folding-inner0
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i32>#add
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i32>#has
-                       i32.eqz
-                       br_if $folding-inner1
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|015
-                      end
-                     end
-                     local.get $1
-                     i32.load offset=20
-                     i32.const 100
-                     i32.ne
-                     br_if $folding-inner2
-                     i32.const 50
-                     local.set $0
-                     loop $for-loop|116
-                      local.get $0
-                      i32.const 100
-                      i32.lt_s
-                      if
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i32>#has
-                       i32.eqz
-                       br_if $folding-inner3
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i32>#add
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i32>#has
-                       i32.eqz
-                       br_if $folding-inner4
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|116
-                      end
-                     end
-                     local.get $1
-                     i32.load offset=20
-                     i32.const 100
-                     i32.ne
-                     br_if $folding-inner5
-                     i32.const 0
-                     local.set $3
-                     i32.const 4
-                     call $~lib/rt/__decrease_sp
-                     local.get $1
-                     i32.load offset=8
-                     local.set $10
-                     local.get $1
-                     i32.load offset=16
-                     local.set $8
-                     i32.const 16
-                     i32.const 13
-                     call $~lib/rt/itcms/__new
-                     local.set $0
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $0
-                     i32.store align=1
-                     local.get $0
-                     local.get $8
-                     i32.const 2
-                     i32.const 268435455
-                     call $byn$mgfn-shared$~lib/array/Array<i16>#constructor
-                     local.set $2
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $2
-                     i32.store align=1
-                     i32.const 0
-                     local.set $0
-                     loop $for-loop|06
-                      local.get $3
-                      local.get $8
-                      i32.lt_s
-                      if
-                       local.get $10
-                       local.get $3
-                       i32.const 3
-                       i32.shl
-                       i32.add
-                       local.tee $9
-                       i32.load offset=4
-                       i32.const 1
-                       i32.and
-                       i32.eqz
-                       if
-                        local.get $0
-                        local.tee $4
-                        i32.const 1
-                        i32.add
-                        local.set $0
-                        local.get $2
-                        local.get $4
-                        local.get $9
-                        i32.load
-                        call $~lib/array/Array<i32>#__set
-                       end
-                       local.get $3
-                       i32.const 1
-                       i32.add
-                       local.set $3
-                       br $for-loop|06
-                      end
-                     end
-                     local.get $2
-                     local.get $0
-                     i32.const 2
-                     i32.const 0
-                     call $~lib/array/ensureCapacity
-                     local.get $2
-                     local.get $0
-                     i32.store offset=12
-                     global.get $~lib/memory/__stack_pointer
-                     i32.const 4
-                     i32.add
-                     global.set $~lib/memory/__stack_pointer
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $2
-                     i32.store offset=4 align=1
-                     i32.const 12
-                     call $byn$mgfn-shared$~lib/set/Set<i8>#constructor@new
-                     local.set $4
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $4
-                     i32.store align=1
-                     i32.const 0
-                     local.set $0
-                     loop $for-loop|217
-                      local.get $0
-                      local.get $2
-                      i32.load offset=12
-                      i32.lt_s
-                      if
-                       local.get $0
-                       local.get $2
-                       i32.load offset=12
-                       i32.ge_u
-                       br_if $folding-inner17
-                       local.get $1
-                       local.get $2
-                       i32.load offset=4
-                       local.get $0
-                       i32.const 2
-                       i32.shl
-                       i32.add
-                       i32.load
-                       call $~lib/set/Set<i32>#has
-                       i32.eqz
-                       br_if $folding-inner6
-                       local.get $0
-                       local.get $2
-                       i32.load offset=12
-                       i32.ge_u
-                       br_if $folding-inner17
-                       local.get $4
-                       local.get $2
-                       i32.load offset=4
-                       local.get $0
-                       i32.const 2
-                       i32.shl
-                       i32.add
-                       i32.load
-                       call $~lib/set/Set<i32>#add
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|217
-                      end
-                     end
-                     local.get $4
-                     i32.load offset=20
-                     local.get $1
-                     i32.load offset=20
-                     i32.ne
-                     br_if $folding-inner7
-                     i32.const 0
-                     local.set $0
-                     loop $for-loop|318
-                      local.get $0
-                      i32.const 50
-                      i32.lt_s
-                      if
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i32>#has
-                       i32.eqz
-                       br_if $folding-inner8
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i32>#delete
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i32>#has
-                       br_if $folding-inner9
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|318
-                      end
-                     end
-                     local.get $1
-                     i32.load offset=20
-                     i32.const 50
-                     i32.ne
-                     br_if $folding-inner10
-                     i32.const 0
-                     local.set $0
-                     loop $for-loop|419
-                      local.get $0
-                      i32.const 50
-                      i32.lt_s
-                      if
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i32>#has
-                       br_if $folding-inner11
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i32>#add
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i32>#has
-                       i32.eqz
-                       br_if $folding-inner12
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i32>#delete
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<i32>#has
-                       br_if $folding-inner13
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|419
-                      end
-                     end
-                     local.get $1
-                     i32.load offset=20
-                     i32.const 50
-                     i32.ne
-                     br_if $folding-inner14
-                     local.get $1
-                     i32.const 32
-                     call $byn$mgfn-shared$~lib/set/Set<i8>#clear
-                     local.get $1
-                     i32.load offset=20
-                     br_if $folding-inner15
-                     global.get $~lib/memory/__stack_pointer
-                     i32.const 12
-                     i32.add
-                     global.set $~lib/memory/__stack_pointer
-                     i32.const 0
-                     local.set $0
-                     i32.const 12
-                     call $~lib/rt/__decrease_sp
-                     i32.const 14
-                     call $byn$mgfn-shared$~lib/set/Set<i8>#constructor@new
-                     local.set $1
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $1
-                     i32.store offset=8 align=1
-                     loop $for-loop|020
-                      local.get $0
-                      i32.const 100
-                      i32.lt_u
-                      if
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u32>#has
-                       br_if $folding-inner0
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u32>#add
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u32>#has
-                       i32.eqz
-                       br_if $folding-inner1
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|020
-                      end
-                     end
-                     local.get $1
-                     i32.load offset=20
-                     i32.const 100
-                     i32.ne
-                     br_if $folding-inner2
-                     i32.const 50
-                     local.set $0
-                     loop $for-loop|121
-                      local.get $0
-                      i32.const 100
-                      i32.lt_u
-                      if
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u32>#has
-                       i32.eqz
-                       br_if $folding-inner3
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u32>#add
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u32>#has
-                       i32.eqz
-                       br_if $folding-inner4
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|121
-                      end
-                     end
-                     local.get $1
-                     i32.load offset=20
-                     i32.const 100
-                     i32.ne
-                     br_if $folding-inner5
-                     i32.const 0
-                     local.set $3
-                     i32.const 4
-                     call $~lib/rt/__decrease_sp
-                     local.get $1
-                     i32.load offset=8
-                     local.set $10
-                     local.get $1
-                     i32.load offset=16
-                     local.set $8
-                     i32.const 16
-                     i32.const 15
-                     call $~lib/rt/itcms/__new
-                     local.set $0
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $0
-                     i32.store align=1
-                     local.get $0
-                     local.get $8
-                     i32.const 2
-                     i32.const 268435455
-                     call $byn$mgfn-shared$~lib/array/Array<i16>#constructor
-                     local.set $2
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $2
-                     i32.store align=1
-                     i32.const 0
-                     local.set $0
-                     loop $for-loop|07
-                      local.get $3
-                      local.get $8
-                      i32.lt_s
-                      if
-                       local.get $10
-                       local.get $3
-                       i32.const 3
-                       i32.shl
-                       i32.add
-                       local.tee $9
-                       i32.load offset=4
-                       i32.const 1
-                       i32.and
-                       i32.eqz
-                       if
-                        local.get $0
-                        local.tee $4
-                        i32.const 1
-                        i32.add
-                        local.set $0
-                        local.get $2
-                        local.get $4
-                        local.get $9
-                        i32.load
-                        call $~lib/array/Array<i32>#__set
-                       end
-                       local.get $3
-                       i32.const 1
-                       i32.add
-                       local.set $3
-                       br $for-loop|07
-                      end
-                     end
-                     local.get $2
-                     local.get $0
-                     i32.const 2
-                     i32.const 0
-                     call $~lib/array/ensureCapacity
-                     local.get $2
-                     local.get $0
-                     i32.store offset=12
-                     global.get $~lib/memory/__stack_pointer
-                     i32.const 4
-                     i32.add
-                     global.set $~lib/memory/__stack_pointer
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $2
-                     i32.store offset=4 align=1
-                     i32.const 14
-                     call $byn$mgfn-shared$~lib/set/Set<i8>#constructor@new
-                     local.set $4
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $4
-                     i32.store align=1
-                     i32.const 0
-                     local.set $0
-                     loop $for-loop|222
-                      local.get $0
-                      local.get $2
-                      i32.load offset=12
-                      i32.lt_s
-                      if
-                       local.get $0
-                       local.get $2
-                       i32.load offset=12
-                       i32.ge_u
-                       br_if $folding-inner17
-                       local.get $1
-                       local.get $2
-                       i32.load offset=4
-                       local.get $0
-                       i32.const 2
-                       i32.shl
-                       i32.add
-                       i32.load
-                       call $~lib/set/Set<u32>#has
-                       i32.eqz
-                       br_if $folding-inner6
-                       local.get $0
-                       local.get $2
-                       i32.load offset=12
-                       i32.ge_u
-                       br_if $folding-inner17
-                       local.get $4
-                       local.get $2
-                       i32.load offset=4
-                       local.get $0
-                       i32.const 2
-                       i32.shl
-                       i32.add
-                       i32.load
-                       call $~lib/set/Set<u32>#add
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|222
-                      end
-                     end
-                     local.get $4
-                     i32.load offset=20
-                     local.get $1
-                     i32.load offset=20
-                     i32.ne
-                     br_if $folding-inner7
-                     i32.const 0
-                     local.set $0
-                     loop $for-loop|323
-                      local.get $0
-                      i32.const 50
-                      i32.lt_u
-                      if
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u32>#has
-                       i32.eqz
-                       br_if $folding-inner8
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u32>#delete
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u32>#has
-                       br_if $folding-inner9
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|323
-                      end
-                     end
-                     local.get $1
-                     i32.load offset=20
-                     i32.const 50
-                     i32.ne
-                     br_if $folding-inner10
-                     i32.const 0
-                     local.set $0
-                     loop $for-loop|424
-                      local.get $0
-                      i32.const 50
-                      i32.lt_u
-                      if
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u32>#has
-                       br_if $folding-inner11
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u32>#add
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u32>#has
-                       i32.eqz
-                       br_if $folding-inner12
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u32>#delete
-                       local.get $1
-                       local.get $0
-                       call $~lib/set/Set<u32>#has
-                       br_if $folding-inner13
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|424
-                      end
-                     end
-                     local.get $1
-                     i32.load offset=20
-                     i32.const 50
-                     i32.ne
-                     br_if $folding-inner14
-                     local.get $1
-                     i32.const 32
-                     call $byn$mgfn-shared$~lib/set/Set<i8>#clear
-                     local.get $1
-                     i32.load offset=20
-                     br_if $folding-inner15
-                     global.get $~lib/memory/__stack_pointer
-                     i32.const 12
-                     i32.add
-                     global.set $~lib/memory/__stack_pointer
-                     i32.const 12
-                     call $~lib/rt/__decrease_sp
-                     i32.const 16
-                     call $byn$mgfn-shared$~lib/set/Set<i64>#constructor@new
-                     local.set $1
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $1
-                     i32.store offset=8 align=1
-                     loop $for-loop|025
-                      local.get $5
-                      i64.const 100
-                      i64.lt_s
-                      if
-                       local.get $1
-                       local.get $5
-                       call $~lib/set/Set<i64>#has
-                       br_if $folding-inner0
-                       local.get $1
-                       local.get $5
-                       call $~lib/set/Set<i64>#add
-                       local.get $1
-                       local.get $5
-                       call $~lib/set/Set<i64>#has
-                       i32.eqz
-                       br_if $folding-inner1
-                       local.get $5
-                       i64.const 1
-                       i64.add
-                       local.set $5
-                       br $for-loop|025
-                      end
-                     end
-                     local.get $1
-                     i32.load offset=20
-                     i32.const 100
-                     i32.ne
-                     br_if $folding-inner2
-                     i64.const 50
-                     local.set $5
-                     loop $for-loop|126
-                      local.get $5
-                      i64.const 100
-                      i64.lt_s
-                      if
-                       local.get $1
-                       local.get $5
-                       call $~lib/set/Set<i64>#has
-                       i32.eqz
-                       br_if $folding-inner3
-                       local.get $1
-                       local.get $5
-                       call $~lib/set/Set<i64>#add
-                       local.get $1
-                       local.get $5
-                       call $~lib/set/Set<i64>#has
-                       i32.eqz
-                       br_if $folding-inner4
-                       local.get $5
-                       i64.const 1
-                       i64.add
-                       local.set $5
-                       br $for-loop|126
-                      end
-                     end
-                     local.get $1
-                     i32.load offset=20
-                     i32.const 100
-                     i32.ne
-                     br_if $folding-inner5
-                     i32.const 0
-                     local.set $3
-                     i32.const 4
-                     call $~lib/rt/__decrease_sp
-                     local.get $1
-                     i32.load offset=8
-                     local.set $10
-                     local.get $1
-                     i32.load offset=16
-                     local.set $8
-                     i32.const 16
-                     i32.const 17
-                     call $~lib/rt/itcms/__new
-                     local.set $0
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $0
-                     i32.store align=1
-                     local.get $0
-                     local.get $8
-                     i32.const 3
-                     i32.const 134217727
-                     call $byn$mgfn-shared$~lib/array/Array<i16>#constructor
-                     local.set $2
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $2
-                     i32.store align=1
-                     i32.const 0
-                     local.set $0
-                     loop $for-loop|08
-                      local.get $3
-                      local.get $8
-                      i32.lt_s
-                      if
-                       local.get $10
-                       local.get $3
-                       i32.const 4
-                       i32.shl
-                       i32.add
-                       local.tee $9
-                       i32.load offset=8
-                       i32.const 1
-                       i32.and
-                       i32.eqz
-                       if
-                        local.get $0
-                        local.tee $4
-                        i32.const 1
-                        i32.add
-                        local.set $0
-                        local.get $2
-                        local.get $4
-                        local.get $9
-                        i64.load
-                        call $~lib/array/Array<i64>#__set
-                       end
-                       local.get $3
-                       i32.const 1
-                       i32.add
-                       local.set $3
-                       br $for-loop|08
-                      end
-                     end
-                     local.get $2
-                     local.get $0
-                     i32.const 3
-                     i32.const 0
-                     call $~lib/array/ensureCapacity
-                     local.get $2
-                     local.get $0
-                     i32.store offset=12
-                     global.get $~lib/memory/__stack_pointer
-                     i32.const 4
-                     i32.add
-                     global.set $~lib/memory/__stack_pointer
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $2
-                     i32.store offset=4 align=1
-                     i32.const 16
-                     call $byn$mgfn-shared$~lib/set/Set<i64>#constructor@new
-                     local.set $4
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $4
-                     i32.store align=1
-                     i32.const 0
-                     local.set $0
-                     loop $for-loop|227
-                      local.get $0
-                      local.get $2
-                      i32.load offset=12
-                      i32.lt_s
-                      if
-                       local.get $0
-                       local.get $2
-                       i32.load offset=12
-                       i32.ge_u
-                       br_if $folding-inner17
-                       local.get $1
-                       local.get $2
-                       i32.load offset=4
-                       local.get $0
-                       i32.const 3
-                       i32.shl
-                       i32.add
-                       i64.load
-                       call $~lib/set/Set<i64>#has
-                       i32.eqz
-                       br_if $folding-inner6
-                       local.get $0
-                       local.get $2
-                       i32.load offset=12
-                       i32.ge_u
-                       br_if $folding-inner17
-                       local.get $4
-                       local.get $2
-                       i32.load offset=4
-                       local.get $0
-                       i32.const 3
-                       i32.shl
-                       i32.add
-                       i64.load
-                       call $~lib/set/Set<i64>#add
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|227
-                      end
-                     end
-                     local.get $4
-                     i32.load offset=20
-                     local.get $1
-                     i32.load offset=20
-                     i32.ne
-                     br_if $folding-inner7
-                     i64.const 0
-                     local.set $5
-                     loop $for-loop|328
-                      local.get $5
-                      i64.const 50
-                      i64.lt_s
-                      if
-                       local.get $1
-                       local.get $5
-                       call $~lib/set/Set<i64>#has
-                       i32.eqz
-                       br_if $folding-inner8
-                       local.get $1
-                       local.get $5
-                       call $~lib/set/Set<i64>#delete
-                       local.get $1
-                       local.get $5
-                       call $~lib/set/Set<i64>#has
-                       br_if $folding-inner9
-                       local.get $5
-                       i64.const 1
-                       i64.add
-                       local.set $5
-                       br $for-loop|328
-                      end
-                     end
-                     local.get $1
-                     i32.load offset=20
-                     i32.const 50
-                     i32.ne
-                     br_if $folding-inner10
-                     i64.const 0
-                     local.set $5
-                     loop $for-loop|429
-                      local.get $5
-                      i64.const 50
-                      i64.lt_s
-                      if
-                       local.get $1
-                       local.get $5
-                       call $~lib/set/Set<i64>#has
-                       br_if $folding-inner11
-                       local.get $1
-                       local.get $5
-                       call $~lib/set/Set<i64>#add
-                       local.get $1
-                       local.get $5
-                       call $~lib/set/Set<i64>#has
-                       i32.eqz
-                       br_if $folding-inner12
-                       local.get $1
-                       local.get $5
-                       call $~lib/set/Set<i64>#delete
-                       local.get $1
-                       local.get $5
-                       call $~lib/set/Set<i64>#has
-                       br_if $folding-inner13
-                       local.get $5
-                       i64.const 1
-                       i64.add
-                       local.set $5
-                       br $for-loop|429
-                      end
-                     end
-                     local.get $1
-                     i32.load offset=20
-                     i32.const 50
-                     i32.ne
-                     br_if $folding-inner14
-                     local.get $1
-                     i32.const 64
-                     call $byn$mgfn-shared$~lib/set/Set<i8>#clear
-                     local.get $1
-                     i32.load offset=20
-                     br_if $folding-inner15
-                     global.get $~lib/memory/__stack_pointer
-                     i32.const 12
-                     i32.add
-                     global.set $~lib/memory/__stack_pointer
-                     i64.const 0
-                     local.set $5
-                     i32.const 12
-                     call $~lib/rt/__decrease_sp
-                     i32.const 18
-                     call $byn$mgfn-shared$~lib/set/Set<i64>#constructor@new
-                     local.set $1
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $1
-                     i32.store offset=8 align=1
-                     loop $for-loop|030
-                      local.get $5
-                      i64.const 100
-                      i64.lt_u
-                      if
-                       local.get $1
-                       local.get $5
-                       call $~lib/set/Set<u64>#has
-                       br_if $folding-inner0
-                       local.get $1
-                       local.get $5
-                       call $~lib/set/Set<u64>#add
-                       local.get $1
-                       local.get $5
-                       call $~lib/set/Set<u64>#has
-                       i32.eqz
-                       br_if $folding-inner1
-                       local.get $5
-                       i64.const 1
-                       i64.add
-                       local.set $5
-                       br $for-loop|030
-                      end
-                     end
-                     local.get $1
-                     i32.load offset=20
-                     i32.const 100
-                     i32.ne
-                     br_if $folding-inner2
-                     i64.const 50
-                     local.set $5
-                     loop $for-loop|131
-                      local.get $5
-                      i64.const 100
-                      i64.lt_u
-                      if
-                       local.get $1
-                       local.get $5
-                       call $~lib/set/Set<u64>#has
-                       i32.eqz
-                       br_if $folding-inner3
-                       local.get $1
-                       local.get $5
-                       call $~lib/set/Set<u64>#add
-                       local.get $1
-                       local.get $5
-                       call $~lib/set/Set<u64>#has
-                       i32.eqz
-                       br_if $folding-inner4
-                       local.get $5
-                       i64.const 1
-                       i64.add
-                       local.set $5
-                       br $for-loop|131
-                      end
-                     end
-                     local.get $1
-                     i32.load offset=20
-                     i32.const 100
-                     i32.ne
-                     br_if $folding-inner5
-                     i32.const 0
-                     local.set $3
-                     i32.const 4
-                     call $~lib/rt/__decrease_sp
-                     local.get $1
-                     i32.load offset=8
-                     local.set $10
-                     local.get $1
-                     i32.load offset=16
-                     local.set $8
-                     i32.const 16
-                     i32.const 19
-                     call $~lib/rt/itcms/__new
-                     local.set $0
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $0
-                     i32.store align=1
-                     local.get $0
-                     local.get $8
-                     i32.const 3
-                     i32.const 134217727
-                     call $byn$mgfn-shared$~lib/array/Array<i16>#constructor
-                     local.set $2
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $2
-                     i32.store align=1
-                     i32.const 0
-                     local.set $0
-                     loop $for-loop|09
-                      local.get $3
-                      local.get $8
-                      i32.lt_s
-                      if
-                       local.get $10
-                       local.get $3
-                       i32.const 4
-                       i32.shl
-                       i32.add
-                       local.tee $9
-                       i32.load offset=8
-                       i32.const 1
-                       i32.and
-                       i32.eqz
-                       if
-                        local.get $0
-                        local.tee $4
-                        i32.const 1
-                        i32.add
-                        local.set $0
-                        local.get $2
-                        local.get $4
-                        local.get $9
-                        i64.load
-                        call $~lib/array/Array<i64>#__set
-                       end
-                       local.get $3
-                       i32.const 1
-                       i32.add
-                       local.set $3
-                       br $for-loop|09
-                      end
-                     end
-                     local.get $2
-                     local.get $0
-                     i32.const 3
-                     i32.const 0
-                     call $~lib/array/ensureCapacity
-                     local.get $2
-                     local.get $0
-                     i32.store offset=12
-                     global.get $~lib/memory/__stack_pointer
-                     i32.const 4
-                     i32.add
-                     global.set $~lib/memory/__stack_pointer
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $2
-                     i32.store offset=4 align=1
-                     i32.const 18
-                     call $byn$mgfn-shared$~lib/set/Set<i64>#constructor@new
-                     local.set $4
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $4
-                     i32.store align=1
-                     i32.const 0
-                     local.set $0
-                     loop $for-loop|232
-                      local.get $0
-                      local.get $2
-                      i32.load offset=12
-                      i32.lt_s
-                      if
-                       local.get $0
-                       local.get $2
-                       i32.load offset=12
-                       i32.ge_u
-                       br_if $folding-inner17
-                       local.get $1
-                       local.get $2
-                       i32.load offset=4
-                       local.get $0
-                       i32.const 3
-                       i32.shl
-                       i32.add
-                       i64.load
-                       call $~lib/set/Set<u64>#has
-                       i32.eqz
-                       br_if $folding-inner6
-                       local.get $0
-                       local.get $2
-                       i32.load offset=12
-                       i32.ge_u
-                       br_if $folding-inner17
-                       local.get $4
-                       local.get $2
-                       i32.load offset=4
-                       local.get $0
-                       i32.const 3
-                       i32.shl
-                       i32.add
-                       i64.load
-                       call $~lib/set/Set<u64>#add
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|232
-                      end
-                     end
-                     local.get $4
-                     i32.load offset=20
-                     local.get $1
-                     i32.load offset=20
-                     i32.ne
-                     br_if $folding-inner7
-                     i64.const 0
-                     local.set $5
-                     loop $for-loop|333
-                      local.get $5
-                      i64.const 50
-                      i64.lt_u
-                      if
-                       local.get $1
-                       local.get $5
-                       call $~lib/set/Set<u64>#has
-                       i32.eqz
-                       br_if $folding-inner8
-                       local.get $1
-                       local.get $5
-                       call $~lib/set/Set<u64>#delete
-                       local.get $1
-                       local.get $5
-                       call $~lib/set/Set<u64>#has
-                       br_if $folding-inner9
-                       local.get $5
-                       i64.const 1
-                       i64.add
-                       local.set $5
-                       br $for-loop|333
-                      end
-                     end
-                     local.get $1
-                     i32.load offset=20
-                     i32.const 50
-                     i32.ne
-                     br_if $folding-inner10
-                     i64.const 0
-                     local.set $5
-                     loop $for-loop|434
-                      local.get $5
-                      i64.const 50
-                      i64.lt_u
-                      if
-                       local.get $1
-                       local.get $5
-                       call $~lib/set/Set<u64>#has
-                       br_if $folding-inner11
-                       local.get $1
-                       local.get $5
-                       call $~lib/set/Set<u64>#add
-                       local.get $1
-                       local.get $5
-                       call $~lib/set/Set<u64>#has
-                       i32.eqz
-                       br_if $folding-inner12
-                       local.get $1
-                       local.get $5
-                       call $~lib/set/Set<u64>#delete
-                       local.get $1
-                       local.get $5
-                       call $~lib/set/Set<u64>#has
-                       br_if $folding-inner13
-                       local.get $5
-                       i64.const 1
-                       i64.add
-                       local.set $5
-                       br $for-loop|434
-                      end
-                     end
-                     local.get $1
-                     i32.load offset=20
-                     i32.const 50
-                     i32.ne
-                     br_if $folding-inner14
-                     local.get $1
-                     i32.const 64
-                     call $byn$mgfn-shared$~lib/set/Set<i8>#clear
-                     local.get $1
-                     i32.load offset=20
-                     br_if $folding-inner15
-                     global.get $~lib/memory/__stack_pointer
-                     i32.const 12
-                     i32.add
-                     global.set $~lib/memory/__stack_pointer
-                     i32.const 12
-                     call $~lib/rt/__decrease_sp
-                     i32.const 20
-                     call $byn$mgfn-shared$~lib/set/Set<i8>#constructor@new
-                     local.set $3
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $3
-                     i32.store offset=8 align=1
-                     loop $for-loop|035
-                      local.get $6
-                      f32.const 100
-                      f32.lt
-                      if
-                       local.get $3
-                       local.get $6
-                       call $~lib/set/Set<f32>#has
-                       br_if $folding-inner0
-                       local.get $3
-                       local.get $6
-                       call $~lib/set/Set<f32>#add
-                       local.get $3
-                       local.get $6
-                       call $~lib/set/Set<f32>#has
-                       i32.eqz
-                       br_if $folding-inner1
-                       local.get $6
-                       f32.const 1
-                       f32.add
-                       local.set $6
-                       br $for-loop|035
-                      end
-                     end
-                     local.get $3
-                     i32.load offset=20
-                     i32.const 100
-                     i32.ne
-                     br_if $folding-inner2
-                     f32.const 50
-                     local.set $6
-                     loop $for-loop|136
-                      local.get $6
-                      f32.const 100
-                      f32.lt
-                      if
-                       local.get $3
-                       local.get $6
-                       call $~lib/set/Set<f32>#has
-                       i32.eqz
-                       br_if $folding-inner3
-                       local.get $3
-                       local.get $6
-                       call $~lib/set/Set<f32>#add
-                       local.get $3
-                       local.get $6
-                       call $~lib/set/Set<f32>#has
-                       i32.eqz
-                       br_if $folding-inner4
-                       local.get $6
-                       f32.const 1
-                       f32.add
-                       local.set $6
-                       br $for-loop|136
-                      end
-                     end
-                     local.get $3
-                     i32.load offset=20
-                     i32.const 100
-                     i32.ne
-                     br_if $folding-inner5
-                     i32.const 0
-                     local.set $2
-                     i32.const 4
-                     call $~lib/rt/__decrease_sp
-                     local.get $3
-                     i32.load offset=8
-                     local.set $10
-                     local.get $3
-                     i32.load offset=16
-                     local.set $8
-                     i32.const 16
-                     i32.const 21
-                     call $~lib/rt/itcms/__new
-                     local.set $0
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $0
-                     i32.store align=1
-                     local.get $0
-                     local.get $8
-                     i32.const 2
-                     i32.const 268435455
-                     call $byn$mgfn-shared$~lib/array/Array<i16>#constructor
-                     local.set $1
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $1
-                     i32.store align=1
-                     i32.const 0
-                     local.set $0
-                     loop $for-loop|01
-                      local.get $2
-                      local.get $8
-                      i32.lt_s
-                      if
-                       local.get $10
-                       local.get $2
-                       i32.const 3
-                       i32.shl
-                       i32.add
-                       local.tee $9
-                       i32.load offset=4
-                       i32.const 1
-                       i32.and
-                       i32.eqz
-                       if
-                        local.get $0
-                        local.tee $4
-                        i32.const 1
-                        i32.add
-                        local.set $0
-                        local.get $9
-                        f32.load
-                        local.set $6
-                        local.get $4
-                        local.get $1
-                        i32.load offset=12
-                        i32.ge_u
-                        if
-                         local.get $4
-                         i32.const 0
-                         i32.lt_s
-                         br_if $folding-inner16
-                         local.get $1
-                         local.get $4
-                         i32.const 1
-                         i32.add
-                         local.tee $9
-                         i32.const 2
-                         i32.const 1
-                         call $~lib/array/ensureCapacity
-                         local.get $1
-                         local.get $9
-                         i32.store offset=12
-                        end
-                        local.get $1
-                        i32.load offset=4
-                        local.get $4
-                        i32.const 2
-                        i32.shl
-                        i32.add
-                        local.get $6
-                        f32.store
-                       end
-                       local.get $2
-                       i32.const 1
-                       i32.add
-                       local.set $2
-                       br $for-loop|01
-                      end
-                     end
-                     local.get $1
-                     local.get $0
-                     i32.const 2
-                     i32.const 0
-                     call $~lib/array/ensureCapacity
-                     local.get $1
-                     local.get $0
-                     i32.store offset=12
-                     global.get $~lib/memory/__stack_pointer
-                     i32.const 4
-                     i32.add
-                     global.set $~lib/memory/__stack_pointer
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $1
-                     i32.store offset=4 align=1
-                     i32.const 20
-                     call $byn$mgfn-shared$~lib/set/Set<i8>#constructor@new
-                     local.set $4
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $4
-                     i32.store align=1
-                     i32.const 0
-                     local.set $0
-                     loop $for-loop|237
-                      local.get $0
+                     i32.lt_s
+                     if
                       local.get $1
-                      i32.load offset=12
-                      i32.lt_s
-                      if
-                       local.get $0
-                       local.get $1
-                       i32.load offset=12
-                       i32.ge_u
-                       br_if $folding-inner17
-                       local.get $3
-                       local.get $1
-                       i32.load offset=4
-                       local.get $0
-                       i32.const 2
-                       i32.shl
-                       i32.add
-                       f32.load
-                       call $~lib/set/Set<f32>#has
-                       i32.eqz
-                       br_if $folding-inner6
-                       local.get $0
-                       local.get $1
-                       i32.load offset=12
-                       i32.ge_u
-                       br_if $folding-inner17
-                       local.get $4
-                       local.get $1
-                       i32.load offset=4
-                       local.get $0
-                       i32.const 2
-                       i32.shl
-                       i32.add
-                       f32.load
-                       call $~lib/set/Set<f32>#add
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|237
-                      end
-                     end
-                     local.get $4
-                     i32.load offset=20
-                     local.get $3
-                     i32.load offset=20
-                     i32.ne
-                     br_if $folding-inner7
-                     f32.const 0
-                     local.set $6
-                     loop $for-loop|338
-                      local.get $6
-                      f32.const 50
-                      f32.lt
-                      if
-                       local.get $3
-                       local.get $6
-                       call $~lib/set/Set<f32>#has
-                       i32.eqz
-                       br_if $folding-inner8
-                       local.get $3
-                       local.get $6
-                       call $~lib/set/Set<f32>#delete
-                       local.get $3
-                       local.get $6
-                       call $~lib/set/Set<f32>#has
-                       br_if $folding-inner9
-                       local.get $6
-                       f32.const 1
-                       f32.add
-                       local.set $6
-                       br $for-loop|338
-                      end
-                     end
-                     local.get $3
-                     i32.load offset=20
-                     i32.const 50
-                     i32.ne
-                     br_if $folding-inner10
-                     f32.const 0
-                     local.set $6
-                     loop $for-loop|439
-                      local.get $6
-                      f32.const 50
-                      f32.lt
-                      if
-                       local.get $3
-                       local.get $6
-                       call $~lib/set/Set<f32>#has
-                       br_if $folding-inner11
-                       local.get $3
-                       local.get $6
-                       call $~lib/set/Set<f32>#add
-                       local.get $3
-                       local.get $6
-                       call $~lib/set/Set<f32>#has
-                       i32.eqz
-                       br_if $folding-inner12
-                       local.get $3
-                       local.get $6
-                       call $~lib/set/Set<f32>#delete
-                       local.get $3
-                       local.get $6
-                       call $~lib/set/Set<f32>#has
-                       br_if $folding-inner13
-                       local.get $6
-                       f32.const 1
-                       f32.add
-                       local.set $6
-                       br $for-loop|439
-                      end
-                     end
-                     local.get $3
-                     i32.load offset=20
-                     i32.const 50
-                     i32.ne
-                     br_if $folding-inner14
-                     local.get $3
-                     i32.const 32
-                     call $byn$mgfn-shared$~lib/set/Set<i8>#clear
-                     local.get $3
-                     i32.load offset=20
-                     br_if $folding-inner15
-                     global.get $~lib/memory/__stack_pointer
-                     i32.const 12
-                     i32.add
-                     global.set $~lib/memory/__stack_pointer
-                     i32.const 12
-                     call $~lib/rt/__decrease_sp
-                     i32.const 22
-                     call $byn$mgfn-shared$~lib/set/Set<i64>#constructor@new
-                     local.set $3
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $3
-                     i32.store offset=8 align=1
-                     loop $for-loop|040
-                      local.get $7
-                      f64.const 100
-                      f64.lt
-                      if
-                       local.get $3
-                       local.get $7
-                       call $~lib/set/Set<f64>#has
-                       br_if $folding-inner0
-                       local.get $3
-                       local.get $7
-                       call $~lib/set/Set<f64>#add
-                       local.get $3
-                       local.get $7
-                       call $~lib/set/Set<f64>#has
-                       i32.eqz
-                       br_if $folding-inner1
-                       local.get $7
-                       f64.const 1
-                       f64.add
-                       local.set $7
-                       br $for-loop|040
-                      end
-                     end
-                     local.get $3
-                     i32.load offset=20
-                     i32.const 100
-                     i32.ne
-                     br_if $folding-inner2
-                     f64.const 50
-                     local.set $7
-                     loop $for-loop|141
-                      local.get $7
-                      f64.const 100
-                      f64.lt
-                      if
-                       local.get $3
-                       local.get $7
-                       call $~lib/set/Set<f64>#has
-                       i32.eqz
-                       br_if $folding-inner3
-                       local.get $3
-                       local.get $7
-                       call $~lib/set/Set<f64>#add
-                       local.get $3
-                       local.get $7
-                       call $~lib/set/Set<f64>#has
-                       i32.eqz
-                       br_if $folding-inner4
-                       local.get $7
-                       f64.const 1
-                       f64.add
-                       local.set $7
-                       br $for-loop|141
-                      end
-                     end
-                     local.get $3
-                     i32.load offset=20
-                     i32.const 100
-                     i32.ne
-                     br_if $folding-inner5
-                     i32.const 0
-                     local.set $2
-                     i32.const 4
-                     call $~lib/rt/__decrease_sp
-                     local.get $3
-                     i32.load offset=8
-                     local.set $10
-                     local.get $3
-                     i32.load offset=16
-                     local.set $8
-                     i32.const 16
-                     i32.const 23
-                     call $~lib/rt/itcms/__new
-                     local.set $0
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $0
-                     i32.store align=1
-                     local.get $0
-                     local.get $8
-                     i32.const 3
-                     i32.const 134217727
-                     call $byn$mgfn-shared$~lib/array/Array<i16>#constructor
-                     local.set $1
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $1
-                     i32.store align=1
-                     i32.const 0
-                     local.set $0
-                     loop $for-loop|011
-                      local.get $2
-                      local.get $8
-                      i32.lt_s
-                      if
-                       local.get $10
-                       local.get $2
-                       i32.const 4
-                       i32.shl
-                       i32.add
-                       local.tee $9
-                       i32.load offset=8
-                       i32.const 1
-                       i32.and
-                       i32.eqz
-                       if
-                        local.get $0
-                        local.tee $4
-                        i32.const 1
-                        i32.add
-                        local.set $0
-                        local.get $9
-                        f64.load
-                        local.set $7
-                        local.get $4
-                        local.get $1
-                        i32.load offset=12
-                        i32.ge_u
-                        if
-                         local.get $4
-                         i32.const 0
-                         i32.lt_s
-                         br_if $folding-inner16
-                         local.get $1
-                         local.get $4
-                         i32.const 1
-                         i32.add
-                         local.tee $9
-                         i32.const 3
-                         i32.const 1
-                         call $~lib/array/ensureCapacity
-                         local.get $1
-                         local.get $9
-                         i32.store offset=12
-                        end
-                        local.get $1
-                        i32.load offset=4
-                        local.get $4
-                        i32.const 3
-                        i32.shl
-                        i32.add
-                        local.get $7
-                        f64.store
-                       end
-                       local.get $2
-                       i32.const 1
-                       i32.add
-                       local.set $2
-                       br $for-loop|011
-                      end
-                     end
-                     local.get $1
-                     local.get $0
-                     i32.const 3
-                     i32.const 0
-                     call $~lib/array/ensureCapacity
-                     local.get $1
-                     local.get $0
-                     i32.store offset=12
-                     global.get $~lib/memory/__stack_pointer
-                     i32.const 4
-                     i32.add
-                     global.set $~lib/memory/__stack_pointer
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $1
-                     i32.store offset=4 align=1
-                     i32.const 22
-                     call $byn$mgfn-shared$~lib/set/Set<i64>#constructor@new
-                     local.set $4
-                     global.get $~lib/memory/__stack_pointer
-                     local.get $4
-                     i32.store align=1
-                     i32.const 0
-                     local.set $0
-                     loop $for-loop|242
                       local.get $0
+                      call $~lib/set/Set<i8>#has
+                      br_if $folding-inner0
                       local.get $1
-                      i32.load offset=12
-                      i32.lt_s
-                      if
-                       local.get $0
-                       local.get $1
-                       i32.load offset=12
-                       i32.ge_u
-                       br_if $folding-inner17
-                       local.get $3
-                       local.get $1
-                       i32.load offset=4
-                       local.get $0
-                       i32.const 3
-                       i32.shl
-                       i32.add
-                       f64.load
-                       call $~lib/set/Set<f64>#has
-                       i32.eqz
-                       br_if $folding-inner6
-                       local.get $0
-                       local.get $1
-                       i32.load offset=12
-                       i32.ge_u
-                       br_if $folding-inner17
-                       local.get $4
-                       local.get $1
-                       i32.load offset=4
-                       local.get $0
-                       i32.const 3
-                       i32.shl
-                       i32.add
-                       f64.load
-                       call $~lib/set/Set<f64>#add
-                       local.get $0
-                       i32.const 1
-                       i32.add
-                       local.set $0
-                       br $for-loop|242
-                      end
+                      local.get $0
+                      call $~lib/set/Set<i8>#add
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i8>#has
+                      i32.eqz
+                      br_if $folding-inner1
+                      local.get $0
+                      i32.const 1
+                      i32.add
+                      local.set $0
+                      br $for-loop|0
                      end
+                    end
+                    local.get $1
+                    i32.load offset=20
+                    i32.const 100
+                    i32.ne
+                    br_if $folding-inner2
+                    i32.const 50
+                    local.set $0
+                    loop $for-loop|1
+                     local.get $0
+                     i32.const 100
+                     i32.lt_s
+                     if
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i8>#has
+                      i32.eqz
+                      br_if $folding-inner3
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i8>#add
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i8>#has
+                      i32.eqz
+                      br_if $folding-inner4
+                      local.get $0
+                      i32.const 1
+                      i32.add
+                      local.set $0
+                      br $for-loop|1
+                     end
+                    end
+                    local.get $1
+                    i32.load offset=20
+                    i32.const 100
+                    i32.ne
+                    br_if $folding-inner5
+                    i32.const 4
+                    call $~lib/rt/__decrease_sp
+                    local.get $1
+                    i32.load offset=8
+                    local.set $9
+                    local.get $1
+                    i32.load offset=16
+                    local.set $0
+                    i32.const 16
+                    i32.const 5
+                    call $~lib/rt/itcms/__new
+                    local.set $2
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $2
+                    i32.store align=1
+                    local.get $2
+                    local.get $0
+                    call $~lib/array/Array<i8>#constructor
+                    local.set $3
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $3
+                    i32.store align=1
+                    i32.const 0
+                    local.set $2
+                    loop $for-loop|00
+                     local.get $0
                      local.get $4
-                     i32.load offset=20
-                     local.get $3
-                     i32.load offset=20
-                     i32.ne
-                     br_if $folding-inner7
-                     f64.const 0
-                     local.set $7
-                     loop $for-loop|343
-                      local.get $7
-                      f64.const 50
-                      f64.lt
-                      if
-                       local.get $3
-                       local.get $7
-                       call $~lib/set/Set<f64>#has
-                       i32.eqz
-                       br_if $folding-inner8
-                       local.get $3
-                       local.get $7
-                       call $~lib/set/Set<f64>#delete
-                       local.get $3
-                       local.get $7
-                       call $~lib/set/Set<f64>#has
-                       br_if $folding-inner9
-                       local.get $7
-                       f64.const 1
-                       f64.add
-                       local.set $7
-                       br $for-loop|343
-                      end
-                     end
-                     local.get $3
-                     i32.load offset=20
-                     i32.const 50
-                     i32.ne
-                     br_if $folding-inner10
-                     f64.const 0
-                     local.set $7
-                     loop $for-loop|444
-                      local.get $7
-                      f64.const 50
-                      f64.lt
-                      if
-                       local.get $3
-                       local.get $7
-                       call $~lib/set/Set<f64>#has
-                       br_if $folding-inner11
-                       local.get $3
-                       local.get $7
-                       call $~lib/set/Set<f64>#add
-                       local.get $3
-                       local.get $7
-                       call $~lib/set/Set<f64>#has
-                       i32.eqz
-                       br_if $folding-inner12
-                       local.get $3
-                       local.get $7
-                       call $~lib/set/Set<f64>#delete
-                       local.get $3
-                       local.get $7
-                       call $~lib/set/Set<f64>#has
-                       br_if $folding-inner13
-                       local.get $7
-                       f64.const 1
-                       f64.add
-                       local.set $7
-                       br $for-loop|444
-                      end
-                     end
-                     local.get $3
-                     i32.load offset=20
-                     i32.const 50
-                     i32.ne
-                     br_if $folding-inner14
-                     local.get $3
-                     i32.const 64
-                     call $byn$mgfn-shared$~lib/set/Set<i8>#clear
-                     local.get $3
-                     i32.load offset=20
-                     br_if $folding-inner15
-                     global.get $~lib/memory/__stack_pointer
-                     i32.const 12
-                     i32.add
-                     global.set $~lib/memory/__stack_pointer
-                     global.get $~lib/rt/itcms/state
-                     i32.const 0
                      i32.gt_s
                      if
-                      loop $while-continue|0
-                       global.get $~lib/rt/itcms/state
-                       if
-                        call $~lib/rt/itcms/step
-                        drop
-                        br $while-continue|0
-                       end
+                      local.get $9
+                      local.get $4
+                      i32.const 3
+                      i32.shl
+                      i32.add
+                      local.tee $10
+                      i32.load offset=4
+                      i32.const 1
+                      i32.and
+                      i32.eqz
+                      if
+                       local.get $2
+                       local.tee $8
+                       i32.const 1
+                       i32.add
+                       local.set $2
+                       local.get $3
+                       local.get $8
+                       local.get $10
+                       i32.load8_s
+                       call $~lib/array/Array<i8>#__set
                       end
+                      local.get $4
+                      i32.const 1
+                      i32.add
+                      local.set $4
+                      br $for-loop|00
                      end
-                     call $~lib/rt/itcms/step
-                     drop
-                     loop $while-continue|1
+                    end
+                    local.get $3
+                    local.get $2
+                    i32.const 0
+                    i32.const 0
+                    call $~lib/array/ensureCapacity
+                    local.get $3
+                    local.get $2
+                    i32.store offset=12
+                    global.get $~lib/memory/__stack_pointer
+                    i32.const 4
+                    i32.add
+                    global.set $~lib/memory/__stack_pointer
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $3
+                    i32.store offset=4 align=1
+                    i32.const 4
+                    call $byn$mgfn-shared$~lib/set/Set<i8>#constructor@new
+                    local.set $2
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $2
+                    i32.store align=1
+                    i32.const 0
+                    local.set $0
+                    loop $for-loop|2
+                     local.get $0
+                     local.get $3
+                     i32.load offset=12
+                     i32.lt_s
+                     if
+                      local.get $0
+                      local.get $3
+                      i32.load offset=12
+                      i32.ge_u
+                      br_if $folding-inner6
+                      local.get $1
+                      local.get $0
+                      local.get $3
+                      i32.load offset=4
+                      i32.add
+                      i32.load8_s
+                      call $~lib/set/Set<i8>#has
+                      i32.eqz
+                      br_if $folding-inner7
+                      local.get $0
+                      local.get $3
+                      i32.load offset=12
+                      i32.ge_u
+                      br_if $folding-inner6
+                      local.get $2
+                      local.get $0
+                      local.get $3
+                      i32.load offset=4
+                      i32.add
+                      i32.load8_s
+                      call $~lib/set/Set<i8>#add
+                      local.get $0
+                      i32.const 1
+                      i32.add
+                      local.set $0
+                      br $for-loop|2
+                     end
+                    end
+                    local.get $2
+                    i32.load offset=20
+                    local.get $1
+                    i32.load offset=20
+                    i32.ne
+                    br_if $folding-inner8
+                    i32.const 0
+                    local.set $0
+                    loop $for-loop|3
+                     local.get $0
+                     i32.const 50
+                     i32.lt_s
+                     if
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i8>#has
+                      i32.eqz
+                      br_if $folding-inner9
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i8>#delete
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i8>#has
+                      br_if $folding-inner10
+                      local.get $0
+                      i32.const 1
+                      i32.add
+                      local.set $0
+                      br $for-loop|3
+                     end
+                    end
+                    local.get $1
+                    i32.load offset=20
+                    i32.const 50
+                    i32.ne
+                    br_if $folding-inner11
+                    i32.const 0
+                    local.set $0
+                    loop $for-loop|4
+                     local.get $0
+                     i32.const 50
+                     i32.lt_s
+                     if
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i8>#has
+                      br_if $folding-inner12
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i8>#add
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i8>#has
+                      i32.eqz
+                      br_if $folding-inner13
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i8>#delete
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i8>#has
+                      br_if $folding-inner14
+                      local.get $0
+                      i32.const 1
+                      i32.add
+                      local.set $0
+                      br $for-loop|4
+                     end
+                    end
+                    local.get $1
+                    i32.load offset=20
+                    i32.const 50
+                    i32.ne
+                    br_if $folding-inner15
+                    local.get $1
+                    i32.const 32
+                    call $byn$mgfn-shared$~lib/set/Set<i8>#clear
+                    local.get $1
+                    i32.load offset=20
+                    br_if $folding-inner16
+                    global.get $~lib/memory/__stack_pointer
+                    i32.const 12
+                    i32.add
+                    global.set $~lib/memory/__stack_pointer
+                    i32.const 0
+                    local.set $0
+                    i32.const 12
+                    call $~lib/rt/__decrease_sp
+                    i32.const 6
+                    call $byn$mgfn-shared$~lib/set/Set<i8>#constructor@new
+                    local.set $1
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $1
+                    i32.store offset=8 align=1
+                    loop $for-loop|01
+                     local.get $0
+                     i32.const 100
+                     i32.lt_u
+                     if
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u8>#has
+                      br_if $folding-inner0
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u8>#add
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u8>#has
+                      i32.eqz
+                      br_if $folding-inner1
+                      local.get $0
+                      i32.const 1
+                      i32.add
+                      local.set $0
+                      br $for-loop|01
+                     end
+                    end
+                    local.get $1
+                    i32.load offset=20
+                    i32.const 100
+                    i32.ne
+                    br_if $folding-inner2
+                    i32.const 50
+                    local.set $0
+                    loop $for-loop|12
+                     local.get $0
+                     i32.const 100
+                     i32.lt_u
+                     if
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u8>#has
+                      i32.eqz
+                      br_if $folding-inner3
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u8>#add
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u8>#has
+                      i32.eqz
+                      br_if $folding-inner4
+                      local.get $0
+                      i32.const 1
+                      i32.add
+                      local.set $0
+                      br $for-loop|12
+                     end
+                    end
+                    local.get $1
+                    i32.load offset=20
+                    i32.const 100
+                    i32.ne
+                    br_if $folding-inner5
+                    i32.const 0
+                    local.set $4
+                    i32.const 4
+                    call $~lib/rt/__decrease_sp
+                    local.get $1
+                    i32.load offset=8
+                    local.set $9
+                    local.get $1
+                    i32.load offset=16
+                    local.set $0
+                    i32.const 16
+                    i32.const 7
+                    call $~lib/rt/itcms/__new
+                    local.set $2
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $2
+                    i32.store align=1
+                    local.get $2
+                    local.get $0
+                    call $~lib/array/Array<i8>#constructor
+                    local.set $3
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $3
+                    i32.store align=1
+                    i32.const 0
+                    local.set $2
+                    loop $for-loop|003
+                     local.get $0
+                     local.get $4
+                     i32.gt_s
+                     if
+                      local.get $9
+                      local.get $4
+                      i32.const 3
+                      i32.shl
+                      i32.add
+                      local.tee $10
+                      i32.load offset=4
+                      i32.const 1
+                      i32.and
+                      i32.eqz
+                      if
+                       local.get $2
+                       local.tee $8
+                       i32.const 1
+                       i32.add
+                       local.set $2
+                       local.get $3
+                       local.get $8
+                       local.get $10
+                       i32.load8_u
+                       call $~lib/array/Array<i8>#__set
+                      end
+                      local.get $4
+                      i32.const 1
+                      i32.add
+                      local.set $4
+                      br $for-loop|003
+                     end
+                    end
+                    local.get $3
+                    local.get $2
+                    i32.const 0
+                    i32.const 0
+                    call $~lib/array/ensureCapacity
+                    local.get $3
+                    local.get $2
+                    i32.store offset=12
+                    global.get $~lib/memory/__stack_pointer
+                    i32.const 4
+                    i32.add
+                    global.set $~lib/memory/__stack_pointer
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $3
+                    i32.store offset=4 align=1
+                    i32.const 6
+                    call $byn$mgfn-shared$~lib/set/Set<i8>#constructor@new
+                    local.set $2
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $2
+                    i32.store align=1
+                    i32.const 0
+                    local.set $0
+                    loop $for-loop|24
+                     local.get $0
+                     local.get $3
+                     i32.load offset=12
+                     i32.lt_s
+                     if
+                      local.get $0
+                      local.get $3
+                      i32.load offset=12
+                      i32.ge_u
+                      br_if $folding-inner6
+                      local.get $1
+                      local.get $0
+                      local.get $3
+                      i32.load offset=4
+                      i32.add
+                      i32.load8_u
+                      call $~lib/set/Set<u8>#has
+                      i32.eqz
+                      br_if $folding-inner7
+                      local.get $0
+                      local.get $3
+                      i32.load offset=12
+                      i32.ge_u
+                      br_if $folding-inner6
+                      local.get $2
+                      local.get $0
+                      local.get $3
+                      i32.load offset=4
+                      i32.add
+                      i32.load8_u
+                      call $~lib/set/Set<u8>#add
+                      local.get $0
+                      i32.const 1
+                      i32.add
+                      local.set $0
+                      br $for-loop|24
+                     end
+                    end
+                    local.get $2
+                    i32.load offset=20
+                    local.get $1
+                    i32.load offset=20
+                    i32.ne
+                    br_if $folding-inner8
+                    i32.const 0
+                    local.set $0
+                    loop $for-loop|35
+                     local.get $0
+                     i32.const 50
+                     i32.lt_u
+                     if
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u8>#has
+                      i32.eqz
+                      br_if $folding-inner9
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u8>#delete
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u8>#has
+                      br_if $folding-inner10
+                      local.get $0
+                      i32.const 1
+                      i32.add
+                      local.set $0
+                      br $for-loop|35
+                     end
+                    end
+                    local.get $1
+                    i32.load offset=20
+                    i32.const 50
+                    i32.ne
+                    br_if $folding-inner11
+                    i32.const 0
+                    local.set $0
+                    loop $for-loop|46
+                     local.get $0
+                     i32.const 50
+                     i32.lt_u
+                     if
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u8>#has
+                      br_if $folding-inner12
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u8>#add
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u8>#has
+                      i32.eqz
+                      br_if $folding-inner13
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u8>#delete
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u8>#has
+                      br_if $folding-inner14
+                      local.get $0
+                      i32.const 1
+                      i32.add
+                      local.set $0
+                      br $for-loop|46
+                     end
+                    end
+                    local.get $1
+                    i32.load offset=20
+                    i32.const 50
+                    i32.ne
+                    br_if $folding-inner15
+                    local.get $1
+                    i32.const 32
+                    call $byn$mgfn-shared$~lib/set/Set<i8>#clear
+                    local.get $1
+                    i32.load offset=20
+                    br_if $folding-inner16
+                    global.get $~lib/memory/__stack_pointer
+                    i32.const 12
+                    i32.add
+                    global.set $~lib/memory/__stack_pointer
+                    i32.const 0
+                    local.set $0
+                    i32.const 12
+                    call $~lib/rt/__decrease_sp
+                    i32.const 8
+                    call $byn$mgfn-shared$~lib/set/Set<i8>#constructor@new
+                    local.set $1
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $1
+                    i32.store offset=8 align=1
+                    loop $for-loop|07
+                     local.get $0
+                     i32.const 100
+                     i32.lt_s
+                     if
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i16>#has
+                      br_if $folding-inner0
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i16>#add
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i16>#has
+                      i32.eqz
+                      br_if $folding-inner1
+                      local.get $0
+                      i32.const 1
+                      i32.add
+                      local.set $0
+                      br $for-loop|07
+                     end
+                    end
+                    local.get $1
+                    i32.load offset=20
+                    i32.const 100
+                    i32.ne
+                    br_if $folding-inner2
+                    i32.const 50
+                    local.set $0
+                    loop $for-loop|18
+                     local.get $0
+                     i32.const 100
+                     i32.lt_s
+                     if
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i16>#has
+                      i32.eqz
+                      br_if $folding-inner3
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i16>#add
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i16>#has
+                      i32.eqz
+                      br_if $folding-inner4
+                      local.get $0
+                      i32.const 1
+                      i32.add
+                      local.set $0
+                      br $for-loop|18
+                     end
+                    end
+                    local.get $1
+                    i32.load offset=20
+                    i32.const 100
+                    i32.ne
+                    br_if $folding-inner5
+                    i32.const 0
+                    local.set $4
+                    i32.const 4
+                    call $~lib/rt/__decrease_sp
+                    local.get $1
+                    i32.load offset=8
+                    local.set $9
+                    local.get $1
+                    i32.load offset=16
+                    local.set $0
+                    i32.const 16
+                    i32.const 9
+                    call $~lib/rt/itcms/__new
+                    local.set $2
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $2
+                    i32.store align=1
+                    local.get $2
+                    local.get $0
+                    i32.const 1
+                    i32.const 536870910
+                    call $byn$mgfn-shared$~lib/array/Array<i16>#constructor
+                    local.set $3
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $3
+                    i32.store align=1
+                    i32.const 0
+                    local.set $2
+                    loop $for-loop|009
+                     local.get $0
+                     local.get $4
+                     i32.gt_s
+                     if
+                      local.get $9
+                      local.get $4
+                      i32.const 3
+                      i32.shl
+                      i32.add
+                      local.tee $10
+                      i32.load offset=4
+                      i32.const 1
+                      i32.and
+                      i32.eqz
+                      if
+                       local.get $2
+                       local.tee $8
+                       i32.const 1
+                       i32.add
+                       local.set $2
+                       local.get $3
+                       local.get $8
+                       local.get $10
+                       i32.load16_s
+                       call $~lib/array/Array<i16>#__set
+                      end
+                      local.get $4
+                      i32.const 1
+                      i32.add
+                      local.set $4
+                      br $for-loop|009
+                     end
+                    end
+                    local.get $3
+                    local.get $2
+                    i32.const 1
+                    i32.const 0
+                    call $~lib/array/ensureCapacity
+                    local.get $3
+                    local.get $2
+                    i32.store offset=12
+                    global.get $~lib/memory/__stack_pointer
+                    i32.const 4
+                    i32.add
+                    global.set $~lib/memory/__stack_pointer
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $3
+                    i32.store offset=4 align=1
+                    i32.const 8
+                    call $byn$mgfn-shared$~lib/set/Set<i8>#constructor@new
+                    local.set $2
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $2
+                    i32.store align=1
+                    i32.const 0
+                    local.set $0
+                    loop $for-loop|210
+                     local.get $0
+                     local.get $3
+                     i32.load offset=12
+                     i32.lt_s
+                     if
+                      local.get $0
+                      local.get $3
+                      i32.load offset=12
+                      i32.ge_u
+                      br_if $folding-inner6
+                      local.get $1
+                      local.get $3
+                      i32.load offset=4
+                      local.get $0
+                      i32.const 1
+                      i32.shl
+                      i32.add
+                      i32.load16_s
+                      call $~lib/set/Set<i16>#has
+                      i32.eqz
+                      br_if $folding-inner7
+                      local.get $0
+                      local.get $3
+                      i32.load offset=12
+                      i32.ge_u
+                      br_if $folding-inner6
+                      local.get $2
+                      local.get $3
+                      i32.load offset=4
+                      local.get $0
+                      i32.const 1
+                      i32.shl
+                      i32.add
+                      i32.load16_s
+                      call $~lib/set/Set<i16>#add
+                      local.get $0
+                      i32.const 1
+                      i32.add
+                      local.set $0
+                      br $for-loop|210
+                     end
+                    end
+                    local.get $2
+                    i32.load offset=20
+                    local.get $1
+                    i32.load offset=20
+                    i32.ne
+                    br_if $folding-inner8
+                    i32.const 0
+                    local.set $0
+                    loop $for-loop|311
+                     local.get $0
+                     i32.const 50
+                     i32.lt_s
+                     if
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i16>#has
+                      i32.eqz
+                      br_if $folding-inner9
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i16>#delete
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i16>#has
+                      br_if $folding-inner10
+                      local.get $0
+                      i32.const 1
+                      i32.add
+                      local.set $0
+                      br $for-loop|311
+                     end
+                    end
+                    local.get $1
+                    i32.load offset=20
+                    i32.const 50
+                    i32.ne
+                    br_if $folding-inner11
+                    i32.const 0
+                    local.set $0
+                    loop $for-loop|412
+                     local.get $0
+                     i32.const 50
+                     i32.lt_s
+                     if
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i16>#has
+                      br_if $folding-inner12
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i16>#add
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i16>#has
+                      i32.eqz
+                      br_if $folding-inner13
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i16>#delete
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i16>#has
+                      br_if $folding-inner14
+                      local.get $0
+                      i32.const 1
+                      i32.add
+                      local.set $0
+                      br $for-loop|412
+                     end
+                    end
+                    local.get $1
+                    i32.load offset=20
+                    i32.const 50
+                    i32.ne
+                    br_if $folding-inner15
+                    local.get $1
+                    i32.const 32
+                    call $byn$mgfn-shared$~lib/set/Set<i8>#clear
+                    local.get $1
+                    i32.load offset=20
+                    br_if $folding-inner16
+                    global.get $~lib/memory/__stack_pointer
+                    i32.const 12
+                    i32.add
+                    global.set $~lib/memory/__stack_pointer
+                    i32.const 0
+                    local.set $0
+                    i32.const 12
+                    call $~lib/rt/__decrease_sp
+                    i32.const 10
+                    call $byn$mgfn-shared$~lib/set/Set<i8>#constructor@new
+                    local.set $1
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $1
+                    i32.store offset=8 align=1
+                    loop $for-loop|013
+                     local.get $0
+                     i32.const 100
+                     i32.lt_u
+                     if
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u16>#has
+                      br_if $folding-inner0
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u16>#add
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u16>#has
+                      i32.eqz
+                      br_if $folding-inner1
+                      local.get $0
+                      i32.const 1
+                      i32.add
+                      local.set $0
+                      br $for-loop|013
+                     end
+                    end
+                    local.get $1
+                    i32.load offset=20
+                    i32.const 100
+                    i32.ne
+                    br_if $folding-inner2
+                    i32.const 50
+                    local.set $0
+                    loop $for-loop|114
+                     local.get $0
+                     i32.const 100
+                     i32.lt_u
+                     if
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u16>#has
+                      i32.eqz
+                      br_if $folding-inner3
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u16>#add
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u16>#has
+                      i32.eqz
+                      br_if $folding-inner4
+                      local.get $0
+                      i32.const 1
+                      i32.add
+                      local.set $0
+                      br $for-loop|114
+                     end
+                    end
+                    local.get $1
+                    i32.load offset=20
+                    i32.const 100
+                    i32.ne
+                    br_if $folding-inner5
+                    i32.const 0
+                    local.set $4
+                    i32.const 4
+                    call $~lib/rt/__decrease_sp
+                    local.get $1
+                    i32.load offset=8
+                    local.set $9
+                    local.get $1
+                    i32.load offset=16
+                    local.set $0
+                    i32.const 16
+                    i32.const 11
+                    call $~lib/rt/itcms/__new
+                    local.set $2
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $2
+                    i32.store align=1
+                    local.get $2
+                    local.get $0
+                    i32.const 1
+                    i32.const 536870910
+                    call $byn$mgfn-shared$~lib/array/Array<i16>#constructor
+                    local.set $3
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $3
+                    i32.store align=1
+                    i32.const 0
+                    local.set $2
+                    loop $for-loop|0015
+                     local.get $0
+                     local.get $4
+                     i32.gt_s
+                     if
+                      local.get $9
+                      local.get $4
+                      i32.const 3
+                      i32.shl
+                      i32.add
+                      local.tee $10
+                      i32.load offset=4
+                      i32.const 1
+                      i32.and
+                      i32.eqz
+                      if
+                       local.get $2
+                       local.tee $8
+                       i32.const 1
+                       i32.add
+                       local.set $2
+                       local.get $3
+                       local.get $8
+                       local.get $10
+                       i32.load16_u
+                       call $~lib/array/Array<i16>#__set
+                      end
+                      local.get $4
+                      i32.const 1
+                      i32.add
+                      local.set $4
+                      br $for-loop|0015
+                     end
+                    end
+                    local.get $3
+                    local.get $2
+                    i32.const 1
+                    i32.const 0
+                    call $~lib/array/ensureCapacity
+                    local.get $3
+                    local.get $2
+                    i32.store offset=12
+                    global.get $~lib/memory/__stack_pointer
+                    i32.const 4
+                    i32.add
+                    global.set $~lib/memory/__stack_pointer
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $3
+                    i32.store offset=4 align=1
+                    i32.const 10
+                    call $byn$mgfn-shared$~lib/set/Set<i8>#constructor@new
+                    local.set $2
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $2
+                    i32.store align=1
+                    i32.const 0
+                    local.set $0
+                    loop $for-loop|216
+                     local.get $0
+                     local.get $3
+                     i32.load offset=12
+                     i32.lt_s
+                     if
+                      local.get $0
+                      local.get $3
+                      i32.load offset=12
+                      i32.ge_u
+                      br_if $folding-inner6
+                      local.get $1
+                      local.get $3
+                      i32.load offset=4
+                      local.get $0
+                      i32.const 1
+                      i32.shl
+                      i32.add
+                      i32.load16_u
+                      call $~lib/set/Set<u16>#has
+                      i32.eqz
+                      br_if $folding-inner7
+                      local.get $0
+                      local.get $3
+                      i32.load offset=12
+                      i32.ge_u
+                      br_if $folding-inner6
+                      local.get $2
+                      local.get $3
+                      i32.load offset=4
+                      local.get $0
+                      i32.const 1
+                      i32.shl
+                      i32.add
+                      i32.load16_u
+                      call $~lib/set/Set<u16>#add
+                      local.get $0
+                      i32.const 1
+                      i32.add
+                      local.set $0
+                      br $for-loop|216
+                     end
+                    end
+                    local.get $2
+                    i32.load offset=20
+                    local.get $1
+                    i32.load offset=20
+                    i32.ne
+                    br_if $folding-inner8
+                    i32.const 0
+                    local.set $0
+                    loop $for-loop|317
+                     local.get $0
+                     i32.const 50
+                     i32.lt_u
+                     if
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u16>#has
+                      i32.eqz
+                      br_if $folding-inner9
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u16>#delete
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u16>#has
+                      br_if $folding-inner10
+                      local.get $0
+                      i32.const 1
+                      i32.add
+                      local.set $0
+                      br $for-loop|317
+                     end
+                    end
+                    local.get $1
+                    i32.load offset=20
+                    i32.const 50
+                    i32.ne
+                    br_if $folding-inner11
+                    i32.const 0
+                    local.set $0
+                    loop $for-loop|418
+                     local.get $0
+                     i32.const 50
+                     i32.lt_u
+                     if
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u16>#has
+                      br_if $folding-inner12
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u16>#add
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u16>#has
+                      i32.eqz
+                      br_if $folding-inner13
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u16>#delete
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u16>#has
+                      br_if $folding-inner14
+                      local.get $0
+                      i32.const 1
+                      i32.add
+                      local.set $0
+                      br $for-loop|418
+                     end
+                    end
+                    local.get $1
+                    i32.load offset=20
+                    i32.const 50
+                    i32.ne
+                    br_if $folding-inner15
+                    local.get $1
+                    i32.const 32
+                    call $byn$mgfn-shared$~lib/set/Set<i8>#clear
+                    local.get $1
+                    i32.load offset=20
+                    br_if $folding-inner16
+                    global.get $~lib/memory/__stack_pointer
+                    i32.const 12
+                    i32.add
+                    global.set $~lib/memory/__stack_pointer
+                    i32.const 0
+                    local.set $0
+                    i32.const 12
+                    call $~lib/rt/__decrease_sp
+                    i32.const 12
+                    call $byn$mgfn-shared$~lib/set/Set<i8>#constructor@new
+                    local.set $1
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $1
+                    i32.store offset=8 align=1
+                    loop $for-loop|019
+                     local.get $0
+                     i32.const 100
+                     i32.lt_s
+                     if
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i32>#has
+                      br_if $folding-inner0
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i32>#add
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i32>#has
+                      i32.eqz
+                      br_if $folding-inner1
+                      local.get $0
+                      i32.const 1
+                      i32.add
+                      local.set $0
+                      br $for-loop|019
+                     end
+                    end
+                    local.get $1
+                    i32.load offset=20
+                    i32.const 100
+                    i32.ne
+                    br_if $folding-inner2
+                    i32.const 50
+                    local.set $0
+                    loop $for-loop|120
+                     local.get $0
+                     i32.const 100
+                     i32.lt_s
+                     if
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i32>#has
+                      i32.eqz
+                      br_if $folding-inner3
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i32>#add
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i32>#has
+                      i32.eqz
+                      br_if $folding-inner4
+                      local.get $0
+                      i32.const 1
+                      i32.add
+                      local.set $0
+                      br $for-loop|120
+                     end
+                    end
+                    local.get $1
+                    i32.load offset=20
+                    i32.const 100
+                    i32.ne
+                    br_if $folding-inner5
+                    i32.const 0
+                    local.set $4
+                    i32.const 4
+                    call $~lib/rt/__decrease_sp
+                    local.get $1
+                    i32.load offset=8
+                    local.set $9
+                    local.get $1
+                    i32.load offset=16
+                    local.set $0
+                    i32.const 16
+                    i32.const 13
+                    call $~lib/rt/itcms/__new
+                    local.set $2
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $2
+                    i32.store align=1
+                    local.get $2
+                    local.get $0
+                    i32.const 2
+                    i32.const 268435455
+                    call $byn$mgfn-shared$~lib/array/Array<i16>#constructor
+                    local.set $3
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $3
+                    i32.store align=1
+                    i32.const 0
+                    local.set $2
+                    loop $for-loop|0021
+                     local.get $0
+                     local.get $4
+                     i32.gt_s
+                     if
+                      local.get $9
+                      local.get $4
+                      i32.const 3
+                      i32.shl
+                      i32.add
+                      local.tee $10
+                      i32.load offset=4
+                      i32.const 1
+                      i32.and
+                      i32.eqz
+                      if
+                       local.get $2
+                       local.tee $8
+                       i32.const 1
+                       i32.add
+                       local.set $2
+                       local.get $3
+                       local.get $8
+                       local.get $10
+                       i32.load
+                       call $~lib/array/Array<i32>#__set
+                      end
+                      local.get $4
+                      i32.const 1
+                      i32.add
+                      local.set $4
+                      br $for-loop|0021
+                     end
+                    end
+                    local.get $3
+                    local.get $2
+                    i32.const 2
+                    i32.const 0
+                    call $~lib/array/ensureCapacity
+                    local.get $3
+                    local.get $2
+                    i32.store offset=12
+                    global.get $~lib/memory/__stack_pointer
+                    i32.const 4
+                    i32.add
+                    global.set $~lib/memory/__stack_pointer
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $3
+                    i32.store offset=4 align=1
+                    i32.const 12
+                    call $byn$mgfn-shared$~lib/set/Set<i8>#constructor@new
+                    local.set $2
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $2
+                    i32.store align=1
+                    i32.const 0
+                    local.set $0
+                    loop $for-loop|222
+                     local.get $0
+                     local.get $3
+                     i32.load offset=12
+                     i32.lt_s
+                     if
+                      local.get $0
+                      local.get $3
+                      i32.load offset=12
+                      i32.ge_u
+                      br_if $folding-inner6
+                      local.get $1
+                      local.get $3
+                      i32.load offset=4
+                      local.get $0
+                      i32.const 2
+                      i32.shl
+                      i32.add
+                      i32.load
+                      call $~lib/set/Set<i32>#has
+                      i32.eqz
+                      br_if $folding-inner7
+                      local.get $0
+                      local.get $3
+                      i32.load offset=12
+                      i32.ge_u
+                      br_if $folding-inner6
+                      local.get $2
+                      local.get $3
+                      i32.load offset=4
+                      local.get $0
+                      i32.const 2
+                      i32.shl
+                      i32.add
+                      i32.load
+                      call $~lib/set/Set<i32>#add
+                      local.get $0
+                      i32.const 1
+                      i32.add
+                      local.set $0
+                      br $for-loop|222
+                     end
+                    end
+                    local.get $2
+                    i32.load offset=20
+                    local.get $1
+                    i32.load offset=20
+                    i32.ne
+                    br_if $folding-inner8
+                    i32.const 0
+                    local.set $0
+                    loop $for-loop|323
+                     local.get $0
+                     i32.const 50
+                     i32.lt_s
+                     if
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i32>#has
+                      i32.eqz
+                      br_if $folding-inner9
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i32>#delete
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i32>#has
+                      br_if $folding-inner10
+                      local.get $0
+                      i32.const 1
+                      i32.add
+                      local.set $0
+                      br $for-loop|323
+                     end
+                    end
+                    local.get $1
+                    i32.load offset=20
+                    i32.const 50
+                    i32.ne
+                    br_if $folding-inner11
+                    i32.const 0
+                    local.set $0
+                    loop $for-loop|424
+                     local.get $0
+                     i32.const 50
+                     i32.lt_s
+                     if
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i32>#has
+                      br_if $folding-inner12
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i32>#add
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i32>#has
+                      i32.eqz
+                      br_if $folding-inner13
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i32>#delete
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<i32>#has
+                      br_if $folding-inner14
+                      local.get $0
+                      i32.const 1
+                      i32.add
+                      local.set $0
+                      br $for-loop|424
+                     end
+                    end
+                    local.get $1
+                    i32.load offset=20
+                    i32.const 50
+                    i32.ne
+                    br_if $folding-inner15
+                    local.get $1
+                    i32.const 32
+                    call $byn$mgfn-shared$~lib/set/Set<i8>#clear
+                    local.get $1
+                    i32.load offset=20
+                    br_if $folding-inner16
+                    global.get $~lib/memory/__stack_pointer
+                    i32.const 12
+                    i32.add
+                    global.set $~lib/memory/__stack_pointer
+                    i32.const 0
+                    local.set $0
+                    i32.const 12
+                    call $~lib/rt/__decrease_sp
+                    i32.const 14
+                    call $byn$mgfn-shared$~lib/set/Set<i8>#constructor@new
+                    local.set $1
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $1
+                    i32.store offset=8 align=1
+                    loop $for-loop|025
+                     local.get $0
+                     i32.const 100
+                     i32.lt_u
+                     if
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u32>#has
+                      br_if $folding-inner0
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u32>#add
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u32>#has
+                      i32.eqz
+                      br_if $folding-inner1
+                      local.get $0
+                      i32.const 1
+                      i32.add
+                      local.set $0
+                      br $for-loop|025
+                     end
+                    end
+                    local.get $1
+                    i32.load offset=20
+                    i32.const 100
+                    i32.ne
+                    br_if $folding-inner2
+                    i32.const 50
+                    local.set $0
+                    loop $for-loop|126
+                     local.get $0
+                     i32.const 100
+                     i32.lt_u
+                     if
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u32>#has
+                      i32.eqz
+                      br_if $folding-inner3
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u32>#add
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u32>#has
+                      i32.eqz
+                      br_if $folding-inner4
+                      local.get $0
+                      i32.const 1
+                      i32.add
+                      local.set $0
+                      br $for-loop|126
+                     end
+                    end
+                    local.get $1
+                    i32.load offset=20
+                    i32.const 100
+                    i32.ne
+                    br_if $folding-inner5
+                    i32.const 0
+                    local.set $4
+                    i32.const 4
+                    call $~lib/rt/__decrease_sp
+                    local.get $1
+                    i32.load offset=8
+                    local.set $9
+                    local.get $1
+                    i32.load offset=16
+                    local.set $0
+                    i32.const 16
+                    i32.const 15
+                    call $~lib/rt/itcms/__new
+                    local.set $2
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $2
+                    i32.store align=1
+                    local.get $2
+                    local.get $0
+                    i32.const 2
+                    i32.const 268435455
+                    call $byn$mgfn-shared$~lib/array/Array<i16>#constructor
+                    local.set $3
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $3
+                    i32.store align=1
+                    i32.const 0
+                    local.set $2
+                    loop $for-loop|0027
+                     local.get $0
+                     local.get $4
+                     i32.gt_s
+                     if
+                      local.get $9
+                      local.get $4
+                      i32.const 3
+                      i32.shl
+                      i32.add
+                      local.tee $10
+                      i32.load offset=4
+                      i32.const 1
+                      i32.and
+                      i32.eqz
+                      if
+                       local.get $2
+                       local.tee $8
+                       i32.const 1
+                       i32.add
+                       local.set $2
+                       local.get $3
+                       local.get $8
+                       local.get $10
+                       i32.load
+                       call $~lib/array/Array<i32>#__set
+                      end
+                      local.get $4
+                      i32.const 1
+                      i32.add
+                      local.set $4
+                      br $for-loop|0027
+                     end
+                    end
+                    local.get $3
+                    local.get $2
+                    i32.const 2
+                    i32.const 0
+                    call $~lib/array/ensureCapacity
+                    local.get $3
+                    local.get $2
+                    i32.store offset=12
+                    global.get $~lib/memory/__stack_pointer
+                    i32.const 4
+                    i32.add
+                    global.set $~lib/memory/__stack_pointer
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $3
+                    i32.store offset=4 align=1
+                    i32.const 14
+                    call $byn$mgfn-shared$~lib/set/Set<i8>#constructor@new
+                    local.set $2
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $2
+                    i32.store align=1
+                    i32.const 0
+                    local.set $0
+                    loop $for-loop|228
+                     local.get $0
+                     local.get $3
+                     i32.load offset=12
+                     i32.lt_s
+                     if
+                      local.get $0
+                      local.get $3
+                      i32.load offset=12
+                      i32.ge_u
+                      br_if $folding-inner6
+                      local.get $1
+                      local.get $3
+                      i32.load offset=4
+                      local.get $0
+                      i32.const 2
+                      i32.shl
+                      i32.add
+                      i32.load
+                      call $~lib/set/Set<u32>#has
+                      i32.eqz
+                      br_if $folding-inner7
+                      local.get $0
+                      local.get $3
+                      i32.load offset=12
+                      i32.ge_u
+                      br_if $folding-inner6
+                      local.get $2
+                      local.get $3
+                      i32.load offset=4
+                      local.get $0
+                      i32.const 2
+                      i32.shl
+                      i32.add
+                      i32.load
+                      call $~lib/set/Set<u32>#add
+                      local.get $0
+                      i32.const 1
+                      i32.add
+                      local.set $0
+                      br $for-loop|228
+                     end
+                    end
+                    local.get $2
+                    i32.load offset=20
+                    local.get $1
+                    i32.load offset=20
+                    i32.ne
+                    br_if $folding-inner8
+                    i32.const 0
+                    local.set $0
+                    loop $for-loop|329
+                     local.get $0
+                     i32.const 50
+                     i32.lt_u
+                     if
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u32>#has
+                      i32.eqz
+                      br_if $folding-inner9
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u32>#delete
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u32>#has
+                      br_if $folding-inner10
+                      local.get $0
+                      i32.const 1
+                      i32.add
+                      local.set $0
+                      br $for-loop|329
+                     end
+                    end
+                    local.get $1
+                    i32.load offset=20
+                    i32.const 50
+                    i32.ne
+                    br_if $folding-inner11
+                    i32.const 0
+                    local.set $0
+                    loop $for-loop|430
+                     local.get $0
+                     i32.const 50
+                     i32.lt_u
+                     if
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u32>#has
+                      br_if $folding-inner12
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u32>#add
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u32>#has
+                      i32.eqz
+                      br_if $folding-inner13
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u32>#delete
+                      local.get $1
+                      local.get $0
+                      call $~lib/set/Set<u32>#has
+                      br_if $folding-inner14
+                      local.get $0
+                      i32.const 1
+                      i32.add
+                      local.set $0
+                      br $for-loop|430
+                     end
+                    end
+                    local.get $1
+                    i32.load offset=20
+                    i32.const 50
+                    i32.ne
+                    br_if $folding-inner15
+                    local.get $1
+                    i32.const 32
+                    call $byn$mgfn-shared$~lib/set/Set<i8>#clear
+                    local.get $1
+                    i32.load offset=20
+                    br_if $folding-inner16
+                    global.get $~lib/memory/__stack_pointer
+                    i32.const 12
+                    i32.add
+                    global.set $~lib/memory/__stack_pointer
+                    i32.const 0
+                    local.set $0
+                    i32.const 12
+                    call $~lib/rt/__decrease_sp
+                    i32.const 16
+                    call $byn$mgfn-shared$~lib/set/Set<i64>#constructor@new
+                    local.set $4
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $4
+                    i32.store offset=8 align=1
+                    loop $for-loop|031
+                     local.get $5
+                     i64.const 100
+                     i64.lt_s
+                     if
+                      local.get $4
+                      local.get $5
+                      call $~lib/set/Set<i64>#has
+                      br_if $folding-inner0
+                      local.get $4
+                      local.get $5
+                      call $~lib/set/Set<i64>#add
+                      local.get $4
+                      local.get $5
+                      call $~lib/set/Set<i64>#has
+                      i32.eqz
+                      br_if $folding-inner1
+                      local.get $5
+                      i64.const 1
+                      i64.add
+                      local.set $5
+                      br $for-loop|031
+                     end
+                    end
+                    local.get $4
+                    i32.load offset=20
+                    i32.const 100
+                    i32.ne
+                    br_if $folding-inner2
+                    i64.const 50
+                    local.set $5
+                    loop $for-loop|132
+                     local.get $5
+                     i64.const 100
+                     i64.lt_s
+                     if
+                      local.get $4
+                      local.get $5
+                      call $~lib/set/Set<i64>#has
+                      i32.eqz
+                      br_if $folding-inner3
+                      local.get $4
+                      local.get $5
+                      call $~lib/set/Set<i64>#add
+                      local.get $4
+                      local.get $5
+                      call $~lib/set/Set<i64>#has
+                      i32.eqz
+                      br_if $folding-inner4
+                      local.get $5
+                      i64.const 1
+                      i64.add
+                      local.set $5
+                      br $for-loop|132
+                     end
+                    end
+                    local.get $4
+                    i32.load offset=20
+                    i32.const 100
+                    i32.ne
+                    br_if $folding-inner5
+                    i32.const 0
+                    local.set $1
+                    i32.const 4
+                    call $~lib/rt/__decrease_sp
+                    local.get $4
+                    i32.load offset=8
+                    local.set $10
+                    local.get $4
+                    i32.load offset=16
+                    local.set $9
+                    i32.const 16
+                    i32.const 17
+                    call $~lib/rt/itcms/__new
+                    local.set $2
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $2
+                    i32.store align=1
+                    local.get $2
+                    local.get $9
+                    i32.const 3
+                    i32.const 134217727
+                    call $byn$mgfn-shared$~lib/array/Array<i16>#constructor
+                    local.set $3
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $3
+                    i32.store align=1
+                    i32.const 0
+                    local.set $2
+                    loop $for-loop|0033
+                     local.get $1
+                     local.get $9
+                     i32.lt_s
+                     if
+                      local.get $10
+                      local.get $1
+                      i32.const 4
+                      i32.shl
+                      i32.add
+                      local.tee $11
+                      i32.load offset=8
+                      i32.const 1
+                      i32.and
+                      i32.eqz
+                      if
+                       local.get $2
+                       local.tee $8
+                       i32.const 1
+                       i32.add
+                       local.set $2
+                       local.get $3
+                       local.get $8
+                       local.get $11
+                       i64.load
+                       call $~lib/array/Array<i64>#__set
+                      end
+                      local.get $1
+                      i32.const 1
+                      i32.add
+                      local.set $1
+                      br $for-loop|0033
+                     end
+                    end
+                    local.get $3
+                    local.get $2
+                    i32.const 3
+                    i32.const 0
+                    call $~lib/array/ensureCapacity
+                    local.get $3
+                    local.get $2
+                    i32.store offset=12
+                    global.get $~lib/memory/__stack_pointer
+                    i32.const 4
+                    i32.add
+                    global.set $~lib/memory/__stack_pointer
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $3
+                    i32.store offset=4 align=1
+                    i32.const 16
+                    call $byn$mgfn-shared$~lib/set/Set<i64>#constructor@new
+                    local.set $2
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $2
+                    i32.store align=1
+                    loop $for-loop|234
+                     local.get $0
+                     local.get $3
+                     i32.load offset=12
+                     i32.lt_s
+                     if
+                      local.get $0
+                      local.get $3
+                      i32.load offset=12
+                      i32.ge_u
+                      br_if $folding-inner6
+                      local.get $4
+                      local.get $3
+                      i32.load offset=4
+                      local.get $0
+                      i32.const 3
+                      i32.shl
+                      i32.add
+                      i64.load
+                      call $~lib/set/Set<i64>#has
+                      i32.eqz
+                      br_if $folding-inner7
+                      local.get $0
+                      local.get $3
+                      i32.load offset=12
+                      i32.ge_u
+                      br_if $folding-inner6
+                      local.get $2
+                      local.get $3
+                      i32.load offset=4
+                      local.get $0
+                      i32.const 3
+                      i32.shl
+                      i32.add
+                      i64.load
+                      call $~lib/set/Set<i64>#add
+                      local.get $0
+                      i32.const 1
+                      i32.add
+                      local.set $0
+                      br $for-loop|234
+                     end
+                    end
+                    local.get $2
+                    i32.load offset=20
+                    local.get $4
+                    i32.load offset=20
+                    i32.ne
+                    br_if $folding-inner8
+                    i64.const 0
+                    local.set $5
+                    loop $for-loop|335
+                     local.get $5
+                     i64.const 50
+                     i64.lt_s
+                     if
+                      local.get $4
+                      local.get $5
+                      call $~lib/set/Set<i64>#has
+                      i32.eqz
+                      br_if $folding-inner9
+                      local.get $4
+                      local.get $5
+                      call $~lib/set/Set<i64>#delete
+                      local.get $4
+                      local.get $5
+                      call $~lib/set/Set<i64>#has
+                      br_if $folding-inner10
+                      local.get $5
+                      i64.const 1
+                      i64.add
+                      local.set $5
+                      br $for-loop|335
+                     end
+                    end
+                    local.get $4
+                    i32.load offset=20
+                    i32.const 50
+                    i32.ne
+                    br_if $folding-inner11
+                    i64.const 0
+                    local.set $5
+                    loop $for-loop|436
+                     local.get $5
+                     i64.const 50
+                     i64.lt_s
+                     if
+                      local.get $4
+                      local.get $5
+                      call $~lib/set/Set<i64>#has
+                      br_if $folding-inner12
+                      local.get $4
+                      local.get $5
+                      call $~lib/set/Set<i64>#add
+                      local.get $4
+                      local.get $5
+                      call $~lib/set/Set<i64>#has
+                      i32.eqz
+                      br_if $folding-inner13
+                      local.get $4
+                      local.get $5
+                      call $~lib/set/Set<i64>#delete
+                      local.get $4
+                      local.get $5
+                      call $~lib/set/Set<i64>#has
+                      br_if $folding-inner14
+                      local.get $5
+                      i64.const 1
+                      i64.add
+                      local.set $5
+                      br $for-loop|436
+                     end
+                    end
+                    local.get $4
+                    i32.load offset=20
+                    i32.const 50
+                    i32.ne
+                    br_if $folding-inner15
+                    local.get $4
+                    i32.const 64
+                    call $byn$mgfn-shared$~lib/set/Set<i8>#clear
+                    local.get $4
+                    i32.load offset=20
+                    br_if $folding-inner16
+                    global.get $~lib/memory/__stack_pointer
+                    i32.const 12
+                    i32.add
+                    global.set $~lib/memory/__stack_pointer
+                    i64.const 0
+                    local.set $5
+                    i32.const 0
+                    local.set $0
+                    i32.const 12
+                    call $~lib/rt/__decrease_sp
+                    i32.const 18
+                    call $byn$mgfn-shared$~lib/set/Set<i64>#constructor@new
+                    local.set $4
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $4
+                    i32.store offset=8 align=1
+                    loop $for-loop|037
+                     local.get $5
+                     i64.const 100
+                     i64.lt_u
+                     if
+                      local.get $4
+                      local.get $5
+                      call $~lib/set/Set<u64>#has
+                      br_if $folding-inner0
+                      local.get $4
+                      local.get $5
+                      call $~lib/set/Set<u64>#add
+                      local.get $4
+                      local.get $5
+                      call $~lib/set/Set<u64>#has
+                      i32.eqz
+                      br_if $folding-inner1
+                      local.get $5
+                      i64.const 1
+                      i64.add
+                      local.set $5
+                      br $for-loop|037
+                     end
+                    end
+                    local.get $4
+                    i32.load offset=20
+                    i32.const 100
+                    i32.ne
+                    br_if $folding-inner2
+                    i64.const 50
+                    local.set $5
+                    loop $for-loop|138
+                     local.get $5
+                     i64.const 100
+                     i64.lt_u
+                     if
+                      local.get $4
+                      local.get $5
+                      call $~lib/set/Set<u64>#has
+                      i32.eqz
+                      br_if $folding-inner3
+                      local.get $4
+                      local.get $5
+                      call $~lib/set/Set<u64>#add
+                      local.get $4
+                      local.get $5
+                      call $~lib/set/Set<u64>#has
+                      i32.eqz
+                      br_if $folding-inner4
+                      local.get $5
+                      i64.const 1
+                      i64.add
+                      local.set $5
+                      br $for-loop|138
+                     end
+                    end
+                    local.get $4
+                    i32.load offset=20
+                    i32.const 100
+                    i32.ne
+                    br_if $folding-inner5
+                    i32.const 0
+                    local.set $1
+                    i32.const 4
+                    call $~lib/rt/__decrease_sp
+                    local.get $4
+                    i32.load offset=8
+                    local.set $10
+                    local.get $4
+                    i32.load offset=16
+                    local.set $9
+                    i32.const 16
+                    i32.const 19
+                    call $~lib/rt/itcms/__new
+                    local.set $2
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $2
+                    i32.store align=1
+                    local.get $2
+                    local.get $9
+                    i32.const 3
+                    i32.const 134217727
+                    call $byn$mgfn-shared$~lib/array/Array<i16>#constructor
+                    local.set $3
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $3
+                    i32.store align=1
+                    i32.const 0
+                    local.set $2
+                    loop $for-loop|0039
+                     local.get $1
+                     local.get $9
+                     i32.lt_s
+                     if
+                      local.get $10
+                      local.get $1
+                      i32.const 4
+                      i32.shl
+                      i32.add
+                      local.tee $11
+                      i32.load offset=8
+                      i32.const 1
+                      i32.and
+                      i32.eqz
+                      if
+                       local.get $2
+                       local.tee $8
+                       i32.const 1
+                       i32.add
+                       local.set $2
+                       local.get $3
+                       local.get $8
+                       local.get $11
+                       i64.load
+                       call $~lib/array/Array<i64>#__set
+                      end
+                      local.get $1
+                      i32.const 1
+                      i32.add
+                      local.set $1
+                      br $for-loop|0039
+                     end
+                    end
+                    local.get $3
+                    local.get $2
+                    i32.const 3
+                    i32.const 0
+                    call $~lib/array/ensureCapacity
+                    local.get $3
+                    local.get $2
+                    i32.store offset=12
+                    global.get $~lib/memory/__stack_pointer
+                    i32.const 4
+                    i32.add
+                    global.set $~lib/memory/__stack_pointer
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $3
+                    i32.store offset=4 align=1
+                    i32.const 18
+                    call $byn$mgfn-shared$~lib/set/Set<i64>#constructor@new
+                    local.set $2
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $2
+                    i32.store align=1
+                    loop $for-loop|240
+                     local.get $0
+                     local.get $3
+                     i32.load offset=12
+                     i32.lt_s
+                     if
+                      local.get $0
+                      local.get $3
+                      i32.load offset=12
+                      i32.ge_u
+                      br_if $folding-inner6
+                      local.get $4
+                      local.get $3
+                      i32.load offset=4
+                      local.get $0
+                      i32.const 3
+                      i32.shl
+                      i32.add
+                      i64.load
+                      call $~lib/set/Set<u64>#has
+                      i32.eqz
+                      br_if $folding-inner7
+                      local.get $0
+                      local.get $3
+                      i32.load offset=12
+                      i32.ge_u
+                      br_if $folding-inner6
+                      local.get $2
+                      local.get $3
+                      i32.load offset=4
+                      local.get $0
+                      i32.const 3
+                      i32.shl
+                      i32.add
+                      i64.load
+                      call $~lib/set/Set<u64>#add
+                      local.get $0
+                      i32.const 1
+                      i32.add
+                      local.set $0
+                      br $for-loop|240
+                     end
+                    end
+                    local.get $2
+                    i32.load offset=20
+                    local.get $4
+                    i32.load offset=20
+                    i32.ne
+                    br_if $folding-inner8
+                    i64.const 0
+                    local.set $5
+                    loop $for-loop|341
+                     local.get $5
+                     i64.const 50
+                     i64.lt_u
+                     if
+                      local.get $4
+                      local.get $5
+                      call $~lib/set/Set<u64>#has
+                      i32.eqz
+                      br_if $folding-inner9
+                      local.get $4
+                      local.get $5
+                      call $~lib/set/Set<u64>#delete
+                      local.get $4
+                      local.get $5
+                      call $~lib/set/Set<u64>#has
+                      br_if $folding-inner10
+                      local.get $5
+                      i64.const 1
+                      i64.add
+                      local.set $5
+                      br $for-loop|341
+                     end
+                    end
+                    local.get $4
+                    i32.load offset=20
+                    i32.const 50
+                    i32.ne
+                    br_if $folding-inner11
+                    i64.const 0
+                    local.set $5
+                    loop $for-loop|442
+                     local.get $5
+                     i64.const 50
+                     i64.lt_u
+                     if
+                      local.get $4
+                      local.get $5
+                      call $~lib/set/Set<u64>#has
+                      br_if $folding-inner12
+                      local.get $4
+                      local.get $5
+                      call $~lib/set/Set<u64>#add
+                      local.get $4
+                      local.get $5
+                      call $~lib/set/Set<u64>#has
+                      i32.eqz
+                      br_if $folding-inner13
+                      local.get $4
+                      local.get $5
+                      call $~lib/set/Set<u64>#delete
+                      local.get $4
+                      local.get $5
+                      call $~lib/set/Set<u64>#has
+                      br_if $folding-inner14
+                      local.get $5
+                      i64.const 1
+                      i64.add
+                      local.set $5
+                      br $for-loop|442
+                     end
+                    end
+                    local.get $4
+                    i32.load offset=20
+                    i32.const 50
+                    i32.ne
+                    br_if $folding-inner15
+                    local.get $4
+                    i32.const 64
+                    call $byn$mgfn-shared$~lib/set/Set<i8>#clear
+                    local.get $4
+                    i32.load offset=20
+                    br_if $folding-inner16
+                    global.get $~lib/memory/__stack_pointer
+                    i32.const 12
+                    i32.add
+                    global.set $~lib/memory/__stack_pointer
+                    i32.const 0
+                    local.set $4
+                    i32.const 12
+                    call $~lib/rt/__decrease_sp
+                    i32.const 20
+                    call $byn$mgfn-shared$~lib/set/Set<i8>#constructor@new
+                    local.set $0
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $0
+                    i32.store offset=8 align=1
+                    loop $for-loop|043
+                     local.get $6
+                     f32.const 100
+                     f32.lt
+                     if
+                      local.get $0
+                      local.get $6
+                      call $~lib/set/Set<f32>#has
+                      br_if $folding-inner0
+                      local.get $0
+                      local.get $6
+                      call $~lib/set/Set<f32>#add
+                      local.get $0
+                      local.get $6
+                      call $~lib/set/Set<f32>#has
+                      i32.eqz
+                      br_if $folding-inner1
+                      local.get $6
+                      f32.const 1
+                      f32.add
+                      local.set $6
+                      br $for-loop|043
+                     end
+                    end
+                    local.get $0
+                    i32.load offset=20
+                    i32.const 100
+                    i32.ne
+                    br_if $folding-inner2
+                    f32.const 50
+                    local.set $6
+                    loop $for-loop|144
+                     local.get $6
+                     f32.const 100
+                     f32.lt
+                     if
+                      local.get $0
+                      local.get $6
+                      call $~lib/set/Set<f32>#has
+                      i32.eqz
+                      br_if $folding-inner3
+                      local.get $0
+                      local.get $6
+                      call $~lib/set/Set<f32>#add
+                      local.get $0
+                      local.get $6
+                      call $~lib/set/Set<f32>#has
+                      i32.eqz
+                      br_if $folding-inner4
+                      local.get $6
+                      f32.const 1
+                      f32.add
+                      local.set $6
+                      br $for-loop|144
+                     end
+                    end
+                    local.get $0
+                    i32.load offset=20
+                    i32.const 100
+                    i32.ne
+                    br_if $folding-inner5
+                    i32.const 0
+                    local.set $1
+                    i32.const 4
+                    call $~lib/rt/__decrease_sp
+                    local.get $0
+                    i32.load offset=8
+                    local.set $10
+                    local.get $0
+                    i32.load offset=16
+                    local.set $9
+                    i32.const 16
+                    i32.const 21
+                    call $~lib/rt/itcms/__new
+                    local.set $2
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $2
+                    i32.store align=1
+                    local.get $2
+                    local.get $9
+                    i32.const 2
+                    i32.const 268435455
+                    call $byn$mgfn-shared$~lib/array/Array<i16>#constructor
+                    local.set $3
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $3
+                    i32.store align=1
+                    i32.const 0
+                    local.set $2
+                    loop $for-loop|0045
+                     local.get $1
+                     local.get $9
+                     i32.lt_s
+                     if
+                      local.get $10
+                      local.get $1
+                      i32.const 3
+                      i32.shl
+                      i32.add
+                      local.tee $11
+                      i32.load offset=4
+                      i32.const 1
+                      i32.and
+                      i32.eqz
+                      if
+                       local.get $2
+                       local.tee $8
+                       i32.const 1
+                       i32.add
+                       local.set $2
+                       local.get $11
+                       f32.load
+                       local.set $6
+                       local.get $8
+                       local.get $3
+                       i32.load offset=12
+                       i32.ge_u
+                       if
+                        local.get $8
+                        i32.const 0
+                        i32.lt_s
+                        br_if $folding-inner17
+                        local.get $3
+                        local.get $8
+                        i32.const 1
+                        i32.add
+                        local.tee $11
+                        i32.const 2
+                        i32.const 1
+                        call $~lib/array/ensureCapacity
+                        local.get $3
+                        local.get $11
+                        i32.store offset=12
+                       end
+                       local.get $3
+                       i32.load offset=4
+                       local.get $8
+                       i32.const 2
+                       i32.shl
+                       i32.add
+                       local.get $6
+                       f32.store
+                      end
+                      local.get $1
+                      i32.const 1
+                      i32.add
+                      local.set $1
+                      br $for-loop|0045
+                     end
+                    end
+                    local.get $3
+                    local.get $2
+                    i32.const 2
+                    i32.const 0
+                    call $~lib/array/ensureCapacity
+                    local.get $3
+                    local.get $2
+                    i32.store offset=12
+                    global.get $~lib/memory/__stack_pointer
+                    i32.const 4
+                    i32.add
+                    global.set $~lib/memory/__stack_pointer
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $3
+                    i32.store offset=4 align=1
+                    i32.const 20
+                    call $byn$mgfn-shared$~lib/set/Set<i8>#constructor@new
+                    local.set $2
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $2
+                    i32.store align=1
+                    loop $for-loop|246
+                     local.get $4
+                     local.get $3
+                     i32.load offset=12
+                     i32.lt_s
+                     if
+                      local.get $3
+                      i32.load offset=12
+                      local.get $4
+                      i32.le_u
+                      br_if $folding-inner6
+                      local.get $0
+                      local.get $3
+                      i32.load offset=4
+                      local.get $4
+                      i32.const 2
+                      i32.shl
+                      i32.add
+                      f32.load
+                      call $~lib/set/Set<f32>#has
+                      i32.eqz
+                      br_if $folding-inner7
+                      local.get $4
+                      local.get $3
+                      i32.load offset=12
+                      i32.ge_u
+                      br_if $folding-inner6
+                      local.get $2
+                      local.get $3
+                      i32.load offset=4
+                      local.get $4
+                      i32.const 2
+                      i32.shl
+                      i32.add
+                      f32.load
+                      call $~lib/set/Set<f32>#add
+                      local.get $4
+                      i32.const 1
+                      i32.add
+                      local.set $4
+                      br $for-loop|246
+                     end
+                    end
+                    local.get $2
+                    i32.load offset=20
+                    local.get $0
+                    i32.load offset=20
+                    i32.ne
+                    br_if $folding-inner8
+                    f32.const 0
+                    local.set $6
+                    loop $for-loop|347
+                     local.get $6
+                     f32.const 50
+                     f32.lt
+                     if
+                      local.get $0
+                      local.get $6
+                      call $~lib/set/Set<f32>#has
+                      i32.eqz
+                      br_if $folding-inner9
+                      local.get $0
+                      local.get $6
+                      call $~lib/set/Set<f32>#delete
+                      local.get $0
+                      local.get $6
+                      call $~lib/set/Set<f32>#has
+                      br_if $folding-inner10
+                      local.get $6
+                      f32.const 1
+                      f32.add
+                      local.set $6
+                      br $for-loop|347
+                     end
+                    end
+                    local.get $0
+                    i32.load offset=20
+                    i32.const 50
+                    i32.ne
+                    br_if $folding-inner11
+                    f32.const 0
+                    local.set $6
+                    loop $for-loop|448
+                     local.get $6
+                     f32.const 50
+                     f32.lt
+                     if
+                      local.get $0
+                      local.get $6
+                      call $~lib/set/Set<f32>#has
+                      br_if $folding-inner12
+                      local.get $0
+                      local.get $6
+                      call $~lib/set/Set<f32>#add
+                      local.get $0
+                      local.get $6
+                      call $~lib/set/Set<f32>#has
+                      i32.eqz
+                      br_if $folding-inner13
+                      local.get $0
+                      local.get $6
+                      call $~lib/set/Set<f32>#delete
+                      local.get $0
+                      local.get $6
+                      call $~lib/set/Set<f32>#has
+                      br_if $folding-inner14
+                      local.get $6
+                      f32.const 1
+                      f32.add
+                      local.set $6
+                      br $for-loop|448
+                     end
+                    end
+                    local.get $0
+                    i32.load offset=20
+                    i32.const 50
+                    i32.ne
+                    br_if $folding-inner15
+                    local.get $0
+                    i32.const 32
+                    call $byn$mgfn-shared$~lib/set/Set<i8>#clear
+                    local.get $0
+                    i32.load offset=20
+                    br_if $folding-inner16
+                    global.get $~lib/memory/__stack_pointer
+                    i32.const 12
+                    i32.add
+                    global.set $~lib/memory/__stack_pointer
+                    i32.const 0
+                    local.set $4
+                    i32.const 12
+                    call $~lib/rt/__decrease_sp
+                    i32.const 22
+                    call $byn$mgfn-shared$~lib/set/Set<i64>#constructor@new
+                    local.set $0
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $0
+                    i32.store offset=8 align=1
+                    loop $for-loop|049
+                     local.get $7
+                     f64.const 100
+                     f64.lt
+                     if
+                      local.get $0
+                      local.get $7
+                      call $~lib/set/Set<f64>#has
+                      br_if $folding-inner0
+                      local.get $0
+                      local.get $7
+                      call $~lib/set/Set<f64>#add
+                      local.get $0
+                      local.get $7
+                      call $~lib/set/Set<f64>#has
+                      i32.eqz
+                      br_if $folding-inner1
+                      local.get $7
+                      f64.const 1
+                      f64.add
+                      local.set $7
+                      br $for-loop|049
+                     end
+                    end
+                    local.get $0
+                    i32.load offset=20
+                    i32.const 100
+                    i32.ne
+                    br_if $folding-inner2
+                    f64.const 50
+                    local.set $7
+                    loop $for-loop|150
+                     local.get $7
+                     f64.const 100
+                     f64.lt
+                     if
+                      local.get $0
+                      local.get $7
+                      call $~lib/set/Set<f64>#has
+                      i32.eqz
+                      br_if $folding-inner3
+                      local.get $0
+                      local.get $7
+                      call $~lib/set/Set<f64>#add
+                      local.get $0
+                      local.get $7
+                      call $~lib/set/Set<f64>#has
+                      i32.eqz
+                      br_if $folding-inner4
+                      local.get $7
+                      f64.const 1
+                      f64.add
+                      local.set $7
+                      br $for-loop|150
+                     end
+                    end
+                    local.get $0
+                    i32.load offset=20
+                    i32.const 100
+                    i32.ne
+                    br_if $folding-inner5
+                    i32.const 0
+                    local.set $1
+                    i32.const 4
+                    call $~lib/rt/__decrease_sp
+                    local.get $0
+                    i32.load offset=8
+                    local.set $10
+                    local.get $0
+                    i32.load offset=16
+                    local.set $9
+                    i32.const 16
+                    i32.const 23
+                    call $~lib/rt/itcms/__new
+                    local.set $2
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $2
+                    i32.store align=1
+                    local.get $2
+                    local.get $9
+                    i32.const 3
+                    i32.const 134217727
+                    call $byn$mgfn-shared$~lib/array/Array<i16>#constructor
+                    local.set $3
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $3
+                    i32.store align=1
+                    i32.const 0
+                    local.set $2
+                    loop $for-loop|0051
+                     local.get $1
+                     local.get $9
+                     i32.lt_s
+                     if
+                      local.get $10
+                      local.get $1
+                      i32.const 4
+                      i32.shl
+                      i32.add
+                      local.tee $11
+                      i32.load offset=8
+                      i32.const 1
+                      i32.and
+                      i32.eqz
+                      if
+                       local.get $2
+                       local.tee $8
+                       i32.const 1
+                       i32.add
+                       local.set $2
+                       local.get $11
+                       f64.load
+                       local.set $7
+                       local.get $8
+                       local.get $3
+                       i32.load offset=12
+                       i32.ge_u
+                       if
+                        local.get $8
+                        i32.const 0
+                        i32.lt_s
+                        br_if $folding-inner17
+                        local.get $3
+                        local.get $8
+                        i32.const 1
+                        i32.add
+                        local.tee $11
+                        i32.const 3
+                        i32.const 1
+                        call $~lib/array/ensureCapacity
+                        local.get $3
+                        local.get $11
+                        i32.store offset=12
+                       end
+                       local.get $3
+                       i32.load offset=4
+                       local.get $8
+                       i32.const 3
+                       i32.shl
+                       i32.add
+                       local.get $7
+                       f64.store
+                      end
+                      local.get $1
+                      i32.const 1
+                      i32.add
+                      local.set $1
+                      br $for-loop|0051
+                     end
+                    end
+                    local.get $3
+                    local.get $2
+                    i32.const 3
+                    i32.const 0
+                    call $~lib/array/ensureCapacity
+                    local.get $3
+                    local.get $2
+                    i32.store offset=12
+                    global.get $~lib/memory/__stack_pointer
+                    i32.const 4
+                    i32.add
+                    global.set $~lib/memory/__stack_pointer
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $3
+                    i32.store offset=4 align=1
+                    i32.const 22
+                    call $byn$mgfn-shared$~lib/set/Set<i64>#constructor@new
+                    local.set $2
+                    global.get $~lib/memory/__stack_pointer
+                    local.get $2
+                    i32.store align=1
+                    loop $for-loop|252
+                     local.get $4
+                     local.get $3
+                     i32.load offset=12
+                     i32.lt_s
+                     if
+                      local.get $3
+                      i32.load offset=12
+                      local.get $4
+                      i32.le_u
+                      br_if $folding-inner6
+                      local.get $0
+                      local.get $3
+                      i32.load offset=4
+                      local.get $4
+                      i32.const 3
+                      i32.shl
+                      i32.add
+                      f64.load
+                      call $~lib/set/Set<f64>#has
+                      i32.eqz
+                      br_if $folding-inner7
+                      local.get $4
+                      local.get $3
+                      i32.load offset=12
+                      i32.ge_u
+                      br_if $folding-inner6
+                      local.get $2
+                      local.get $3
+                      i32.load offset=4
+                      local.get $4
+                      i32.const 3
+                      i32.shl
+                      i32.add
+                      f64.load
+                      call $~lib/set/Set<f64>#add
+                      local.get $4
+                      i32.const 1
+                      i32.add
+                      local.set $4
+                      br $for-loop|252
+                     end
+                    end
+                    local.get $2
+                    i32.load offset=20
+                    local.get $0
+                    i32.load offset=20
+                    i32.ne
+                    br_if $folding-inner8
+                    f64.const 0
+                    local.set $7
+                    loop $for-loop|353
+                     local.get $7
+                     f64.const 50
+                     f64.lt
+                     if
+                      local.get $0
+                      local.get $7
+                      call $~lib/set/Set<f64>#has
+                      i32.eqz
+                      br_if $folding-inner9
+                      local.get $0
+                      local.get $7
+                      call $~lib/set/Set<f64>#delete
+                      local.get $0
+                      local.get $7
+                      call $~lib/set/Set<f64>#has
+                      br_if $folding-inner10
+                      local.get $7
+                      f64.const 1
+                      f64.add
+                      local.set $7
+                      br $for-loop|353
+                     end
+                    end
+                    local.get $0
+                    i32.load offset=20
+                    i32.const 50
+                    i32.ne
+                    br_if $folding-inner11
+                    f64.const 0
+                    local.set $7
+                    loop $for-loop|454
+                     local.get $7
+                     f64.const 50
+                     f64.lt
+                     if
+                      local.get $0
+                      local.get $7
+                      call $~lib/set/Set<f64>#has
+                      br_if $folding-inner12
+                      local.get $0
+                      local.get $7
+                      call $~lib/set/Set<f64>#add
+                      local.get $0
+                      local.get $7
+                      call $~lib/set/Set<f64>#has
+                      i32.eqz
+                      br_if $folding-inner13
+                      local.get $0
+                      local.get $7
+                      call $~lib/set/Set<f64>#delete
+                      local.get $0
+                      local.get $7
+                      call $~lib/set/Set<f64>#has
+                      br_if $folding-inner14
+                      local.get $7
+                      f64.const 1
+                      f64.add
+                      local.set $7
+                      br $for-loop|454
+                     end
+                    end
+                    local.get $0
+                    i32.load offset=20
+                    i32.const 50
+                    i32.ne
+                    br_if $folding-inner15
+                    local.get $0
+                    i32.const 64
+                    call $byn$mgfn-shared$~lib/set/Set<i8>#clear
+                    local.get $0
+                    i32.load offset=20
+                    br_if $folding-inner16
+                    global.get $~lib/memory/__stack_pointer
+                    i32.const 12
+                    i32.add
+                    global.set $~lib/memory/__stack_pointer
+                    global.get $~lib/rt/itcms/state
+                    i32.const 0
+                    i32.gt_s
+                    if
+                     loop $while-continue|0
                       global.get $~lib/rt/itcms/state
                       if
                        call $~lib/rt/itcms/step
                        drop
-                       br $while-continue|1
+                       br $while-continue|0
                       end
                      end
-                     global.get $~lib/rt/itcms/total
-                     i64.extend_i32_u
-                     i64.const 200
-                     i64.mul
-                     i64.const 100
-                     i64.div_u
-                     i32.wrap_i64
-                     i32.const 1024
-                     i32.add
-                     global.set $~lib/rt/itcms/threshold
-                     br $__inlined_func$start:std/set$677
                     end
-                    i32.const 0
-                    i32.const 544
-                    i32.const 6
-                    i32.const 5
-                    call $~lib/builtins/abort
-                    unreachable
+                    call $~lib/rt/itcms/step
+                    drop
+                    loop $while-continue|1
+                     global.get $~lib/rt/itcms/state
+                     if
+                      call $~lib/rt/itcms/step
+                      drop
+                      br $while-continue|1
+                     end
+                    end
+                    global.get $~lib/rt/itcms/total
+                    i64.extend_i32_u
+                    i64.const 200
+                    i64.mul
+                    i64.const 100
+                    i64.div_u
+                    i32.wrap_i64
+                    i32.const 1024
+                    i32.add
+                    global.set $~lib/rt/itcms/threshold
+                    return
                    end
                    i32.const 0
                    i32.const 544
-                   i32.const 8
+                   i32.const 6
                    i32.const 5
                    call $~lib/builtins/abort
                    unreachable
                   end
                   i32.const 0
                   i32.const 544
-                  i32.const 10
-                  i32.const 3
+                  i32.const 8
+                  i32.const 5
                   call $~lib/builtins/abort
                   unreachable
                  end
                  i32.const 0
                  i32.const 544
-                 i32.const 14
-                 i32.const 5
+                 i32.const 10
+                 i32.const 3
                  call $~lib/builtins/abort
                  unreachable
                 end
                 i32.const 0
                 i32.const 544
-                i32.const 16
+                i32.const 14
                 i32.const 5
                 call $~lib/builtins/abort
                 unreachable
                end
                i32.const 0
                i32.const 544
-               i32.const 18
-               i32.const 3
+               i32.const 16
+               i32.const 5
                call $~lib/builtins/abort
                unreachable
               end
               i32.const 0
               i32.const 544
-              i32.const 24
-              i32.const 5
+              i32.const 18
+              i32.const 3
               call $~lib/builtins/abort
               unreachable
              end
-             i32.const 0
-             i32.const 544
-             i32.const 27
-             i32.const 3
+             i32.const 336
+             i32.const 592
+             i32.const 124
+             i32.const 42
              call $~lib/builtins/abort
              unreachable
             end
             i32.const 0
             i32.const 544
-            i32.const 31
+            i32.const 24
             i32.const 5
             call $~lib/builtins/abort
             unreachable
            end
            i32.const 0
            i32.const 544
-           i32.const 33
-           i32.const 5
+           i32.const 27
+           i32.const 3
            call $~lib/builtins/abort
            unreachable
           end
           i32.const 0
           i32.const 544
-          i32.const 35
-          i32.const 3
+          i32.const 31
+          i32.const 5
           call $~lib/builtins/abort
           unreachable
          end
          i32.const 0
          i32.const 544
-         i32.const 39
+         i32.const 33
          i32.const 5
          call $~lib/builtins/abort
          unreachable
         end
         i32.const 0
         i32.const 544
-        i32.const 41
-        i32.const 5
+        i32.const 35
+        i32.const 3
         call $~lib/builtins/abort
         unreachable
        end
        i32.const 0
        i32.const 544
-       i32.const 43
+       i32.const 39
        i32.const 5
        call $~lib/builtins/abort
        unreachable
       end
       i32.const 0
       i32.const 544
-      i32.const 45
-      i32.const 3
+      i32.const 41
+      i32.const 5
       call $~lib/builtins/abort
       unreachable
      end
      i32.const 0
      i32.const 544
-     i32.const 49
-     i32.const 3
+     i32.const 43
+     i32.const 5
      call $~lib/builtins/abort
      unreachable
     end
-    i32.const 336
-    i32.const 592
-    i32.const 142
-    i32.const 22
+    i32.const 0
+    i32.const 544
+    i32.const 45
+    i32.const 3
     call $~lib/builtins/abort
     unreachable
    end
-   return
+   i32.const 0
+   i32.const 544
+   i32.const 49
+   i32.const 3
+   call $~lib/builtins/abort
+   unreachable
   end
   i32.const 336
   i32.const 592
-  i32.const 124
-  i32.const 42
+  i32.const 142
+  i32.const 22
   call $~lib/builtins/abort
   unreachable
  )

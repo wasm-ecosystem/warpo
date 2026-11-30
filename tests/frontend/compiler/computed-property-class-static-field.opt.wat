@@ -150,7 +150,7 @@
    end
    global.set $~lib/rt/itcms/iter
   end
-  block $__inlined_func$~lib/rt/itcms/Object#unlink$180
+  block $__inlined_func$~lib/rt/itcms/Object#unlink$61
    local.get $0
    i32.load offset=4
    i32.const -4
@@ -174,7 +174,7 @@
      call $~lib/builtins/abort
      unreachable
     end
-    br $__inlined_func$~lib/rt/itcms/Object#unlink$180
+    br $__inlined_func$~lib/rt/itcms/Object#unlink$61
    end
    local.get $0
    i32.load offset=8
@@ -1004,12 +1004,12 @@
   global.get $~lib/rt/itcms/threshold
   i32.ge_u
   if
-   block $__inlined_func$~lib/rt/itcms/interrupt$67
+   block $__inlined_func$~lib/rt/itcms/interrupt$26
     i32.const 2048
     local.set $2
     loop $do-loop|0
      local.get $2
-     block $__inlined_func$~lib/rt/itcms/step$185 (result i32)
+     block $__inlined_func$~lib/rt/itcms/step$67 (result i32)
       block $break|0
        block $case2|0
         block $case1|0
@@ -1025,7 +1025,7 @@
          global.get $~lib/rt/itcms/toSpace
          global.set $~lib/rt/itcms/iter
          global.get $~lib/rt/itcms/visitCount
-         br $__inlined_func$~lib/rt/itcms/step$185
+         br $__inlined_func$~lib/rt/itcms/step$67
         end
         global.get $~lib/rt/itcms/white
         i32.eqz
@@ -1064,7 +1064,7 @@
            i32.add
            call $~lib/rt/__visit_members
            global.get $~lib/rt/itcms/visitCount
-           br $__inlined_func$~lib/rt/itcms/step$185
+           br $__inlined_func$~lib/rt/itcms/step$67
           end
           local.get $2
           i32.load offset=4
@@ -1156,7 +1156,7 @@
          global.set $~lib/rt/itcms/state
         end
         global.get $~lib/rt/itcms/visitCount
-        br $__inlined_func$~lib/rt/itcms/step$185
+        br $__inlined_func$~lib/rt/itcms/step$67
        end
        global.get $~lib/rt/itcms/iter
        local.tee $2
@@ -1255,7 +1255,7 @@
          end
         end
         i32.const 10
-        br $__inlined_func$~lib/rt/itcms/step$185
+        br $__inlined_func$~lib/rt/itcms/step$67
        end
        global.get $~lib/rt/itcms/toSpace
        global.get $~lib/rt/itcms/toSpace
@@ -1279,7 +1279,7 @@
       i32.const 1024
       i32.add
       global.set $~lib/rt/itcms/threshold
-      br $__inlined_func$~lib/rt/itcms/interrupt$67
+      br $__inlined_func$~lib/rt/itcms/interrupt$26
      end
      local.get $2
      i32.const 0
@@ -1304,7 +1304,7 @@
    call $~lib/rt/tlsf/initialize
   end
   global.get $~lib/rt/tlsf/ROOT
-  local.set $4
+  local.tee $4
   local.get $0
   i32.const 16
   i32.add
@@ -1319,7 +1319,6 @@
    call $~lib/builtins/abort
    unreachable
   end
-  local.get $4
   i32.const 12
   local.get $2
   i32.const 19
@@ -1844,7 +1843,7 @@
    i32.const 0
    return
   end
-  block $__inlined_func$~lib/util/string/compareImpl$74 (result i32)
+  block $__inlined_func$~lib/util/string/compareImpl$35 (result i32)
    local.get $0
    local.tee $2
    i32.const 7
@@ -1904,7 +1903,7 @@
       local.get $3
       local.get $4
       i32.sub
-      br $__inlined_func$~lib/util/string/compareImpl$74
+      br $__inlined_func$~lib/util/string/compareImpl$35
      end
      local.get $2
      i32.const 2
@@ -2209,7 +2208,7 @@
   local.get $1
   call $"~lib/map/Map<~lib/string/String,usize>#constructor"
   global.set $~lib/symbol/idToString
-  block $__inlined_func$~lib/symbol/Symbol.for$202 (result i32)
+  block $__inlined_func$~lib/symbol/Symbol.for$70 (result i32)
    global.get $~lib/symbol/stringToId
    i32.const 32
    call $~lib/util/hash/HASH<~lib/string/String>
@@ -2231,14 +2230,14 @@
     end
     local.get $1
     i32.load offset=4
-    br $__inlined_func$~lib/symbol/Symbol.for$202
+    br $__inlined_func$~lib/symbol/Symbol.for$70
    end
    global.get $~lib/symbol/Symbol.nextId
-   local.tee $10
+   local.tee $3
    i32.const 1
    i32.add
    global.set $~lib/symbol/Symbol.nextId
-   local.get $10
+   local.get $3
    i32.eqz
    if
     unreachable
@@ -2252,7 +2251,7 @@
    local.tee $1
    if
     local.get $1
-    local.get $10
+    local.get $3
     i32.store offset=4
    else
     local.get $0
@@ -2311,7 +2310,7 @@
      local.get $0
      i32.load offset=8
      local.tee $13
-     local.tee $3
+     local.tee $4
      local.get $0
      i32.load offset=16
      i32.const 12
@@ -2350,28 +2349,28 @@
      local.get $6
      i32.store align=1
      loop $while-continue|0
-      local.get $3
+      local.get $4
       local.get $14
       i32.ne
       if
-       local.get $3
+       local.get $4
        i32.load offset=8
        i32.const 1
        i32.and
        if
         local.get $6
         if
-         local.get $4
+         local.get $10
          local.tee $2
          i32.const 1
          i32.add
-         local.set $4
+         local.set $10
          local.get $6
          local.get $2
          i32.const 2
          i32.shl
          i32.add
-         local.get $3
+         local.get $4
          local.get $13
          i32.sub
          i32.const 12
@@ -2380,12 +2379,12 @@
         end
        else
         local.get $1
-        local.get $3
+        local.get $4
         i32.load
         local.tee $2
         i32.store
         local.get $1
-        local.get $3
+        local.get $4
         i32.load offset=4
         i32.store offset=4
         local.get $1
@@ -2408,10 +2407,10 @@
         i32.add
         local.set $1
        end
-       local.get $3
+       local.get $4
        i32.const 12
        i32.add
-       local.set $3
+       local.set $4
        br $while-continue|0
       end
      end
@@ -2466,12 +2465,12 @@
     local.get $0
     local.get $0
     i32.load offset=16
-    local.tee $4
+    local.tee $5
     i32.const 1
     i32.add
     i32.store offset=16
     local.get $1
-    local.get $4
+    local.get $5
     i32.const 12
     i32.mul
     i32.add
@@ -2483,7 +2482,7 @@
     i32.const 1
     call $~lib/rt/itcms/__link
     local.get $1
-    local.get $10
+    local.get $3
     i32.store offset=4
     local.get $0
     local.get $0
@@ -2501,20 +2500,19 @@
     i32.const 2
     i32.shl
     i32.add
-    local.tee $4
+    local.tee $5
     i32.load
     i32.store offset=8
-    local.get $4
+    local.get $5
     local.get $1
     i32.store
    end
-   i32.const 0
-   local.set $4
-   block $"__inlined_func$~lib/map/Map<usize,~lib/string/String>#find$188" (result i32)
+   block $"__inlined_func$~lib/map/Map<usize,~lib/string/String>#find$49" (result i32)
     global.get $~lib/symbol/idToString
     local.tee $0
     i32.load
-    local.get $10
+    local.get $3
+    local.tee $5
     i32.const -1028477379
     i32.mul
     i32.const 374761397
@@ -2557,20 +2555,20 @@
       local.get $1
       local.get $1
       i32.load offset=8
-      local.tee $5
+      local.tee $3
       i32.const 1
       i32.and
       if (result i32)
        i32.const 0
       else
-       local.get $10
+       local.get $5
        local.get $1
        i32.load
        i32.eq
       end
-      br_if $"__inlined_func$~lib/map/Map<usize,~lib/string/String>#find$188"
+      br_if $"__inlined_func$~lib/map/Map<usize,~lib/string/String>#find$49"
       drop
-      local.get $5
+      local.get $3
       i32.const -2
       i32.and
       local.set $1
@@ -2616,6 +2614,8 @@
       i32.or
      end
      local.set $8
+     i32.const 0
+     local.set $10
      i32.const 16
      call $~lib/rt/__decrease_sp
      local.get $8
@@ -2638,21 +2638,21 @@
      i32.const 12
      i32.mul
      call $~lib/arraybuffer/ArrayBuffer#constructor@new
-     local.set $5
+     local.set $3
      global.get $~lib/memory/__stack_pointer
-     local.get $5
+     local.get $3
      i32.store offset=8 align=1
      local.get $0
      i32.load offset=8
      local.tee $13
-     local.tee $3
+     local.tee $4
      local.get $0
      i32.load offset=16
      i32.const 12
      i32.mul
      i32.add
      local.set $14
-     local.get $5
+     local.get $3
      local.set $1
      global.get $~lib/memory/__stack_pointer
      local.get $0
@@ -2684,28 +2684,28 @@
      local.get $6
      i32.store align=1
      loop $while-continue|001
-      local.get $3
+      local.get $4
       local.get $14
       i32.ne
       if
-       local.get $3
+       local.get $4
        i32.load offset=8
        i32.const 1
        i32.and
        if
         local.get $6
         if
-         local.get $4
+         local.get $10
          local.tee $2
          i32.const 1
          i32.add
-         local.set $4
+         local.set $10
          local.get $6
          local.get $2
          i32.const 2
          i32.shl
          i32.add
-         local.get $3
+         local.get $4
          local.get $13
          i32.sub
          i32.const 12
@@ -2714,12 +2714,12 @@
         end
        else
         local.get $1
-        local.get $3
+        local.get $4
         i32.load
         local.tee $2
         i32.store
         local.get $1
-        local.get $3
+        local.get $4
         i32.load offset=4
         i32.store offset=4
         local.get $1
@@ -2768,10 +2768,10 @@
         i32.add
         local.set $1
        end
-       local.get $3
+       local.get $4
        i32.const 12
        i32.add
-       local.set $3
+       local.set $4
        br $while-continue|001
       end
      end
@@ -2786,10 +2786,10 @@
      local.get $8
      i32.store offset=4
      local.get $0
-     local.get $5
+     local.get $3
      i32.store offset=8
      local.get $0
-     local.get $5
+     local.get $3
      i32.const 0
      call $~lib/rt/itcms/__link
      local.get $6
@@ -2826,17 +2826,17 @@
     local.get $0
     local.get $0
     i32.load offset=16
-    local.tee $4
+    local.tee $3
     i32.const 1
     i32.add
     i32.store offset=16
     local.get $1
-    local.get $4
+    local.get $3
     i32.const 12
     i32.mul
     i32.add
     local.tee $1
-    local.get $10
+    local.get $5
     i32.store
     local.get $1
     i32.const 32
@@ -2861,10 +2861,10 @@
     i32.const 2
     i32.shl
     i32.add
-    local.tee $4
+    local.tee $3
     i32.load
     i32.store offset=8
-    local.get $4
+    local.get $3
     local.get $1
     i32.store
    end

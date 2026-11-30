@@ -35,7 +35,7 @@
   i32.load
  )
  (func $~start
-  block $__inlined_func$start:rt/flags$49
+  block $__inlined_func$start:rt/flags
    block $folding-inner0
     i32.const 4
     call $~lib/rt/__typeinfo
@@ -277,7 +277,7 @@
     i32.const 3279120
     i32.ne
     br_if $folding-inner0
-    br $__inlined_func$start:rt/flags$49
+    br $__inlined_func$start:rt/flags
    end
    i32.const 0
    i32.const 144

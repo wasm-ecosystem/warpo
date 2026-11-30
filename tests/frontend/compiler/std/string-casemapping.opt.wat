@@ -523,7 +523,7 @@
      end
      global.set $~lib/rt/itcms/iter
     end
-    block $__inlined_func$~lib/rt/itcms/Object#unlink$89
+    block $__inlined_func$~lib/rt/itcms/Object#unlink$53
      local.get $0
      i32.load offset=4
      i32.const -4
@@ -547,7 +547,7 @@
        call $~lib/builtins/abort
        unreachable
       end
-      br $__inlined_func$~lib/rt/itcms/Object#unlink$89
+      br $__inlined_func$~lib/rt/itcms/Object#unlink$53
      end
      local.get $0
      i32.load offset=8
@@ -1361,12 +1361,12 @@
   global.get $~lib/rt/itcms/threshold
   i32.ge_u
   if
-   block $__inlined_func$~lib/rt/itcms/interrupt$68
+   block $__inlined_func$~lib/rt/itcms/interrupt$26
     i32.const 2048
     local.set $2
     loop $do-loop|0
      local.get $2
-     block $__inlined_func$~lib/rt/itcms/step$94 (result i32)
+     block $__inlined_func$~lib/rt/itcms/step$58 (result i32)
       block $break|0
        block $case2|0
         block $case1|0
@@ -1382,7 +1382,7 @@
          global.get $~lib/rt/itcms/toSpace
          global.set $~lib/rt/itcms/iter
          global.get $~lib/rt/itcms/visitCount
-         br $__inlined_func$~lib/rt/itcms/step$94
+         br $__inlined_func$~lib/rt/itcms/step$58
         end
         global.get $~lib/rt/itcms/white
         i32.eqz
@@ -1421,7 +1421,7 @@
            i32.add
            call $~lib/rt/__visit_members
            global.get $~lib/rt/itcms/visitCount
-           br $__inlined_func$~lib/rt/itcms/step$94
+           br $__inlined_func$~lib/rt/itcms/step$58
           end
           local.get $2
           i32.load offset=4
@@ -1513,7 +1513,7 @@
          global.set $~lib/rt/itcms/state
         end
         global.get $~lib/rt/itcms/visitCount
-        br $__inlined_func$~lib/rt/itcms/step$94
+        br $__inlined_func$~lib/rt/itcms/step$58
        end
        global.get $~lib/rt/itcms/iter
        local.tee $2
@@ -1612,7 +1612,7 @@
          end
         end
         i32.const 10
-        br $__inlined_func$~lib/rt/itcms/step$94
+        br $__inlined_func$~lib/rt/itcms/step$58
        end
        global.get $~lib/rt/itcms/toSpace
        global.get $~lib/rt/itcms/toSpace
@@ -1636,7 +1636,7 @@
       i32.const 1024
       i32.add
       global.set $~lib/rt/itcms/threshold
-      br $__inlined_func$~lib/rt/itcms/interrupt$68
+      br $__inlined_func$~lib/rt/itcms/interrupt$26
      end
      local.get $2
      i32.const 0
@@ -1661,7 +1661,7 @@
    call $~lib/rt/tlsf/initialize
   end
   global.get $~lib/rt/tlsf/ROOT
-  local.set $4
+  local.tee $4
   local.get $0
   i32.const 16
   i32.add
@@ -1676,7 +1676,6 @@
    call $~lib/builtins/abort
    unreachable
   end
-  local.get $4
   i32.const 12
   local.get $2
   i32.const 19
@@ -2418,7 +2417,7 @@
    i32.const 0
    return
   end
-  block $__inlined_func$~lib/util/string/compareImpl$76 (result i32)
+  block $__inlined_func$~lib/util/string/compareImpl$32 (result i32)
    local.get $0
    local.tee $2
    i32.const 7
@@ -2478,7 +2477,7 @@
       local.get $3
       local.get $4
       i32.sub
-      br $__inlined_func$~lib/util/string/compareImpl$76
+      br $__inlined_func$~lib/util/string/compareImpl$32
      end
      local.get $2
      i32.const 2
@@ -3420,7 +3419,7 @@
   end
   local.get $4
  )
- (func $~lib/string/String.__concat (param $0 i32) (param $1 i32) (result i32)
+ (func $~lib/string/String#concat (param $0 i32) (param $1 i32) (result i32)
   (local $2 i32)
   (local $3 i32)
   (local $4 i32)
@@ -3440,24 +3439,25 @@
   local.tee $4
   i32.add
   local.tee $2
-  if (result i32)
-   local.get $2
-   i32.const 2
-   call $~lib/rt/itcms/__new
-   local.tee $2
-   local.get $0
-   local.get $3
-   memory.copy
-   local.get $2
-   local.get $3
-   i32.add
-   local.get $1
-   local.get $4
-   memory.copy
-   local.get $2
-  else
+  i32.eqz
+  if
    i32.const 32
+   return
   end
+  local.get $2
+  i32.const 2
+  call $~lib/rt/itcms/__new
+  local.tee $2
+  local.get $0
+  local.get $3
+  memory.copy
+  local.get $2
+  local.get $3
+  i32.add
+  local.get $1
+  local.get $4
+  memory.copy
+  local.get $2
  )
  (func $~lib/rt/__visit_members (param $0 i32)
   block $invalid
@@ -4797,7 +4797,7 @@
      i32.store align=1
      i32.const 17920
      local.get $1
-     call $~lib/string/String.__concat
+     call $~lib/string/String#concat
      i32.const 0
      f64.const 0
      f64.const 0
@@ -4813,7 +4813,7 @@
      i32.store align=1
      i32.const 19760
      local.get $1
-     call $~lib/string/String.__concat
+     call $~lib/string/String#concat
      i32.const 0
      f64.const 0
      f64.const 0
@@ -4843,7 +4843,7 @@
      i32.store align=1
      i32.const 19920
      local.get $1
-     call $~lib/string/String.__concat
+     call $~lib/string/String#concat
      i32.const 0
      f64.const 0
      f64.const 0
@@ -4859,7 +4859,7 @@
      i32.store align=1
      i32.const 19984
      local.get $1
-     call $~lib/string/String.__concat
+     call $~lib/string/String#concat
      i32.const 0
      f64.const 0
      f64.const 0

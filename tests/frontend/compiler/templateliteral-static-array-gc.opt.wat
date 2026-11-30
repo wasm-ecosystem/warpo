@@ -148,7 +148,7 @@
      end
      global.set $~lib/rt/itcms/iter
     end
-    block $__inlined_func$~lib/rt/itcms/Object#unlink$85
+    block $__inlined_func$~lib/rt/itcms/Object#unlink$39
      local.get $0
      i32.load offset=4
      i32.const -4
@@ -172,7 +172,7 @@
        call $~lib/builtins/abort
        unreachable
       end
-      br $__inlined_func$~lib/rt/itcms/Object#unlink$85
+      br $__inlined_func$~lib/rt/itcms/Object#unlink$39
      end
      local.get $0
      i32.load offset=8
@@ -1255,7 +1255,7 @@
   global.get $~lib/rt/itcms/threshold
   i32.ge_u
   if
-   block $__inlined_func$~lib/rt/itcms/interrupt$67
+   block $__inlined_func$~lib/rt/itcms/interrupt$26
     i32.const 128
     local.set $1
     loop $do-loop|0
@@ -1272,7 +1272,7 @@
       i32.const -64
       i32.sub
       global.set $~lib/rt/itcms/threshold
-      br $__inlined_func$~lib/rt/itcms/interrupt$67
+      br $__inlined_func$~lib/rt/itcms/interrupt$26
      end
      local.get $1
      i32.const 0
@@ -1297,7 +1297,7 @@
    call $~lib/rt/tlsf/initialize
   end
   global.get $~lib/rt/tlsf/ROOT
-  local.set $4
+  local.tee $4
   local.get $0
   i32.const 16
   i32.add
@@ -1312,7 +1312,6 @@
    call $~lib/builtins/abort
    unreachable
   end
-  local.get $4
   i32.const 12
   local.get $1
   i32.const 19
@@ -1714,17 +1713,17 @@
      local.get $2
      local.get $7
      memory.copy
-     block $__inlined_func$~lib/string/String.__eq$91 (result i32)
+     block $__inlined_func$~lib/string/String.__eq$42 (result i32)
       i32.const 1
       local.get $3
       i32.const 896
       i32.eq
-      br_if $__inlined_func$~lib/string/String.__eq$91
+      br_if $__inlined_func$~lib/string/String.__eq$42
       drop
       i32.const 0
       local.get $3
       i32.eqz
-      br_if $__inlined_func$~lib/string/String.__eq$91
+      br_if $__inlined_func$~lib/string/String.__eq$42
       drop
       i32.const 0
       local.get $3
@@ -1739,9 +1738,9 @@
       i32.const 1
       i32.shr_u
       i32.ne
-      br_if $__inlined_func$~lib/string/String.__eq$91
+      br_if $__inlined_func$~lib/string/String.__eq$42
       drop
-      block $__inlined_func$~lib/util/string/compareImpl$75 (result i32)
+      block $__inlined_func$~lib/util/string/compareImpl$31 (result i32)
        i32.const 896
        local.set $2
        loop $while-continue|0
@@ -1763,7 +1762,7 @@
           local.get $1
           local.get $4
           i32.sub
-          br $__inlined_func$~lib/util/string/compareImpl$75
+          br $__inlined_func$~lib/util/string/compareImpl$31
          end
          local.get $3
          i32.const 2

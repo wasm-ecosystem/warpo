@@ -711,7 +711,7 @@
         i32.store offset=4
         i32.const 0
         global.set $~lib/rt/itcms/visitCount
-        block $__inlined_func$~lib/rt/__visit_members$4
+        block $__inlined_func$~lib/rt/__visit_members$6
          block $invalid0
           block $~lib/arraybuffer/ArrayBufferView1
            local.get $0
@@ -721,7 +721,7 @@
            i32.const 8
            i32.sub
            i32.load
-           br_table $__inlined_func$~lib/rt/__visit_members$4 $__inlined_func$~lib/rt/__visit_members$4 $__inlined_func$~lib/rt/__visit_members$4 $~lib/arraybuffer/ArrayBufferView1 $invalid0
+           br_table $__inlined_func$~lib/rt/__visit_members$6 $__inlined_func$~lib/rt/__visit_members$6 $__inlined_func$~lib/rt/__visit_members$6 $~lib/arraybuffer/ArrayBufferView1 $invalid0
           end
           local.get $0
           i32.load
@@ -745,7 +745,7 @@
             global.set $~lib/rt/itcms/visitCount
            end
           end
-          br $__inlined_func$~lib/rt/__visit_members$4
+          br $__inlined_func$~lib/rt/__visit_members$6
          end
          unreachable
         end
@@ -894,7 +894,7 @@
          local.get $1
          i32.or
          i32.store offset=4
-         block $__inlined_func$~lib/rt/__visit_members$6
+         block $__inlined_func$~lib/rt/__visit_members$8
           block $invalid014
            block $~lib/arraybuffer/ArrayBufferView115
             local.get $0
@@ -904,7 +904,7 @@
             i32.const 8
             i32.sub
             i32.load
-            br_table $__inlined_func$~lib/rt/__visit_members$6 $__inlined_func$~lib/rt/__visit_members$6 $__inlined_func$~lib/rt/__visit_members$6 $~lib/arraybuffer/ArrayBufferView115 $invalid014
+            br_table $__inlined_func$~lib/rt/__visit_members$8 $__inlined_func$~lib/rt/__visit_members$8 $__inlined_func$~lib/rt/__visit_members$8 $~lib/arraybuffer/ArrayBufferView115 $invalid014
            end
            local.get $2
            i32.load
@@ -928,7 +928,7 @@
              global.set $~lib/rt/itcms/visitCount
             end
            end
-           br $__inlined_func$~lib/rt/__visit_members$6
+           br $__inlined_func$~lib/rt/__visit_members$8
           end
           unreachable
          end
@@ -1261,14 +1261,14 @@
   global.get $~lib/rt/itcms/threshold
   i32.ge_u
   if
-   block $__inlined_func$~lib/rt/itcms/interrupt$67
+   block $__inlined_func$~lib/rt/itcms/interrupt$14
     i32.const 2048
-    local.set $2
+    local.set $4
     loop $do-loop|0
-     local.get $2
+     local.get $4
      call $~lib/rt/itcms/step
      i32.sub
-     local.set $2
+     local.set $4
      global.get $~lib/rt/itcms/state
      i32.eqz
      if
@@ -1278,9 +1278,9 @@
       i32.const 1024
       i32.add
       global.set $~lib/rt/itcms/threshold
-      br $__inlined_func$~lib/rt/itcms/interrupt$67
+      br $__inlined_func$~lib/rt/itcms/interrupt$14
      end
-     local.get $2
+     local.get $4
      i32.const 0
      i32.gt_s
      br_if $do-loop|0
@@ -1305,12 +1305,12 @@
       i32.eqz
       if
        memory.size
-       local.tee $2
+       local.tee $4
        i32.const 0
        i32.le_s
        if (result i32)
         i32.const 1
-        local.get $2
+        local.get $4
         i32.sub
         memory.grow
         i32.const 0
@@ -1327,6 +1327,8 @@
        i32.const 35984
        i32.const 0
        i32.store
+       i32.const 0
+       local.set $4
        loop $for-loop|0
         local.get $4
         i32.const 23
@@ -1340,16 +1342,16 @@
          i32.const 0
          i32.store offset=4
          i32.const 0
-         local.set $2
+         local.set $3
          loop $for-loop|1
-          local.get $2
+          local.get $3
           i32.const 16
           i32.lt_u
           if
            local.get $4
            i32.const 4
            i32.shl
-           local.get $2
+           local.get $3
            i32.add
            i32.const 2
            i32.shl
@@ -1357,10 +1359,10 @@
            i32.add
            i32.const 0
            i32.store offset=96
-           local.get $2
+           local.get $3
            i32.const 1
            i32.add
-           local.set $2
+           local.set $3
            br $for-loop|1
           end
          end
@@ -1371,8 +1373,6 @@
          br $for-loop|0
         end
        end
-       i32.const 0
-       local.set $2
        memory.size
        i64.extend_i32_s
        i64.const 16
@@ -2068,7 +2068,7 @@
     call $~lib/builtins/abort
     unreachable
    end
-   block $__inlined_func$~lib/rt/itcms/Object#unlink$11
+   block $__inlined_func$~lib/rt/itcms/Object#unlink$16
     local.get $1
     i32.load offset=4
     i32.const -4
@@ -2092,7 +2092,7 @@
       call $~lib/builtins/abort
       unreachable
      end
-     br $__inlined_func$~lib/rt/itcms/Object#unlink$11
+     br $__inlined_func$~lib/rt/itcms/Object#unlink$16
     end
     local.get $1
     i32.load offset=8
@@ -2173,7 +2173,7 @@
     local.get $0
     return_call $~lib/rt/itcms/Object#makeGray
    else
-    block $__inlined_func$~lib/rt/itcms/Object#unlink$13
+    block $__inlined_func$~lib/rt/itcms/Object#unlink$18
      local.get $0
      i32.load offset=4
      i32.const -4
@@ -2197,7 +2197,7 @@
        call $~lib/builtins/abort
        unreachable
       end
-      br $__inlined_func$~lib/rt/itcms/Object#unlink$13
+      br $__inlined_func$~lib/rt/itcms/Object#unlink$18
      end
      local.get $0
      i32.load offset=8

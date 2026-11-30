@@ -2,6 +2,7 @@
 // Copyright (C) 2025 wasm-ecosystem
 // SPDX-License-Identifier: Apache-2.0
 
+#include <array>
 #include <cassert>
 #include <filesystem>
 #include <fmt/base.h>
@@ -79,6 +80,10 @@ static std::unique_ptr<wasm::PassRunner> createPassRunner(wasm::Module *const m,
   auto passRunner = std::make_unique<wasm::PassRunner>(m);
   passRunner->options.shrinkLevel = static_cast<int32_t>(config.shrinkLevel);
   passRunner->options.optimizeLevel = static_cast<int32_t>(config.optimizeLevel);
+  // Avoid Binaryen's unbounded default for single-caller inlining.
+  passRunner->options.inlining.oneCallerInlineMaxSize = 20;
+  std::array constexpr inlineBudgets{0U, 400U, 800U, 1600U};
+  passRunner->options.inlining.maxCombinedBinarySize = inlineBudgets.at(config.inlineLevel);
   return passRunner;
 }
 
@@ -310,6 +315,7 @@ void passes::runAndEmit(AsModule const &m, std::filesystem::path const &outputPa
   Config const config{
       .optimizeLevel = common::getOptimizationLevel(),
       .shrinkLevel = common::getShrinkLevel(),
+      .inlineLevel = common::getInlineLevel(),
       .tailCall = common::ConfigProvider::instance().features().has(common::Features::tailCall()),
       .sourceMapURL = getBaseName(outputFiles.sourceMap_),
   };

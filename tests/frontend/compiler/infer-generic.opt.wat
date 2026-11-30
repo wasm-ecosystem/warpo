@@ -4,9 +4,10 @@
  (type $2 (func (param i32 i32)))
  (type $3 (func (param i32) (result i32)))
  (type $4 (func (param i32 i32 i32 i32)))
- (type $5 (func (param i32 i32 i32)))
- (type $6 (func (param i32 i32 i64)))
- (type $7 (func (param f32) (result f32)))
+ (type $5 (func (param i32 f32) (result i32)))
+ (type $6 (func (param i32 i32 i32)))
+ (type $7 (func (param i32 i32 i64)))
+ (type $8 (func (param f32) (result f32)))
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
  (global $~lib/rt/itcms/toSpace (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/total (mut i32) (i32.const 0))
@@ -44,6 +45,14 @@
  (export "inferAssert" (func $infer-generic/inferAssert))
  (export "memory" (memory $0))
  (start $~start)
+ (func $start:infer-generic~anonymous|0 (param $0 i32) (param $1 f32) (result i32)
+  local.get $1
+  f32.const 0
+  f32.ne
+  i32.const 0
+  local.get $0
+  select
+ )
  (func $~lib/rt/itcms/visitRoots
   (local $0 i32)
   (local $1 i32)
@@ -146,7 +155,7 @@
      end
      global.set $~lib/rt/itcms/iter
     end
-    block $__inlined_func$~lib/rt/itcms/Object#unlink$88
+    block $__inlined_func$~lib/rt/itcms/Object#unlink$31
      local.get $0
      i32.load offset=4
      i32.const -4
@@ -170,7 +179,7 @@
        call $~lib/builtins/abort
        unreachable
       end
-      br $__inlined_func$~lib/rt/itcms/Object#unlink$88
+      br $__inlined_func$~lib/rt/itcms/Object#unlink$31
      end
      local.get $0
      i32.load offset=8
@@ -952,6 +961,7 @@
    select
    i32.lt_s
    if
+    local.get $3
     i32.const 132
     i32.load
     local.get $0
@@ -959,11 +969,7 @@
     i32.shl
     i32.add
     f32.load
-    f32.const 0
-    f32.ne
-    i32.const 0
-    local.get $3
-    select
+    call $start:infer-generic~anonymous|0
     local.set $3
     local.get $0
     i32.const 1
@@ -1008,12 +1014,12 @@
   global.get $~lib/rt/itcms/threshold
   i32.ge_u
   if
-   block $__inlined_func$~lib/rt/itcms/interrupt$71
+   block $__inlined_func$~lib/rt/itcms/interrupt$25
     i32.const 2048
     local.set $0
     loop $do-loop|0
      local.get $0
-     block $__inlined_func$~lib/rt/itcms/step$93 (result i32)
+     block $__inlined_func$~lib/rt/itcms/step$36 (result i32)
       block $break|0
        block $case2|0
         block $case1|0
@@ -1029,7 +1035,7 @@
          global.get $~lib/rt/itcms/toSpace
          global.set $~lib/rt/itcms/iter
          global.get $~lib/rt/itcms/visitCount
-         br $__inlined_func$~lib/rt/itcms/step$93
+         br $__inlined_func$~lib/rt/itcms/step$36
         end
         global.get $~lib/rt/itcms/white
         i32.eqz
@@ -1068,7 +1074,7 @@
            i32.add
            call $~lib/rt/__visit_members
            global.get $~lib/rt/itcms/visitCount
-           br $__inlined_func$~lib/rt/itcms/step$93
+           br $__inlined_func$~lib/rt/itcms/step$36
           end
           local.get $0
           i32.load offset=4
@@ -1139,7 +1145,7 @@
          global.set $~lib/rt/itcms/state
         end
         global.get $~lib/rt/itcms/visitCount
-        br $__inlined_func$~lib/rt/itcms/step$93
+        br $__inlined_func$~lib/rt/itcms/step$36
        end
        global.get $~lib/rt/itcms/iter
        local.tee $0
@@ -1238,7 +1244,7 @@
          end
         end
         i32.const 10
-        br $__inlined_func$~lib/rt/itcms/step$93
+        br $__inlined_func$~lib/rt/itcms/step$36
        end
        global.get $~lib/rt/itcms/toSpace
        global.get $~lib/rt/itcms/toSpace
@@ -1262,7 +1268,7 @@
       i32.const 1024
       i32.add
       global.set $~lib/rt/itcms/threshold
-      br $__inlined_func$~lib/rt/itcms/interrupt$71
+      br $__inlined_func$~lib/rt/itcms/interrupt$25
      end
      local.get $0
      i32.const 0

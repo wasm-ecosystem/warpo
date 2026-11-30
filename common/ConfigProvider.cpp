@@ -126,6 +126,14 @@ cli::Opt<uint32_t> shrinkLevelOption{
     },
 };
 
+cli::Opt<uint32_t> inlineLevelOption{
+    cli::Category::Optimization,
+    "--inline-level",
+    [](argparse::Argument &arg) -> void {
+      arg.help("Binaryen inlining: 0=off, 1=conservative, 2=balanced, 3=aggressive.").nargs(1U).default_value(2U);
+    },
+};
+
 cli::Opt<bool> debugOption{
     cli::Category::Frontend | cli::Category::Optimization,
     "--debug",
@@ -299,6 +307,13 @@ uint32_t ConfigProvider::shrinkLevel() {
     return std::min(2U, fileCfg->options.shrinkLevel.value());
 
   return 0U;
+}
+
+uint32_t ConfigProvider::inlineLevel() {
+  if (inlineLevelOption.isSet())
+    return inlineLevelOption.get();
+
+  return 2U;
 }
 
 bool ConfigProvider::isDebugEnabled() {

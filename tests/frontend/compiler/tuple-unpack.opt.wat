@@ -124,7 +124,7 @@
    end
    global.set $~lib/rt/itcms/iter
   end
-  block $__inlined_func$~lib/rt/itcms/Object#unlink$82
+  block $__inlined_func$~lib/rt/itcms/Object#unlink$38
    local.get $0
    i32.load offset=4
    i32.const -4
@@ -148,7 +148,7 @@
      call $~lib/builtins/abort
      unreachable
     end
-    br $__inlined_func$~lib/rt/itcms/Object#unlink$82
+    br $__inlined_func$~lib/rt/itcms/Object#unlink$38
    end
    local.get $0
    i32.load offset=8
@@ -901,12 +901,12 @@
   global.get $~lib/rt/itcms/threshold
   i32.ge_u
   if
-   block $__inlined_func$~lib/rt/itcms/interrupt$66
+   block $__inlined_func$~lib/rt/itcms/interrupt$25
     i32.const 2048
     local.set $0
     loop $do-loop|0
      local.get $0
-     block $__inlined_func$~lib/rt/itcms/step$87 (result i32)
+     block $__inlined_func$~lib/rt/itcms/step$45 (result i32)
       block $break|0
        block $case2|0
         block $case1|0
@@ -922,7 +922,7 @@
          global.get $~lib/rt/itcms/toSpace
          global.set $~lib/rt/itcms/iter
          global.get $~lib/rt/itcms/visitCount
-         br $__inlined_func$~lib/rt/itcms/step$87
+         br $__inlined_func$~lib/rt/itcms/step$45
         end
         global.get $~lib/rt/itcms/white
         i32.eqz
@@ -961,7 +961,7 @@
            i32.add
            call $~lib/rt/__visit_members
            global.get $~lib/rt/itcms/visitCount
-           br $__inlined_func$~lib/rt/itcms/step$87
+           br $__inlined_func$~lib/rt/itcms/step$45
           end
           local.get $0
           i32.load offset=4
@@ -1032,7 +1032,7 @@
          global.set $~lib/rt/itcms/state
         end
         global.get $~lib/rt/itcms/visitCount
-        br $__inlined_func$~lib/rt/itcms/step$87
+        br $__inlined_func$~lib/rt/itcms/step$45
        end
        global.get $~lib/rt/itcms/iter
        local.tee $0
@@ -1131,7 +1131,7 @@
          end
         end
         i32.const 10
-        br $__inlined_func$~lib/rt/itcms/step$87
+        br $__inlined_func$~lib/rt/itcms/step$45
        end
        global.get $~lib/rt/itcms/toSpace
        global.get $~lib/rt/itcms/toSpace
@@ -1155,7 +1155,7 @@
       i32.const 1024
       i32.add
       global.set $~lib/rt/itcms/threshold
-      br $__inlined_func$~lib/rt/itcms/interrupt$66
+      br $__inlined_func$~lib/rt/itcms/interrupt$25
      end
      local.get $0
      i32.const 0
@@ -1414,18 +1414,18 @@
    call $~lib/builtins/abort
    unreachable
   end
-  block $__inlined_func$~lib/string/String.__eq$89 (result i32)
+  block $__inlined_func$~lib/string/String.__eq$43 (result i32)
    i32.const 1
    local.get $2
    local.tee $0
    i32.const 432
    i32.eq
-   br_if $__inlined_func$~lib/string/String.__eq$89
+   br_if $__inlined_func$~lib/string/String.__eq$43
    drop
    i32.const 0
    local.get $0
    i32.eqz
-   br_if $__inlined_func$~lib/string/String.__eq$89
+   br_if $__inlined_func$~lib/string/String.__eq$43
    drop
    i32.const 0
    local.get $0
@@ -1440,9 +1440,9 @@
    i32.const 1
    i32.shr_u
    i32.ne
-   br_if $__inlined_func$~lib/string/String.__eq$89
+   br_if $__inlined_func$~lib/string/String.__eq$43
    drop
-   block $__inlined_func$~lib/util/string/compareImpl$74 (result i32)
+   block $__inlined_func$~lib/util/string/compareImpl$31 (result i32)
     i32.const 432
     local.set $4
     local.get $0
@@ -1481,7 +1481,7 @@
       end
      end
     end
-    loop $while-continue|11
+    loop $while-continue|10
      local.get $0
      local.tee $3
      i32.const 1
@@ -1500,7 +1500,7 @@
        local.get $3
        local.get $6
        i32.sub
-       br $__inlined_func$~lib/util/string/compareImpl$74
+       br $__inlined_func$~lib/util/string/compareImpl$31
       end
       local.get $1
       i32.const 2
@@ -1510,7 +1510,7 @@
       i32.const 2
       i32.add
       local.set $4
-      br $while-continue|11
+      br $while-continue|10
      end
     end
     i32.const 0

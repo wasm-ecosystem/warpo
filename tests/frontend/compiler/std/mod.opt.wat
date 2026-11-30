@@ -20,7 +20,7 @@
   (local $7 f64)
   (local $8 i64)
   (local $9 i64)
-  block $__inlined_func$std/mod/check<f64> (result i32)
+  block $__inlined_func$std/mod/check<f64>$1 (result i32)
    block $__inlined_func$~lib/math/NativeMath.mod (result f64)
     local.get $0
     local.get $0
@@ -223,7 +223,7 @@
    local.get $2
    local.get $2
    f64.ne
-   br_if $__inlined_func$std/mod/check<f64>
+   br_if $__inlined_func$std/mod/check<f64>$1
    drop
    f64.const 1
    local.get $2
@@ -235,14 +235,14 @@
    local.get $2
    f64.const 0
    f64.eq
-   br_if $__inlined_func$std/mod/check<f64>
+   br_if $__inlined_func$std/mod/check<f64>$1
    drop
    local.get $2
    local.get $7
    f64.eq
   end
   if (result i32)
-   block $__inlined_func$std/mod/check<f64>$1 (result i32)
+   block $__inlined_func$std/mod/check<f64>$2 (result i32)
     local.get $0
     local.get $1
     call $std/mod/mod
@@ -252,7 +252,7 @@
     local.get $2
     local.get $2
     f64.ne
-    br_if $__inlined_func$std/mod/check<f64>$1
+    br_if $__inlined_func$std/mod/check<f64>$2
     drop
     f64.const 1
     local.get $2
@@ -264,7 +264,7 @@
     local.get $2
     f64.const 0
     f64.eq
-    br_if $__inlined_func$std/mod/check<f64>$1
+    br_if $__inlined_func$std/mod/check<f64>$2
     drop
     local.get $0
     local.get $2
@@ -281,8 +281,8 @@
   (local $6 i32)
   (local $7 i32)
   (local $8 i32)
-  block $__inlined_func$std/mod/check<f32>$2 (result i32)
-   block $__inlined_func$~lib/math/NativeMathf.mod$1 (result f32)
+  block $__inlined_func$std/mod/check<f32>$4 (result i32)
+   block $__inlined_func$~lib/math/NativeMathf.mod$3 (result f32)
     local.get $0
     local.get $0
     f32.trunc
@@ -293,7 +293,7 @@
     f32.abs
     f32.const 1
     f32.eq
-    br_if $__inlined_func$~lib/math/NativeMathf.mod$1
+    br_if $__inlined_func$~lib/math/NativeMathf.mod$3
     drop
     local.get $1
     i32.reinterpret_f32
@@ -330,7 +330,7 @@
      local.tee $0
      local.get $0
      f32.div
-     br $__inlined_func$~lib/math/NativeMathf.mod$1
+     br $__inlined_func$~lib/math/NativeMathf.mod$3
     end
     local.get $6
     i32.const 1
@@ -345,7 +345,7 @@
      i32.ne
      f32.convert_i32_u
      f32.mul
-     br $__inlined_func$~lib/math/NativeMathf.mod$1
+     br $__inlined_func$~lib/math/NativeMathf.mod$3
     end
     local.get $5
     if (result i32)
@@ -408,7 +408,7 @@
        local.get $3
        local.get $4
        i32.eq
-       br_if $__inlined_func$~lib/math/NativeMathf.mod$1
+       br_if $__inlined_func$~lib/math/NativeMathf.mod$3
        drop
        local.get $3
        local.get $4
@@ -436,7 +436,7 @@
      local.get $3
      local.get $4
      i32.eq
-     br_if $__inlined_func$~lib/math/NativeMathf.mod$1
+     br_if $__inlined_func$~lib/math/NativeMathf.mod$3
      drop
      local.get $3
      local.get $4
@@ -480,7 +480,7 @@
    local.get $2
    local.get $2
    f32.ne
-   br_if $__inlined_func$std/mod/check<f32>$2
+   br_if $__inlined_func$std/mod/check<f32>$4
    drop
    f32.const 1
    local.get $2
@@ -492,7 +492,7 @@
    local.get $2
    f32.const 0
    f32.eq
-   br_if $__inlined_func$std/mod/check<f32>$2
+   br_if $__inlined_func$std/mod/check<f32>$4
    drop
    local.get $0
    local.get $2

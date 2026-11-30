@@ -991,12 +991,12 @@
   global.get $~lib/rt/itcms/threshold
   i32.ge_u
   if
-   block $__inlined_func$~lib/rt/itcms/interrupt$67
+   block $__inlined_func$~lib/rt/itcms/interrupt$26
     i32.const 2048
     local.set $2
     loop $do-loop|0
      local.get $2
-     block $__inlined_func$~lib/rt/itcms/step$92 (result i32)
+     block $__inlined_func$~lib/rt/itcms/step$50 (result i32)
       block $break|0
        block $case2|0
         block $case1|0
@@ -1012,7 +1012,7 @@
          global.get $~lib/rt/itcms/toSpace
          global.set $~lib/rt/itcms/iter
          global.get $~lib/rt/itcms/visitCount
-         br $__inlined_func$~lib/rt/itcms/step$92
+         br $__inlined_func$~lib/rt/itcms/step$50
         end
         global.get $~lib/rt/itcms/white
         i32.eqz
@@ -1051,7 +1051,7 @@
            i32.add
            call $~lib/rt/__visit_members
            global.get $~lib/rt/itcms/visitCount
-           br $__inlined_func$~lib/rt/itcms/step$92
+           br $__inlined_func$~lib/rt/itcms/step$50
           end
           local.get $2
           i32.load offset=4
@@ -1143,7 +1143,7 @@
          global.set $~lib/rt/itcms/state
         end
         global.get $~lib/rt/itcms/visitCount
-        br $__inlined_func$~lib/rt/itcms/step$92
+        br $__inlined_func$~lib/rt/itcms/step$50
        end
        global.get $~lib/rt/itcms/iter
        local.tee $2
@@ -1242,7 +1242,7 @@
          end
         end
         i32.const 10
-        br $__inlined_func$~lib/rt/itcms/step$92
+        br $__inlined_func$~lib/rt/itcms/step$50
        end
        global.get $~lib/rt/itcms/toSpace
        global.get $~lib/rt/itcms/toSpace
@@ -1266,7 +1266,7 @@
       i32.const 1024
       i32.add
       global.set $~lib/rt/itcms/threshold
-      br $__inlined_func$~lib/rt/itcms/interrupt$67
+      br $__inlined_func$~lib/rt/itcms/interrupt$26
      end
      local.get $2
      i32.const 0
@@ -1291,7 +1291,7 @@
    call $~lib/rt/tlsf/initialize
   end
   global.get $~lib/rt/tlsf/ROOT
-  local.set $4
+  local.tee $4
   local.get $0
   i32.const 16
   i32.add
@@ -1306,7 +1306,6 @@
    call $~lib/builtins/abort
    unreachable
   end
-  local.get $4
   i32.const 12
   local.get $2
   i32.const 19

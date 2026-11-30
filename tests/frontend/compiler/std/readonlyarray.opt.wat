@@ -1,6 +1,6 @@
 (module
- (type $0 (func (param i32 i32) (result i32)))
- (type $1 (func (param i32 i32 i32) (result i32)))
+ (type $0 (func (param i32 i32 i32) (result i32)))
+ (type $1 (func (param i32 i32) (result i32)))
  (type $2 (func (param i32 i32 i32)))
  (type $3 (func (param i32 i32)))
  (type $4 (func (param i32)))
@@ -204,7 +204,7 @@
    end
    global.set $~lib/rt/itcms/iter
   end
-  block $__inlined_func$~lib/rt/itcms/Object#unlink$174
+  block $__inlined_func$~lib/rt/itcms/Object#unlink$90
    local.get $0
    i32.load offset=4
    i32.const -4
@@ -228,7 +228,7 @@
      call $~lib/builtins/abort
      unreachable
     end
-    br $__inlined_func$~lib/rt/itcms/Object#unlink$174
+    br $__inlined_func$~lib/rt/itcms/Object#unlink$90
    end
    local.get $0
    i32.load offset=8
@@ -1058,12 +1058,12 @@
   global.get $~lib/rt/itcms/threshold
   i32.ge_u
   if
-   block $__inlined_func$~lib/rt/itcms/interrupt$67
+   block $__inlined_func$~lib/rt/itcms/interrupt$27
     i32.const 2048
     local.set $2
     loop $do-loop|0
      local.get $2
-     block $__inlined_func$~lib/rt/itcms/step$179 (result i32)
+     block $__inlined_func$~lib/rt/itcms/step$108 (result i32)
       block $break|0
        block $case2|0
         block $case1|0
@@ -1079,7 +1079,7 @@
          global.get $~lib/rt/itcms/toSpace
          global.set $~lib/rt/itcms/iter
          global.get $~lib/rt/itcms/visitCount
-         br $__inlined_func$~lib/rt/itcms/step$179
+         br $__inlined_func$~lib/rt/itcms/step$108
         end
         global.get $~lib/rt/itcms/white
         i32.eqz
@@ -1118,7 +1118,7 @@
            i32.add
            call $~lib/rt/__visit_members
            global.get $~lib/rt/itcms/visitCount
-           br $__inlined_func$~lib/rt/itcms/step$179
+           br $__inlined_func$~lib/rt/itcms/step$108
           end
           local.get $2
           i32.load offset=4
@@ -1210,7 +1210,7 @@
          global.set $~lib/rt/itcms/state
         end
         global.get $~lib/rt/itcms/visitCount
-        br $__inlined_func$~lib/rt/itcms/step$179
+        br $__inlined_func$~lib/rt/itcms/step$108
        end
        global.get $~lib/rt/itcms/iter
        local.tee $2
@@ -1309,7 +1309,7 @@
          end
         end
         i32.const 10
-        br $__inlined_func$~lib/rt/itcms/step$179
+        br $__inlined_func$~lib/rt/itcms/step$108
        end
        global.get $~lib/rt/itcms/toSpace
        global.get $~lib/rt/itcms/toSpace
@@ -1333,7 +1333,7 @@
       i32.const 1024
       i32.add
       global.set $~lib/rt/itcms/threshold
-      br $__inlined_func$~lib/rt/itcms/interrupt$67
+      br $__inlined_func$~lib/rt/itcms/interrupt$27
      end
      local.get $2
      i32.const 0
@@ -1358,7 +1358,7 @@
    call $~lib/rt/tlsf/initialize
   end
   global.get $~lib/rt/tlsf/ROOT
-  local.set $4
+  local.tee $4
   local.get $0
   i32.const 16
   i32.add
@@ -1373,7 +1373,6 @@
    call $~lib/builtins/abort
    unreachable
   end
-  local.get $4
   i32.const 12
   local.get $2
   i32.const 19
@@ -1667,7 +1666,7 @@
    local.get $0
    i32.load
    local.tee $3
-   block $__inlined_func$~lib/rt/itcms/__renew$180 (result i32)
+   block $__inlined_func$~lib/rt/itcms/__renew$31 (result i32)
     i32.const 1073741820
     local.get $2
     i32.const 1
@@ -1707,7 +1706,7 @@
      local.get $1
      i32.store offset=16
      local.get $3
-     br $__inlined_func$~lib/rt/itcms/__renew$180
+     br $__inlined_func$~lib/rt/itcms/__renew$31
     end
     local.get $1
     local.get $2
@@ -1922,7 +1921,7 @@
    i32.const 0
    return
   end
-  block $__inlined_func$~lib/util/string/compareImpl$88 (result i32)
+  block $__inlined_func$~lib/util/string/compareImpl$40 (result i32)
    local.get $0
    local.tee $2
    i32.const 7
@@ -1982,7 +1981,7 @@
       local.get $3
       local.get $4
       i32.sub
-      br $__inlined_func$~lib/util/string/compareImpl$88
+      br $__inlined_func$~lib/util/string/compareImpl$40
      end
      local.get $2
      i32.const 2
@@ -2300,40 +2299,33 @@
   local.get $2
   i32.add
  )
- (func $~lib/array/Array<i32>#join (param $0 i32) (param $1 i32) (result i32)
-  (local $2 i32)
+ (func $~lib/util/string/joinIntegerArray<i32> (param $0 i32) (param $1 i32) (param $2 i32) (result i32)
   (local $3 i32)
   (local $4 i32)
   (local $5 i32)
   (local $6 i32)
   (local $7 i32)
-  block $__inlined_func$~lib/util/string/joinIntegerArray<i32>$199 (result i32)
-   local.get $0
-   i32.load offset=4
-   local.set $4
-   local.get $0
-   i32.load offset=12
-   local.set $0
+  i32.const 4
+  call $~lib/rt/__decrease_sp
+  local.get $1
+  i32.const 1
+  i32.sub
+  local.tee $4
+  i32.const 0
+  i32.lt_s
+  if
+   global.get $~lib/memory/__stack_pointer
    i32.const 4
-   call $~lib/rt/__decrease_sp
-   local.get $0
-   i32.const 1
-   i32.sub
-   local.tee $3
-   i32.const 0
-   i32.lt_s
-   if
-    global.get $~lib/memory/__stack_pointer
-    i32.const 4
-    i32.add
-    global.set $~lib/memory/__stack_pointer
-    i32.const 1008
-    br $__inlined_func$~lib/util/string/joinIntegerArray<i32>$199
-   end
-   local.get $3
+   i32.add
+   global.set $~lib/memory/__stack_pointer
+   i32.const 1008
+   return
+  end
+  block $folding-inner0
+   local.get $4
    i32.eqz
    if
-    local.get $4
+    local.get $0
     i32.load
     local.tee $0
     if (result i32)
@@ -2413,14 +2405,9 @@
      i32.const 1232
     end
     local.set $0
-    global.get $~lib/memory/__stack_pointer
-    i32.const 4
-    i32.add
-    global.set $~lib/memory/__stack_pointer
-    local.get $0
-    br $__inlined_func$~lib/util/string/joinIntegerArray<i32>$199
+    br $folding-inner0
    end
-   local.get $1
+   local.get $2
    i32.const 20
    i32.sub
    i32.load offset=16
@@ -2429,7 +2416,7 @@
    local.tee $5
    i32.const 11
    i32.add
-   local.get $3
+   local.get $4
    i32.mul
    i32.const 11
    i32.add
@@ -2438,46 +2425,48 @@
    i32.shl
    i32.const 2
    call $~lib/rt/itcms/__new
-   local.set $0
+   local.set $3
    global.get $~lib/memory/__stack_pointer
-   local.get $0
+   local.get $3
    i32.store align=1
+   i32.const 0
+   local.set $1
    loop $for-loop|0
-    local.get $3
+    local.get $4
     local.get $6
     i32.gt_s
     if
-     local.get $0
-     local.get $2
+     local.get $3
+     local.get $1
      i32.const 1
      i32.shl
      i32.add
-     local.get $4
+     local.get $0
      local.get $6
      i32.const 2
      i32.shl
      i32.add
      i32.load
      call $~lib/util/number/itoa_buffered<i32>
-     local.get $2
+     local.get $1
      i32.add
-     local.set $2
+     local.set $1
      local.get $5
      if
-      local.get $0
-      local.get $2
+      local.get $3
+      local.get $1
       i32.const 1
       i32.shl
       i32.add
-      local.get $1
+      local.get $2
       local.get $5
       i32.const 1
       i32.shl
       memory.copy
-      local.get $2
+      local.get $1
       local.get $5
       i32.add
-      local.set $2
+      local.set $1
      end
      local.get $6
      i32.const 1
@@ -2486,105 +2475,143 @@
      br $for-loop|0
     end
    end
-   local.get $0
-   local.get $2
+   local.get $3
+   local.get $1
    i32.const 1
    i32.shl
    i32.add
+   local.get $0
    local.get $4
-   local.get $3
    i32.const 2
    i32.shl
    i32.add
    i32.load
    call $~lib/util/number/itoa_buffered<i32>
-   local.get $2
+   local.get $1
    i32.add
-   local.tee $1
+   local.tee $0
    local.get $7
    i32.lt_s
    if
-    block $__inlined_func$~lib/string/String#substring$145 (result i32)
-     local.get $1
+    block $__inlined_func$~lib/string/String#substring$107 (result i32)
+     local.get $0
      i32.const 0
-     local.get $1
+     local.get $0
      i32.const 0
      i32.gt_s
      select
-     local.tee $1
-     local.get $0
+     local.tee $0
+     local.get $3
      i32.const 20
      i32.sub
      i32.load offset=16
      i32.const 1
      i32.shr_u
-     local.tee $2
+     local.tee $1
+     local.get $0
      local.get $1
-     local.get $2
      i32.lt_s
      select
-     local.tee $3
-     local.tee $1
+     local.tee $2
+     local.tee $0
      i32.const 0
-     local.get $1
+     local.get $0
      i32.const 0
      i32.le_s
      select
      i32.const 1
      i32.shl
-     local.set $1
+     local.set $0
      i32.const 1008
-     local.get $3
+     local.get $2
      i32.const 0
-     local.get $3
+     local.get $2
      i32.const 0
      i32.ge_s
      select
      i32.const 1
      i32.shl
      local.tee $4
-     local.get $1
-     i32.sub
-     local.tee $3
-     i32.eqz
-     br_if $__inlined_func$~lib/string/String#substring$145
-     drop
      local.get $0
-     local.get $1
+     i32.sub
+     local.tee $2
+     i32.eqz
+     br_if $__inlined_func$~lib/string/String#substring$107
+     drop
+     local.get $3
+     local.get $0
      i32.eqz
      local.get $4
-     local.get $2
+     local.get $1
      i32.const 1
      i32.shl
      i32.eq
      i32.and
-     br_if $__inlined_func$~lib/string/String#substring$145
+     br_if $__inlined_func$~lib/string/String#substring$107
      drop
-     local.get $3
+     local.get $2
      i32.const 2
      call $~lib/rt/itcms/__new
-     local.tee $2
+     local.tee $1
      local.get $0
-     local.get $1
-     i32.add
      local.get $3
-     memory.copy
+     i32.add
      local.get $2
+     memory.copy
+     local.get $1
     end
     local.set $0
-    global.get $~lib/memory/__stack_pointer
-    i32.const 4
-    i32.add
-    global.set $~lib/memory/__stack_pointer
-    local.get $0
-    br $__inlined_func$~lib/util/string/joinIntegerArray<i32>$199
+    br $folding-inner0
    end
    global.get $~lib/memory/__stack_pointer
    i32.const 4
    i32.add
    global.set $~lib/memory/__stack_pointer
-   local.get $0
+   local.get $3
+   return
   end
+  global.get $~lib/memory/__stack_pointer
+  i32.const 4
+  i32.add
+  global.set $~lib/memory/__stack_pointer
+  local.get $0
+ )
+ (func $~lib/array/ArrayIterator<i32>#next (param $0 i32) (result i32)
+  (local $1 i32)
+  local.get $0
+  i32.load
+  local.set $1
+  local.get $0
+  local.get $0
+  i32.load
+  i32.const 1
+  i32.add
+  i32.store
+  local.get $1
+  local.get $0
+  i32.load offset=4
+  i32.load offset=12
+  i32.ge_s
+  if
+   i32.const 0
+   return
+  end
+  local.get $0
+  i32.load offset=4
+  i32.load offset=4
+  local.get $1
+  i32.const 2
+  i32.shl
+  i32.add
+  i32.load
+  local.set $0
+  i32.const 4
+  i32.const 8
+  call $~lib/rt/itcms/__new
+  local.tee $1
+  local.get $0
+  i32.store
+  local.get $1
  )
  (func $~lib/readonlyarray/ReadonlyArray<i32>#get:length@override (param $0 i32) (result i32)
   local.get $0
@@ -2611,54 +2638,6 @@
    local.get $0
    local.get $1
    return_call $~lib/array/Array<i32>#__get
-  end
-  unreachable
- )
- (func $~lib/iterator/Iterator<i32>#next@override (param $0 i32) (result i32)
-  (local $1 i32)
-  local.get $0
-  i32.const 8
-  i32.sub
-  i32.load
-  i32.const 11
-  i32.eq
-  if
-   block $__inlined_func$~lib/array/ArrayIterator<i32>#next$213 (result i32)
-    local.get $0
-    i32.load
-    local.set $1
-    local.get $0
-    local.get $0
-    i32.load
-    i32.const 1
-    i32.add
-    i32.store
-    i32.const 0
-    local.get $1
-    local.get $0
-    i32.load offset=4
-    i32.load offset=12
-    i32.ge_s
-    br_if $__inlined_func$~lib/array/ArrayIterator<i32>#next$213
-    drop
-    local.get $0
-    i32.load offset=4
-    i32.load offset=4
-    local.get $1
-    i32.const 2
-    i32.shl
-    i32.add
-    i32.load
-    local.set $0
-    i32.const 4
-    i32.const 8
-    call $~lib/rt/itcms/__new
-    local.tee $1
-    local.get $0
-    i32.store
-    local.get $1
-   end
-   return
   end
   unreachable
  )
@@ -2816,14 +2795,14 @@
   i32.const 32
   i32.const 1
   call $~lib/rt/itcms/__new
-  local.tee $1
+  local.tee $2
   i32.store
   local.get $0
-  local.get $1
+  local.get $2
   i32.const 0
   call $~lib/rt/itcms/__link
   local.get $0
-  local.get $1
+  local.get $2
   i32.store offset=4
   local.get $0
   i32.const 32
@@ -2871,18 +2850,18 @@
   i32.const 20
   i32.const 5
   call $~lib/rt/itcms/__new
-  local.tee $2
+  local.tee $4
   i32.const 12
   i32.add
   i64.const 1
   i64.store
   global.get $~lib/memory/__stack_pointer
-  local.get $2
+  local.get $4
   i32.store offset=8 align=1
-  local.get $2
+  local.get $4
   i32.const 0
   i32.store
-  local.get $2
+  local.get $4
   i32.const 0
   i32.const 0
   call $~lib/rt/itcms/__link
@@ -2911,7 +2890,7 @@
    call $~lib/builtins/abort
    unreachable
   end
-  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#at@override$89 (result i32)
+  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#at@override$43 (result i32)
    local.get $0
    i32.const 8
    i32.sub
@@ -2921,11 +2900,11 @@
    if
     local.get $0
     i32.load offset=12
-    local.tee $1
+    local.tee $2
     i32.const 1
     i32.sub
-    local.tee $3
-    local.get $1
+    local.tee $5
+    local.get $2
     i32.ge_u
     if
      i32.const 320
@@ -2937,12 +2916,12 @@
     end
     local.get $0
     i32.load offset=4
-    local.get $3
+    local.get $5
     i32.const 2
     i32.shl
     i32.add
     i32.load
-    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#at@override$89
+    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#at@override$43
    end
    unreachable
   end
@@ -2956,7 +2935,7 @@
    call $~lib/builtins/abort
    unreachable
   end
-  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#findIndex@override$90 (result i32)
+  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#findIndex@override$44 (result i32)
    local.get $0
    i32.const 8
    i32.sub
@@ -2964,20 +2943,18 @@
    i32.const 4
    i32.eq
    if
-    block $__inlined_func$~lib/array/Array<i32>#findIndex$182 (result i32)
-     i32.const 0
-     local.set $1
+    block $__inlined_func$~lib/array/Array<i32>#findIndex$94 (result i32)
      local.get $0
      i32.load offset=12
-     local.set $3
+     local.set $2
      loop $for-loop|0
       local.get $1
-      local.get $3
+      local.get $2
       local.get $0
       i32.load offset=12
-      local.tee $4
-      local.get $3
-      local.get $4
+      local.tee $5
+      local.get $2
+      local.get $5
       i32.lt_s
       select
       i32.lt_s
@@ -2995,8 +2972,8 @@
        i32.const 0
        global.set $~lib/rt/closure/env
        i32.const 1
-       call_indirect (type $1)
-       br_if $__inlined_func$~lib/array/Array<i32>#findIndex$182
+       call_indirect (type $0)
+       br_if $__inlined_func$~lib/array/Array<i32>#findIndex$94
        drop
        local.get $1
        i32.const 1
@@ -3007,7 +2984,7 @@
      end
      i32.const -1
     end
-    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#findIndex@override$90
+    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#findIndex@override$44
    end
    unreachable
   end
@@ -3021,7 +2998,7 @@
    call $~lib/builtins/abort
    unreachable
   end
-  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#findLastIndex@override$91 (result i32)
+  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#findLastIndex@override$45 (result i32)
    local.get $0
    i32.const 8
    i32.sub
@@ -3029,7 +3006,7 @@
    i32.const 4
    i32.eq
    if
-    block $__inlined_func$~lib/array/Array<i32>#findLastIndex$183 (result i32)
+    block $__inlined_func$~lib/array/Array<i32>#findLastIndex$95 (result i32)
      local.get $0
      i32.load offset=12
      i32.const 1
@@ -3053,8 +3030,8 @@
        i32.const 0
        global.set $~lib/rt/closure/env
        i32.const 2
-       call_indirect (type $1)
-       br_if $__inlined_func$~lib/array/Array<i32>#findLastIndex$183
+       call_indirect (type $0)
+       br_if $__inlined_func$~lib/array/Array<i32>#findLastIndex$95
        drop
        local.get $1
        i32.const 1
@@ -3065,7 +3042,7 @@
      end
      i32.const -1
     end
-    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#findLastIndex@override$91
+    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#findLastIndex@override$45
    end
    unreachable
   end
@@ -3079,7 +3056,7 @@
    call $~lib/builtins/abort
    unreachable
   end
-  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#includes@override$92 (result i32)
+  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#includes@override$46 (result i32)
    local.get $0
    i32.const 8
    i32.sub
@@ -3092,7 +3069,7 @@
     call $~lib/array/Array<i32>#indexOf
     i32.const 0
     i32.ge_s
-    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#includes@override$92
+    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#includes@override$46
    end
    unreachable
   end
@@ -3105,7 +3082,7 @@
    call $~lib/builtins/abort
    unreachable
   end
-  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#indexOf@override$93 (result i32)
+  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#indexOf@override$47 (result i32)
    local.get $0
    i32.const 8
    i32.sub
@@ -3116,7 +3093,7 @@
     local.get $0
     i32.const 2
     call $~lib/array/Array<i32>#indexOf
-    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#indexOf@override$93
+    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#indexOf@override$47
    end
    unreachable
   end
@@ -3130,7 +3107,7 @@
    call $~lib/builtins/abort
    unreachable
   end
-  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#lastIndexOf@override$94 (result i32)
+  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#lastIndexOf@override$48 (result i32)
    local.get $0
    i32.const 8
    i32.sub
@@ -3138,47 +3115,47 @@
    i32.const 4
    i32.eq
    if
-    block $__inlined_func$~lib/array/Array<i32>#lastIndexOf$185 (result i32)
+    block $__inlined_func$~lib/array/Array<i32>#lastIndexOf$96 (result i32)
      i32.const -1
      local.get $0
      i32.load offset=12
      local.tee $1
      i32.eqz
-     br_if $__inlined_func$~lib/array/Array<i32>#lastIndexOf$185
+     br_if $__inlined_func$~lib/array/Array<i32>#lastIndexOf$96
      drop
      local.get $1
      i32.const 1
      i32.sub
-     local.set $1
+     local.set $2
      local.get $0
      i32.load offset=4
-     local.set $3
+     local.set $1
      loop $while-continue|0
-      local.get $1
+      local.get $2
       i32.const 0
       i32.ge_s
       if
+       local.get $2
        local.get $1
-       local.get $3
-       local.get $1
+       local.get $2
        i32.const 2
        i32.shl
        i32.add
        i32.load
        i32.const 2
        i32.eq
-       br_if $__inlined_func$~lib/array/Array<i32>#lastIndexOf$185
+       br_if $__inlined_func$~lib/array/Array<i32>#lastIndexOf$96
        drop
-       local.get $1
+       local.get $2
        i32.const 1
        i32.sub
-       local.set $1
+       local.set $2
        br $while-continue|0
       end
      end
      i32.const -1
     end
-    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#lastIndexOf@override$94
+    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#lastIndexOf@override$48
    end
    unreachable
   end
@@ -3192,12 +3169,12 @@
    call $~lib/builtins/abort
    unreachable
   end
-  local.get $2
+  local.get $4
   i32.const 4
   i32.add
   i32.const 0
   i32.store
-  local.get $2
+  local.get $4
   i32.const 8
   i32.add
   i32.const 0
@@ -3205,18 +3182,18 @@
   i32.const 8
   i32.const 7
   call $~lib/rt/itcms/__new
-  local.tee $3
+  local.tee $1
   i32.const 3
   i32.store
-  local.get $3
+  local.get $1
   i32.const 4
   i32.add
-  local.get $2
+  local.get $4
   i32.store
   global.get $~lib/memory/__stack_pointer
-  local.get $3
+  local.get $1
   i32.store offset=4 align=1
-  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#forEach@override$96
+  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#forEach@override$52
    local.get $0
    i32.const 8
    i32.sub
@@ -3224,18 +3201,16 @@
    i32.const 4
    i32.eq
    if
-    i32.const 0
-    local.set $1
     local.get $0
     i32.load offset=12
-    local.set $4
+    local.set $2
     loop $for-loop|01
-     local.get $1
-     local.get $4
+     local.get $3
+     local.get $2
      local.get $0
      i32.load offset=12
      local.tee $5
-     local.get $4
+     local.get $2
      local.get $5
      i32.lt_s
      select
@@ -3243,31 +3218,31 @@
      if
       local.get $0
       i32.load offset=4
-      local.get $1
+      local.get $3
       i32.const 2
       i32.shl
       i32.add
       i32.load
-      local.get $1
-      local.get $0
       local.get $3
+      local.get $0
+      local.get $1
       i32.load offset=4
       global.set $~lib/rt/closure/env
-      local.get $3
+      local.get $1
       i32.load
       call_indirect (type $2)
-      local.get $1
+      local.get $3
       i32.const 1
       i32.add
-      local.set $1
+      local.set $3
       br $for-loop|01
      end
     end
-    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#forEach@override$96
+    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#forEach@override$52
    end
    unreachable
   end
-  local.get $2
+  local.get $4
   i32.const 4
   i32.add
   i32.load
@@ -3281,7 +3256,7 @@
    call $~lib/builtins/abort
    unreachable
   end
-  local.get $2
+  local.get $4
   i32.const 8
   i32.add
   i32.load
@@ -3296,7 +3271,7 @@
    call $~lib/builtins/abort
    unreachable
   end
-  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#every@override$97 (result i32)
+  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#every@override$55 (result i32)
    local.get $0
    i32.const 8
    i32.sub
@@ -3304,7 +3279,7 @@
    i32.const 4
    i32.eq
    if
-    block $__inlined_func$~lib/array/Array<i32>#every$187 (result i32)
+    block $__inlined_func$~lib/array/Array<i32>#every$98 (result i32)
      i32.const 0
      local.set $1
      local.get $0
@@ -3335,9 +3310,9 @@
        i32.const 0
        global.set $~lib/rt/closure/env
        i32.const 4
-       call_indirect (type $1)
+       call_indirect (type $0)
        i32.eqz
-       br_if $__inlined_func$~lib/array/Array<i32>#every$187
+       br_if $__inlined_func$~lib/array/Array<i32>#every$98
        drop
        local.get $1
        i32.const 1
@@ -3348,7 +3323,7 @@
      end
      i32.const 1
     end
-    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#every@override$97
+    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#every@override$55
    end
    unreachable
   end
@@ -3361,7 +3336,7 @@
    call $~lib/builtins/abort
    unreachable
   end
-  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#some@override$98 (result i32)
+  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#some@override$56 (result i32)
    local.get $0
    i32.const 8
    i32.sub
@@ -3369,7 +3344,7 @@
    i32.const 4
    i32.eq
    if
-    block $__inlined_func$~lib/array/Array<i32>#some$188 (result i32)
+    block $__inlined_func$~lib/array/Array<i32>#some$99 (result i32)
      i32.const 0
      local.set $1
      local.get $0
@@ -3400,8 +3375,8 @@
        i32.const 0
        global.set $~lib/rt/closure/env
        i32.const 5
-       call_indirect (type $1)
-       br_if $__inlined_func$~lib/array/Array<i32>#some$188
+       call_indirect (type $0)
+       br_if $__inlined_func$~lib/array/Array<i32>#some$99
        drop
        local.get $1
        i32.const 1
@@ -3412,7 +3387,7 @@
      end
      i32.const 0
     end
-    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#some@override$98
+    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#some@override$56
    end
    unreachable
   end
@@ -3425,7 +3400,7 @@
    call $~lib/builtins/abort
    unreachable
   end
-  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#filter@override$99 (result i32)
+  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#filter@override$57 (result i32)
    local.get $0
    i32.const 8
    i32.sub
@@ -3434,26 +3409,26 @@
    i32.eq
    if
     i32.const 0
-    local.set $1
+    local.set $3
     i32.const 4
     call $~lib/rt/__decrease_sp
     i32.const 0
     i32.const 0
     call $~lib/rt/__newArray
-    local.set $2
+    local.set $1
     global.get $~lib/memory/__stack_pointer
-    local.get $2
+    local.get $1
     i32.store align=1
     local.get $0
     i32.load offset=12
-    local.set $3
+    local.set $2
     loop $for-loop|04
-     local.get $1
      local.get $3
+     local.get $2
      local.get $0
      i32.load offset=12
      local.tee $4
-     local.get $3
+     local.get $2
      local.get $4
      i32.lt_s
      select
@@ -3461,24 +3436,24 @@
      if
       local.get $0
       i32.load offset=4
-      local.get $1
+      local.get $3
       i32.const 2
       i32.shl
       i32.add
       i32.load
       local.tee $4
-      local.get $1
+      local.get $3
       local.get $0
       call $std/readonlyarray/checkReadonlyArray~anonymous|5
       if
-       local.get $2
+       local.get $1
        local.get $4
        call $~lib/array/Array<i32>#push
       end
-      local.get $1
+      local.get $3
       i32.const 1
       i32.add
-      local.set $1
+      local.set $3
       br $for-loop|04
      end
     end
@@ -3486,8 +3461,8 @@
     i32.const 4
     i32.add
     global.set $~lib/memory/__stack_pointer
-    local.get $2
-    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#filter@override$99
+    local.get $1
+    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#filter@override$57
    end
    unreachable
   end
@@ -3529,7 +3504,7 @@
    call $~lib/builtins/abort
    unreachable
   end
-  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#slice@override$100 (result i32)
+  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#slice@override$59 (result i32)
    local.get $0
    i32.const 8
    i32.sub
@@ -3576,7 +3551,7 @@
     i32.shl
     memory.copy
     local.get $3
-    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#slice@override$100
+    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#slice@override$59
    end
    unreachable
   end
@@ -3635,7 +3610,7 @@
   global.get $~lib/memory/__stack_pointer
   local.get $0
   i32.store offset=4 align=1
-  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#concat@override$102 (result i32)
+  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#concat@override$62 (result i32)
    local.get $0
    i32.const 8
    i32.sub
@@ -3684,7 +3659,7 @@
     i32.shl
     memory.copy
     local.get $3
-    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#concat@override$102
+    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#concat@override$62
    end
    unreachable
   end
@@ -3713,7 +3688,7 @@
    call $~lib/builtins/abort
    unreachable
   end
-  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#join@override$103 (result i32)
+  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#join@override$64 (result i32)
    local.get $0
    i32.const 8
    i32.sub
@@ -3722,9 +3697,12 @@
    i32.eq
    if
     local.get $0
+    i32.load offset=4
+    local.get $0
+    i32.load offset=12
     i32.const 816
-    call $~lib/array/Array<i32>#join
-    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#join@override$103
+    call $~lib/util/string/joinIntegerArray<i32>
+    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#join@override$64
    end
    unreachable
   end
@@ -3739,7 +3717,7 @@
    call $~lib/builtins/abort
    unreachable
   end
-  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#toString@override$104 (result i32)
+  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#toString@override$65 (result i32)
    local.get $0
    i32.const 8
    i32.sub
@@ -3748,9 +3726,12 @@
    i32.eq
    if
     local.get $0
+    i32.load offset=4
+    local.get $0
+    i32.load offset=12
     i32.const 2816
-    call $~lib/array/Array<i32>#join
-    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#toString@override$104
+    call $~lib/util/string/joinIntegerArray<i32>
+    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#toString@override$65
    end
    unreachable
   end
@@ -3770,7 +3751,7 @@
   global.get $~lib/memory/__stack_pointer
   local.get $0
   i32.store offset=4 align=1
-  block $"__inlined_func$~lib/iterator/Iterable<i32>#[~lib/symbol/Symbol.iterator]@override$105" (result i32)
+  block $"__inlined_func$~lib/iterator/Iterable<i32>#[~lib/symbol/Symbol.iterator]@override$66" (result i32)
    local.get $0
    i32.const 8
    i32.sub
@@ -3789,7 +3770,7 @@
     i32.const 0
     call $~lib/rt/itcms/__link
     local.get $2
-    br $"__inlined_func$~lib/iterator/Iterable<i32>#[~lib/symbol/Symbol.iterator]@override$105"
+    br $"__inlined_func$~lib/iterator/Iterable<i32>#[~lib/symbol/Symbol.iterator]@override$66"
    end
    unreachable
   end
@@ -3797,8 +3778,20 @@
   global.get $~lib/memory/__stack_pointer
   local.get $3
   i32.store offset=8 align=1
-  local.get $3
-  call $~lib/iterator/Iterator<i32>#next@override
+  block $__inlined_func$~lib/iterator/Iterator<i32>#next@override$67 (result i32)
+   local.get $3
+   i32.const 8
+   i32.sub
+   i32.load
+   i32.const 11
+   i32.eq
+   if
+    local.get $3
+    call $~lib/array/ArrayIterator<i32>#next
+    br $__inlined_func$~lib/iterator/Iterator<i32>#next@override$67
+   end
+   unreachable
+  end
   local.set $2
   global.get $~lib/memory/__stack_pointer
   local.get $2
@@ -3826,8 +3819,20 @@
     i32.const 1
     i32.add
     local.set $1
-    local.get $3
-    call $~lib/iterator/Iterator<i32>#next@override
+    block $__inlined_func$~lib/iterator/Iterator<i32>#next@override$69 (result i32)
+     local.get $3
+     i32.const 8
+     i32.sub
+     i32.load
+     i32.const 11
+     i32.eq
+     if
+      local.get $3
+      call $~lib/array/ArrayIterator<i32>#next
+      br $__inlined_func$~lib/iterator/Iterator<i32>#next@override$69
+     end
+     unreachable
+    end
     local.set $2
     br $for-of-loop|0
    end
@@ -3907,7 +3912,7 @@
   global.get $~lib/memory/__stack_pointer
   global.get $std/readonlyarray/nested
   i32.store align=1
-  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<~lib/array/Array<i32>>#flat@override$111 (result i32)
+  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<~lib/array/Array<i32>>#flat@override$89 (result i32)
    global.get $std/readonlyarray/nested
    local.tee $0
    i32.const 8
@@ -3916,22 +3921,20 @@
    i32.const 9
    i32.eq
    if
-    i32.const 0
-    local.set $2
     local.get $0
     i32.load offset=4
-    local.set $4
+    local.set $3
     local.get $0
     i32.load offset=12
-    local.set $5
+    local.set $4
     i32.const 0
     local.set $1
     loop $for-loop|05
      local.get $1
-     local.get $5
+     local.get $4
      i32.lt_s
      if
-      local.get $4
+      local.get $3
       local.get $1
       i32.const 2
       i32.shl
@@ -3944,9 +3947,9 @@
       else
        i32.const 0
       end
-      local.get $2
+      local.get $6
       i32.add
-      local.set $2
+      local.set $6
       local.get $1
       i32.const 1
       i32.add
@@ -3956,10 +3959,10 @@
     end
     i32.const 4
     call $~lib/rt/__decrease_sp
-    local.get $2
+    local.get $6
     i32.const 2
     i32.shl
-    local.tee $3
+    local.tee $1
     i32.const 1
     call $~lib/rt/itcms/__new
     local.set $0
@@ -3969,59 +3972,59 @@
     i32.const 16
     i32.const 4
     call $~lib/rt/itcms/__new
-    local.tee $1
-    local.get $2
+    local.tee $2
+    local.get $6
     i32.store offset=12
+    local.get $2
     local.get $1
-    local.get $3
     i32.store offset=8
-    local.get $1
+    local.get $2
     local.get $0
     i32.store offset=4
-    local.get $1
+    local.get $2
     local.get $0
     i32.store
-    local.get $1
+    local.get $2
     local.get $0
     i32.const 0
     call $~lib/rt/itcms/__link
     i32.const 0
-    local.set $3
+    local.set $1
     i32.const 0
-    local.set $2
+    local.set $6
     loop $for-loop|1
-     local.get $2
-     local.get $5
-     i32.lt_s
+     local.get $4
+     local.get $6
+     i32.gt_s
      if
-      local.get $4
-      local.get $2
+      local.get $3
+      local.get $6
       i32.const 2
       i32.shl
       i32.add
       i32.load
-      local.tee $6
+      local.tee $5
       if
        local.get $0
-       local.get $3
+       local.get $1
        i32.add
-       local.get $6
+       local.get $5
        i32.load offset=4
-       local.get $6
+       local.get $5
        i32.load offset=12
        i32.const 2
        i32.shl
-       local.tee $6
+       local.tee $5
        memory.copy
-       local.get $3
-       local.get $6
+       local.get $1
+       local.get $5
        i32.add
-       local.set $3
+       local.set $1
       end
-      local.get $2
+      local.get $6
       i32.const 1
       i32.add
-      local.set $2
+      local.set $6
       br $for-loop|1
      end
     end
@@ -4029,8 +4032,8 @@
     i32.const 4
     i32.add
     global.set $~lib/memory/__stack_pointer
-    local.get $1
-    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<~lib/array/Array<i32>>#flat@override$111
+    local.get $2
+    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<~lib/array/Array<i32>>#flat@override$89
    end
    unreachable
   end
