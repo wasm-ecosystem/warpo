@@ -9,6 +9,8 @@
  (data $0 (i32.const 12) "\1c")
  (data $0.1 (i32.const 24) "\02\00\00\00\0c\00\00\00a\00s\00i\00.\00t\00s\00\1c")
  (data $1.1 (i32.const 56) "\04\00\00\00\08\00\00\00\01")
+ (data $2 (i32.const 76) "\1c")
+ (data $2.1 (i32.const 88) "\04\00\00\00\08\00\00\00\02")
  (export "memory" (memory $0))
  (start $~start)
  (func $~start

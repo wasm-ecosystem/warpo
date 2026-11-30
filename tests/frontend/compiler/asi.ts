@@ -22,3 +22,15 @@ let callbackResult = invokeCallback
 assert(callbackResult == 1);
 assert(invokeCallbackCalls == 1);
 assert(callbackCalls == 1);
+
+function nestedFunction(): i32 {
+  function nested(): i32 { return 42; } return nested();
+}
+assert(nestedFunction() == 42);
+
+class GenericBase<T> {}
+class MultilineGenericDerived extends GenericBase
+<string> {}
+
+class Base {}
+class ParenthesizedDerived extends (Base) {}
