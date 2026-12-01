@@ -1094,7 +1094,7 @@
    call $~lib/rt/tlsf/initialize
   end
   global.get $~lib/rt/tlsf/ROOT
-  local.set $5
+  local.tee $5
   local.get $0
   i32.const 16
   i32.add
@@ -1109,7 +1109,6 @@
    call $~lib/builtins/abort
    unreachable
   end
-  local.get $5
   i32.const 12
   local.get $2
   i32.const 19

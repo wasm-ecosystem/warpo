@@ -95,6 +95,19 @@ overhead.
 The actual benefit therefore depends on the backend's analysis and code generation capabilities. Benchmark on the
 target backend to evaluate the optimization.
 
+### `--inline-level`
+
+<p style="display: flex; align-items: center; gap: 10px;">
+  <Badge type="tip" text="nightly" />
+  <img src="/stability/experimental.svg" alt="experimental" />
+</p>
+
+Controls Binaryen's inlining: `0` off, `1` conservative, `2` balanced (default), `3` aggressive.
+
+```bash
+warpo assembly/index.ts --optimizeLevel 2 --inline-level 2 -o build/app.wasm
+```
+
 ### `host`
 
 <p style="display: flex; gap: 10px;">

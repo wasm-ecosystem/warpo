@@ -275,7 +275,7 @@
    f64.ne
    return
   end
-  block $__inlined_func$std/math/ulperr$43 (result f64)
+  block $__inlined_func$std/math/ulperr (result f64)
    f64.const 0
    local.get $1
    local.get $1
@@ -284,7 +284,7 @@
    local.get $0
    f64.ne
    i32.and
-   br_if $__inlined_func$std/math/ulperr$43
+   br_if $__inlined_func$std/math/ulperr
    drop
    local.get $0
    local.get $1
@@ -302,10 +302,10 @@
     i64.shr_u
     i32.wrap_i64
     i32.eq
-    br_if $__inlined_func$std/math/ulperr$43
+    br_if $__inlined_func$std/math/ulperr
     drop
     f64.const inf
-    br $__inlined_func$std/math/ulperr$43
+    br $__inlined_func$std/math/ulperr
    end
    local.get $0
    local.get $0
@@ -449,7 +449,7 @@
    f32.ne
    return
   end
-  block $__inlined_func$std/math/ulperrf$44 (result f32)
+  block $__inlined_func$std/math/ulperrf$1 (result f32)
    f32.const 0
    local.get $1
    local.get $1
@@ -458,7 +458,7 @@
    local.get $0
    f32.ne
    i32.and
-   br_if $__inlined_func$std/math/ulperrf$44
+   br_if $__inlined_func$std/math/ulperrf$1
    drop
    local.get $0
    local.get $1
@@ -474,10 +474,10 @@
     i32.const 31
     i32.shr_u
     i32.eq
-    br_if $__inlined_func$std/math/ulperrf$44
+    br_if $__inlined_func$std/math/ulperrf$1
     drop
     f32.const inf
-    br $__inlined_func$std/math/ulperrf$44
+    br $__inlined_func$std/math/ulperrf$1
    end
    local.get $0
    local.get $0
@@ -717,7 +717,7 @@
   (local $4 i32)
   (local $5 i32)
   (local $6 f32)
-  block $__inlined_func$~lib/math/NativeMathf.acos$3 (result f32)
+  block $__inlined_func$~lib/math/NativeMathf.acos$689 (result f32)
    local.get $0
    i32.reinterpret_f32
    local.tee $5
@@ -736,14 +736,14 @@
     local.get $4
     i32.const 1065353216
     i32.eq
-    br_if $__inlined_func$~lib/math/NativeMathf.acos$3
+    br_if $__inlined_func$~lib/math/NativeMathf.acos$689
     drop
     f32.const 0
     local.get $0
     local.get $0
     f32.sub
     f32.div
-    br $__inlined_func$~lib/math/NativeMathf.acos$3
+    br $__inlined_func$~lib/math/NativeMathf.acos$689
    end
    local.get $4
    i32.const 1056964608
@@ -753,7 +753,7 @@
     local.get $4
     i32.const 847249408
     i32.le_u
-    br_if $__inlined_func$~lib/math/NativeMathf.acos$3
+    br_if $__inlined_func$~lib/math/NativeMathf.acos$689
     drop
     f32.const 1.570796251296997
     local.get $0
@@ -783,7 +783,7 @@
     f32.sub
     f32.sub
     f32.sub
-    br $__inlined_func$~lib/math/NativeMathf.acos$3
+    br $__inlined_func$~lib/math/NativeMathf.acos$689
    end
    local.get $5
    i32.const 0
@@ -823,7 +823,7 @@
     f32.sub
     f32.const 2
     f32.mul
-    br $__inlined_func$~lib/math/NativeMathf.acos$3
+    br $__inlined_func$~lib/math/NativeMathf.acos$689
    end
    f32.const 0.5
    local.get $0
@@ -1312,7 +1312,7 @@
  )
  (func $std/math/test_acosh (param $0 f64) (param $1 f64) (param $2 f64) (result i32)
   (local $3 i64)
-  block $__inlined_func$~lib/math/NativeMath.acosh$4 (result f64)
+  block $__inlined_func$~lib/math/NativeMath.acosh$6 (result f64)
    local.get $0
    local.get $0
    f64.sub
@@ -1323,7 +1323,7 @@
    local.tee $3
    i64.const 4607182418800017408
    i64.lt_s
-   br_if $__inlined_func$~lib/math/NativeMath.acosh$4
+   br_if $__inlined_func$~lib/math/NativeMath.acosh$6
    drop
    local.get $3
    i64.const 52
@@ -1348,7 +1348,7 @@
     f64.sqrt
     f64.add
     call $~lib/math/NativeMath.log1p
-    br $__inlined_func$~lib/math/NativeMath.acosh$4
+    br $__inlined_func$~lib/math/NativeMath.acosh$6
    end
    local.get $3
    i64.const 1049
@@ -1369,7 +1369,7 @@
     f64.div
     f64.sub
     call $~lib/math/NativeMath.log
-    br $__inlined_func$~lib/math/NativeMath.acosh$4
+    br $__inlined_func$~lib/math/NativeMath.acosh$6
    end
    local.get $0
    call $~lib/math/NativeMath.log
@@ -1658,7 +1658,7 @@
  )
  (func $std/math/test_acoshf (param $0 f32) (param $1 f32) (param $2 f32) (result i32)
   (local $3 i32)
-  block $__inlined_func$~lib/math/NativeMathf.acosh$5 (result f32)
+  block $__inlined_func$~lib/math/NativeMathf.acosh$7 (result f32)
    local.get $0
    i32.reinterpret_f32
    local.tee $3
@@ -1679,7 +1679,7 @@
     f32.sqrt
     f32.add
     call $~lib/math/NativeMathf.log1p
-    br $__inlined_func$~lib/math/NativeMathf.acosh$5
+    br $__inlined_func$~lib/math/NativeMathf.acosh$7
    end
    local.get $3
    i32.const 1166016512
@@ -1700,7 +1700,7 @@
     f32.div
     f32.sub
     call $~lib/math/NativeMathf.log
-    br $__inlined_func$~lib/math/NativeMathf.acosh$5
+    br $__inlined_func$~lib/math/NativeMathf.acosh$7
    end
    local.get $0
    call $~lib/math/NativeMathf.log
@@ -1716,7 +1716,7 @@
   (local $4 i32)
   (local $5 f64)
   (local $6 i32)
-  block $__inlined_func$~lib/math/NativeMath.asin$6 (result f64)
+  block $__inlined_func$~lib/math/NativeMath.asin$8 (result f64)
    local.get $0
    i64.reinterpret_f64
    i64.const 32
@@ -1742,14 +1742,14 @@
     i32.sub
     i32.or
     i32.eqz
-    br_if $__inlined_func$~lib/math/NativeMath.asin$6
+    br_if $__inlined_func$~lib/math/NativeMath.asin$8
     drop
     f64.const 0
     local.get $0
     local.get $0
     f64.sub
     f64.div
-    br $__inlined_func$~lib/math/NativeMath.asin$6
+    br $__inlined_func$~lib/math/NativeMath.asin$8
    end
    local.get $4
    i32.const 1071644672
@@ -1763,7 +1763,7 @@
     i32.const 1048576
     i32.ge_u
     i32.and
-    br_if $__inlined_func$~lib/math/NativeMath.asin$6
+    br_if $__inlined_func$~lib/math/NativeMath.asin$8
     drop
     local.get $0
     local.get $0
@@ -1773,7 +1773,7 @@
     call $~lib/math/R
     f64.mul
     f64.add
-    br $__inlined_func$~lib/math/NativeMath.asin$6
+    br $__inlined_func$~lib/math/NativeMath.asin$8
    end
    f64.const 0.5
    local.get $0
@@ -1853,7 +1853,7 @@
   (local $3 i32)
   (local $4 f32)
   (local $5 f64)
-  block $__inlined_func$~lib/math/NativeMathf.asin$7 (result f32)
+  block $__inlined_func$~lib/math/NativeMathf.asin$690 (result f32)
    local.get $0
    i32.reinterpret_f32
    i32.const 2147483647
@@ -1870,14 +1870,14 @@
     local.get $3
     i32.const 1065353216
     i32.eq
-    br_if $__inlined_func$~lib/math/NativeMathf.asin$7
+    br_if $__inlined_func$~lib/math/NativeMathf.asin$690
     drop
     f32.const 0
     local.get $0
     local.get $0
     f32.sub
     f32.div
-    br $__inlined_func$~lib/math/NativeMathf.asin$7
+    br $__inlined_func$~lib/math/NativeMathf.asin$690
    end
    local.get $3
    i32.const 1056964608
@@ -1891,7 +1891,7 @@
     i32.const 8388608
     i32.ge_u
     i32.and
-    br_if $__inlined_func$~lib/math/NativeMathf.asin$7
+    br_if $__inlined_func$~lib/math/NativeMathf.asin$690
     drop
     local.get $0
     local.get $0
@@ -1917,7 +1917,7 @@
     f32.div
     f32.mul
     f32.add
-    br $__inlined_func$~lib/math/NativeMathf.asin$7
+    br $__inlined_func$~lib/math/NativeMathf.asin$690
    end
    f64.const 1.5707963705062866
    f32.const 0.5
@@ -2632,7 +2632,7 @@
   (local $6 i32)
   (local $7 i64)
   (local $8 i32)
-  block $__inlined_func$~lib/math/NativeMath.atan2$12 (result f64)
+  block $__inlined_func$~lib/math/NativeMath.atan2$15 (result f64)
    local.get $1
    local.get $0
    f64.add
@@ -2643,7 +2643,7 @@
    local.get $1
    f64.ne
    i32.or
-   br_if $__inlined_func$~lib/math/NativeMath.atan2$12
+   br_if $__inlined_func$~lib/math/NativeMath.atan2$15
    drop
    local.get $1
    i64.reinterpret_f64
@@ -2663,7 +2663,7 @@
    if
     local.get $0
     call $~lib/math/NativeMath.atan
-    br $__inlined_func$~lib/math/NativeMath.atan2$12
+    br $__inlined_func$~lib/math/NativeMath.atan2$15
    end
    local.get $5
    i32.const 30
@@ -2712,13 +2712,13 @@
         br $break|0
        end
        local.get $0
-       br $__inlined_func$~lib/math/NativeMath.atan2$12
+       br $__inlined_func$~lib/math/NativeMath.atan2$15
       end
       f64.const 3.141592653589793
-      br $__inlined_func$~lib/math/NativeMath.atan2$12
+      br $__inlined_func$~lib/math/NativeMath.atan2$15
      end
      f64.const -3.141592653589793
-     br $__inlined_func$~lib/math/NativeMath.atan2$12
+     br $__inlined_func$~lib/math/NativeMath.atan2$15
     end
    end
    block $folding-inner0
@@ -2766,7 +2766,7 @@
       i32.and
       select
      end
-     br $__inlined_func$~lib/math/NativeMath.atan2$12
+     br $__inlined_func$~lib/math/NativeMath.atan2$15
     end
     local.get $6
     i32.const 2146435072
@@ -2807,25 +2807,25 @@
          br_table $case0|1 $case1|1 $case2|1 $case3|1 $break|1
         end
         local.get $0
-        br $__inlined_func$~lib/math/NativeMath.atan2$12
+        br $__inlined_func$~lib/math/NativeMath.atan2$15
        end
        local.get $0
        f64.neg
-       br $__inlined_func$~lib/math/NativeMath.atan2$12
+       br $__inlined_func$~lib/math/NativeMath.atan2$15
       end
       f64.const 3.141592653589793
       local.get $0
       f64.const -1.2246467991473532e-16
       f64.add
       f64.sub
-      br $__inlined_func$~lib/math/NativeMath.atan2$12
+      br $__inlined_func$~lib/math/NativeMath.atan2$15
      end
      local.get $0
      f64.const -1.2246467991473532e-16
      f64.add
      f64.const -3.141592653589793
      f64.add
-     br $__inlined_func$~lib/math/NativeMath.atan2$12
+     br $__inlined_func$~lib/math/NativeMath.atan2$15
     end
     unreachable
    end
@@ -2844,7 +2844,7 @@
   (local $4 i32)
   (local $5 i32)
   (local $6 i32)
-  block $__inlined_func$~lib/math/NativeMathf.atan2$13 (result f32)
+  block $__inlined_func$~lib/math/NativeMathf.atan2$16 (result f32)
    local.get $1
    local.get $0
    f32.add
@@ -2855,7 +2855,7 @@
    local.get $1
    f32.ne
    i32.or
-   br_if $__inlined_func$~lib/math/NativeMathf.atan2$13
+   br_if $__inlined_func$~lib/math/NativeMathf.atan2$16
    drop
    local.get $1
    i32.reinterpret_f32
@@ -2865,7 +2865,7 @@
    if
     local.get $0
     call $~lib/math/NativeMathf.atan
-    br $__inlined_func$~lib/math/NativeMathf.atan2$13
+    br $__inlined_func$~lib/math/NativeMathf.atan2$16
    end
    local.get $5
    i32.const 30
@@ -2907,13 +2907,13 @@
         br $break|0
        end
        local.get $0
-       br $__inlined_func$~lib/math/NativeMathf.atan2$13
+       br $__inlined_func$~lib/math/NativeMathf.atan2$16
       end
       f32.const 3.1415927410125732
-      br $__inlined_func$~lib/math/NativeMathf.atan2$13
+      br $__inlined_func$~lib/math/NativeMathf.atan2$16
      end
      f32.const -3.1415927410125732
-     br $__inlined_func$~lib/math/NativeMathf.atan2$13
+     br $__inlined_func$~lib/math/NativeMathf.atan2$16
     end
    end
    block $folding-inner0
@@ -2959,7 +2959,7 @@
       i32.and
       select
      end
-     br $__inlined_func$~lib/math/NativeMathf.atan2$13
+     br $__inlined_func$~lib/math/NativeMathf.atan2$16
     end
     local.get $6
     i32.const 2139095040
@@ -3000,25 +3000,25 @@
          br_table $case0|1 $case1|1 $case2|1 $case3|1 $break|1
         end
         local.get $0
-        br $__inlined_func$~lib/math/NativeMathf.atan2$13
+        br $__inlined_func$~lib/math/NativeMathf.atan2$16
        end
        local.get $0
        f32.neg
-       br $__inlined_func$~lib/math/NativeMathf.atan2$13
+       br $__inlined_func$~lib/math/NativeMathf.atan2$16
       end
       f32.const 3.1415927410125732
       local.get $0
       f32.const 8.742277657347586e-08
       f32.add
       f32.sub
-      br $__inlined_func$~lib/math/NativeMathf.atan2$13
+      br $__inlined_func$~lib/math/NativeMathf.atan2$16
      end
      local.get $0
      f32.const 8.742277657347586e-08
      f32.add
      f32.const -3.1415927410125732
      f32.add
-     br $__inlined_func$~lib/math/NativeMathf.atan2$13
+     br $__inlined_func$~lib/math/NativeMathf.atan2$16
     end
     unreachable
    end
@@ -3038,7 +3038,7 @@
   (local $4 i32)
   (local $5 f64)
   (local $6 i64)
-  block $__inlined_func$~lib/math/NativeMath.cbrt$14 (result f64)
+  block $__inlined_func$~lib/math/NativeMath.cbrt$17 (result f64)
    local.get $0
    local.get $0
    f64.add
@@ -3053,7 +3053,7 @@
    local.tee $4
    i32.const 2146435072
    i32.ge_u
-   br_if $__inlined_func$~lib/math/NativeMath.cbrt$14
+   br_if $__inlined_func$~lib/math/NativeMath.cbrt$17
    drop
    local.get $4
    i32.const 1048576
@@ -3072,7 +3072,7 @@
     i32.and
     local.tee $4
     i32.eqz
-    br_if $__inlined_func$~lib/math/NativeMath.cbrt$14
+    br_if $__inlined_func$~lib/math/NativeMath.cbrt$17
     drop
     local.get $4
     i32.const 3
@@ -3160,7 +3160,7 @@
   (local $4 f64)
   (local $5 i32)
   (local $6 i32)
-  block $__inlined_func$~lib/math/NativeMathf.cbrt$15 (result f32)
+  block $__inlined_func$~lib/math/NativeMathf.cbrt$18 (result f32)
    local.get $0
    local.get $0
    f32.add
@@ -3172,7 +3172,7 @@
    local.tee $5
    i32.const 2139095040
    i32.ge_u
-   br_if $__inlined_func$~lib/math/NativeMathf.cbrt$15
+   br_if $__inlined_func$~lib/math/NativeMathf.cbrt$18
    drop
    local.get $5
    i32.const 8388608
@@ -3181,7 +3181,7 @@
     local.get $0
     local.get $5
     i32.eqz
-    br_if $__inlined_func$~lib/math/NativeMathf.cbrt$15
+    br_if $__inlined_func$~lib/math/NativeMathf.cbrt$18
     drop
     local.get $0
     f32.const 16777216
@@ -3974,7 +3974,7 @@
   (local $9 i64)
   (local $10 i32)
   (local $11 i64)
-  block $__inlined_func$~lib/math/NativeMathf.cos$16 (result f32)
+  block $__inlined_func$~lib/math/NativeMathf.cos$19 (result f32)
    local.get $0
    i32.reinterpret_f32
    local.tee $7
@@ -3988,7 +3988,7 @@
     local.get $5
     i32.const 964689920
     i32.lt_u
-    br_if $__inlined_func$~lib/math/NativeMathf.cos$16
+    br_if $__inlined_func$~lib/math/NativeMathf.cos$19
     drop
     local.get $0
     f64.promote_f32
@@ -4019,7 +4019,7 @@
     f64.mul
     f64.add
     f32.demote_f64
-    br $__inlined_func$~lib/math/NativeMathf.cos$16
+    br $__inlined_func$~lib/math/NativeMathf.cos$19
    end
    local.get $7
    i32.const 31
@@ -4120,7 +4120,7 @@
      f64.add
      f32.demote_f64
     end
-    br $__inlined_func$~lib/math/NativeMathf.cos$16
+    br $__inlined_func$~lib/math/NativeMathf.cos$19
    end
    local.get $5
    i32.const 1088565717
@@ -4217,7 +4217,7 @@
      f64.add
      f32.demote_f64
     end
-    br $__inlined_func$~lib/math/NativeMathf.cos$16
+    br $__inlined_func$~lib/math/NativeMathf.cos$19
    end
    local.get $0
    local.get $0
@@ -4225,7 +4225,7 @@
    local.get $5
    i32.const 2139095040
    i32.ge_u
-   br_if $__inlined_func$~lib/math/NativeMathf.cos$16
+   br_if $__inlined_func$~lib/math/NativeMathf.cos$19
    drop
    block $__inlined_func$~lib/math/rempio2f$8 (result i32)
     local.get $5
@@ -4910,7 +4910,7 @@
  (func $std/math/test_cosh (param $0 f64) (param $1 f64) (param $2 f64) (result i32)
   (local $3 i32)
   (local $4 i64)
-  block $__inlined_func$~lib/math/NativeMath.cosh$17 (result f64)
+  block $__inlined_func$~lib/math/NativeMath.cosh$20 (result f64)
    local.get $0
    i64.reinterpret_f64
    i64.const 9223372036854775807
@@ -4930,7 +4930,7 @@
     local.get $3
     i32.const 1045430272
     i32.lt_u
-    br_if $__inlined_func$~lib/math/NativeMath.cosh$17
+    br_if $__inlined_func$~lib/math/NativeMath.cosh$20
     drop
     local.get $0
     call $~lib/math/NativeMath.expm1
@@ -4945,7 +4945,7 @@
     f64.div
     f64.const 1
     f64.add
-    br $__inlined_func$~lib/math/NativeMath.cosh$17
+    br $__inlined_func$~lib/math/NativeMath.cosh$20
    end
    local.get $3
    i32.const 1082535490
@@ -4960,7 +4960,7 @@
     f64.add
     f64.const 0.5
     f64.mul
-    br $__inlined_func$~lib/math/NativeMath.cosh$17
+    br $__inlined_func$~lib/math/NativeMath.cosh$20
    end
    local.get $0
    f64.const -1416.0996898839683
@@ -5322,7 +5322,7 @@
  )
  (func $std/math/test_coshf (param $0 f32) (param $1 f32) (param $2 f32) (result i32)
   (local $3 i32)
-  block $__inlined_func$~lib/math/NativeMathf.cosh$18 (result f32)
+  block $__inlined_func$~lib/math/NativeMathf.cosh$21 (result f32)
    local.get $0
    i32.reinterpret_f32
    i32.const 2147483647
@@ -5338,7 +5338,7 @@
     local.get $3
     i32.const 964689920
     i32.lt_u
-    br_if $__inlined_func$~lib/math/NativeMathf.cosh$18
+    br_if $__inlined_func$~lib/math/NativeMathf.cosh$21
     drop
     local.get $0
     call $~lib/math/NativeMathf.expm1
@@ -5353,7 +5353,7 @@
     f32.div
     f32.const 1
     f32.add
-    br $__inlined_func$~lib/math/NativeMathf.cosh$18
+    br $__inlined_func$~lib/math/NativeMathf.cosh$21
    end
    local.get $3
    i32.const 1118925335
@@ -5368,7 +5368,7 @@
     local.get $0
     f32.div
     f32.add
-    br $__inlined_func$~lib/math/NativeMathf.cosh$18
+    br $__inlined_func$~lib/math/NativeMathf.cosh$21
    end
    local.get $0
    f32.const -162.88958740234375
@@ -5726,7 +5726,7 @@
   (local $12 f64)
   (local $13 f64)
   (local $14 i64)
-  block $__inlined_func$~lib/math/NativeMath.hypot$21 (result f64)
+  block $__inlined_func$~lib/math/NativeMath.hypot$24 (result f64)
    local.get $0
    i64.reinterpret_f64
    i64.const 9223372036854775807
@@ -5756,7 +5756,7 @@
    local.tee $10
    i32.const 2047
    i32.eq
-   br_if $__inlined_func$~lib/math/NativeMath.hypot$21
+   br_if $__inlined_func$~lib/math/NativeMath.hypot$24
    drop
    local.get $5
    f64.reinterpret_i64
@@ -5771,7 +5771,7 @@
    i32.const 2047
    i32.eq
    i32.or
-   br_if $__inlined_func$~lib/math/NativeMath.hypot$21
+   br_if $__inlined_func$~lib/math/NativeMath.hypot$24
    drop
    local.get $1
    local.get $0
@@ -5781,7 +5781,7 @@
    i32.sub
    i32.const 64
    i32.gt_s
-   br_if $__inlined_func$~lib/math/NativeMath.hypot$21
+   br_if $__inlined_func$~lib/math/NativeMath.hypot$24
    drop
    f64.const 1
    local.set $9
@@ -5890,7 +5890,7 @@
   (local $5 f32)
   (local $6 i32)
   (local $7 i32)
-  block $__inlined_func$~lib/math/NativeMathf.hypot$22 (result f32)
+  block $__inlined_func$~lib/math/NativeMathf.hypot$25 (result f32)
    local.get $0
    i32.reinterpret_f32
    i32.const 2147483647
@@ -5916,7 +5916,7 @@
    local.get $4
    i32.const 2139095040
    i32.eq
-   br_if $__inlined_func$~lib/math/NativeMathf.hypot$22
+   br_if $__inlined_func$~lib/math/NativeMathf.hypot$25
    drop
    local.get $6
    f32.reinterpret_i32
@@ -5935,7 +5935,7 @@
    i32.const 209715200
    i32.ge_u
    i32.or
-   br_if $__inlined_func$~lib/math/NativeMathf.hypot$22
+   br_if $__inlined_func$~lib/math/NativeMathf.hypot$25
    drop
    f32.const 1
    local.set $1
@@ -6015,7 +6015,7 @@
   (local $9 i32)
   (local $10 i32)
   (local $11 f64)
-  block $__inlined_func$~lib/math/NativeMath.log10$23 (result f64)
+  block $__inlined_func$~lib/math/NativeMath.log10$26 (result f64)
    local.get $0
    i64.reinterpret_f64
    local.tee $6
@@ -6040,7 +6040,7 @@
     i64.const 1
     i64.shl
     i64.eqz
-    br_if $__inlined_func$~lib/math/NativeMath.log10$23
+    br_if $__inlined_func$~lib/math/NativeMath.log10$26
     drop
     local.get $0
     local.get $0
@@ -6048,7 +6048,7 @@
     f64.const 0
     f64.div
     local.get $9
-    br_if $__inlined_func$~lib/math/NativeMath.log10$23
+    br_if $__inlined_func$~lib/math/NativeMath.log10$26
     drop
     i32.const -54
     local.set $10
@@ -6067,7 +6067,7 @@
     i32.ge_u
     if
      local.get $0
-     br $__inlined_func$~lib/math/NativeMath.log10$23
+     br $__inlined_func$~lib/math/NativeMath.log10$26
     else
      f64.const 0
      local.get $6
@@ -6078,7 +6078,7 @@
      i32.const 1072693248
      i32.eq
      i32.and
-     br_if $__inlined_func$~lib/math/NativeMath.log10$23
+     br_if $__inlined_func$~lib/math/NativeMath.log10$26
      drop
     end
    end
@@ -6216,7 +6216,7 @@
   (local $8 i32)
   (local $9 i32)
   (local $10 f32)
-  block $__inlined_func$~lib/math/NativeMathf.log10$24 (result f32)
+  block $__inlined_func$~lib/math/NativeMathf.log10$27 (result f32)
    local.get $0
    i32.reinterpret_f32
    local.tee $3
@@ -6237,7 +6237,7 @@
     i32.const 1
     i32.shl
     i32.eqz
-    br_if $__inlined_func$~lib/math/NativeMathf.log10$24
+    br_if $__inlined_func$~lib/math/NativeMathf.log10$27
     drop
     local.get $0
     local.get $0
@@ -6245,7 +6245,7 @@
     f32.const 0
     f32.div
     local.get $8
-    br_if $__inlined_func$~lib/math/NativeMathf.log10$24
+    br_if $__inlined_func$~lib/math/NativeMathf.log10$27
     drop
     i32.const -25
     local.set $9
@@ -6260,13 +6260,13 @@
     i32.ge_u
     if
      local.get $0
-     br $__inlined_func$~lib/math/NativeMathf.log10$24
+     br $__inlined_func$~lib/math/NativeMathf.log10$27
     else
      f32.const 0
      local.get $3
      i32.const 1065353216
      i32.eq
-     br_if $__inlined_func$~lib/math/NativeMathf.log10$24
+     br_if $__inlined_func$~lib/math/NativeMathf.log10$27
      drop
     end
    end
@@ -6754,7 +6754,7 @@
   (local $6 i64)
   (local $7 i64)
   (local $8 i64)
-  block $__inlined_func$~lib/math/NativeMath.mod$27 (result f64)
+  block $__inlined_func$~lib/math/NativeMath.mod$30 (result f64)
    local.get $0
    local.get $0
    f64.trunc
@@ -6765,7 +6765,7 @@
    f64.abs
    f64.const 1
    f64.eq
-   br_if $__inlined_func$~lib/math/NativeMath.mod$27
+   br_if $__inlined_func$~lib/math/NativeMath.mod$30
    drop
    local.get $1
    i64.reinterpret_f64
@@ -6802,7 +6802,7 @@
     local.tee $0
     local.get $0
     f64.div
-    br $__inlined_func$~lib/math/NativeMath.mod$27
+    br $__inlined_func$~lib/math/NativeMath.mod$30
    end
    local.get $6
    i64.const 1
@@ -6817,7 +6817,7 @@
     i64.ne
     f64.convert_i32_u
     f64.mul
-    br $__inlined_func$~lib/math/NativeMath.mod$27
+    br $__inlined_func$~lib/math/NativeMath.mod$30
    end
    local.get $5
    i64.eqz
@@ -6882,7 +6882,7 @@
       local.get $3
       local.get $4
       i64.eq
-      br_if $__inlined_func$~lib/math/NativeMath.mod$27
+      br_if $__inlined_func$~lib/math/NativeMath.mod$30
       drop
       local.get $3
       local.get $4
@@ -6910,7 +6910,7 @@
     local.get $3
     local.get $4
     i64.eq
-    br_if $__inlined_func$~lib/math/NativeMath.mod$27
+    br_if $__inlined_func$~lib/math/NativeMath.mod$30
     drop
     local.get $3
     local.get $4
@@ -6961,7 +6961,7 @@
   (local $6 i32)
   (local $7 i32)
   (local $8 i32)
-  block $__inlined_func$~lib/math/NativeMathf.mod$28 (result f32)
+  block $__inlined_func$~lib/math/NativeMathf.mod$31 (result f32)
    local.get $0
    local.get $0
    f32.trunc
@@ -6972,7 +6972,7 @@
    f32.abs
    f32.const 1
    f32.eq
-   br_if $__inlined_func$~lib/math/NativeMathf.mod$28
+   br_if $__inlined_func$~lib/math/NativeMathf.mod$31
    drop
    local.get $1
    i32.reinterpret_f32
@@ -7009,7 +7009,7 @@
     local.tee $0
     local.get $0
     f32.div
-    br $__inlined_func$~lib/math/NativeMathf.mod$28
+    br $__inlined_func$~lib/math/NativeMathf.mod$31
    end
    local.get $6
    i32.const 1
@@ -7024,7 +7024,7 @@
     i32.ne
     f32.convert_i32_u
     f32.mul
-    br $__inlined_func$~lib/math/NativeMathf.mod$28
+    br $__inlined_func$~lib/math/NativeMathf.mod$31
    end
    local.get $5
    if (result i32)
@@ -7087,7 +7087,7 @@
       local.get $3
       local.get $4
       i32.eq
-      br_if $__inlined_func$~lib/math/NativeMathf.mod$28
+      br_if $__inlined_func$~lib/math/NativeMathf.mod$31
       drop
       local.get $3
       local.get $4
@@ -7115,7 +7115,7 @@
     local.get $3
     local.get $4
     i32.eq
-    br_if $__inlined_func$~lib/math/NativeMathf.mod$28
+    br_if $__inlined_func$~lib/math/NativeMathf.mod$31
     drop
     local.get $3
     local.get $4
@@ -8503,7 +8503,7 @@
   (local $7 i32)
   (local $8 i64)
   (local $9 f64)
-  block $__inlined_func$~lib/math/NativeMath.rem$32 (result f64)
+  block $__inlined_func$~lib/math/NativeMath.rem$37 (result f64)
    local.get $1
    i64.reinterpret_f64
    local.tee $5
@@ -8538,14 +8538,14 @@
     local.tee $0
     local.get $0
     f64.div
-    br $__inlined_func$~lib/math/NativeMath.rem$32
+    br $__inlined_func$~lib/math/NativeMath.rem$37
    end
    local.get $0
    local.get $8
    i64.const 1
    i64.shl
    i64.eqz
-   br_if $__inlined_func$~lib/math/NativeMath.rem$32
+   br_if $__inlined_func$~lib/math/NativeMath.rem$37
    drop
    local.get $3
    i64.eqz
@@ -8603,7 +8603,7 @@
      i64.eq
      br_if $do-break|0
      local.get $0
-     br $__inlined_func$~lib/math/NativeMath.rem$32
+     br $__inlined_func$~lib/math/NativeMath.rem$37
     end
     loop $while-continue|1
      local.get $3
@@ -8740,7 +8740,7 @@
   (local $7 i32)
   (local $8 i32)
   (local $9 f32)
-  block $__inlined_func$~lib/math/NativeMathf.rem$33 (result f32)
+  block $__inlined_func$~lib/math/NativeMathf.rem$38 (result f32)
    local.get $1
    i32.reinterpret_f32
    local.tee $5
@@ -8775,14 +8775,14 @@
     local.tee $0
     local.get $0
     f32.div
-    br $__inlined_func$~lib/math/NativeMathf.rem$33
+    br $__inlined_func$~lib/math/NativeMathf.rem$38
    end
    local.get $0
    local.get $8
    i32.const 1
    i32.shl
    i32.eqz
-   br_if $__inlined_func$~lib/math/NativeMathf.rem$33
+   br_if $__inlined_func$~lib/math/NativeMathf.rem$38
    drop
    local.get $3
    if (result i32)
@@ -8840,7 +8840,7 @@
      i32.eq
      br_if $do-break|0
      local.get $0
-     br $__inlined_func$~lib/math/NativeMathf.rem$33
+     br $__inlined_func$~lib/math/NativeMathf.rem$38
     end
     loop $while-continue|1
      local.get $3
@@ -9381,7 +9381,7 @@
   (local $9 i64)
   (local $10 i32)
   (local $11 i64)
-  block $__inlined_func$~lib/math/NativeMathf.sin$34 (result f32)
+  block $__inlined_func$~lib/math/NativeMathf.sin$39 (result f32)
    local.get $0
    i32.reinterpret_f32
    local.tee $8
@@ -9395,7 +9395,7 @@
     local.get $5
     i32.const 964689920
     i32.lt_u
-    br_if $__inlined_func$~lib/math/NativeMathf.sin$34
+    br_if $__inlined_func$~lib/math/NativeMathf.sin$39
     drop
     local.get $0
     f64.promote_f32
@@ -9428,7 +9428,7 @@
     f64.mul
     f64.add
     f32.demote_f64
-    br $__inlined_func$~lib/math/NativeMathf.sin$34
+    br $__inlined_func$~lib/math/NativeMathf.sin$39
    end
    local.get $8
    i32.const 31
@@ -9509,7 +9509,7 @@
       f64.add
       f32.demote_f64
      end
-     br $__inlined_func$~lib/math/NativeMathf.sin$34
+     br $__inlined_func$~lib/math/NativeMathf.sin$39
     end
     local.get $0
     f64.promote_f32
@@ -9551,7 +9551,7 @@
     f64.mul
     f64.add
     f32.demote_f64
-    br $__inlined_func$~lib/math/NativeMathf.sin$34
+    br $__inlined_func$~lib/math/NativeMathf.sin$39
    end
    local.get $5
    i32.const 1088565717
@@ -9628,7 +9628,7 @@
       f32.demote_f64
       f32.neg
      end
-     br $__inlined_func$~lib/math/NativeMathf.sin$34
+     br $__inlined_func$~lib/math/NativeMathf.sin$39
     end
     local.get $0
     f64.promote_f32
@@ -9669,7 +9669,7 @@
     f64.mul
     f64.add
     f32.demote_f64
-    br $__inlined_func$~lib/math/NativeMathf.sin$34
+    br $__inlined_func$~lib/math/NativeMathf.sin$39
    end
    local.get $0
    local.get $0
@@ -9677,7 +9677,7 @@
    local.get $5
    i32.const 2139095040
    i32.ge_u
-   br_if $__inlined_func$~lib/math/NativeMathf.sin$34
+   br_if $__inlined_func$~lib/math/NativeMathf.sin$39
    drop
    block $__inlined_func$~lib/math/rempio2f$8 (result i32)
     local.get $5
@@ -9876,7 +9876,7 @@
   (local $4 f64)
   (local $5 i32)
   (local $6 i64)
-  block $__inlined_func$~lib/math/NativeMath.sinh$35 (result f64)
+  block $__inlined_func$~lib/math/NativeMath.sinh$40 (result f64)
    local.get $0
    i64.reinterpret_f64
    i64.const 9223372036854775807
@@ -9907,7 +9907,7 @@
      local.get $5
      i32.const 1045430272
      i32.lt_u
-     br_if $__inlined_func$~lib/math/NativeMath.sinh$35
+     br_if $__inlined_func$~lib/math/NativeMath.sinh$40
      drop
      local.get $4
      local.get $3
@@ -9922,7 +9922,7 @@
      f64.div
      f64.sub
      f64.mul
-     br $__inlined_func$~lib/math/NativeMath.sinh$35
+     br $__inlined_func$~lib/math/NativeMath.sinh$40
     end
     local.get $4
     local.get $3
@@ -9933,7 +9933,7 @@
     f64.div
     f64.add
     f64.mul
-    br $__inlined_func$~lib/math/NativeMath.sinh$35
+    br $__inlined_func$~lib/math/NativeMath.sinh$40
    end
    local.get $3
    f64.const -1416.0996898839683
@@ -9956,7 +9956,7 @@
   (local $3 f32)
   (local $4 f32)
   (local $5 i32)
-  block $__inlined_func$~lib/math/NativeMathf.sinh$36 (result f32)
+  block $__inlined_func$~lib/math/NativeMathf.sinh$41 (result f32)
    local.get $0
    i32.reinterpret_f32
    i32.const 2147483647
@@ -9983,7 +9983,7 @@
      local.get $5
      i32.const 964689920
      i32.lt_u
-     br_if $__inlined_func$~lib/math/NativeMathf.sinh$36
+     br_if $__inlined_func$~lib/math/NativeMathf.sinh$41
      drop
      local.get $4
      local.get $3
@@ -9998,7 +9998,7 @@
      f32.div
      f32.sub
      f32.mul
-     br $__inlined_func$~lib/math/NativeMathf.sinh$36
+     br $__inlined_func$~lib/math/NativeMathf.sinh$41
     end
     local.get $4
     local.get $3
@@ -10009,7 +10009,7 @@
     f32.div
     f32.add
     f32.mul
-    br $__inlined_func$~lib/math/NativeMathf.sinh$36
+    br $__inlined_func$~lib/math/NativeMathf.sinh$41
    end
    local.get $3
    f32.const -162.88958740234375
@@ -10481,7 +10481,7 @@
   (local $9 i64)
   (local $10 i32)
   (local $11 i64)
-  block $__inlined_func$~lib/math/NativeMathf.tan$37 (result f32)
+  block $__inlined_func$~lib/math/NativeMathf.tan$42 (result f32)
    local.get $0
    i32.reinterpret_f32
    local.tee $8
@@ -10495,7 +10495,7 @@
     local.get $6
     i32.const 964689920
     i32.lt_u
-    br_if $__inlined_func$~lib/math/NativeMathf.tan$37
+    br_if $__inlined_func$~lib/math/NativeMathf.tan$42
     drop
     local.get $0
     f64.promote_f32
@@ -10537,7 +10537,7 @@
     f64.mul
     f64.add
     f32.demote_f64
-    br $__inlined_func$~lib/math/NativeMathf.tan$37
+    br $__inlined_func$~lib/math/NativeMathf.tan$42
    end
    local.get $8
    i32.const 31
@@ -10651,7 +10651,7 @@
      f64.add
      f32.demote_f64
     end
-    br $__inlined_func$~lib/math/NativeMathf.tan$37
+    br $__inlined_func$~lib/math/NativeMathf.tan$42
    end
    local.get $6
    i32.const 1088565717
@@ -10761,7 +10761,7 @@
      f64.add
      f32.demote_f64
     end
-    br $__inlined_func$~lib/math/NativeMathf.tan$37
+    br $__inlined_func$~lib/math/NativeMathf.tan$42
    end
    local.get $0
    local.get $0
@@ -10769,7 +10769,7 @@
    local.get $6
    i32.const 2139095040
    i32.ge_u
-   br_if $__inlined_func$~lib/math/NativeMathf.tan$37
+   br_if $__inlined_func$~lib/math/NativeMathf.tan$42
    drop
    block $__inlined_func$~lib/math/rempio2f$6 (result i32)
     local.get $6

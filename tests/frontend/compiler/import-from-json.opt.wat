@@ -75,7 +75,7 @@
    i32.const 0
    return
   end
-  block $__inlined_func$~lib/util/string/compareImpl$1 (result i32)
+  block $__inlined_func$~lib/util/string/compareImpl$2 (result i32)
    local.get $0
    local.tee $2
    i32.const 7
@@ -135,7 +135,7 @@
       local.get $3
       local.get $4
       i32.sub
-      br $__inlined_func$~lib/util/string/compareImpl$1
+      br $__inlined_func$~lib/util/string/compareImpl$2
      end
      local.get $2
      i32.const 2

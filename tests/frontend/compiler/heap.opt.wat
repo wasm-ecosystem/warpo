@@ -1041,7 +1041,7 @@
    call $~lib/rt/tlsf/checkUsedBlock
    call $~lib/rt/tlsf/moveBlock
   else
-   block $__inlined_func$~lib/rt/tlsf/reallocateBlock$50 (result i32)
+   block $__inlined_func$~lib/rt/tlsf/reallocateBlock$7 (result i32)
     global.get $~lib/rt/tlsf/ROOT
     local.set $1
     block $folding-inner0
@@ -1097,7 +1097,7 @@
      local.get $1
      local.get $0
      call $~lib/rt/tlsf/moveBlock
-     br $__inlined_func$~lib/rt/tlsf/reallocateBlock$50
+     br $__inlined_func$~lib/rt/tlsf/reallocateBlock$7
     end
     local.get $1
     local.get $0

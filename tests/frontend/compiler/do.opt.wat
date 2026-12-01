@@ -133,7 +133,7 @@
      end
      global.set $~lib/rt/itcms/iter
     end
-    block $__inlined_func$~lib/rt/itcms/Object#unlink$88
+    block $__inlined_func$~lib/rt/itcms/Object#unlink$41
      local.get $0
      i32.load offset=4
      i32.const -4
@@ -157,7 +157,7 @@
        call $~lib/builtins/abort
        unreachable
       end
-      br $__inlined_func$~lib/rt/itcms/Object#unlink$88
+      br $__inlined_func$~lib/rt/itcms/Object#unlink$41
      end
      local.get $0
      i32.load offset=8
@@ -1149,7 +1149,7 @@
   global.get $~lib/rt/itcms/threshold
   i32.ge_u
   if
-   block $__inlined_func$~lib/rt/itcms/interrupt$67
+   block $__inlined_func$~lib/rt/itcms/interrupt$25
     i32.const 2048
     local.set $0
     loop $do-loop|0
@@ -1166,7 +1166,7 @@
       i32.const 1024
       i32.add
       global.set $~lib/rt/itcms/threshold
-      br $__inlined_func$~lib/rt/itcms/interrupt$67
+      br $__inlined_func$~lib/rt/itcms/interrupt$25
      end
      local.get $0
      i32.const 0
@@ -1373,6 +1373,7 @@
   (local $0 i32)
   (local $1 i32)
   (local $2 i32)
+  (local $3 i32)
   i32.const 10
   local.set $1
   loop $do-loop|0
@@ -1437,10 +1438,10 @@
    i32.const 1
    i32.sub
    local.set $0
-   local.get $2
+   local.get $3
    i32.const 1
    i32.add
-   local.set $2
+   local.set $3
    loop $do-loop|1
     local.get $1
     i32.const 1
@@ -1495,17 +1496,15 @@
    i32.ne
    br_if $do-loop|02
   end
-  i32.const 0
-  local.set $0
   loop $do-loop|03 (result i32)
-   local.get $0
+   local.get $2
    i32.const 1
    i32.add
-   local.tee $0
+   local.tee $2
    i32.const 10
    i32.ne
    br_if $do-loop|03
-   local.get $0
+   local.get $2
   end
   i32.const 10
   i32.ne

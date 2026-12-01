@@ -8,6 +8,7 @@
  (type $6 (func (param i32 i32 i64)))
  (type $7 (func (param i32) (result i32)))
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
+ (global $for/ran (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/total (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/threshold (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/state (mut i32) (i32.const 0))
@@ -133,7 +134,7 @@
      end
      global.set $~lib/rt/itcms/iter
     end
-    block $__inlined_func$~lib/rt/itcms/Object#unlink$89
+    block $__inlined_func$~lib/rt/itcms/Object#unlink$40
      local.get $0
      i32.load offset=4
      i32.const -4
@@ -157,7 +158,7 @@
        call $~lib/builtins/abort
        unreachable
       end
-      br $__inlined_func$~lib/rt/itcms/Object#unlink$89
+      br $__inlined_func$~lib/rt/itcms/Object#unlink$40
      end
      local.get $0
      i32.load offset=8
@@ -1149,7 +1150,7 @@
   global.get $~lib/rt/itcms/threshold
   i32.ge_u
   if
-   block $__inlined_func$~lib/rt/itcms/interrupt$67
+   block $__inlined_func$~lib/rt/itcms/interrupt$25
     i32.const 2048
     local.set $0
     loop $do-loop|0
@@ -1166,7 +1167,7 @@
       i32.const 1024
       i32.add
       global.set $~lib/rt/itcms/threshold
-      br $__inlined_func$~lib/rt/itcms/interrupt$67
+      br $__inlined_func$~lib/rt/itcms/interrupt$25
      end
      local.get $0
      i32.const 0
@@ -1373,69 +1374,51 @@
   (local $0 i32)
   (local $1 i32)
   (local $2 i32)
-  loop $for-loop|0
-   local.get $0
-   i32.const 10
-   i32.lt_s
-   if
-    local.get $0
-    i32.const 1
-    i32.add
-    local.set $0
-    br $for-loop|0
-   end
-  end
-  local.get $0
-  i32.const 10
-  i32.ne
+  i32.const 0
+  global.set $for/ran
+  i32.const 6
+  call $byn$mgfn-shared$for/testInitExpression
+  global.get $for/ran
+  i32.eqz
   if
    i32.const 0
    i32.const 32
-   i32.const 6
-   i32.const 3
+   i32.const 11
+   i32.const 1
    call $~lib/builtins/abort
    unreachable
   end
   i32.const 0
-  local.set $0
-  loop $for-loop|00
-   local.get $0
-   i32.const 10
-   i32.lt_s
-   if
-    local.get $0
-    i32.const 1
-    i32.add
-    local.set $0
-    br $for-loop|00
-   end
-  end
-  local.get $0
-  i32.const 10
-  i32.ne
+  global.set $for/ran
+  i32.const 15
+  call $byn$mgfn-shared$for/testInitExpression
+  global.get $for/ran
+  i32.eqz
   if
    i32.const 0
    i32.const 32
-   i32.const 15
-   i32.const 3
+   i32.const 20
+   i32.const 1
    call $~lib/builtins/abort
    unreachable
   end
+  i32.const 0
+  global.set $for/ran
   i32.const 10
-  local.set $0
-  loop $for-loop|01
-   local.get $0
+  local.set $1
+  loop $for-loop|0
+   local.get $1
    i32.const 0
    i32.gt_s
    if
-    local.get $0
+    local.get $1
     i32.const 1
     i32.sub
-    local.set $0
-    br $for-loop|01
+    local.set $1
+    br $for-loop|0
    end
   end
-  local.get $0
+  local.get $1
   if
    i32.const 0
    i32.const 32
@@ -1444,9 +1427,11 @@
    call $~lib/builtins/abort
    unreachable
   end
+  i32.const 1
+  global.set $for/ran
   i32.const 0
-  local.set $0
-  loop $for-loop|02
+  global.set $for/ran
+  loop $for-loop|00
    local.get $0
    i32.const 10
    i32.ne
@@ -1455,17 +1440,21 @@
     i32.const 1
     i32.add
     local.set $0
-    br $for-loop|02
+    br $for-loop|00
    end
   end
+  i32.const 1
+  global.set $for/ran
+  i32.const 0
+  global.set $for/ran
   i32.const 10
   local.set $0
-  loop $for-loop|03
+  loop $for-loop|001
    local.get $0
    i32.const 1
    i32.sub
    local.tee $0
-   br_if $for-loop|03
+   br_if $for-loop|001
   end
   local.get $0
   if
@@ -1476,45 +1465,56 @@
    call $~lib/builtins/abort
    unreachable
   end
+  i32.const 1
+  global.set $for/ran
+  i32.const 0
+  global.set $for/ran
   i32.const 0
   local.set $0
-  loop $for-loop|04
+  loop $for-loop|01
    local.get $0
    i32.const 1
    i32.add
    local.tee $0
    i32.const 10
    i32.ne
-   br_if $for-loop|04
+   br_if $for-loop|01
   end
+  i32.const 1
+  global.set $for/ran
   i32.const 0
-  local.set $0
-  loop $for-loop|05
-   local.get $0
-   i32.const 10
-   i32.lt_s
-   if
-    local.get $0
-    i32.const 1
-    i32.add
-    local.set $0
-    br $for-loop|05
-   end
-  end
-  local.get $0
-  i32.const 10
-  i32.ne
+  global.set $for/ran
+  i32.const 1
+  global.set $for/ran
+  i32.const 0
+  global.set $for/ran
+  i32.const 76
+  call $byn$mgfn-shared$for/testInitExpression
+  global.get $for/ran
+  i32.eqz
   if
    i32.const 0
    i32.const 32
-   i32.const 76
-   i32.const 3
+   i32.const 81
+   i32.const 1
    call $~lib/builtins/abort
    unreachable
   end
   i32.const 0
+  global.set $for/ran
+  i32.const 1
+  global.set $for/ran
+  i32.const 0
+  global.set $for/ran
+  i32.const 1
+  global.set $for/ran
+  i32.const 0
+  global.set $for/ran
+  i32.const 0
   local.set $0
-  loop $for-loop|06
+  i32.const 0
+  local.set $1
+  loop $for-loop|02
    local.get $0
    i32.const 10
    i32.lt_s
@@ -1551,7 +1551,7 @@
     i32.const 1
     i32.add
     local.set $0
-    br $for-loop|06
+    br $for-loop|02
    end
   end
   local.get $0
@@ -1587,6 +1587,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  i32.const 1
+  global.set $for/ran
+  i32.const 0
+  global.set $for/ran
   memory.size
   i32.const 16
   i32.shl
@@ -1639,7 +1643,7 @@
   global.get $~lib/memory/__stack_pointer
   local.get $0
   i32.store offset=4 align=1
-  loop $for-loop|07
+  loop $for-loop|03
    local.get $0
    if
     local.get $1
@@ -1657,7 +1661,7 @@
      call $~lib/rt/itcms/__new
     end
     local.set $0
-    br $for-loop|07
+    br $for-loop|03
    end
   end
   local.get $1
@@ -1680,10 +1684,14 @@
    call $~lib/builtins/abort
    unreachable
   end
+  i32.const 1
+  global.set $for/ran
   global.get $~lib/memory/__stack_pointer
   i32.const 8
   i32.add
   global.set $~lib/memory/__stack_pointer
+  i32.const 0
+  global.set $for/ran
   i32.const 0
   local.set $1
   global.get $~lib/memory/__stack_pointer
@@ -1706,7 +1714,7 @@
   global.get $~lib/memory/__stack_pointer
   local.get $0
   i32.store offset=4 align=1
-  loop $for-loop|08
+  loop $for-loop|04
    call $~lib/rt/itcms/__new
    if
     block $for-break0
@@ -1726,7 +1734,7 @@
      global.get $~lib/memory/__stack_pointer
      local.get $0
      i32.store align=1
-     br $for-loop|08
+     br $for-loop|04
     end
    end
   end
@@ -1750,6 +1758,8 @@
    call $~lib/builtins/abort
    unreachable
   end
+  i32.const 1
+  global.set $for/ran
   global.get $~lib/memory/__stack_pointer
   i32.const 8
   i32.add
@@ -1787,5 +1797,33 @@
   i32.const 1024
   i32.add
   global.set $~lib/rt/itcms/threshold
+ )
+ (func $byn$mgfn-shared$for/testInitExpression (param $0 i32)
+  (local $1 i32)
+  loop $for-loop|0
+   local.get $1
+   i32.const 10
+   i32.lt_s
+   if
+    local.get $1
+    i32.const 1
+    i32.add
+    local.set $1
+    br $for-loop|0
+   end
+  end
+  local.get $1
+  i32.const 10
+  i32.ne
+  if
+   i32.const 0
+   i32.const 32
+   local.get $0
+   i32.const 3
+   call $~lib/builtins/abort
+   unreachable
+  end
+  i32.const 1
+  global.set $for/ran
  )
 )

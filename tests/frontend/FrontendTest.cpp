@@ -218,6 +218,7 @@ passes::Config getPassConfig() {
   return passes::Config{
       .optimizeLevel = 3U,
       .shrinkLevel = 2U,
+      .inlineLevel = 2U,
       .tailCall = true,
       .sourceMapURL = "",
   };

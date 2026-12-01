@@ -136,7 +136,7 @@
      end
      global.set $~lib/rt/itcms/iter
     end
-    block $__inlined_func$~lib/rt/itcms/Object#unlink$76
+    block $__inlined_func$~lib/rt/itcms/Object#unlink$41
      local.get $0
      i32.load offset=4
      i32.const -4
@@ -160,7 +160,7 @@
        call $~lib/builtins/abort
        unreachable
       end
-      br $__inlined_func$~lib/rt/itcms/Object#unlink$76
+      br $__inlined_func$~lib/rt/itcms/Object#unlink$41
      end
      local.get $0
      i32.load offset=8
@@ -881,7 +881,7 @@
    end
   end
  )
- (func $~lib/rt/__newTuple (result i32)
+ (func $~lib/rt/itcms/__new (result i32)
   (local $0 i32)
   (local $1 i32)
   (local $2 i32)
@@ -890,12 +890,12 @@
   global.get $~lib/rt/itcms/threshold
   i32.ge_u
   if
-   block $__inlined_func$~lib/rt/itcms/interrupt$66
+   block $__inlined_func$~lib/rt/itcms/interrupt$25
     i32.const 2048
     local.set $0
     loop $do-loop|0
      local.get $0
-     block $__inlined_func$~lib/rt/itcms/step$81 (result i32)
+     block $__inlined_func$~lib/rt/itcms/step$47 (result i32)
       block $break|0
        block $case2|0
         block $case1|0
@@ -911,7 +911,7 @@
          global.get $~lib/rt/itcms/toSpace
          global.set $~lib/rt/itcms/iter
          global.get $~lib/rt/itcms/visitCount
-         br $__inlined_func$~lib/rt/itcms/step$81
+         br $__inlined_func$~lib/rt/itcms/step$47
         end
         global.get $~lib/rt/itcms/white
         i32.eqz
@@ -950,7 +950,7 @@
            i32.add
            call $~lib/rt/__visit_members
            global.get $~lib/rt/itcms/visitCount
-           br $__inlined_func$~lib/rt/itcms/step$81
+           br $__inlined_func$~lib/rt/itcms/step$47
           end
           local.get $0
           i32.load offset=4
@@ -1021,7 +1021,7 @@
          global.set $~lib/rt/itcms/state
         end
         global.get $~lib/rt/itcms/visitCount
-        br $__inlined_func$~lib/rt/itcms/step$81
+        br $__inlined_func$~lib/rt/itcms/step$47
        end
        global.get $~lib/rt/itcms/iter
        local.tee $0
@@ -1120,7 +1120,7 @@
          end
         end
         i32.const 10
-        br $__inlined_func$~lib/rt/itcms/step$81
+        br $__inlined_func$~lib/rt/itcms/step$47
        end
        global.get $~lib/rt/itcms/toSpace
        global.get $~lib/rt/itcms/toSpace
@@ -1144,7 +1144,7 @@
       i32.const 1024
       i32.add
       global.set $~lib/rt/itcms/threshold
-      br $__inlined_func$~lib/rt/itcms/interrupt$66
+      br $__inlined_func$~lib/rt/itcms/interrupt$25
      end
      local.get $0
      i32.const 0
@@ -1328,34 +1328,34 @@
   i32.const 16
   memory.fill
   local.get $0
+ )
+ (func $multi-return/_start (result i32)
+  (local $0 i32)
+  (local $1 (tuple i32 i32))
+  (local $2 i32)
+  call $multi-return/multi_return_api
+  local.set $1
+  call $~lib/rt/itcms/__new
+  local.tee $0
   i32.const 8
   i32.add
   i64.const 0
   i64.store
   local.get $0
- )
- (func $multi-return/_start (result i32)
-  (local $0 (tuple i32 i32))
-  (local $1 i32)
-  (local $2 i32)
-  call $multi-return/multi_return_api
-  local.set $0
-  call $~lib/rt/__newTuple
-  local.tee $1
-  local.get $0
+  local.get $1
   tuple.extract 2 0
   i32.store
-  local.get $1
+  local.get $0
   i32.const 4
   i32.add
   local.tee $2
-  local.get $0
+  local.get $1
   tuple.extract 2 1
   i32.store
   local.get $2
   i32.load
   local.set $2
-  local.get $1
+  local.get $0
   i32.load
   i32.const 10
   i32.ne
@@ -1379,20 +1379,25 @@
    unreachable
   end
   call $multi-return/multi_return_api
-  local.set $0
-  call $~lib/rt/__newTuple
-  local.tee $1
+  local.set $1
+  call $~lib/rt/itcms/__new
+  local.tee $0
+  i32.const 8
+  i32.add
+  i64.const 0
+  i64.store
   local.get $0
+  local.get $1
   tuple.extract 2 0
   i32.store
-  local.get $1
+  local.get $0
   i32.const 4
   i32.add
   local.tee $2
-  local.get $0
+  local.get $1
   tuple.extract 2 1
   i32.store
-  local.get $1
+  local.get $0
   i32.load
   local.get $2
   i32.load

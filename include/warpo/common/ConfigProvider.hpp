@@ -34,6 +34,7 @@ public:
   Features features();
   uint32_t optimizationLevel();
   uint32_t shrinkLevel();
+  uint32_t inlineLevel();
   bool isDebugEnabled();
 
 private:

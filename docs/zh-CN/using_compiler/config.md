@@ -91,6 +91,19 @@ warpo assembly/index.ts -o build/app.wasm --enable-feature tail-call --disable-f
 
 因此，该优化的实际收益取决于后端的分析与代码生成能力，建议在目标后端上通过基准测试评估。
 
+### `--inline-level`
+
+<p style="display: flex; align-items: center; gap: 10px;">
+  <Badge type="tip" text="nightly" />
+  <img src="/stability/experimental.svg" alt="experimental" />
+</p>
+
+控制 Binaryen 内联强度：`0` 关闭、`1` 保守、`2` 均衡（默认）、`3` 激进。
+
+```bash
+warpo assembly/index.ts --optimizeLevel 2 --inline-level 2 -o build/app.wasm
+```
+
 ### `host`
 
 <p style="display: flex; gap: 10px;">

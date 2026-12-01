@@ -551,8 +551,9 @@ float CostModel::getSizeCostByExpr(wasm::Module *m, wasm::Expression *expr) cons
   case wasm::Expression::SelectId:
     return getSizeCostByOpcode(Opcode::SELECT);
 
+  case wasm::Expression::TupleMakeId:
   case wasm::Expression::TupleExtractId: {
-    // TupleExtract does not have a direct opcode
+    // TupleMake and TupleExtract do not have direct opcodes.
     return 0.0F;
   }
   case wasm::Expression::DropId:

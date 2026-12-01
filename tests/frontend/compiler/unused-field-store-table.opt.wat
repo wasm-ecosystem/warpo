@@ -2,10 +2,10 @@
  (type $0 (func))
  (type $1 (func (param i32)))
  (type $2 (func (param i32 i32)))
- (type $3 (func (param i32 i32 i32 i32)))
- (type $4 (func (param i32 i32 i32)))
- (type $5 (func (param i32 i32 i64)))
- (type $6 (func (param i32) (result i32)))
+ (type $3 (func (param i32) (result i32)))
+ (type $4 (func (param i32 i32 i32 i32)))
+ (type $5 (func (param i32 i32 i32)))
+ (type $6 (func (param i32 i32 i64)))
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
  (global $~lib/rt/itcms/toSpace (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/total (mut i32) (i32.const 0))
@@ -141,7 +141,7 @@
      end
      global.set $~lib/rt/itcms/iter
     end
-    block $__inlined_func$~lib/rt/itcms/Object#unlink$79
+    block $__inlined_func$~lib/rt/itcms/Object#unlink$30
      local.get $0
      i32.load offset=4
      i32.const -4
@@ -165,7 +165,7 @@
        call $~lib/builtins/abort
        unreachable
       end
-      br $__inlined_func$~lib/rt/itcms/Object#unlink$79
+      br $__inlined_func$~lib/rt/itcms/Object#unlink$30
      end
      local.get $0
      i32.load offset=8
@@ -886,6 +886,10 @@
    end
   end
  )
+ (func $unused-field-store-table/readValue (param $0 i32) (result i32)
+  local.get $0
+  i32.load
+ )
  (func $~lib/rt/__visit_members (param $0 i32)
   block $invalid
    block $~lib/function/Function<%28unused-field-store-table/Packet%29=>i32>
@@ -950,12 +954,12 @@
   global.get $~lib/rt/itcms/threshold
   i32.ge_u
   if
-   block $__inlined_func$~lib/rt/itcms/interrupt$68
+   block $__inlined_func$~lib/rt/itcms/interrupt$25
     i32.const 2048
     local.set $0
     loop $do-loop|0
      local.get $0
-     block $__inlined_func$~lib/rt/itcms/step$84 (result i32)
+     block $__inlined_func$~lib/rt/itcms/step$35 (result i32)
       block $break|0
        block $case2|0
         block $case1|0
@@ -971,7 +975,7 @@
          global.get $~lib/rt/itcms/toSpace
          global.set $~lib/rt/itcms/iter
          global.get $~lib/rt/itcms/visitCount
-         br $__inlined_func$~lib/rt/itcms/step$84
+         br $__inlined_func$~lib/rt/itcms/step$35
         end
         global.get $~lib/rt/itcms/white
         i32.eqz
@@ -1010,7 +1014,7 @@
            i32.add
            call $~lib/rt/__visit_members
            global.get $~lib/rt/itcms/visitCount
-           br $__inlined_func$~lib/rt/itcms/step$84
+           br $__inlined_func$~lib/rt/itcms/step$35
           end
           local.get $0
           i32.load offset=4
@@ -1081,7 +1085,7 @@
          global.set $~lib/rt/itcms/state
         end
         global.get $~lib/rt/itcms/visitCount
-        br $__inlined_func$~lib/rt/itcms/step$84
+        br $__inlined_func$~lib/rt/itcms/step$35
        end
        global.get $~lib/rt/itcms/iter
        local.tee $0
@@ -1180,7 +1184,7 @@
          end
         end
         i32.const 10
-        br $__inlined_func$~lib/rt/itcms/step$84
+        br $__inlined_func$~lib/rt/itcms/step$35
        end
        global.get $~lib/rt/itcms/toSpace
        global.get $~lib/rt/itcms/toSpace
@@ -1204,7 +1208,7 @@
       i32.const 1024
       i32.add
       global.set $~lib/rt/itcms/threshold
-      br $__inlined_func$~lib/rt/itcms/interrupt$68
+      br $__inlined_func$~lib/rt/itcms/interrupt$25
      end
      local.get $0
      i32.const 0
@@ -1392,7 +1396,7 @@
   i32.const 1
   i32.store
   global.get $unused-field-store-table/packet
-  i32.load
+  call $unused-field-store-table/readValue
   i32.const 1
   i32.ne
   if

@@ -123,7 +123,7 @@
    end
    global.set $~lib/rt/itcms/iter
   end
-  block $__inlined_func$~lib/rt/itcms/Object#unlink$83
+  block $__inlined_func$~lib/rt/itcms/Object#unlink$43
    local.get $0
    i32.load offset=4
    i32.const -4
@@ -147,7 +147,7 @@
      call $~lib/builtins/abort
      unreachable
     end
-    br $__inlined_func$~lib/rt/itcms/Object#unlink$83
+    br $__inlined_func$~lib/rt/itcms/Object#unlink$43
    end
    local.get $0
    i32.load offset=8
@@ -1239,7 +1239,7 @@
   global.get $~lib/rt/itcms/threshold
   i32.ge_u
   if
-   block $__inlined_func$~lib/rt/itcms/interrupt$66
+   block $__inlined_func$~lib/rt/itcms/interrupt$26
     i32.const 2048
     local.set $2
     loop $do-loop|0
@@ -1256,7 +1256,7 @@
       i32.const 1024
       i32.add
       global.set $~lib/rt/itcms/threshold
-      br $__inlined_func$~lib/rt/itcms/interrupt$66
+      br $__inlined_func$~lib/rt/itcms/interrupt$26
      end
      local.get $2
      i32.const 0
@@ -1281,7 +1281,7 @@
    call $~lib/rt/tlsf/initialize
   end
   global.get $~lib/rt/tlsf/ROOT
-  local.set $5
+  local.tee $5
   local.get $0
   i32.const 16
   i32.add
@@ -1296,7 +1296,6 @@
    call $~lib/builtins/abort
    unreachable
   end
-  local.get $5
   i32.const 12
   local.get $2
   i32.const 19
@@ -1551,7 +1550,9 @@
       br $while-continue|0
      end
     end
-    br $folding-inner0
+    local.get $0
+    i32.load
+    return_call $~lib/rt/itcms/__visit
    end
    unreachable
   end

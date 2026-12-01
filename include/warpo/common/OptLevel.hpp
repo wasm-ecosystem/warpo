@@ -12,4 +12,6 @@ uint32_t getOptimizationLevel();
 
 uint32_t getShrinkLevel();
 
+uint32_t getInlineLevel();
+
 } // namespace warpo::common

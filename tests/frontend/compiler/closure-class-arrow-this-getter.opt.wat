@@ -1,11 +1,11 @@
 (module
  (type $0 (func))
  (type $1 (func (param i32)))
- (type $2 (func (param i32 i32 i32)))
- (type $3 (func (param i32 i32)))
- (type $4 (func (param i32 i32) (result i32)))
- (type $5 (func (result i32)))
- (type $6 (func (param i32 i32 i32 i32)))
+ (type $2 (func (param i32 i32)))
+ (type $3 (func (param i32 i32) (result i32)))
+ (type $4 (func (result i32)))
+ (type $5 (func (param i32 i32 i32 i32)))
+ (type $6 (func (param i32 i32 i32)))
  (type $7 (func (param i32 i32 i64)))
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
  (global $~lib/rt/itcms/toSpace (mut i32) (i32.const 0))
@@ -138,7 +138,7 @@
    end
    global.set $~lib/rt/itcms/iter
   end
-  block $__inlined_func$~lib/rt/itcms/Object#unlink$85
+  block $__inlined_func$~lib/rt/itcms/Object#unlink$39
    local.get $0
    i32.load offset=4
    i32.const -4
@@ -162,7 +162,7 @@
      call $~lib/builtins/abort
      unreachable
     end
-    br $__inlined_func$~lib/rt/itcms/Object#unlink$85
+    br $__inlined_func$~lib/rt/itcms/Object#unlink$39
    end
    local.get $0
    i32.load offset=8
@@ -992,12 +992,12 @@
   global.get $~lib/rt/itcms/threshold
   i32.ge_u
   if
-   block $__inlined_func$~lib/rt/itcms/interrupt$68
+   block $__inlined_func$~lib/rt/itcms/interrupt$26
     i32.const 2048
     local.set $2
     loop $do-loop|0
      local.get $2
-     block $__inlined_func$~lib/rt/itcms/step$90 (result i32)
+     block $__inlined_func$~lib/rt/itcms/step$43 (result i32)
       block $break|0
        block $case2|0
         block $case1|0
@@ -1013,7 +1013,7 @@
          global.get $~lib/rt/itcms/toSpace
          global.set $~lib/rt/itcms/iter
          global.get $~lib/rt/itcms/visitCount
-         br $__inlined_func$~lib/rt/itcms/step$90
+         br $__inlined_func$~lib/rt/itcms/step$43
         end
         global.get $~lib/rt/itcms/white
         i32.eqz
@@ -1052,7 +1052,7 @@
            i32.add
            call $~lib/rt/__visit_members
            global.get $~lib/rt/itcms/visitCount
-           br $__inlined_func$~lib/rt/itcms/step$90
+           br $__inlined_func$~lib/rt/itcms/step$43
           end
           local.get $2
           i32.load offset=4
@@ -1144,7 +1144,7 @@
          global.set $~lib/rt/itcms/state
         end
         global.get $~lib/rt/itcms/visitCount
-        br $__inlined_func$~lib/rt/itcms/step$90
+        br $__inlined_func$~lib/rt/itcms/step$43
        end
        global.get $~lib/rt/itcms/iter
        local.tee $2
@@ -1243,7 +1243,7 @@
          end
         end
         i32.const 10
-        br $__inlined_func$~lib/rt/itcms/step$90
+        br $__inlined_func$~lib/rt/itcms/step$43
        end
        global.get $~lib/rt/itcms/toSpace
        global.get $~lib/rt/itcms/toSpace
@@ -1267,7 +1267,7 @@
       i32.const 1024
       i32.add
       global.set $~lib/rt/itcms/threshold
-      br $__inlined_func$~lib/rt/itcms/interrupt$68
+      br $__inlined_func$~lib/rt/itcms/interrupt$26
      end
      local.get $2
      i32.const 0
@@ -1292,7 +1292,7 @@
    call $~lib/rt/tlsf/initialize
   end
   global.get $~lib/rt/tlsf/ROOT
-  local.set $4
+  local.tee $4
   local.get $0
   i32.const 16
   i32.add
@@ -1307,7 +1307,6 @@
    call $~lib/builtins/abort
    unreachable
   end
-  local.get $4
   i32.const 12
   local.get $2
   i32.const 19
@@ -1518,13 +1517,8 @@
   memory.fill
   local.get $1
  )
- (func $~lib/tuple/SmallTuple#__set<~lib/tuple/SmallTuple|null> (param $0 i32) (param $1 i32) (param $2 i32)
-  local.get $0
+ (func $~lib/rt/itcms/__link (param $0 i32) (param $1 i32)
   local.get $1
-  i32.add
-  local.get $2
-  i32.store
-  local.get $2
   if
    local.get $0
    i32.eqz
@@ -1537,7 +1531,7 @@
     unreachable
    end
    global.get $~lib/rt/itcms/white
-   local.get $2
+   local.get $1
    i32.const 20
    i32.sub
    local.tee $1
@@ -1577,6 +1571,7 @@
  )
  (func $closure-class-arrow-this-getter/FromGetter#get:result~anonymous|0 (result i32)
   (local $0 i32)
+  (local $1 i32)
   i32.const 12
   i32.const 5
   call $~lib/rt/itcms/__new
@@ -1586,9 +1581,12 @@
   i64.const 1
   i64.store
   local.get $0
-  i32.const 0
   global.get $~lib/rt/closure/env
-  call $~lib/tuple/SmallTuple#__set<~lib/tuple/SmallTuple|null>
+  local.tee $1
+  i32.store
+  local.get $0
+  local.get $1
+  call $~lib/rt/itcms/__link
   i32.const 0
   global.set $~lib/rt/closure/env
   local.get $0
@@ -1730,12 +1728,18 @@
   i64.store
   local.get $1
   i32.const 0
+  i32.store
+  local.get $1
   i32.const 0
-  call $~lib/tuple/SmallTuple#__set<~lib/tuple/SmallTuple|null>
+  call $~lib/rt/itcms/__link
   local.get $1
   i32.const 4
+  i32.add
   local.get $0
-  call $~lib/tuple/SmallTuple#__set<~lib/tuple/SmallTuple|null>
+  i32.store
+  local.get $1
+  local.get $0
+  call $~lib/rt/itcms/__link
   i32.const 8
   i32.const 6
   call $~lib/rt/itcms/__new
@@ -1752,7 +1756,7 @@
   global.set $~lib/rt/closure/env
   local.get $0
   i32.load
-  call_indirect (type $5)
+  call_indirect (type $4)
   i32.const 30
   i32.ne
   if
