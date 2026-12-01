@@ -1615,7 +1615,6 @@
   (local $0 i32)
   (local $1 i32)
   (local $2 i32)
-  (local $3 i32)
   global.get $~lib/memory/__stack_pointer
   i32.const 4
   i32.sub
@@ -1632,56 +1631,55 @@
   i32.const 16
   i32.const 4
   call $~lib/rt/itcms/__new
-  local.tee $0
+  local.tee $1
   i32.const 8
   i32.add
   i64.const 3
   i64.store
   global.get $~lib/memory/__stack_pointer
-  local.get $0
+  local.get $1
   i32.store align=1
-  local.get $0
+  local.get $1
   i32.const 0
   i32.store
-  local.get $0
+  local.get $1
   i32.const 0
   call $~lib/rt/itcms/__link
-  local.get $0
+  local.get $1
   i32.const 4
   i32.add
   local.tee $2
-  local.tee $1
   i32.const 8
   i32.const 5
   call $~lib/rt/itcms/__new
-  local.tee $3
+  local.tee $0
   i32.store
-  local.get $0
-  local.get $3
-  call $~lib/rt/itcms/__link
   local.get $1
+  local.get $0
+  call $~lib/rt/itcms/__link
+  local.get $2
   i32.load
   i32.const 10
   i32.store
-  local.get $1
+  local.get $2
   i32.load
   i32.const 20
   i32.store offset=4
   i32.const 8
   i32.const 6
   call $~lib/rt/itcms/__new
-  local.tee $1
+  local.tee $0
   i32.const 1
   i32.store
-  local.get $1
+  local.get $0
   i32.const 4
   i32.add
-  local.get $0
-  i32.store
   local.get $1
+  i32.store
+  local.get $0
   i32.load offset=4
   global.set $~lib/rt/closure/env
-  local.get $1
+  local.get $0
   i32.load
   call_indirect (type $0)
   local.get $2

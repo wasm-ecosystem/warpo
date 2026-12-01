@@ -1733,10 +1733,7 @@
       i32.const 1
       i32.shr_u
       local.tee $0
-      i32.const 892
-      i32.load
-      i32.const 1
-      i32.shr_u
+      i32.const 38
       i32.ne
       br_if $__inlined_func$~lib/string/String.__eq$42
       drop
