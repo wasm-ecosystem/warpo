@@ -159,21 +159,8 @@
   global.set $memory/ptr
   i32.const 156
   global.set $memory/ptr
-  global.get $memory/ptr
-  i32.const 2
-  i32.add
   i32.const 158
   global.set $memory/ptr
-  i32.const 158
-  i32.ne
-  if
-   i32.const 0
-   i32.const 48
-   i32.const 37
-   i32.const 1
-   call $~lib/builtins/abort
-   unreachable
-  end
   global.get $memory/ptr
   i32.const 1
   i32.add
@@ -286,21 +273,8 @@
   global.set $memory/ptr
   i32.const 206
   global.set $memory/ptr
-  global.get $memory/ptr
-  i32.const 1
-  i32.add
   i32.const 207
   global.set $memory/ptr
-  i32.const 207
-  i32.ne
-  if
-   i32.const 0
-   i32.const 48
-   i32.const 60
-   i32.const 1
-   call $~lib/builtins/abort
-   unreachable
-  end
   global.get $memory/ptr
   i32.const 207
   i32.ne

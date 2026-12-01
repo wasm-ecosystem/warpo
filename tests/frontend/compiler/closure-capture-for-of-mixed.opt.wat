@@ -1711,24 +1711,24 @@
   i32.const 8
   i32.const 1
   call $~lib/rt/itcms/__new
-  local.tee $2
+  local.tee $0
   i32.const 32
   i64.load align=1
   i64.store align=1
   global.get $~lib/memory/__stack_pointer
-  local.get $2
+  local.get $0
   i32.store align=1
   i32.const 16
   i32.const 5
   call $~lib/rt/itcms/__new
   local.tee $1
-  local.get $2
+  local.get $0
   i32.store
   local.get $1
-  local.get $2
+  local.get $0
   call $~lib/rt/itcms/__link
   local.get $1
-  local.get $2
+  local.get $0
   i32.store offset=4
   local.get $1
   i32.const 8

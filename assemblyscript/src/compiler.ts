@@ -2104,6 +2104,7 @@ export class Compiler extends DiagnosticEmitter {
         writeI16(stringValue.charCodeAt(i), buf, totalOverhead + (i << 1));
       }
       stringSegment = this.addRuntimeMemorySegment(buf);
+      markDataElementImmutable(i64_add(stringSegment.offset, i64_new(program.OBJECTInstance.offsetof("rtSize"))), 4);
       segments.set(stringValue, stringSegment);
     }
     let stringOffset = i64_add(stringSegment.offset, i64_new(totalOverhead));

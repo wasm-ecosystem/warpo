@@ -1,7 +1,7 @@
 (module
  (type $0 (func (param i32 i32) (result i32)))
- (type $1 (func (param i32 i32 i32 i32)))
- (type $2 (func))
+ (type $1 (func))
+ (type $2 (func (param i32 i32 i32 i32)))
  (type $3 (func (param i32 i32 f64 f64 f64 f64 f64)))
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
  (import "env" "trace" (func $~lib/builtins/trace (param i32 i32 f64 f64 f64 f64 f64)))
@@ -58,8 +58,6 @@
  (data $25.1 (i32.const 952) "\0c\00\00\00\08\00\00\00\02")
  (data $26 (i32.const 972) "\1c")
  (data $26.1 (i32.const 984) "\r\00\00\00\08\00\00\00\03")
- (table $0 4 4 funcref)
- (elem $0 (i32.const 1) $start:builtins~anonymous|0 $start:builtins~anonymous|1 $start:builtins~anonymous|2)
  (export "test" (func $start:builtins~anonymous|1))
  (export "memory" (memory $0))
  (start $~start)
@@ -185,9 +183,6 @@
  )
  (func $start:builtins~anonymous|1
   nop
- )
- (func $start:builtins~anonymous|2 (param $0 i32) (param $1 i32) (param $2 i32) (param $3 i32)
-  unreachable
  )
  (func $~start
   i32.const 1
@@ -537,9 +532,7 @@
   end
   i32.const 2
   i32.const 3
-  i32.const 144
-  i32.load
-  call_indirect (type $0)
+  call $start:builtins~anonymous|0
   i32.const 5
   i32.ne
   if

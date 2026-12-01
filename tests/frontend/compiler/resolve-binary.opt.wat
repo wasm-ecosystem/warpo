@@ -2026,8 +2026,7 @@
   local.tee $5
   i64.const 4294967295
   i64.and
-  local.set $3
-  local.get $3
+  local.tee $3
   i64.const 31
   i64.shl
   local.get $3

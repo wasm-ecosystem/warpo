@@ -1595,10 +1595,7 @@
    if
     unreachable
    end
-   i32.const 28
-   i32.load
-   i32.const 1
-   i32.shr_u
+   i32.const 14987
    global.set $templateliteral-high-pressure/len
    i32.const 2
    call $~lib/rt/itcms/__new
@@ -1716,10 +1713,7 @@
    i32.load offset=16
    i32.const 1
    i32.shr_u
-   i32.const 32268
-   i32.load
-   i32.const 1
-   i32.shr_u
+   i32.const 13
    i32.ne
    if
     i32.const 0

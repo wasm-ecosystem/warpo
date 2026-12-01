@@ -2850,18 +2850,18 @@
   i32.const 20
   i32.const 5
   call $~lib/rt/itcms/__new
-  local.tee $4
+  local.tee $3
   i32.const 12
   i32.add
   i64.const 1
   i64.store
   global.get $~lib/memory/__stack_pointer
-  local.get $4
+  local.get $3
   i32.store offset=8 align=1
-  local.get $4
+  local.get $3
   i32.const 0
   i32.store
-  local.get $4
+  local.get $3
   i32.const 0
   i32.const 0
   call $~lib/rt/itcms/__link
@@ -3169,12 +3169,12 @@
    call $~lib/builtins/abort
    unreachable
   end
-  local.get $4
+  local.get $3
   i32.const 4
   i32.add
   i32.const 0
   i32.store
-  local.get $4
+  local.get $3
   i32.const 8
   i32.add
   i32.const 0
@@ -3188,7 +3188,7 @@
   local.get $1
   i32.const 4
   i32.add
-  local.get $4
+  local.get $3
   i32.store
   global.get $~lib/memory/__stack_pointer
   local.get $1
@@ -3205,7 +3205,7 @@
     i32.load offset=12
     local.set $2
     loop $for-loop|01
-     local.get $3
+     local.get $4
      local.get $2
      local.get $0
      i32.load offset=12
@@ -3218,12 +3218,12 @@
      if
       local.get $0
       i32.load offset=4
-      local.get $3
+      local.get $4
       i32.const 2
       i32.shl
       i32.add
       i32.load
-      local.get $3
+      local.get $4
       local.get $0
       local.get $1
       i32.load offset=4
@@ -3231,10 +3231,10 @@
       local.get $1
       i32.load
       call_indirect (type $2)
-      local.get $3
+      local.get $4
       i32.const 1
       i32.add
-      local.set $3
+      local.set $4
       br $for-loop|01
      end
     end
@@ -3242,7 +3242,7 @@
    end
    unreachable
   end
-  local.get $4
+  local.get $3
   i32.const 4
   i32.add
   i32.load
@@ -3256,7 +3256,7 @@
    call $~lib/builtins/abort
    unreachable
   end
-  local.get $4
+  local.get $3
   i32.const 8
   i32.add
   i32.load
@@ -3409,26 +3409,26 @@
    i32.eq
    if
     i32.const 0
-    local.set $3
+    local.set $1
     i32.const 4
     call $~lib/rt/__decrease_sp
     i32.const 0
     i32.const 0
     call $~lib/rt/__newArray
-    local.set $1
+    local.set $2
     global.get $~lib/memory/__stack_pointer
-    local.get $1
+    local.get $2
     i32.store align=1
     local.get $0
     i32.load offset=12
-    local.set $2
+    local.set $3
     loop $for-loop|04
+     local.get $1
      local.get $3
-     local.get $2
      local.get $0
      i32.load offset=12
      local.tee $4
-     local.get $2
+     local.get $3
      local.get $4
      i32.lt_s
      select
@@ -3436,24 +3436,24 @@
      if
       local.get $0
       i32.load offset=4
-      local.get $3
+      local.get $1
       i32.const 2
       i32.shl
       i32.add
       i32.load
       local.tee $4
-      local.get $3
+      local.get $1
       local.get $0
       call $std/readonlyarray/checkReadonlyArray~anonymous|5
       if
-       local.get $1
+       local.get $2
        local.get $4
        call $~lib/array/Array<i32>#push
       end
-      local.get $3
+      local.get $1
       i32.const 1
       i32.add
-      local.set $3
+      local.set $1
       br $for-loop|04
      end
     end
@@ -3461,7 +3461,7 @@
     i32.const 4
     i32.add
     global.set $~lib/memory/__stack_pointer
-    local.get $1
+    local.get $2
     br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#filter@override$57
    end
    unreachable
