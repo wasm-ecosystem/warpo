@@ -105,6 +105,14 @@ bool ExprInserter::canInsertAfter(wasm::Expression *insertPosition) {
 }
 
 bool ExprInserter::canInsertAtEndOfBB(wasm::Expression *insertPosition) {
+  if (wasm::Block const *const block = insertPosition->dynCast<wasm::Block>(); block != nullptr) {
+    if (block->type == wasm::Type::unreachable || (!block->list.empty() && block->list.back()->type == wasm::Type::unreachable))
+      return false;
+    if (block->type == wasm::Type::none)
+      return true;
+    return !block->list.empty() && canInsertAfter(block->list.back());
+  }
+
   // When insert position is a terminator, we must insert before it to ensure this instruction is executed in current
   // BB.
   if (isTerminator(insertPosition)) {
@@ -155,6 +163,24 @@ void ExprInserter::insertAtEndOfBB(wasm::Builder &b, wasm::Expression *insertedE
                                    wasm::Expression **insertPositionPtr) {
   assert(insertedExpr->type == wasm::Type::none);
   wasm::Expression *const insertPosition = *insertPositionPtr;
+
+  if (wasm::Block *const block = insertPosition->dynCast<wasm::Block>(); block != nullptr) {
+    // CFG records this Block as the end of its fallthrough BB, before CFGWalker joins branches to `$exit`:
+    //   (block $exit (br_if $exit $skip) (call $work))
+    // Using insertAfter(block) would put the new expression after the whole Block, where `$skip` also reaches it:
+    //   (block (block $exit ...) (call $new))
+    // Append inside the original Block instead, so only fallthrough executes `$new`:
+    //   (block $exit (br_if $exit $skip) (call $work) (call $new))
+    assert(block->type != wasm::Type::unreachable);
+    assert(block->list.empty() || block->list.back()->type != wasm::Type::unreachable);
+    if (block->type == wasm::Type::none) {
+      block->list.push_back(insertedExpr);
+      return;
+    }
+    assert(!block->list.empty());
+    insertAfter(b, insertedExpr, &block->list.back());
+    return;
+  }
 
   if (isTerminator(insertPosition)) {
     if (insertPosition->is<wasm::Unreachable>()) {
@@ -449,6 +475,68 @@ TEST(ExprInserter, CanNotInsertAfterTerminator) {
   ExprInserter inserter{f.get()};
 
   ASSERT_FALSE(inserter.canInsertAfter(insertPos));
+}
+
+TEST(ExprInserter, InsertAtEndOfBlockBeforeBranchJoin) {
+  wasm::Module m{};
+  wasm::Builder b{m};
+  wasm::Expression *const branch = b.makeBreak("exit", nullptr, b.makeLocalGet(0, Type::i32));
+  wasm::Expression *const work = b.makeCall("work", {}, Type::none);
+  wasm::Block *const insertPos = b.makeBlock("exit", {branch, work}, Type::none);
+  std::unique_ptr<wasm::Function> const f =
+      wasm::Builder::makeFunction("test", wasm::Signature(Type::none, Type::i32), {}, insertPos);
+  ExprInserter inserter{f.get()};
+  wasm::Expression *const inserted = b.makeNop();
+
+  ASSERT_TRUE(inserter.canInsertAtEndOfBB(insertPos));
+  inserter.insertAtEndOfBB(b, inserted, findExprPointer(insertPos, f.get()));
+
+  ASSERT_EQ(f->body, insertPos);
+  ASSERT_EQ(insertPos->list.size(), 3U);
+  ASSERT_EQ(insertPos->list[0], branch);
+  ASSERT_EQ(insertPos->list[1], work);
+  ASSERT_EQ(insertPos->list[2], inserted);
+}
+
+TEST(ExprInserter, InsertAtEndOfValueBlockPreservesResultBeforeBranchJoin) {
+  wasm::Module m{};
+  wasm::Builder b{m};
+  wasm::Expression *const branch = b.makeBreak("exit", b.makeConst(0), b.makeLocalGet(0, Type::i32));
+  wasm::Expression *const work = b.makeCall("work", {}, Type::none);
+  wasm::Expression *const result = b.makeConst(1);
+  wasm::Block *const insertPos = b.makeBlock("exit", {b.makeDrop(branch), work, result}, Type::i32);
+  std::unique_ptr<wasm::Function> const f =
+      wasm::Builder::makeFunction("test", wasm::Signature(Type::i32, Type::i32), {}, insertPos);
+  ExprInserter inserter{f.get()};
+  wasm::Expression *const inserted = b.makeNop();
+
+  ASSERT_TRUE(inserter.canInsertAtEndOfBB(insertPos));
+  inserter.insertAtEndOfBB(b, inserted, findExprPointer(insertPos, f.get()));
+
+  ASSERT_EQ(f->body, insertPos);
+  ASSERT_EQ(insertPos->name, wasm::Name("exit"));
+  ASSERT_EQ(insertPos->list.size(), 3U);
+  ASSERT_EQ(insertPos->list[0]->cast<Drop>()->value, branch);
+  ASSERT_EQ(insertPos->list[1], work);
+  wasm::Block *const preserveResult = insertPos->list[2]->dynCast<wasm::Block>();
+  ASSERT_NE(preserveResult, nullptr);
+  ASSERT_EQ(preserveResult->type, Type::i32);
+  ASSERT_EQ(preserveResult->list.size(), 3U);
+  ASSERT_TRUE(preserveResult->list[0]->is<LocalSet>());
+  ASSERT_EQ(preserveResult->list[0]->cast<LocalSet>()->value, result);
+  ASSERT_EQ(preserveResult->list[1], inserted);
+  ASSERT_TRUE(preserveResult->list[2]->is<LocalGet>());
+}
+
+TEST(ExprInserter, CanInsertAtEndOfBlockWithoutIncomingBranches) {
+  wasm::Module m{};
+  wasm::Builder b{m};
+  wasm::Expression *const insertPos = b.makeBlock("exit", {b.makeConst(1)}, Type::i32);
+  std::unique_ptr<wasm::Function> const f =
+      wasm::Builder::makeFunction("test", wasm::Signature(Type::none, Type::i32), {}, insertPos);
+  ExprInserter inserter{f.get()};
+
+  EXPECT_TRUE(inserter.canInsertAtEndOfBB(insertPos));
 }
 
 } // namespace warpo::passes::ut
