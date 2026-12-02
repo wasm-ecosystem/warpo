@@ -12,8 +12,8 @@
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
  (import "as-builtin-fn" "~lib/rt/__localtostack" (func $~lib/rt/__localtostack (param i32) (result i32)))
  (import "as-builtin-fn" "~lib/rt/__tmptostack" (func $~lib/rt/__tmptostack (param i32) (result i32)))
- (global $main-gc-block-repro/observed (mut i32) (i32.const 0))
- (global $main-gc-block-repro/initial (mut i32) (i32.const 0))
+ (global $gc-block-repro/observed (mut i32) (i32.const 0))
+ (global $gc-block-repro/initial (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/total (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/threshold (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/state (mut i32) (i32.const 0))
@@ -40,25 +40,25 @@
  (data $5 (i32.const 268) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\14\00\00\00~\00l\00i\00b\00/\00r\00t\00.\00t\00s\00\00\00\00\00\00\00\00\00")
  (data $6 (i32.const 320) "\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
  (data $7 (i32.const 348) "<\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\1e\00\00\00~\00l\00i\00b\00/\00r\00t\00/\00t\00l\00s\00f\00.\00t\00s\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
- (data $8 (i32.const 412) "<\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00,\00\00\00m\00a\00i\00n\00-\00g\00c\00-\00b\00l\00o\00c\00k\00-\00r\00e\00p\00r\00o\00.\00t\00s\00")
+ (data $8 (i32.const 412) "<\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\"\00\00\00g\00c\00-\00b\00l\00o\00c\00k\00-\00r\00e\00p\00r\00o\00.\00t\00s\00\00\00\00\00\00\00\00\00\00\00")
  (data $9 (i32.const 480) "\05\00\00\00 \00\00\00 \00\00\00 \00\00\00\00\00\00\00 \00\00\00")
  (table $0 1 1 funcref)
  (elem $0 (i32.const 1))
- (export "observed" (global $main-gc-block-repro/observed))
- (export "reproduce" (func $main-gc-block-repro/reproduce))
- (export "stackPointer" (func $main-gc-block-repro/stackPointer))
+ (export "observed" (global $gc-block-repro/observed))
+ (export "reproduce" (func $gc-block-repro/reproduce))
+ (export "stackPointer" (func $gc-block-repro/stackPointer))
  (export "memory" (memory $0))
  (start $~start)
  (func $~lib/object/Object#constructor (param $this i32) (result i32)
   (local.get $this)
  )
- (func $main-gc-block-repro/Box#set:value (param $this i32) (param $value i32)
+ (func $gc-block-repro/Box#set:value (param $this i32) (param $value i32)
   (i32.store
    (local.get $this)
    (local.get $value)
   )
  )
- (func $main-gc-block-repro/Box#constructor (param $this i32) (result i32)
+ (func $gc-block-repro/Box#constructor (param $this i32) (result i32)
   (local.set $this
    (call $~lib/rt/__localtostack
     (call $~lib/object/Object#constructor
@@ -68,7 +68,7 @@
     )
    )
   )
-  (call $main-gc-block-repro/Box#set:value
+  (call $gc-block-repro/Box#set:value
    (call $~lib/rt/__tmptostack
     (local.get $this)
    )
@@ -3009,12 +3009,15 @@
    (i32.const 0)
   )
  )
- (func $main-gc-block-repro/Box#get:value (param $this i32) (result i32)
+ (func $gc-block-repro/collect
+  (call $~lib/rt/itcms/__collect)
+ )
+ (func $gc-block-repro/Box#get:value (param $this i32) (result i32)
   (i32.load
    (local.get $this)
   )
  )
- (func $main-gc-block-repro/reproduce (param $skip i32)
+ (func $gc-block-repro/reproduce (param $skip i32)
   (local $1 i32)
   (local $box i32)
   (block $break|0
@@ -3032,7 +3035,7 @@
    )
    (local.set $box
     (call $~lib/rt/__localtostack
-     (call $main-gc-block-repro/Box#constructor
+     (call $gc-block-repro/Box#constructor
       (call $~lib/rt/__tmptostack
        (call $~lib/rt/itcms/__new
         (i32.const 4)
@@ -3042,9 +3045,9 @@
      )
     )
    )
-   (call $~lib/rt/itcms/__collect)
-   (global.set $main-gc-block-repro/observed
-    (call $main-gc-block-repro/Box#get:value
+   (call $gc-block-repro/collect)
+   (global.set $gc-block-repro/observed
+    (call $gc-block-repro/Box#get:value
      (call $~lib/rt/__tmptostack
       (local.get $box)
      )
@@ -3052,8 +3055,8 @@
    )
   )
  )
- (func $start:main-gc-block-repro
-  (global.set $main-gc-block-repro/initial
+ (func $start:gc-block-repro
+  (global.set $gc-block-repro/initial
    (global.get $~lib/memory/__stack_pointer)
   )
   (global.set $~lib/rt/itcms/threshold
@@ -3083,13 +3086,13 @@
     (i32.const 320)
    )
   )
-  (call $main-gc-block-repro/reproduce
+  (call $gc-block-repro/reproduce
    (i32.const 0)
   )
   (if
    (i32.eqz
     (i32.eq
-     (global.get $main-gc-block-repro/observed)
+     (global.get $gc-block-repro/observed)
      (i32.const 42)
     )
    )
@@ -3097,7 +3100,7 @@
     (call $~lib/builtins/abort
      (i32.const 0)
      (i32.const 432)
-     (i32.const 25)
+     (i32.const 31)
      (i32.const 1)
     )
     (unreachable)
@@ -3107,41 +3110,41 @@
    (i32.eqz
     (i32.eq
      (global.get $~lib/memory/__stack_pointer)
-     (global.get $main-gc-block-repro/initial)
+     (global.get $gc-block-repro/initial)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
      (i32.const 432)
-     (i32.const 26)
+     (i32.const 32)
      (i32.const 1)
     )
     (unreachable)
    )
   )
-  (call $main-gc-block-repro/reproduce
+  (call $gc-block-repro/reproduce
    (i32.const 1)
   )
   (if
    (i32.eqz
     (i32.eq
      (global.get $~lib/memory/__stack_pointer)
-     (global.get $main-gc-block-repro/initial)
+     (global.get $gc-block-repro/initial)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
      (i32.const 432)
-     (i32.const 28)
+     (i32.const 34)
      (i32.const 1)
     )
     (unreachable)
    )
   )
  )
- (func $main-gc-block-repro/stackPointer (result i32)
+ (func $gc-block-repro/stackPointer (result i32)
   (return
    (global.get $~lib/memory/__stack_pointer)
   )
@@ -3175,12 +3178,12 @@
  )
  (func $~lib/rt/__visit_members (param $0 i32) (param $1 i32)
   (block $invalid
-   (block $main-gc-block-repro/Box
+   (block $gc-block-repro/Box
     (block $~lib/arraybuffer/ArrayBufferView
      (block $~lib/string/String
       (block $~lib/arraybuffer/ArrayBuffer
        (block $~lib/object/Object
-        (br_table $~lib/object/Object $~lib/arraybuffer/ArrayBuffer $~lib/string/String $~lib/arraybuffer/ArrayBufferView $main-gc-block-repro/Box $invalid
+        (br_table $~lib/object/Object $~lib/arraybuffer/ArrayBuffer $~lib/string/String $~lib/arraybuffer/ArrayBufferView $gc-block-repro/Box $invalid
          (i32.load
           (i32.sub
            (local.get $0)
@@ -3208,6 +3211,6 @@
   (unreachable)
  )
  (func $~start
-  (call $start:main-gc-block-repro)
+  (call $start:gc-block-repro)
  )
 )

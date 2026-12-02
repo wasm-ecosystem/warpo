@@ -9,8 +9,8 @@
  (type $7 (func (param i32) (result i32)))
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
  (global $~lib/rt/itcms/toSpace (mut i32) (i32.const 0))
- (global $main-gc-block-repro/observed (mut i32) (i32.const 0))
- (global $main-gc-block-repro/initial (mut i32) (i32.const 0))
+ (global $gc-block-repro/observed (mut i32) (i32.const 0))
+ (global $gc-block-repro/initial (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/total (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/threshold (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/state (mut i32) (i32.const 0))
@@ -32,10 +32,11 @@
  (data $7 (i32.const 348) "<")
  (data $7.1 (i32.const 360) "\02\00\00\00\1e\00\00\00~\00l\00i\00b\00/\00r\00t\00/\00t\00l\00s\00f\00.\00t\00s")
  (data $8 (i32.const 412) "<")
- (data $8.1 (i32.const 424) "\02\00\00\00,\00\00\00m\00a\00i\00n\00-\00g\00c\00-\00b\00l\00o\00c\00k\00-\00r\00e\00p\00r\00o\00.\00t\00s\00\00\00\00\00\05\00\00\00 \00\00\00 \00\00\00 \00\00\00\00\00\00\00 ")
- (export "observed" (global $main-gc-block-repro/observed))
- (export "reproduce" (func $main-gc-block-repro/reproduce))
- (export "stackPointer" (func $main-gc-block-repro/stackPointer))
+ (data $8.1 (i32.const 424) "\02\00\00\00\"\00\00\00g\00c\00-\00b\00l\00o\00c\00k\00-\00r\00e\00p\00r\00o\00.\00t\00s")
+ (data $9 (i32.const 480) "\05\00\00\00 \00\00\00 \00\00\00 \00\00\00\00\00\00\00 ")
+ (export "observed" (global $gc-block-repro/observed))
+ (export "reproduce" (func $gc-block-repro/reproduce))
+ (export "stackPointer" (func $gc-block-repro/stackPointer))
  (export "memory" (memory $0))
  (start $~start)
  (func $~lib/rt/itcms/visitRoots
@@ -1145,7 +1146,7 @@
    end
   end
  )
- (func $main-gc-block-repro/reproduce (param $0 i32)
+ (func $gc-block-repro/reproduce (param $0 i32)
   (local $1 i32)
   (local $2 i32)
   (local $3 i32)
@@ -1409,25 +1410,25 @@
    global.set $~lib/rt/itcms/threshold
    local.get $0
    i32.load
-   global.set $main-gc-block-repro/observed
+   global.set $gc-block-repro/observed
    global.get $~lib/memory/__stack_pointer
    i32.const 4
    i32.add
    global.set $~lib/memory/__stack_pointer
   end
  )
- (func $main-gc-block-repro/stackPointer (result i32)
+ (func $gc-block-repro/stackPointer (result i32)
   global.get $~lib/memory/__stack_pointer
  )
  (func $~lib/rt/__visit_members (param $0 i32)
   block $invalid
-   block $main-gc-block-repro/Box
+   block $gc-block-repro/Box
     block $~lib/arraybuffer/ArrayBufferView
      local.get $0
      i32.const 8
      i32.sub
      i32.load
-     br_table $main-gc-block-repro/Box $main-gc-block-repro/Box $main-gc-block-repro/Box $~lib/arraybuffer/ArrayBufferView $main-gc-block-repro/Box $invalid
+     br_table $gc-block-repro/Box $gc-block-repro/Box $gc-block-repro/Box $~lib/arraybuffer/ArrayBufferView $gc-block-repro/Box $invalid
     end
     local.get $0
     i32.load
@@ -1439,7 +1440,7 @@
  )
  (func $~start
   global.get $~lib/memory/__stack_pointer
-  global.set $main-gc-block-repro/initial
+  global.set $gc-block-repro/initial
   memory.size
   i32.const 16
   i32.shl
@@ -1473,38 +1474,38 @@
   i32.const 320
   global.set $~lib/rt/itcms/fromSpace
   i32.const 0
-  call $main-gc-block-repro/reproduce
-  global.get $main-gc-block-repro/observed
+  call $gc-block-repro/reproduce
+  global.get $gc-block-repro/observed
   i32.const 42
   i32.ne
   if
    i32.const 0
    i32.const 432
-   i32.const 25
+   i32.const 31
    i32.const 1
    call $~lib/builtins/abort
    unreachable
   end
   global.get $~lib/memory/__stack_pointer
-  global.get $main-gc-block-repro/initial
+  global.get $gc-block-repro/initial
   i32.ne
   if
    i32.const 0
    i32.const 432
-   i32.const 26
+   i32.const 32
    i32.const 1
    call $~lib/builtins/abort
    unreachable
   end
   i32.const 1
-  call $main-gc-block-repro/reproduce
+  call $gc-block-repro/reproduce
   global.get $~lib/memory/__stack_pointer
-  global.get $main-gc-block-repro/initial
+  global.get $gc-block-repro/initial
   i32.ne
   if
    i32.const 0
    i32.const 432
-   i32.const 28
+   i32.const 34
    i32.const 1
    call $~lib/builtins/abort
    unreachable

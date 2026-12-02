@@ -6,12 +6,18 @@ export let observed: i32 = 0;
 
 
 @noinline
+function collect(): void {
+  __collect();
+}
+
+
+@noinline
 export function reproduce(skip: bool): void {
   switch (0) {
     default:
       if (skip) break;
       const box = new Box();
-      __collect();
+      collect();
       observed = box.value;
   }
 }

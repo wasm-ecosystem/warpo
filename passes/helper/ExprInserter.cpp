@@ -106,7 +106,8 @@ bool ExprInserter::canInsertAfter(wasm::Expression *insertPosition) {
 
 bool ExprInserter::canInsertAtEndOfBB(wasm::Expression *insertPosition) {
   if (wasm::Block const *const block = insertPosition->dynCast<wasm::Block>(); block != nullptr) {
-    if (block->type == wasm::Type::unreachable || (!block->list.empty() && block->list.back()->type == wasm::Type::unreachable))
+    if (block->type == wasm::Type::unreachable ||
+        (!block->list.empty() && block->list.back()->type == wasm::Type::unreachable))
       return false;
     if (block->type == wasm::Type::none)
       return true;
