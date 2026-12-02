@@ -102,7 +102,7 @@
     "https-proxy-agent": "^7.0.6",
     "ignore": "^7.0.5",
     "source-map": "^0.7.6",
-    "tar": "^7.5.15",
+    "tar": "^8.0.2",
     "tar-stream": "^2.2.0",
     "undici": "^7.26.0",
     "wasmparser": "^5.11.1"
