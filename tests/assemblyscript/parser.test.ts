@@ -126,4 +126,21 @@ describe("optional-chain syntax", () => {
       expect(parser.diagnostics[0].code).equal(DiagnosticCode.Identifier_expected);
     }
   });
+
+  test("rejects optional chains directly after new without constructor arguments", () => {
+    let cases = ["new A?.b();", "new A?.b;", "new A.B /* comment */ ?.c();"];
+    for (let i = 0; i < cases.length; ++i) {
+      let parser = new Parser();
+      parser.parseFile(cases[i], "test.ts", false);
+      expect(parser.diagnostics.length).equal(1);
+      let diagnostic = parser.diagnostics[0];
+      expect(diagnostic.code).equal(DiagnosticCode.Invalid_optional_chain_from_new_expression);
+      expect(diagnostic.message).equal("Invalid optional chain from new expression.");
+      expect(assert(diagnostic.range).toString()).equal("?.");
+    }
+
+    expect(parseExpression("new A()?.b;").kind).equal(NodeKind.OptionalChain);
+    expect(parseExpression("(new A)?.b;").kind).equal(NodeKind.OptionalChain);
+    expect(parseExpression("new A<T>()?.b;").kind).equal(NodeKind.OptionalChain);
+  });
 });

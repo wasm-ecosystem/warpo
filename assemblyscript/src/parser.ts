@@ -3198,6 +3198,10 @@ export class Parser extends DiagnosticEmitter {
           arguments_ = this.parseArguments(tn);
           if (!arguments_) return null;
         } else {
+          if (tn.skip(Token.Question_Dot)) {
+            this.error(DiagnosticCode.Invalid_optional_chain_from_new_expression, tn.range());
+            return null;
+          }
           arguments_ = []; // new Type;
         }
         return Node.createNewExpression(typeName, typeArguments, arguments_, tn.range(startPos, tn.pos));
