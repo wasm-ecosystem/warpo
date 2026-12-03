@@ -4006,7 +4006,9 @@ export class Compiler extends DiagnosticEmitter {
     this.currentType = contextualType;
     if (contextualType == Type.void) constraints |= Constraints.WillDrop;
     if (expression.kind == NodeKind.OptionalChain) {
-      this.error(DiagnosticCode.Not_implemented_0, expression.range, "Optional chaining");
+      if (this.resolver.resolveExpression(expression, this.currentFlow, contextualType)) {
+        this.error(DiagnosticCode.Not_implemented_0, expression.range, "Optional chaining");
+      }
       return this.module.unreachable();
     }
     let expr: ExpressionRef;
@@ -4656,6 +4658,18 @@ export class Compiler extends DiagnosticEmitter {
     let compoundAssignmentCacheContext: CompoundAssignmentCacheContext | null = null;
 
     let operator = expression.operator;
+    // Reject optional-chain assignment targets: a?.b = value, a?.b += value, or (a?.b) = value.
+    if (operator >= Token.Equals && operator <= Token.Caret_Equals) {
+      let target = left;
+      while (target.kind == NodeKind.Parenthesized) target = (<ParenthesizedExpression>target).expression;
+      if (target.kind == NodeKind.OptionalChain) {
+        this.error(
+          DiagnosticCode.The_left_hand_side_of_an_assignment_expression_must_be_a_variable_or_a_property_access,
+          target.range
+        );
+        return module.unreachable();
+      }
+    }
     switch (operator) {
       case Token.LessThan:
       case Token.GreaterThan:
