@@ -6,9 +6,9 @@
  (type $4 (func (param i32 i32 i32)))
  (type $5 (func (param i32 i32) (result i32)))
  (type $6 (func (param i32 i32 i32 i32)))
- (type $7 (func (result i32)))
- (type $8 (func (param i32 i32 i32) (result i32)))
- (type $9 (func (param i32 i32 i64) (result i32)))
+ (type $7 (func (param i32 i32 i32) (result i32)))
+ (type $8 (func (param i32 i32 i64) (result i32)))
+ (type $9 (func (result i32)))
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
  (import "as-builtin-fn" "~lib/rt/__localtostack" (func $~lib/rt/__localtostack (param i32) (result i32)))
  (import "as-builtin-fn" "~lib/rt/__tmptostack" (func $~lib/rt/__tmptostack (param i32) (result i32)))
@@ -44,9 +44,6 @@
  (data $9 (i32.const 480) "\05\00\00\00 \00\00\00 \00\00\00 \00\00\00\00\00\00\00 \00\00\00")
  (table $0 1 1 funcref)
  (elem $0 (i32.const 1))
- (export "observed" (global $gc-block-repro/observed))
- (export "reproduce" (func $gc-block-repro/reproduce))
- (export "stackPointer" (func $gc-block-repro/stackPointer))
  (export "memory" (memory $0))
  (start $~start)
  (func $~lib/object/Object#constructor (param $this i32) (result i32)
@@ -3055,6 +3052,63 @@
    )
   )
  )
+ (func $gc-block-repro/Box#get:label (param $this i32) (result i32)
+  (call $gc-block-repro/collect)
+  (return
+   (call $gc-block-repro/Box#get:value
+    (call $~lib/rt/__tmptostack
+     (local.get $this)
+    )
+   )
+  )
+ )
+ (func $gc-block-repro/switchCase (param $value i32) (result i32)
+  (local $1 i32)
+  (block $break|0
+   (block $case2|0
+    (block $case1|0
+     (block $case0|0
+      (local.set $1
+       (local.get $value)
+      )
+      (br_if $case0|0
+       (i32.eq
+        (local.get $1)
+        (i32.const 0)
+       )
+      )
+      (br_if $case1|0
+       (i32.eq
+        (local.get $1)
+        (call $gc-block-repro/Box#get:label
+         (call $~lib/rt/__tmptostack
+          (call $gc-block-repro/Box#constructor
+           (call $~lib/rt/__tmptostack
+            (call $~lib/rt/itcms/__new
+             (i32.const 4)
+             (i32.const 4)
+            )
+           )
+          )
+         )
+        )
+       )
+      )
+      (br $case2|0)
+     )
+     (return
+      (i32.const 0)
+     )
+    )
+    (return
+     (i32.const 1)
+    )
+   )
+   (return
+    (i32.const 2)
+   )
+  )
+ )
  (func $start:gc-block-repro
   (global.set $gc-block-repro/initial
    (global.get $~lib/memory/__stack_pointer)
@@ -3100,7 +3154,7 @@
     (call $~lib/builtins/abort
      (i32.const 0)
      (i32.const 432)
-     (i32.const 31)
+     (i32.const 45)
      (i32.const 1)
     )
     (unreachable)
@@ -3117,7 +3171,7 @@
     (call $~lib/builtins/abort
      (i32.const 0)
      (i32.const 432)
-     (i32.const 32)
+     (i32.const 46)
      (i32.const 1)
     )
     (unreachable)
@@ -3137,16 +3191,119 @@
     (call $~lib/builtins/abort
      (i32.const 0)
      (i32.const 432)
-     (i32.const 34)
+     (i32.const 48)
      (i32.const 1)
     )
     (unreachable)
    )
   )
- )
- (func $gc-block-repro/stackPointer (result i32)
-  (return
-   (global.get $~lib/memory/__stack_pointer)
+  (if
+   (i32.eqz
+    (i32.eq
+     (call $gc-block-repro/switchCase
+      (i32.const 0)
+     )
+     (i32.const 0)
+    )
+   )
+   (then
+    (call $~lib/builtins/abort
+     (i32.const 0)
+     (i32.const 432)
+     (i32.const 50)
+     (i32.const 1)
+    )
+    (unreachable)
+   )
+  )
+  (if
+   (i32.eqz
+    (i32.eq
+     (global.get $~lib/memory/__stack_pointer)
+     (global.get $gc-block-repro/initial)
+    )
+   )
+   (then
+    (call $~lib/builtins/abort
+     (i32.const 0)
+     (i32.const 432)
+     (i32.const 51)
+     (i32.const 1)
+    )
+    (unreachable)
+   )
+  )
+  (if
+   (i32.eqz
+    (i32.eq
+     (call $gc-block-repro/switchCase
+      (i32.const 43)
+     )
+     (i32.const 2)
+    )
+   )
+   (then
+    (call $~lib/builtins/abort
+     (i32.const 0)
+     (i32.const 432)
+     (i32.const 52)
+     (i32.const 1)
+    )
+    (unreachable)
+   )
+  )
+  (if
+   (i32.eqz
+    (i32.eq
+     (global.get $~lib/memory/__stack_pointer)
+     (global.get $gc-block-repro/initial)
+    )
+   )
+   (then
+    (call $~lib/builtins/abort
+     (i32.const 0)
+     (i32.const 432)
+     (i32.const 53)
+     (i32.const 1)
+    )
+    (unreachable)
+   )
+  )
+  (if
+   (i32.eqz
+    (i32.eq
+     (call $gc-block-repro/switchCase
+      (i32.const 42)
+     )
+     (i32.const 1)
+    )
+   )
+   (then
+    (call $~lib/builtins/abort
+     (i32.const 0)
+     (i32.const 432)
+     (i32.const 54)
+     (i32.const 1)
+    )
+    (unreachable)
+   )
+  )
+  (if
+   (i32.eqz
+    (i32.eq
+     (global.get $~lib/memory/__stack_pointer)
+     (global.get $gc-block-repro/initial)
+    )
+   )
+   (then
+    (call $~lib/builtins/abort
+     (i32.const 0)
+     (i32.const 432)
+     (i32.const 55)
+     (i32.const 1)
+    )
+    (unreachable)
+   )
   )
  )
  (func $~lib/memory/memory.fill (param $0 i32) (param $1 i32) (param $2 i32)
