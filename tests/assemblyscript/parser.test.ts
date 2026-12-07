@@ -16,6 +16,7 @@ import {
 import { DiagnosticCode } from "../../assemblyscript/src/diagnostics";
 import { Parser } from "../../assemblyscript/src/parser";
 import { Token, Tokenizer } from "../../assemblyscript/src/tokenizer";
+import { ASTPrinter } from "../../assemblyscript/src/ast/printer";
 
 function parseExpression(text: string): Expression {
   let parser = new Parser();
@@ -142,5 +143,21 @@ describe("optional-chain syntax", () => {
     expect(parseExpression("new A()?.b;").kind).equal(NodeKind.OptionalChain);
     expect(parseExpression("(new A)?.b;").kind).equal(NodeKind.OptionalChain);
     expect(parseExpression("new A<T>()?.b;").kind).equal(NodeKind.OptionalChain);
+  });
+});
+
+describe("generic call expressions", () => {
+  test("does not reuse type arguments on subsequent calls", () => {
+    let cases = ["factory<Ref>()()", "object.method<Ref>(arg)()"];
+    for (let i = 0; i < cases.length; ++i) {
+      let expression = parseExpression(cases[i] + ";");
+      assert(expression instanceof CallExpression);
+      let outer = <CallExpression>expression;
+      expect(outer.typeArguments === null).equal(true);
+      assert(outer.expression instanceof CallExpression);
+      let inner = <CallExpression>outer.expression;
+      expect(assert(inner.typeArguments).length).equal(1);
+      expect(ASTPrinter.build(expression)).equal(cases[i]);
+    }
   });
 });
