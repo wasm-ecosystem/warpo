@@ -3809,6 +3809,7 @@ export class Parser extends DiagnosticEmitter {
         args,
         tn.range(expr.range.start, tn.pos)
       );
+      typeArguments = null;
       potentiallyGeneric = false;
     }
     return expr;
