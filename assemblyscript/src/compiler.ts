@@ -82,7 +82,7 @@ import {
   ForInitClosureLocals,
 } from "./program";
 
-import { FlowFlags, Flow, LocalFlags, FieldFlags, ConditionKind } from "./flow";
+import { FlowFlags, Flow, OptionalChainContext, LocalFlags, FieldFlags, ConditionKind } from "./flow";
 
 import { Resolver, ReportMode } from "./resolver";
 
@@ -138,6 +138,7 @@ import {
   LiteralKind,
   NewExpression,
   ObjectLiteralExpression,
+  OptionalChainExpression,
   ParenthesizedExpression,
   PropertyAccessExpression,
   TernaryExpression,
@@ -4005,12 +4006,6 @@ export class Compiler extends DiagnosticEmitter {
     }
     this.currentType = contextualType;
     if (contextualType == Type.void) constraints |= Constraints.WillDrop;
-    if (expression.kind == NodeKind.OptionalChain) {
-      if (this.resolver.resolveExpression(expression, this.currentFlow, contextualType)) {
-        this.error(DiagnosticCode.Not_implemented_0, expression.range, "Optional chaining");
-      }
-      return this.module.unreachable();
-    }
     let expr: ExpressionRef;
     switch (expression.kind) {
       case NodeKind.Assertion: {
@@ -4058,6 +4053,10 @@ export class Compiler extends DiagnosticEmitter {
         expr = this.compileNewExpression(<NewExpression>expression, contextualType, constraints);
         break;
       }
+      case NodeKind.OptionalChain: {
+        expr = this.compileOptionalChainExpression(<OptionalChainExpression>expression, contextualType);
+        break;
+      }
       case NodeKind.PropertyAccess: {
         expr = this.compilePropertyAccessExpression(<PropertyAccessExpression>expression, contextualType, constraints);
         break;
@@ -4090,6 +4089,74 @@ export class Compiler extends DiagnosticEmitter {
       }
     }
     return this.finalizeExpression(expr, this.currentType, contextualType, constraints, expression);
+  }
+
+  private compileOptionalChainExpression(expression: OptionalChainExpression, contextualType: Type): ExpressionRef {
+    const type = this.resolver.resolveExpression(expression, this.currentFlow, contextualType);
+    if (!type) return this.module.unreachable();
+
+    const flow = this.currentFlow;
+    const label = flow.pushControlFlowLabel();
+    const chain = new OptionalChainContext(`optional-chain|${label}`, type);
+    this.currentFlow = flow.fork();
+    this.currentFlow.optionalChain = chain;
+    let expr = this.compileExpression(expression.expression, type);
+    const successFlow = this.currentFlow;
+    this.currentFlow = flow;
+    flow.popControlFlowLabel(label);
+
+    const exitFlow = chain.exitFlow;
+    if (exitFlow) {
+      const nonNullFlow = successFlow.forkThen(expr);
+      expr = this.module.block(chain.label, [expr], type.toRef());
+      flow.inheritAlternatives(successFlow, exitFlow);
+      flow.noteThen(expr, nonNullFlow);
+    } else {
+      flow.inherit(successFlow);
+    }
+    this.currentType = type;
+    return expr;
+  }
+
+  private compilePropertyReceiver(
+    property: PropertyAccessExpression | null,
+    receiver: Expression,
+    contextualType: Type,
+    constraints: Constraints
+  ): ExpressionRef {
+    if (!property || !property.isOptional) {
+      return this.compileExpression(receiver, contextualType, constraints);
+    }
+
+    const chain = assert(this.currentFlow.optionalChain);
+    const module = this.module;
+    const value = this.compileExpression(receiver, Type.auto);
+    const type = this.currentType;
+    const flow = this.currentFlow;
+    const temp = flow.getTempLocal(type);
+    const typeRef = type.toRef();
+    const tee = module.local_tee(temp.index, value, false);
+    const carriesReceiver = typeRef == chain.type.toRef();
+    const condition = module.unary(
+      UnaryOp.EqzI32,
+      this.makeIsTrueish(carriesReceiver ? module.local_get(temp.index, typeRef) : tee, type, receiver)
+    );
+
+    const exitFlow = flow.forkElse(tee);
+    const previousExitFlow = chain.exitFlow;
+    if (previousExitFlow) {
+      previousExitFlow.inheritAlternatives(previousExitFlow, exitFlow);
+    } else {
+      chain.exitFlow = exitFlow;
+    }
+    this.currentFlow = flow.forkThen(tee);
+
+    // A non-taken br_if leaves its value available to the consuming access.
+    const branch = module.br(chain.label, condition, carriesReceiver ? tee : this.makeZero(chain.type));
+    const expr = carriesReceiver
+      ? branch
+      : module.block(null, [module.drop(branch), module.local_get(temp.index, typeRef)], typeRef);
+    return this.finalizeCallOperand(expr, type.nonNullableType, contextualType, constraints, receiver);
   }
 
   /** Applies contextual conversions, integer wrapping, and source-map information to an expression. */
@@ -7434,7 +7501,15 @@ export class Compiler extends DiagnosticEmitter {
         let functionInstance = <Function>target;
         let thisArg: ExpressionRef = 0;
         if (functionInstance.is(CommonFlags.Instance)) {
-          thisArg = this.compileExpression(
+          let access = callee;
+          while (
+            access.kind == NodeKind.Assertion &&
+            (<AssertionExpression>access).assertionKind == AssertionKind.NonNull
+          ) {
+            access = (<AssertionExpression>access).expression;
+          }
+          thisArg = this.compilePropertyReceiver(
+            access.kind == NodeKind.PropertyAccess ? <PropertyAccessExpression>access : null,
             assert(thisExpression),
             assert(functionInstance.signature.thisType),
             Constraints.ConvImplicit | Constraints.IsThis
@@ -10624,7 +10699,8 @@ export class Compiler extends DiagnosticEmitter {
         if (!getterInstance) return module.unreachable(); // failed earlier
         let thisArg: ExpressionRef = 0;
         if (getterInstance.is(CommonFlags.Instance)) {
-          thisArg = this.compileExpression(
+          thisArg = this.compilePropertyReceiver(
+            expression,
             assert(thisExpression),
             assert(getterInstance.signature.thisType),
             Constraints.ConvImplicit | Constraints.IsThis

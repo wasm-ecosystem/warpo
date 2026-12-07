@@ -70,6 +70,15 @@ import { BuiltinNames } from "./builtins";
 
 import { mangleInternalName } from "./mangle";
 
+export class OptionalChainContext {
+  exitFlow: Flow | null = null;
+
+  constructor(
+    public label: string,
+    public type: Type
+  ) {}
+}
+
 /** Control flow flags indicating specific conditions. */
 export const enum FlowFlags {
   /** No specific conditions. */
@@ -204,6 +213,8 @@ export class Flow {
   continueLabel: string | null = null;
   /** The label we break to when encountering a break statement. */
   breakLabel: string | null = null;
+  /** Exit scope of the current contiguous optional chain. */
+  optionalChain: OptionalChainContext | null = null;
   /** Scoped local variables. */
   scopedLocals: Map<string, Local> | null = null;
   /** Scoped type alias. */
@@ -280,6 +291,7 @@ export class Flow {
     branch.parent = this;
     branch.flags = this.flags;
     branch.outer = this.outer;
+    branch.optionalChain = this.optionalChain;
     if (newBreakContext) {
       branch.flags &= ~(FlowFlags.Breaks | FlowFlags.ConditionallyBreaks);
     } else {

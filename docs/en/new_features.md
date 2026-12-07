@@ -49,3 +49,4 @@ Comparison with AS, we support some new features and breaks.
 - unused field store elimination
 - [shared GC return epilogue (`return-to-br`)](/en/using_compiler/config#return-to-br)
 - [class object literal initialization order](/en/using_language/details/object_literal_initialization)
+- [optional property chaining](./using_language/details/optional_chaining.md)
