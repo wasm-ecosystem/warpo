@@ -125,8 +125,9 @@ bool ExprInserter::canInsertAtEndOfBB(wasm::Expression *insertPosition) {
       if (canInsertAfter(expr->value))
         return true;
     }
-    if (wasm::Break const *const expr = insertPosition->dynCast<wasm::Break>();
-        expr != nullptr && expr->condition == nullptr) {
+    if (wasm::Break const *const expr = insertPosition->dynCast<wasm::Break>(); expr != nullptr) {
+      if (expr->condition != nullptr)
+        return canInsertAfter(expr->condition);
       if (expr->value == nullptr)
         return true;
       if (canInsertAfter(expr->value))
@@ -196,8 +197,11 @@ void ExprInserter::insertAtEndOfBB(wasm::Builder &b, wasm::Expression *insertedE
       insertAfter(b, insertedExpr, &expr->value);
       return;
     }
-    if (wasm::Break *const expr = insertPosition->dynCast<wasm::Break>();
-        expr != nullptr && expr->condition == nullptr) {
+    if (wasm::Break *const expr = insertPosition->dynCast<wasm::Break>(); expr != nullptr) {
+      if (expr->condition != nullptr) {
+        insertAfter(b, insertedExpr, &expr->condition);
+        return;
+      }
       if (expr->value == nullptr) {
         *insertPositionPtr = b.makeBlock({insertedExpr, insertPosition}, wasm::Type::unreachable);
         return;
@@ -466,6 +470,54 @@ TEST(ExprInserter, InsertAfterBrWithValue) {
   ASSERT_TRUE(f->body->cast<Break>()->value->cast<Block>()->list[0]->cast<LocalSet>()->value->is<Const>());
   ASSERT_TRUE(f->body->cast<Break>()->value->cast<Block>()->list[1]->is<Nop>());
   ASSERT_TRUE(f->body->cast<Break>()->value->cast<Block>()->list[2]->is<LocalGet>());
+}
+
+TEST(ExprInserter, InsertAtEndOfConditionalBr) {
+  wasm::Module m{};
+  wasm::Builder b{m};
+  wasm::Break *const insertPos = b.makeBreak("bb", nullptr, b.makeLocalGet(0, Type::i32));
+  std::unique_ptr<wasm::Function> f =
+      wasm::Builder::makeFunction("test", wasm::Signature(Type::i32, Type::none), {Type::i32}, insertPos);
+  ExprInserter inserter{f.get()};
+  wasm::Expression *const inserted = b.makeLocalSet(1, b.makeConst(1));
+
+  ASSERT_TRUE(inserter.canInsertAtEndOfBB(insertPos));
+  inserter.insertAtEndOfBB(b, inserted, findExprPointer(insertPos, f.get()));
+
+  ASSERT_EQ(f->body, insertPos);
+  wasm::Block *const condition = insertPos->condition->dynCast<Block>();
+  ASSERT_NE(condition, nullptr);
+  ASSERT_EQ(condition->type, Type::i32);
+  ASSERT_EQ(condition->list.size(), 3U);
+  ASSERT_TRUE(condition->list[0]->is<LocalSet>());
+  ASSERT_TRUE(condition->list[0]->cast<LocalSet>()->value->is<LocalGet>());
+  ASSERT_EQ(condition->list[1], inserted);
+  ASSERT_TRUE(condition->list[2]->is<LocalGet>());
+}
+
+TEST(ExprInserter, InsertAtEndOfConditionalBrWithValue) {
+  wasm::Module m{};
+  wasm::Builder b{m};
+  wasm::Expression *const branchValue = b.makeLocalGet(0, Type::i32);
+  wasm::Break *const insertPos = b.makeBreak("bb", branchValue, b.makeLocalGet(1, Type::i32));
+  std::unique_ptr<wasm::Function> f = wasm::Builder::makeFunction(
+      "test", wasm::Signature(wasm::Type{Type::i32, Type::i32}, Type::none), {Type::i32}, insertPos);
+  ExprInserter inserter{f.get()};
+  wasm::Expression *const inserted = b.makeLocalSet(2, b.makeConst(1));
+
+  ASSERT_TRUE(inserter.canInsertAtEndOfBB(insertPos));
+  inserter.insertAtEndOfBB(b, inserted, findExprPointer(insertPos, f.get()));
+
+  ASSERT_EQ(f->body, insertPos);
+  ASSERT_EQ(insertPos->value, branchValue);
+  wasm::Block *const condition = insertPos->condition->dynCast<Block>();
+  ASSERT_NE(condition, nullptr);
+  ASSERT_EQ(condition->type, Type::i32);
+  ASSERT_EQ(condition->list.size(), 3U);
+  ASSERT_TRUE(condition->list[0]->is<LocalSet>());
+  ASSERT_TRUE(condition->list[0]->cast<LocalSet>()->value->is<LocalGet>());
+  ASSERT_EQ(condition->list[1], inserted);
+  ASSERT_TRUE(condition->list[2]->is<LocalGet>());
 }
 
 TEST(ExprInserter, CanNotInsertAfterTerminator) {
