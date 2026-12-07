@@ -938,17 +938,11 @@ export class Resolver extends DiagnosticEmitter {
     /** Contextual type. */
     ctxType: Type = Type.auto,
     /** How to proceed with eventual diagnostics. */
-    reportMode: ReportMode = ReportMode.Report
+    reportMode: ReportMode = ReportMode.Report,
+    skipOptionalChainValidation: bool = false
   ): Element | null {
-    const element = this.doLookupExpression(node, ctxFlow, ctxType, reportMode);
-    if (element && node.isInOptionalChain) {
-      const type = this.getTypeOfElement(element);
-      if (type && !this.checkOptionalChainType(type, node.range, reportMode)) return null;
-    }
-    return element;
-  }
-
-  private doLookupExpression(node: Expression, ctxFlow: Flow, ctxType: Type, reportMode: ReportMode): Element | null {
+    if (node.isInOptionalChain && !skipOptionalChainValidation)
+      return this.lookupOptionalChainExpression(node, ctxFlow, ctxType, reportMode);
     while (node.kind == NodeKind.Parenthesized) {
       // skip
       node = (<ParenthesizedExpression>node).expression;
@@ -1014,13 +1008,20 @@ export class Resolver extends DiagnosticEmitter {
   }
 
   private lookupOptionalChainExpression(
-    node: OptionalChainExpression,
+    node: Expression,
     ctxFlow: Flow,
     ctxType: Type,
     reportMode: ReportMode
   ): Element | null {
-    const type = this.resolveExpression(node, ctxFlow, ctxType, reportMode);
-    return type ? this.getElementOfType(type) : null;
+    if (node.kind == NodeKind.OptionalChain) {
+      const type = this.resolveExpression(node, ctxFlow, ctxType, reportMode);
+      return type ? this.getElementOfType(type) : null;
+    }
+    const element = this.lookupExpression(node, ctxFlow, ctxType, reportMode, true);
+    if (!element) return null;
+    const type = this.getTypeOfElement(element);
+    if (type && !this.checkOptionalChainType(type, node.range, reportMode)) return null;
+    return element;
   }
 
   /** resolving expressions */
