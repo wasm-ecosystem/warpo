@@ -66,6 +66,7 @@ import {
   ArrowKind,
   ExpressionStatement,
   TupleTypeNode,
+  OptionalChainExpression,
 } from "./ast";
 import { Type, Signature, TypeKind, TypeFlags, TupleElementInfo, SmallTupleTypeInfo } from "./types";
 
@@ -937,17 +938,14 @@ export class Resolver extends DiagnosticEmitter {
     /** Contextual type. */
     ctxType: Type = Type.auto,
     /** How to proceed with eventual diagnostics. */
-    reportMode: ReportMode = ReportMode.Report
+    reportMode: ReportMode = ReportMode.Report,
+    skipOptionalChainValidation: bool = false
   ): Element | null {
+    if (node.isInOptionalChain && !skipOptionalChainValidation)
+      return this.lookupOptionalChainExpression(node, ctxFlow, ctxType, reportMode);
     while (node.kind == NodeKind.Parenthesized) {
       // skip
       node = (<ParenthesizedExpression>node).expression;
-    }
-    if (node.kind == NodeKind.OptionalChain) {
-      if (reportMode == ReportMode.Report) {
-        this.error(DiagnosticCode.Not_implemented_0, node.range, "Optional chaining");
-      }
-      return null;
     }
     switch (node.kind) {
       case NodeKind.Assertion: {
@@ -989,6 +987,9 @@ export class Resolver extends DiagnosticEmitter {
       case NodeKind.New: {
         return this.lookupNewExpression(<NewExpression>node, ctxFlow, ctxType, reportMode);
       }
+      case NodeKind.OptionalChain: {
+        return this.lookupOptionalChainExpression(<OptionalChainExpression>node, ctxFlow, ctxType, reportMode);
+      }
       case NodeKind.PropertyAccess: {
         return this.lookupPropertyAccessExpression(<PropertyAccessExpression>node, ctxFlow, ctxType, reportMode);
       }
@@ -1004,6 +1005,23 @@ export class Resolver extends DiagnosticEmitter {
     }
     assert(false);
     return null;
+  }
+
+  private lookupOptionalChainExpression(
+    node: Expression,
+    ctxFlow: Flow,
+    ctxType: Type,
+    reportMode: ReportMode
+  ): Element | null {
+    if (node.kind == NodeKind.OptionalChain) {
+      const type = this.resolveExpression(node, ctxFlow, ctxType, reportMode);
+      return type ? this.getElementOfType(type) : null;
+    }
+    const element = this.lookupExpression(node, ctxFlow, ctxType, reportMode, true);
+    if (!element) return null;
+    const type = this.getTypeOfElement(element);
+    if (type && !this.checkOptionalChainType(type, node.range, reportMode)) return null;
+    return element;
   }
 
   /** resolving expressions */
@@ -1025,6 +1043,8 @@ export class Resolver extends DiagnosticEmitter {
     resolvingExpressions.add(node);
     const resolved = this.doResolveExpression(node, ctxFlow, ctxType, reportMode);
     resolvingExpressions.delete(node);
+    if (resolved && node.isInOptionalChain && !this.checkOptionalChainType(resolved, node.range, reportMode))
+      return null;
     return resolved;
   }
 
@@ -1040,10 +1060,8 @@ export class Resolver extends DiagnosticEmitter {
       node = (<ParenthesizedExpression>node).expression;
     }
     if (node.kind == NodeKind.OptionalChain) {
-      if (reportMode == ReportMode.Report) {
-        this.error(DiagnosticCode.Not_implemented_0, node.range, "Optional chaining");
-      }
-      return null;
+      const type = this.resolveExpression((<OptionalChainExpression>node).expression, ctxFlow, ctxType, reportMode);
+      return type && this.checkOptionalChainType(type, node.range, reportMode) ? type.asNullable() : null;
     }
     switch (node.kind) {
       case NodeKind.Assertion: {
@@ -1106,6 +1124,12 @@ export class Resolver extends DiagnosticEmitter {
     }
     assert(false);
     return null;
+  }
+
+  private checkOptionalChainType(type: Type, range: Range, reportMode: ReportMode): bool {
+    if (type.isReference) return true;
+    if (reportMode == ReportMode.Report) this.error(DiagnosticCode.Type_0_cannot_be_nullable, range, type.toString());
+    return false;
   }
 
   /** Looks up the program element the specified identifier expression refers to. */
@@ -1238,6 +1262,10 @@ export class Resolver extends DiagnosticEmitter {
     let targetNode = node.expression;
     let target = this.lookupExpression(targetNode, ctxFlow, ctxType, reportMode); // reports
     if (!target) return null;
+    if (node.isOptional) {
+      const type = this.getTypeOfElement(target);
+      if (type && !this.checkOptionalChainType(type, targetNode.range, reportMode)) return null;
+    }
     let propertyName = node.property.text;
 
     // Resolve variable-likes to their class type first
@@ -2451,7 +2479,7 @@ export class Resolver extends DiagnosticEmitter {
     /** How to proceed with eventual diagnostics. */
     reportMode: ReportMode = ReportMode.Report
   ): Element | null {
-    let type = this.resolveCallExpression(node, ctxFlow, ctxType, reportMode);
+    let type = this.resolveExpression(node, ctxFlow, ctxType, reportMode);
     if (!type) return null;
     let element = this.getElementOfType(type);
     if (!element) {
