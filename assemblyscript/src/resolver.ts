@@ -953,10 +953,6 @@ export class Resolver extends DiagnosticEmitter {
       // skip
       node = (<ParenthesizedExpression>node).expression;
     }
-    if (node.kind == NodeKind.OptionalChain) {
-      const type = this.resolveExpression(node, ctxFlow, ctxType, reportMode);
-      return type ? this.getElementOfType(type) : null;
-    }
     switch (node.kind) {
       case NodeKind.Assertion: {
         return this.lookupAssertionExpression(<AssertionExpression>node, ctxFlow, ctxType, reportMode);
@@ -997,6 +993,9 @@ export class Resolver extends DiagnosticEmitter {
       case NodeKind.New: {
         return this.lookupNewExpression(<NewExpression>node, ctxFlow, ctxType, reportMode);
       }
+      case NodeKind.OptionalChain: {
+        return this.lookupOptionalChainExpression(<OptionalChainExpression>node, ctxFlow, ctxType, reportMode);
+      }
       case NodeKind.PropertyAccess: {
         return this.lookupPropertyAccessExpression(<PropertyAccessExpression>node, ctxFlow, ctxType, reportMode);
       }
@@ -1012,6 +1011,16 @@ export class Resolver extends DiagnosticEmitter {
     }
     assert(false);
     return null;
+  }
+
+  private lookupOptionalChainExpression(
+    node: OptionalChainExpression,
+    ctxFlow: Flow,
+    ctxType: Type,
+    reportMode: ReportMode
+  ): Element | null {
+    const type = this.resolveExpression(node, ctxFlow, ctxType, reportMode);
+    return type ? this.getElementOfType(type) : null;
   }
 
   /** resolving expressions */
