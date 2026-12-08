@@ -4054,7 +4054,7 @@ export class Compiler extends DiagnosticEmitter {
         break;
       }
       case NodeKind.OptionalChain: {
-        expr = this.compileOptionalChainExpression(<OptionalChainExpression>expression, contextualType);
+        expr = this.compileOptionalChainExpression(expression, contextualType);
         break;
       }
       case NodeKind.PropertyAccess: {
@@ -4091,7 +4091,8 @@ export class Compiler extends DiagnosticEmitter {
     return this.finalizeExpression(expr, this.currentType, contextualType, constraints, expression);
   }
 
-  private compileOptionalChainExpression(expression: OptionalChainExpression, contextualType: Type): ExpressionRef {
+  private compileOptionalChainExpression(node: Expression, contextualType: Type): ExpressionRef {
+    const expression = <OptionalChainExpression>node;
     const type = this.resolver.resolveExpression(expression, this.currentFlow, contextualType);
     if (!type) return this.module.unreachable();
 
@@ -4119,15 +4120,19 @@ export class Compiler extends DiagnosticEmitter {
   }
 
   private compilePropertyReceiver(
-    property: PropertyAccessExpression | null,
+    access: Expression,
     receiver: Expression,
     contextualType: Type,
     constraints: Constraints
   ): ExpressionRef {
-    if (!property || !property.isOptional) {
+    while (access.kind == NodeKind.Assertion && (<AssertionExpression>access).assertionKind == AssertionKind.NonNull) {
+      access = (<AssertionExpression>access).expression;
+    }
+    if (access.kind != NodeKind.PropertyAccess || !(<PropertyAccessExpression>access).isOptional) {
       return this.compileExpression(receiver, contextualType, constraints);
     }
 
+    const property = <PropertyAccessExpression>access;
     const chain = assert(this.currentFlow.optionalChain);
     const module = this.module;
     const value = this.compileExpression(receiver, Type.auto);
@@ -7501,15 +7506,8 @@ export class Compiler extends DiagnosticEmitter {
         let functionInstance = <Function>target;
         let thisArg: ExpressionRef = 0;
         if (functionInstance.is(CommonFlags.Instance)) {
-          let access = callee;
-          while (
-            access.kind == NodeKind.Assertion &&
-            (<AssertionExpression>access).assertionKind == AssertionKind.NonNull
-          ) {
-            access = (<AssertionExpression>access).expression;
-          }
           thisArg = this.compilePropertyReceiver(
-            access.kind == NodeKind.PropertyAccess ? <PropertyAccessExpression>access : null,
+            callee,
             assert(thisExpression),
             assert(functionInstance.signature.thisType),
             Constraints.ConvImplicit | Constraints.IsThis
