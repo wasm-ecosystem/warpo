@@ -117,10 +117,10 @@ static void lowering(AsModule const &m, Config const &config) {
     } else {
       passRunner->add(std::make_unique<closure::FastLower>(&m.variableInfo_));
       passRunner->add(std::unique_ptr<wasm::Pass>{new gc::FastLower()});
+      if (m.get()->getFunctionOrNull("~lib/rt/closure/setClosureEnv") != nullptr) {
+        passRunner->add("remove-unused-module-elements");
+      }
     }
-    if (passRunner->options.shrinkLevel == 0 && passRunner->options.optimizeLevel == 0 &&
-        m.get()->getFunctionOrNull("~lib/rt/closure/setClosureEnv") != nullptr)
-      passRunner->add("remove-unused-module-elements");
     passRunner->run();
   }
 #ifndef WARPO_RELEASE_BUILD
