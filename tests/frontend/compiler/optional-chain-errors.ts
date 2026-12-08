@@ -35,6 +35,11 @@ export function invalid(receiver: Link | null, value: i32): void {
   receiver?.next.missing;
   receiver?.next();
   receiver?.accept<Link>(receiver!);
+  receiver?.accept();
+  receiver?.accept(1);
+  receiver?.next.next;
+  // prettier-ignore
+  (receiver?.next).next;
 
   receiver?.next = receiver;
   receiver?.next += receiver;
