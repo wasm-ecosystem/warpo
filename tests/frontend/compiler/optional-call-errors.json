@@ -1,0 +1,14 @@
+{
+  "stderr": [
+    "TS2322: Type 'i32' is not assignable to type 'optional-call-errors/Link'.",
+    "callback?.(1);",
+    "AS204: Type 'i32' cannot be nullable.",
+    "value?.();",
+    "TS2349: Cannot invoke an expression whose type lacks a call signature.",
+    "receiver?.();",
+    "AS204: Type 'i32' cannot be nullable.",
+    "integerCallback?.();",
+    "AS204: Type 'void' cannot be nullable.",
+    "voidCallback?.();"
+  ]
+}

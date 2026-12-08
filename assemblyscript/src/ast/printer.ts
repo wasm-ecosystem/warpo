@@ -348,6 +348,7 @@ export class ASTPrinter extends BaseVisitor {
 
   visitCallExpression(node: CallExpression): void {
     this.visitNode(node.expression);
+    if (node.isOptional) this.sb.push("?.");
     this.visitArguments(node.typeArguments, node.args);
   }
 

@@ -3664,7 +3664,11 @@ export class Parser extends DiagnosticEmitter {
         case Token.Question_Dot: {
           let questionDotRange = tn.range();
           inOptionalChain = true;
-          if (tn.skipIdentifier(IdentifierHandling.Always)) {
+          if (tn.skip(Token.OpenParen)) {
+            let args = this.parseArguments(tn);
+            if (!args) return null;
+            expr = Node.createCallExpression(expr, null, args, tn.range(startPos, tn.pos), true, questionDotRange);
+          } else if (tn.skipIdentifier(IdentifierHandling.Always)) {
             let next = Node.createIdentifierExpression(tn.readIdentifier(), tn.range());
             expr = Node.createPropertyAccessExpression(expr, next, tn.range(startPos, tn.pos), true, questionDotRange);
           } else {
