@@ -111,13 +111,28 @@ public:
           static_cast<void>(0); // do nothing, raw binding is default
         else if (flag == "--disable bulk-memory")
           config.features = config.features & ~common::Features::bulkMemory();
+        else if (flag == "--optimizeLevel 0")
+          config.optimizationLevel = 0U;
         else if (flag == "--shrinkLevel 3")
           config.shrinkLevel = 3;
+        else if (flag == "--shrinkLevel 0")
+          config.shrinkLevel = 0U;
         else
           throw std::logic_error("unsupported asc_flag: " + flag.get<std::string>());
       }
     }
     return config;
+  }
+  void configurePasses(passes::Config &config) const {
+    if (!configJson_.contains("asc_flags"))
+      return;
+    nlohmann::json::array_t const &ascFlags = configJson_["asc_flags"].get<nlohmann::json::array_t>();
+    for (nlohmann::basic_json<> const &flag : ascFlags) {
+      if (flag == "--optimizeLevel 0")
+        config.optimizeLevel = 0U;
+      else if (flag == "--shrinkLevel 0")
+        config.shrinkLevel = 0U;
+    }
   }
   bool hasNonTrappingF2IFeature() const {
     return configJson_.contains("features") &&
@@ -214,14 +229,16 @@ std::filesystem::path getOptOutputPath(std::filesystem::path const &tsPath) {
   return replaceExtension(tsPath, ".opt.wat");
 }
 
-passes::Config getPassConfig() {
-  return passes::Config{
+passes::Config getPassConfig(TestConfigJson const &testConfig) {
+  passes::Config config{
       .optimizeLevel = 3U,
       .shrinkLevel = 2U,
       .inlineLevel = 2U,
       .tailCall = true,
       .sourceMapURL = "",
   };
+  testConfig.configurePasses(config);
+  return config;
 }
 
 [[nodiscard]] TestResult runUpdate(TestConfigJson const &configJson, std::filesystem::path const &tsPath) {
@@ -237,7 +254,7 @@ passes::Config getPassConfig() {
   std::string const actual = std::move(ss).str();
   writeBinaryFile(getFrontendOutputPath(tsPath), actual);
 
-  passes::Output const output = passes::runOnModule(ret.m, getPassConfig());
+  passes::Output const output = passes::runOnModule(ret.m, getPassConfig(configJson));
   writeBinaryFile(getOptOutputPath(tsPath), output.wat);
 
   return runModuleOnWarp(configJson, tsPath, ret.m, output.wasm);
@@ -296,7 +313,7 @@ passes::Config getPassConfig() {
     return TestResult::Failure;
   }
 
-  passes::Output const output = passes::runOnModule(ret.m, getPassConfig());
+  passes::Output const output = passes::runOnModule(ret.m, getPassConfig(configJson));
   if (!compareWithSnapshot(output.wat, getOptOutputPath(tsPath))) {
     fmt::println("FAILED '{}': mismatched opt wat output", tsPath.string());
     return TestResult::Failure;
