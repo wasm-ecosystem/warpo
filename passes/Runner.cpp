@@ -117,6 +117,9 @@ static void lowering(AsModule const &m, Config const &config) {
     } else {
       passRunner->add(std::make_unique<closure::FastLower>(&m.variableInfo_));
       passRunner->add(std::unique_ptr<wasm::Pass>{new gc::FastLower()});
+      if (m.get()->getFunctionOrNull("~lib/rt/closure/setClosureEnv") != nullptr) {
+        passRunner->add("remove-unused-module-elements");
+      }
     }
     passRunner->run();
   }
