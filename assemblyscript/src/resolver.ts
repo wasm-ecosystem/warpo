@@ -2510,6 +2510,10 @@ export class Resolver extends DiagnosticEmitter {
       reportMode
     );
     if (!target) return null;
+    if (node.isOptional) {
+      let type = this.getTypeOfElement(target);
+      if (type && !this.checkOptionalChainType(type, targetExpression.range, reportMode)) return null;
+    }
     switch (target.kind) {
       case ElementKind.FunctionPrototype: {
         let functionPrototype = <FunctionPrototype>target;

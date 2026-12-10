@@ -50,6 +50,20 @@ describe("optional-chain syntax", () => {
     expect(tn.diagnostics.length).equal(0);
   });
 
+  test("tokenizes the optional-call operator as ?. before its opening parenthesis", () => {
+    let tn = new Tokenizer(new Source(SourceKind.User, "test.ts", "callback?.(arg)"));
+    expect(tn.next()).equal(Token.Identifier);
+    tn.readIdentifier();
+    expect(tn.next()).equal(Token.Question_Dot);
+    expect(tn.range().toString()).equal("?.");
+    expect(tn.next()).equal(Token.OpenParen);
+    expect(tn.next()).equal(Token.Identifier);
+    tn.readIdentifier();
+    expect(tn.next()).equal(Token.CloseParen);
+    expect(tn.next()).equal(Token.EndOfFile);
+    expect(tn.diagnostics.length).equal(0);
+  });
+
   test("keeps optional and ordinary property links in one chain", () => {
     let chain = parseOptionalChain("a.b?.c.d;");
     expect(chain.isInOptionalChain).equal(false);
@@ -79,6 +93,8 @@ describe("optional-chain syntax", () => {
     assert(expression instanceof CallExpression);
     let call = <CallExpression>expression;
     expect(call.isInOptionalChain).equal(true);
+    expect(call.isOptional).equal(false);
+    expect(call.questionDotRange === null).equal(true);
     expect(call.expression.kind).equal(NodeKind.PropertyAccess);
     expect(call.args[0].isInOptionalChain).equal(false);
     expect(assert(call.typeArguments)[0].range.toString()).equal("Ref");
@@ -86,6 +102,18 @@ describe("optional-chain syntax", () => {
     let direct = parseOptionalChain("a?.b();").expression;
     assert(direct instanceof CallExpression);
     expect((<CallExpression>direct).typeArguments === null).equal(true);
+  });
+
+  test("parses optional calls with operator metadata", () => {
+    let chain = parseOptionalChain("callback?.(arg);");
+    let call = <CallExpression>chain.expression;
+    assert(call instanceof CallExpression);
+    expect(call.isOptional).equal(true);
+    expect(call.isInOptionalChain).equal(true);
+    expect(assert(call.questionDotRange).toString()).equal("?.");
+    expect(call.expression.kind).equal(NodeKind.Identifier);
+    expect(call.args[0].isInOptionalChain).equal(false);
+    expect(ASTPrinter.build(chain)).equal("callback?.(arg)");
   });
 
   test("ends a chain at parentheses", () => {
@@ -119,8 +147,8 @@ describe("optional-chain syntax", () => {
     expect(parseExpression("(a?.b).c++;").kind).equal(NodeKind.UnaryPostfix);
   });
 
-  test("requires a property name after ?.", () => {
-    let cases = ["a?.;", "a?.[i];", "a?.();", "a?.<Ref>();"];
+  test("requires a property name or call after ?.", () => {
+    let cases = ["a?.;", "a?.[i];", "a?.<Ref>();"];
     for (let i = 0; i < cases.length; ++i) {
       let parser = new Parser();
       parser.parseFile(cases[i], "test.ts", false);
@@ -129,7 +157,7 @@ describe("optional-chain syntax", () => {
   });
 
   test("rejects optional chains directly after new without constructor arguments", () => {
-    let cases = ["new A?.b();", "new A?.b;", "new A.B /* comment */ ?.c();"];
+    let cases = ["new A?.b();", "new A?.b;", "new A.B /* comment */ ?.c();", "new A?.();"];
     for (let i = 0; i < cases.length; ++i) {
       let parser = new Parser();
       parser.parseFile(cases[i], "test.ts", false);

@@ -216,9 +216,11 @@ export abstract class Node implements INode {
     expression: Expression,
     typeArguments: TypeNode[] | null,
     args: Expression[],
-    range: Range
+    range: Range,
+    isOptional: bool = false,
+    questionDotRange: Range | null = null
   ): CallExpression {
-    return new CallExpression(expression, typeArguments, args, range);
+    return new CallExpression(expression, typeArguments, args, range, isOptional, questionDotRange);
   }
 
   static createClassExpression(declaration: ClassDeclaration): ClassExpression {
@@ -1217,10 +1219,14 @@ export class CallExpression extends Expression {
     /** Provided arguments. */
     public args: Expression[],
     /** Source range. */
-    range: Range
+    range: Range,
+    /** Whether this link explicitly uses `?.`. */
+    public isOptional: bool = false,
+    /** Source range of this link's `?.`, when available. */
+    public questionDotRange: Range | null = null
   ) {
     super(NodeKind.Call, range);
-    this.isInOptionalChain = expression.isInOptionalChain;
+    this.isInOptionalChain = isOptional || expression.isInOptionalChain;
   }
 
   accept(visitor: IVisitor): void {

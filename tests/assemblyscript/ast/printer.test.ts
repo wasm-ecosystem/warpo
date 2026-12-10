@@ -143,10 +143,15 @@ describe("ASTPrinter", () => {
     let receiver = makeId("a", range);
     let property = Node.createPropertyAccessExpression(receiver, makeId("b", range), range, true);
     let call = Node.createCallExpression(property, null, [], range);
+    let optionalCall = Node.createCallExpression(receiver, null, [], range, true, range);
     expect(ASTPrinter.build(Node.createOptionalChainExpression(property, range))).equal("a?.b");
     expect(ASTPrinter.build(Node.createOptionalChainExpression(call, range))).equal("a?.b()");
+    expect(ASTPrinter.build(Node.createOptionalChainExpression(optionalCall, range))).equal("a?.()");
     property.isOptional = false;
     property.questionDotRange = range;
     expect(ASTPrinter.build(property)).equal("a.b");
+    optionalCall.isOptional = false;
+    optionalCall.questionDotRange = range;
+    expect(ASTPrinter.build(optionalCall)).equal("a()");
   });
 });
