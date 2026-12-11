@@ -4674,8 +4674,7 @@
   local.set $2
   i32.const 10
   local.set $1
-  i32.const 3856
-  i32.load16_u
+  i32.const 48
   local.set $0
   loop $while-continue|0
    local.get $0
@@ -4885,8 +4884,7 @@
   local.set $2
   i32.const 18
   local.set $1
-  i32.const 3904
-  i32.load16_u
+  i32.const 48
   local.set $0
   loop $while-continue|0
    local.get $0

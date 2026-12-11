@@ -3798,8 +3798,7 @@
   local.get $3
   i32.add
   local.tee $1
-  i32.const 6976
-  i32.load16_u align=1
+  i32.const 58
   i32.store16 align=1
   local.get $1
   i32.const 2
@@ -4096,8 +4095,7 @@
    i32.const 2
    i32.add
    local.tee $1
-   i32.const 656
-   i64.load align=1
+   i64.const 17170257049288748
    i64.store align=1
    local.get $1
    i32.const 8
@@ -4109,8 +4107,7 @@
    local.get $1
    i32.const 2
    i32.add
-   i32.const 688
-   i32.load16_u align=1
+   i32.const 41
    i32.store16 align=1
    local.get $0
    i32.const 720
@@ -4211,8 +4208,7 @@
    local.get $7
    i32.add
    local.tee $0
-   i32.const 656
-   i64.load align=1
+   i64.const 17170257049288748
    i64.store align=1
    local.get $0
    i32.const 8
@@ -4224,8 +4220,7 @@
    local.get $0
    local.get $2
    i32.add
-   i32.const 688
-   i32.load16_u align=1
+   i32.const 41
    i32.store16 align=1
    local.get $4
    i32.const 2608
@@ -4328,8 +4323,7 @@
    local.get $7
    i32.add
    local.tee $0
-   i32.const 656
-   i64.load align=1
+   i64.const 17170257049288748
    i64.store align=1
    local.get $0
    i32.const 8
@@ -4341,8 +4335,7 @@
    local.get $0
    local.get $2
    i32.add
-   i32.const 688
-   i32.load16_u align=1
+   i32.const 41
    i32.store16 align=1
    local.get $4
    i32.const 3856
@@ -4585,8 +4578,7 @@
    local.get $7
    i32.add
    local.tee $0
-   i32.const 656
-   i64.load align=1
+   i64.const 17170257049288748
    i64.store align=1
    local.get $0
    i32.const 8
@@ -4598,8 +4590,7 @@
    local.get $0
    local.get $2
    i32.add
-   i32.const 688
-   i32.load16_u align=1
+   i32.const 41
    i32.store16 align=1
    local.get $4
    i32.const 4272

@@ -2908,8 +2908,7 @@
   local.get $1
   local.get $3
   i32.add
-  i32.const 1024
-  i32.load16_u align=1
+  i32.const 41
   i32.store16 align=1
   global.get $~lib/memory/__stack_pointer
   i32.const 4
