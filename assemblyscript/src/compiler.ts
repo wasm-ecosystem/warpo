@@ -2100,7 +2100,8 @@ export class Compiler extends DiagnosticEmitter {
       stringSegment = assert(segments.get(stringValue)); // reuse
     } else {
       let len = stringValue.length;
-      let buf = stringInstance.createBuffer(len << 1);
+      let byteLength = String.UTF16.byteLength(stringValue);
+      let buf = stringInstance.createBuffer(byteLength);
       for (let i = 0; i < len; ++i) {
         writeI16(stringValue.charCodeAt(i), buf, totalOverhead + (i << 1));
       }
@@ -2108,7 +2109,7 @@ export class Compiler extends DiagnosticEmitter {
       markDataElementImmutable(
         i64_add(stringSegment.offset, i64_new(program.OBJECTInstance.offsetof("rtSize"))),
         // Mark the rtSize and UTF-16 payload of the string as immutable.
-        4 + (len << 1)
+        4 + byteLength
       );
       segments.set(stringValue, stringSegment);
     }
