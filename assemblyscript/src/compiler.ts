@@ -4164,6 +4164,34 @@ export class Compiler extends DiagnosticEmitter {
     return this.finalizeCallOperand(expr, type.nonNullableType, contextualType, constraints, receiver);
   }
 
+  private compileOptionalCallGuard(
+    callee: Expression,
+    functionValue: ExpressionRef,
+    functionType: Type
+  ): ExpressionRef {
+    const flow = this.currentFlow;
+    const chain = assert(flow.optionalChain);
+    const module = this.module;
+    const temp = flow.getTempLocal(functionType);
+    const typeRef = functionType.toRef();
+    const tee = module.local_tee(temp.index, functionValue, false);
+    const condition = module.unary(UnaryOp.EqzI32, this.makeIsTrueish(tee, functionType, callee));
+
+    const exitFlow = flow.forkElse(tee);
+    const previousExitFlow = chain.exitFlow;
+    if (previousExitFlow) {
+      previousExitFlow.inheritAlternatives(previousExitFlow, exitFlow);
+    } else {
+      chain.exitFlow = exitFlow;
+    }
+    this.currentFlow = flow.forkThen(tee);
+
+    const branch = module.br(chain.label, condition, this.makeZero(chain.type));
+    const expr = module.block(null, [module.drop(branch), module.local_get(temp.index, typeRef)], typeRef);
+    // Root the value cached by indirect-call lowering, not the guard's temporary.
+    return module.local_to_stack(expr);
+  }
+
   /** Applies contextual conversions, integer wrapping, and source-map information to an expression. */
   /** Applies contextual conversions, integer wrapping, and source-map information to an expression. */
   private finalizeExpression(
@@ -7527,8 +7555,12 @@ export class Compiler extends DiagnosticEmitter {
 
     // handle indirect call
     let functionArg = this.compileExpression(callee, Type.auto);
-    let signature = this.currentType.getSignature();
+    let functionType = this.currentType;
+    let signature = functionType.getSignature();
     if (signature) {
+      if (reportNode.isOptional) {
+        functionArg = this.compileOptionalCallGuard(callee, functionArg, functionType);
+      }
       return this.compileCallIndirectWithOperands(
         signature,
         functionArg,
