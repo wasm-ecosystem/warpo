@@ -3943,7 +3943,7 @@ export class Compiler extends DiagnosticEmitter {
         return this.module.i32(
           element.constantValueKind == ConstantValueKind.Integer
             ? // @ts-ignore
-            <i32>i64_ne(element.constantIntegerValue, i64_zero)
+              <i32>i64_ne(element.constantIntegerValue, i64_zero)
             : 0
         );
       }
@@ -5696,10 +5696,10 @@ export class Compiler extends DiagnosticEmitter {
     );
     return compoundAssignmentCacheContext
       ? this.prependSetupPrefixExpressions(
-        compoundAssignmentCacheContext.setupPrefixExprs,
-        assignmentExpr,
-        contextualType != Type.void
-      )
+          compoundAssignmentCacheContext.setupPrefixExprs,
+          assignmentExpr,
+          contextualType != Type.void
+        )
       : assignmentExpr;
   }
 

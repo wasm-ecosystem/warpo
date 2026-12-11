@@ -5,8 +5,8 @@
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
  (global $memmove/dest (mut i32) (i32.const 0))
  (memory $0 1)
- (data $0 (i32.const 12) ",")
- (data $0.1 (i32.const 24) "\02\00\00\00\14\00\00\00m\00e\00m\00m\00o\00v\00e\00.\00t\00s")
+ (data $1 (i32.const 44) ",")
+ (data $1.1 (i32.const 56) "\02\00\00\00\14\00\00\00m\00e\00m\00m\00o\00v\00e\00.\00t\00s")
  (export "memory" (memory $0))
  (start $~start)
  (func $memmove/memmove (param $0 i32) (param $1 i32) (param $2 i32) (result i32)
@@ -214,7 +214,7 @@
   i32.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 64
    i32.const 52
    i32.const 1
    call $~lib/builtins/abort
@@ -226,7 +226,7 @@
   i64.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 64
    i32.const 53
    i32.const 1
    call $~lib/builtins/abort
@@ -242,7 +242,7 @@
   i32.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 64
    i32.const 56
    i32.const 1
    call $~lib/builtins/abort
@@ -254,7 +254,7 @@
   i64.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 64
    i32.const 57
    i32.const 1
    call $~lib/builtins/abort
@@ -266,7 +266,7 @@
   i64.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 64
    i32.const 58
    i32.const 1
    call $~lib/builtins/abort
@@ -278,7 +278,7 @@
   i64.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 64
    i32.const 59
    i32.const 1
    call $~lib/builtins/abort
@@ -290,7 +290,7 @@
   i64.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 64
    i32.const 60
    i32.const 1
    call $~lib/builtins/abort
@@ -307,7 +307,7 @@
   i64.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 64
    i32.const 63
    i32.const 1
    call $~lib/builtins/abort
@@ -324,7 +324,7 @@
   i64.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 64
    i32.const 66
    i32.const 1
    call $~lib/builtins/abort
@@ -336,7 +336,7 @@
   i64.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 64
    i32.const 67
    i32.const 1
    call $~lib/builtins/abort
@@ -348,7 +348,7 @@
   i64.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 64
    i32.const 68
    i32.const 1
    call $~lib/builtins/abort
@@ -360,7 +360,7 @@
   i64.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 64
    i32.const 69
    i32.const 1
    call $~lib/builtins/abort

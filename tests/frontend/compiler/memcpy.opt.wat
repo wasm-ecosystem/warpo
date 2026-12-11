@@ -5,8 +5,8 @@
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
  (global $memcpy/dest (mut i32) (i32.const 0))
  (memory $0 1)
- (data $0 (i32.const 12) ",")
- (data $0.1 (i32.const 24) "\02\00\00\00\12\00\00\00m\00e\00m\00c\00p\00y\00.\00t\00s")
+ (data $1 (i32.const 44) ",")
+ (data $1.1 (i32.const 56) "\02\00\00\00\12\00\00\00m\00e\00m\00c\00p\00y\00.\00t\00s")
  (export "memcpy" (func $memcpy/memcpy))
  (export "memory" (memory $0))
  (start $~start)
@@ -900,7 +900,7 @@
   i32.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 64
    i32.const 164
    i32.const 1
    call $~lib/builtins/abort
@@ -912,7 +912,7 @@
   i64.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 64
    i32.const 165
    i32.const 1
    call $~lib/builtins/abort
@@ -928,7 +928,7 @@
   i32.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 64
    i32.const 168
    i32.const 1
    call $~lib/builtins/abort
@@ -940,7 +940,7 @@
   i64.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 64
    i32.const 169
    i32.const 1
    call $~lib/builtins/abort
@@ -952,7 +952,7 @@
   i64.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 64
    i32.const 170
    i32.const 1
    call $~lib/builtins/abort
@@ -964,17 +964,93 @@
   i64.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 64
    i32.const 171
    i32.const 1
    call $~lib/builtins/abort
    unreachable
   end
-  i32.const 0
   i32.const 32
-  i32.const 172
-  i32.const 1
-  call $~lib/builtins/abort
-  unreachable
+  i64.load
+  i64.const 4919131752989213764
+  i64.ne
+  if
+   i32.const 0
+   i32.const 64
+   i32.const 172
+   i32.const 1
+   call $~lib/builtins/abort
+   unreachable
+  end
+  i32.const 13
+  i32.const 36
+  i32.const 3
+  call $memcpy/memcpy
+  global.set $memcpy/dest
+  i32.const 8
+  i64.load
+  i64.const 4919131679688438545
+  i64.ne
+  if
+   i32.const 0
+   i32.const 64
+   i32.const 175
+   i32.const 1
+   call $~lib/builtins/abort
+   unreachable
+  end
+  i32.const 16
+  i32.const 24
+  i32.const 15
+  call $memcpy/memcpy
+  global.set $memcpy/dest
+  i32.const 8
+  i64.load
+  i64.const 4919131679688438545
+  i64.ne
+  if
+   i32.const 0
+   i32.const 64
+   i32.const 178
+   i32.const 1
+   call $~lib/builtins/abort
+   unreachable
+  end
+  i32.const 16
+  i64.load
+  i64.const 3689348814741910323
+  i64.ne
+  if
+   i32.const 0
+   i32.const 64
+   i32.const 179
+   i32.const 1
+   call $~lib/builtins/abort
+   unreachable
+  end
+  i32.const 24
+  i64.load
+  i64.const 3694152654344438852
+  i64.ne
+  if
+   i32.const 0
+   i32.const 64
+   i32.const 180
+   i32.const 1
+   call $~lib/builtins/abort
+   unreachable
+  end
+  i32.const 32
+  i64.load
+  i64.const 4919131752989213764
+  i64.ne
+  if
+   i32.const 0
+   i32.const 64
+   i32.const 181
+   i32.const 1
+   call $~lib/builtins/abort
+   unreachable
+  end
  )
 )

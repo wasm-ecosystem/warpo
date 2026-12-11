@@ -2616,8 +2616,7 @@
   local.get $14
   i32.add
   local.tee $1
-  i32.const 592
-  i32.load16_u align=1
+  i32.const 45
   i32.store16 align=1
   local.get $1
   i32.const 2
@@ -2630,8 +2629,7 @@
   local.get $12
   i32.add
   local.tee $1
-  i32.const 592
-  i32.load16_u align=1
+  i32.const 45
   i32.store16 align=1
   local.get $1
   i32.const 2
@@ -2644,8 +2642,7 @@
   local.get $11
   i32.add
   local.tee $1
-  i32.const 2464
-  i32.load16_u align=1
+  i32.const 84
   i32.store16 align=1
   local.get $1
   i32.const 2
@@ -2658,8 +2655,7 @@
   local.get $10
   i32.add
   local.tee $1
-  i32.const 2496
-  i32.load16_u align=1
+  i32.const 58
   i32.store16 align=1
   local.get $1
   i32.const 2
@@ -2672,8 +2668,7 @@
   local.get $9
   i32.add
   local.tee $1
-  i32.const 2496
-  i32.load16_u align=1
+  i32.const 58
   i32.store16 align=1
   local.get $1
   i32.const 2
@@ -2686,8 +2681,7 @@
   local.get $8
   i32.add
   local.tee $1
-  i32.const 2528
-  i32.load16_u align=1
+  i32.const 46
   i32.store16 align=1
   local.get $1
   i32.const 2
@@ -2699,8 +2693,7 @@
   local.get $1
   local.get $7
   i32.add
-  i32.const 2560
-  i32.load16_u align=1
+  i32.const 90
   i32.store16 align=1
   global.get $~lib/memory/__stack_pointer
   i32.const 28
@@ -3079,8 +3072,7 @@
   local.get $5
   i32.add
   local.tee $1
-  i32.const 2496
-  i32.load16_u align=1
+  i32.const 58
   i32.store16 align=1
   local.get $1
   i32.const 2
@@ -3093,8 +3085,7 @@
   local.get $3
   i32.add
   local.tee $1
-  i32.const 2496
-  i32.load16_u align=1
+  i32.const 58
   i32.store16 align=1
   local.get $1
   i32.const 2
@@ -3333,8 +3324,7 @@
   local.get $11
   i32.add
   local.tee $1
-  i32.const 4080
-  i32.load16_u align=1
+  i32.const 32
   i32.store16 align=1
   local.get $1
   i32.const 2
@@ -3347,8 +3337,7 @@
   local.get $10
   i32.add
   local.tee $1
-  i32.const 2496
-  i32.load16_u align=1
+  i32.const 58
   i32.store16 align=1
   local.get $1
   i32.const 2
@@ -3361,8 +3350,7 @@
   local.get $9
   i32.add
   local.tee $1
-  i32.const 2496
-  i32.load16_u align=1
+  i32.const 58
   i32.store16 align=1
   local.get $1
   i32.const 2
@@ -3374,8 +3362,7 @@
   local.get $1
   local.get $7
   i32.add
-  i32.const 5136
-  i64.load align=1
+  i64.const 23644228760829984
   i64.store align=1
   global.get $~lib/memory/__stack_pointer
   i32.const 32
