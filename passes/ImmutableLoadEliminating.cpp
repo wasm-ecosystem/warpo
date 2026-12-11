@@ -7,6 +7,9 @@
 // There are lots of never-changed static data, similar to the .text section in ELF.
 // In AS, this type of immutable data mainly includes string literals and function objects.
 //
+// Static strings have constant base addresses. The frontend marks rtSize and the UTF-16 payload
+// as one immutable range, allowing both length and character loads at constant offsets to fold.
+//
 // For function objects, if we can identify this kind of data, we can simplify many indirect calls.
 //
 // Example for a function object:

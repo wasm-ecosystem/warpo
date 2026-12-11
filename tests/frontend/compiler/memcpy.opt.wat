@@ -970,87 +970,11 @@
    call $~lib/builtins/abort
    unreachable
   end
+  i32.const 0
   i32.const 32
-  i64.load
-  i64.const 4919131752989213764
-  i64.ne
-  if
-   i32.const 0
-   i32.const 32
-   i32.const 172
-   i32.const 1
-   call $~lib/builtins/abort
-   unreachable
-  end
-  i32.const 13
-  i32.const 36
-  i32.const 3
-  call $memcpy/memcpy
-  global.set $memcpy/dest
-  i32.const 8
-  i64.load
-  i64.const 4919131679688438545
-  i64.ne
-  if
-   i32.const 0
-   i32.const 32
-   i32.const 175
-   i32.const 1
-   call $~lib/builtins/abort
-   unreachable
-  end
-  i32.const 16
-  i32.const 24
-  i32.const 15
-  call $memcpy/memcpy
-  global.set $memcpy/dest
-  i32.const 8
-  i64.load
-  i64.const 4919131679688438545
-  i64.ne
-  if
-   i32.const 0
-   i32.const 32
-   i32.const 178
-   i32.const 1
-   call $~lib/builtins/abort
-   unreachable
-  end
-  i32.const 16
-  i64.load
-  i64.const 3689348814741910323
-  i64.ne
-  if
-   i32.const 0
-   i32.const 32
-   i32.const 179
-   i32.const 1
-   call $~lib/builtins/abort
-   unreachable
-  end
-  i32.const 24
-  i64.load
-  i64.const 3694152654344438852
-  i64.ne
-  if
-   i32.const 0
-   i32.const 32
-   i32.const 180
-   i32.const 1
-   call $~lib/builtins/abort
-   unreachable
-  end
-  i32.const 32
-  i64.load
-  i64.const 4919131752989213764
-  i64.ne
-  if
-   i32.const 0
-   i32.const 32
-   i32.const 181
-   i32.const 1
-   call $~lib/builtins/abort
-   unreachable
-  end
+  i32.const 172
+  i32.const 1
+  call $~lib/builtins/abort
+  unreachable
  )
 )

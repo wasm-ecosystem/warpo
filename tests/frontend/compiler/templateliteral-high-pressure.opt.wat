@@ -1670,8 +1670,7 @@
    local.get $9
    i32.add
    local.tee $0
-   i32.const 32240
-   i32.load16_u align=1
+   i32.const 45
    i32.store16 align=1
    local.get $0
    i32.const 2
@@ -1684,8 +1683,7 @@
    local.get $5
    i32.add
    local.tee $0
-   i32.const 32240
-   i32.load16_u align=1
+   i32.const 45
    i32.store16 align=1
    local.get $0
    i32.const 2
@@ -1698,8 +1696,7 @@
    local.get $4
    i32.add
    local.tee $0
-   i32.const 32240
-   i32.load16_u align=1
+   i32.const 45
    i32.store16 align=1
    local.get $0
    i32.const 2

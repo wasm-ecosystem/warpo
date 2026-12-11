@@ -2105,7 +2105,11 @@ export class Compiler extends DiagnosticEmitter {
         writeI16(stringValue.charCodeAt(i), buf, totalOverhead + (i << 1));
       }
       stringSegment = this.addRuntimeMemorySegment(buf);
-      markDataElementImmutable(i64_add(stringSegment.offset, i64_new(program.OBJECTInstance.offsetof("rtSize"))), 4);
+      markDataElementImmutable(
+        i64_add(stringSegment.offset, i64_new(program.OBJECTInstance.offsetof("rtSize"))),
+        // Mark the rtSize and UTF-16 payload of the string as immutable.
+        4 + (len << 1)
+      );
       segments.set(stringValue, stringSegment);
     }
     let stringOffset = i64_add(stringSegment.offset, i64_new(totalOverhead));
@@ -3939,7 +3943,7 @@ export class Compiler extends DiagnosticEmitter {
         return this.module.i32(
           element.constantValueKind == ConstantValueKind.Integer
             ? // @ts-ignore
-              <i32>i64_ne(element.constantIntegerValue, i64_zero)
+            <i32>i64_ne(element.constantIntegerValue, i64_zero)
             : 0
         );
       }
@@ -5692,10 +5696,10 @@ export class Compiler extends DiagnosticEmitter {
     );
     return compoundAssignmentCacheContext
       ? this.prependSetupPrefixExpressions(
-          compoundAssignmentCacheContext.setupPrefixExprs,
-          assignmentExpr,
-          contextualType != Type.void
-        )
+        compoundAssignmentCacheContext.setupPrefixExprs,
+        assignmentExpr,
+        contextualType != Type.void
+      )
       : assignmentExpr;
   }
 
