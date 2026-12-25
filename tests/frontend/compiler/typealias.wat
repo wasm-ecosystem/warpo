@@ -12,16 +12,16 @@
  (import "as-builtin-fn" "~lib/rt/__tmptostack" (func $~lib/rt/__tmptostack (param i32) (result i32)))
  (global $~lib/shared/runtime/Runtime.Radical i32 (i32.const 1))
  (global $~lib/shared/runtime/Runtime.Incremental i32 (i32.const 2))
- (global $~lib/native/ASC_SHRINK_LEVEL i32 (i32.const 0))
+ (global $~lib/native/ASC_SHRINK_LEVEL i32 (i32.const 2))
  (global $~argumentsLength (mut i32) (i32.const 0))
- (global $~lib/memory/__data_end i32 (i32.const 156))
- (global $~lib/memory/__stack_pointer (mut i32) (i32.const 32924))
- (global $~lib/memory/__heap_base i32 (i32.const 32924))
+ (global $~lib/memory/__data_end i32 (i32.const 1180))
+ (global $~lib/memory/__stack_pointer (mut i32) (i32.const 33948))
+ (global $~lib/memory/__heap_base i32 (i32.const 33948))
  (memory $0 1)
- (data $0 (i32.const 12) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\06\00\00\00i\006\004\00\00\00\00\00\00\00")
- (data $1 (i32.const 44) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\18\00\00\00t\00y\00p\00e\00a\00l\00i\00a\00s\00.\00t\00s\00\00\00\00\00")
- (data $2 (i32.const 92) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\06\00\00\00f\006\004\00\00\00\00\00\00\00")
- (data $3 (i32.const 124) "\1c\00\00\00\00\00\00\00\00\00\00\00\04\00\00\00\08\00\00\00\01\00\00\00\00\00\00\00\00\00\00\00")
+ (data $0 (i32.const 1036) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\06\00\00\00i\006\004\00\00\00\00\00\00\00")
+ (data $1 (i32.const 1068) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\18\00\00\00t\00y\00p\00e\00a\00l\00i\00a\00s\00.\00t\00s\00\00\00\00\00")
+ (data $2 (i32.const 1116) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\06\00\00\00f\006\004\00\00\00\00\00\00\00")
+ (data $3 (i32.const 1148) "\1c\00\00\00\00\00\00\00\00\00\00\00\04\00\00\00\08\00\00\00\01\00\00\00\00\00\00\00\00\00\00\00")
  (table $0 2 2 funcref)
  (elem $0 (i32.const 1) $typealias/outer_function~inner_function)
  (export "alias" (func $typealias/alias))
@@ -71,80 +71,12 @@
   )
   (drop
    (i32.lt_s
-    (i32.const 0)
+    (i32.const 2)
     (i32.const 2)
    )
   )
-  (if
-   (if (result i32)
-    (i32.ge_u
-     (local.get $len)
-     (i32.const 4)
-    )
-    (then
-     (i32.eqz
-      (i32.or
-       (i32.and
-        (local.get $ptr1)
-        (i32.const 7)
-       )
-       (i32.and
-        (local.get $ptr2)
-        (i32.const 7)
-       )
-      )
-     )
-    )
-    (else
-     (i32.const 0)
-    )
-   )
-   (then
-    (block $do-break|0
-     (loop $do-loop|0
-      (if
-       (i64.ne
-        (i64.load
-         (local.get $ptr1)
-        )
-        (i64.load
-         (local.get $ptr2)
-        )
-       )
-       (then
-        (br $do-break|0)
-       )
-      )
-      (local.set $ptr1
-       (i32.add
-        (local.get $ptr1)
-        (i32.const 8)
-       )
-      )
-      (local.set $ptr2
-       (i32.add
-        (local.get $ptr2)
-        (i32.const 8)
-       )
-      )
-      (local.set $len
-       (i32.sub
-        (local.get $len)
-        (i32.const 4)
-       )
-      )
-      (br_if $do-loop|0
-       (i32.ge_u
-        (local.get $len)
-        (i32.const 4)
-       )
-      )
-     )
-    )
-   )
-  )
-  (block $while-break|1
-   (loop $while-continue|1
+  (block $while-break|0
+   (loop $while-continue|0
     (if
      (block (result i32)
       (local.set $len
@@ -194,7 +126,7 @@
         (i32.const 2)
        )
       )
-      (br $while-continue|1)
+      (br $while-continue|0)
      )
     )
    )
@@ -284,14 +216,14 @@
   (if
    (i32.eqz
     (call $~lib/string/String.__eq
-     (i32.const 112)
-     (i32.const 112)
+     (i32.const 1136)
+     (i32.const 1136)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 64)
+     (i32.const 1088)
      (i32.const 17)
      (i32.const 5)
     )
@@ -308,14 +240,14 @@
   (if
    (i32.eqz
     (call $~lib/string/String.__eq
-     (i32.const 32)
-     (i32.const 32)
+     (i32.const 1056)
+     (i32.const 1056)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 64)
+     (i32.const 1088)
      (i32.const 13)
      (i32.const 3)
     )
@@ -325,7 +257,7 @@
   (drop
    (local.tee $inner_function
     (call $~lib/rt/__localtostack
-     (i32.const 144)
+     (i32.const 1168)
     )
    )
   )

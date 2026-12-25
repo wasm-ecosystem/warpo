@@ -7,12 +7,12 @@
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
  (import "as-builtin-fn" "~lib/rt/__localtostack" (func $~lib/rt/__localtostack (param i32) (result i32)))
  (import "as-builtin-fn" "~lib/rt/__tmptostack" (func $~lib/rt/__tmptostack (param i32) (result i32)))
- (global $~lib/memory/__data_end i32 (i32.const 92))
- (global $~lib/memory/__stack_pointer (mut i32) (i32.const 32860))
- (global $~lib/memory/__heap_base i32 (i32.const 32860))
+ (global $~lib/memory/__data_end i32 (i32.const 1116))
+ (global $~lib/memory/__stack_pointer (mut i32) (i32.const 33884))
+ (global $~lib/memory/__heap_base i32 (i32.const 33884))
  (memory $0 1)
- (data $0 (i32.const 12) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\18\00\00\00l\00o\00o\00p\00-\00f\00l\00o\00w\00.\00t\00s\00\00\00\00\00")
- (data $1 (i32.const 60) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\08\00\00\00t\00e\00r\00m\00\00\00\00\00")
+ (data $0 (i32.const 1036) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\18\00\00\00l\00o\00o\00p\00-\00f\00l\00o\00w\00.\00t\00s\00\00\00\00\00")
+ (data $1 (i32.const 1084) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\08\00\00\00t\00e\00r\00m\00\00\00\00\00")
  (table $0 1 1 funcref)
  (elem $0 (i32.const 1))
  (export "whileReturn" (func $loop-flow/whileReturn))
@@ -68,8 +68,8 @@
          )
          (then
           (call $~lib/builtins/abort
-           (i32.const 80)
-           (i32.const 32)
+           (i32.const 1104)
+           (i32.const 1056)
            (i32.const 24)
            (i32.const 22)
           )
@@ -123,8 +123,8 @@
          )
          (then
           (call $~lib/builtins/abort
-           (i32.const 80)
-           (i32.const 32)
+           (i32.const 1104)
+           (i32.const 1056)
            (i32.const 54)
            (i32.const 22)
           )
@@ -173,8 +173,8 @@
        )
        (then
         (call $~lib/builtins/abort
-         (i32.const 80)
-         (i32.const 32)
+         (i32.const 1104)
+         (i32.const 1056)
          (i32.const 78)
          (i32.const 22)
         )
@@ -204,7 +204,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 32)
+     (i32.const 1056)
      (i32.const 7)
      (i32.const 1)
     )
@@ -223,7 +223,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 32)
+     (i32.const 1056)
      (i32.const 29)
      (i32.const 1)
     )
@@ -240,7 +240,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 32)
+     (i32.const 1056)
      (i32.const 37)
      (i32.const 1)
     )
@@ -259,7 +259,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 32)
+     (i32.const 1056)
      (i32.const 59)
      (i32.const 1)
     )
@@ -276,7 +276,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 32)
+     (i32.const 1056)
      (i32.const 67)
      (i32.const 1)
     )
@@ -295,7 +295,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 32)
+     (i32.const 1056)
      (i32.const 83)
      (i32.const 1)
     )
@@ -310,8 +310,8 @@
      (i32.const 1)
      (then
       (call $~lib/builtins/abort
-       (i32.const 80)
-       (i32.const 32)
+       (i32.const 1104)
+       (i32.const 1056)
        (i32.const 11)
        (i32.const 5)
       )
@@ -342,8 +342,8 @@
    (i32.const 1)
    (then
     (call $~lib/builtins/abort
-     (i32.const 80)
-     (i32.const 32)
+     (i32.const 1104)
+     (i32.const 1056)
      (i32.const 41)
      (i32.const 5)
     )
@@ -369,8 +369,8 @@
  (func $loop-flow/doThrow (result i32)
   (loop $do-loop|0
    (call $~lib/builtins/abort
-    (i32.const 80)
-    (i32.const 32)
+    (i32.const 1104)
+    (i32.const 1056)
     (i32.const 71)
     (i32.const 5)
    )

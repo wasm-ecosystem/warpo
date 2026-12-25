@@ -6,11 +6,11 @@
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
  (import "as-builtin-fn" "~lib/rt/__localtostack" (func $~lib/rt/__localtostack (param i32) (result i32)))
  (import "as-builtin-fn" "~lib/rt/__tmptostack" (func $~lib/rt/__tmptostack (param i32) (result i32)))
- (global $~lib/memory/__data_end i32 (i32.const 60))
- (global $~lib/memory/__stack_pointer (mut i32) (i32.const 32828))
- (global $~lib/memory/__heap_base i32 (i32.const 32828))
+ (global $~lib/memory/__data_end i32 (i32.const 1084))
+ (global $~lib/memory/__stack_pointer (mut i32) (i32.const 33852))
+ (global $~lib/memory/__heap_base i32 (i32.const 33852))
  (memory $0 1)
- (data $0 (i32.const 12) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\1c\00\00\00m\00a\00n\00y\00-\00l\00o\00c\00a\00l\00s\00.\00t\00s\00")
+ (data $0 (i32.const 1036) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\1c\00\00\00m\00a\00n\00y\00-\00l\00o\00c\00a\00l\00s\00.\00t\00s\00")
  (table $0 1 1 funcref)
  (elem $0 (i32.const 1))
  (export "testI32" (func $many-locals/testI32))
@@ -1066,7 +1066,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 32)
+     (i32.const 1056)
      (i32.const 134)
      (i32.const 1)
     )
@@ -1085,7 +1085,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 32)
+     (i32.const 1056)
      (i32.const 269)
      (i32.const 1)
     )

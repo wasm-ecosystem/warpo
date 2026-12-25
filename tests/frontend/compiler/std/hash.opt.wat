@@ -2,23 +2,23 @@
  (type $0 (func (param i32)))
  (type $1 (func))
  (memory $0 1)
- (data $0 (i32.const 12) "\1c")
- (data $0.1 (i32.const 24) "\02")
- (data $1 (i32.const 44) "\1c")
- (data $1.1 (i32.const 56) "\02\00\00\00\02\00\00\00a")
- (data $2 (i32.const 76) "\1c")
- (data $2.1 (i32.const 88) "\02\00\00\00\04\00\00\00a\00b")
- (data $3 (i32.const 108) "\1c")
- (data $3.1 (i32.const 120) "\02\00\00\00\06\00\00\00a\00b\00c")
- (data $4 (i32.const 140) "\1c")
- (data $4.1 (i32.const 152) "\02\00\00\00\08\00\00\00a\00b\00c\00d\00\00\00\00\00\1c")
- (data $5.1 (i32.const 184) "\02\00\00\00\n\00\00\00a\00b\00c\00d\00e\00\00\00\1c")
- (data $6.1 (i32.const 216) "\02\00\00\00\0c\00\00\00a\00b\00c\00d\00e\00f\00,")
- (data $7.1 (i32.const 248) "\02\00\00\00\0e\00\00\00a\00b\00c\00d\00e\00f\00g")
- (data $8 (i32.const 284) ",")
- (data $8.1 (i32.const 296) "\02\00\00\00\10\00\00\00a\00b\00c\00d\00e\00f\00g\00h")
- (data $9 (i32.const 332) ",")
- (data $9.1 (i32.const 344) "\02\00\00\00\12\00\00\00a\00b\00c\00d\00e\00f\00g\00h\00i")
+ (data $0 (i32.const 1036) "\1c")
+ (data $0.1 (i32.const 1048) "\02")
+ (data $1 (i32.const 1068) "\1c")
+ (data $1.1 (i32.const 1080) "\02\00\00\00\02\00\00\00a")
+ (data $2 (i32.const 1100) "\1c")
+ (data $2.1 (i32.const 1112) "\02\00\00\00\04\00\00\00a\00b")
+ (data $3 (i32.const 1132) "\1c")
+ (data $3.1 (i32.const 1144) "\02\00\00\00\06\00\00\00a\00b\00c")
+ (data $4 (i32.const 1164) "\1c")
+ (data $4.1 (i32.const 1176) "\02\00\00\00\08\00\00\00a\00b\00c\00d\00\00\00\00\00\1c")
+ (data $5.1 (i32.const 1208) "\02\00\00\00\n\00\00\00a\00b\00c\00d\00e\00\00\00\1c")
+ (data $6.1 (i32.const 1240) "\02\00\00\00\0c\00\00\00a\00b\00c\00d\00e\00f\00,")
+ (data $7.1 (i32.const 1272) "\02\00\00\00\0e\00\00\00a\00b\00c\00d\00e\00f\00g")
+ (data $8 (i32.const 1308) ",")
+ (data $8.1 (i32.const 1320) "\02\00\00\00\10\00\00\00a\00b\00c\00d\00e\00f\00g\00h")
+ (data $9 (i32.const 1356) ",")
+ (data $9.1 (i32.const 1368) "\02\00\00\00\12\00\00\00a\00b\00c\00d\00e\00f\00g\00h\00i")
  (export "memory" (memory $0))
  (start $~start)
  (func $~lib/util/hash/HASH<~lib/string/String|null> (param $0 i32)
@@ -194,25 +194,25 @@
  (func $~start
   i32.const 0
   call $~lib/util/hash/HASH<~lib/string/String|null>
-  i32.const 32
+  i32.const 1056
   call $~lib/util/hash/HASH<~lib/string/String|null>
-  i32.const 64
+  i32.const 1088
   call $~lib/util/hash/HASH<~lib/string/String|null>
-  i32.const 96
+  i32.const 1120
   call $~lib/util/hash/HASH<~lib/string/String|null>
-  i32.const 128
+  i32.const 1152
   call $~lib/util/hash/HASH<~lib/string/String|null>
-  i32.const 160
+  i32.const 1184
   call $~lib/util/hash/HASH<~lib/string/String|null>
-  i32.const 192
+  i32.const 1216
   call $~lib/util/hash/HASH<~lib/string/String|null>
-  i32.const 224
+  i32.const 1248
   call $~lib/util/hash/HASH<~lib/string/String|null>
-  i32.const 256
+  i32.const 1280
   call $~lib/util/hash/HASH<~lib/string/String|null>
-  i32.const 304
+  i32.const 1328
   call $~lib/util/hash/HASH<~lib/string/String|null>
-  i32.const 352
+  i32.const 1376
   return_call $~lib/util/hash/HASH<~lib/string/String|null>
  )
 )

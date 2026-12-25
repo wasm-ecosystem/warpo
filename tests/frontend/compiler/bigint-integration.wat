@@ -10,12 +10,12 @@
  (import "as-builtin-fn" "~lib/rt/__localtostack" (func $~lib/rt/__localtostack (param i32) (result i32)))
  (import "as-builtin-fn" "~lib/rt/__tmptostack" (func $~lib/rt/__tmptostack (param i32) (result i32)))
  (global $bigint-integration/internalValue i64 (i64.const 9007199254740991))
- (global $~lib/memory/__data_end i32 (i32.const 76))
- (global $~lib/memory/__stack_pointer (mut i32) (i32.const 32844))
- (global $~lib/memory/__heap_base i32 (i32.const 32844))
+ (global $~lib/memory/__data_end i32 (i32.const 1100))
+ (global $~lib/memory/__stack_pointer (mut i32) (i32.const 33868))
+ (global $~lib/memory/__heap_base i32 (i32.const 33868))
  (global $~started (mut i32) (i32.const 0))
  (memory $0 1)
- (data $0 (i32.const 12) "<\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00*\00\00\00b\00i\00g\00i\00n\00t\00-\00i\00n\00t\00e\00g\00r\00a\00t\00i\00o\00n\00.\00t\00s\00\00\00")
+ (data $0 (i32.const 1036) "<\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00*\00\00\00b\00i\00g\00i\00n\00t\00-\00i\00n\00t\00e\00g\00r\00a\00t\00i\00o\00n\00.\00t\00s\00\00\00")
  (table $0 1 1 funcref)
  (elem $0 (i32.const 1))
  (export "internalValue" (global $bigint-integration/internalValue))
@@ -33,7 +33,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 32)
+     (i32.const 1056)
      (i32.const 4)
      (i32.const 1)
     )
@@ -50,7 +50,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 32)
+     (i32.const 1056)
      (i32.const 5)
      (i32.const 1)
     )

@@ -5,10 +5,10 @@
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
  (global $~argumentsLength (mut i32) (i32.const 0))
  (memory $0 1)
- (data $0 (i32.const 12) "<")
- (data $0.1 (i32.const 24) "\02\00\00\00 \00\00\00c\00a\00l\00l\00-\00o\00p\00t\00i\00o\00n\00a\00l\00.\00t\00s")
- (data $1 (i32.const 76) "\1c")
- (data $1.1 (i32.const 88) "\04\00\00\00\08\00\00\00\01")
+ (data $0 (i32.const 1036) "<")
+ (data $0.1 (i32.const 1048) "\02\00\00\00 \00\00\00c\00a\00l\00l\00-\00o\00p\00t\00i\00o\00n\00a\00l\00.\00t\00s")
+ (data $1 (i32.const 1100) "\1c")
+ (data $1.1 (i32.const 1112) "\04\00\00\00\08\00\00\00\01")
  (export "memory" (memory $0))
  (start $~start)
  (func $call-optional/opt@varargs (param $0 i32) (param $1 i32) (result i32)
@@ -43,7 +43,7 @@
   call $call-optional/opt@varargs
   if
    i32.const 0
-   i32.const 32
+   i32.const 1056
    i32.const 4
    i32.const 1
    call $~lib/builtins/abort
@@ -58,7 +58,7 @@
   i32.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 1056
    i32.const 5
    i32.const 1
    call $~lib/builtins/abort
@@ -71,7 +71,7 @@
   call $call-optional/opt@varargs
   if
    i32.const 0
-   i32.const 32
+   i32.const 1056
    i32.const 9
    i32.const 1
    call $~lib/builtins/abort
@@ -86,7 +86,7 @@
   i32.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 1056
    i32.const 10
    i32.const 1
    call $~lib/builtins/abort
@@ -101,7 +101,7 @@
   i32.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 1056
    i32.const 11
    i32.const 1
    call $~lib/builtins/abort

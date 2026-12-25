@@ -6,10 +6,9 @@
  (type $4 (func (param i32 i32) (result i32)))
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
  (memory $0 1)
- (data $0 (i32.const 12) ",")
- (data $0.1 (i32.const 24) "\02\00\00\00\18\00\00\00l\00o\00o\00p\00-\00f\00l\00o\00w\00.\00t\00s")
- (data $1 (i32.const 60) "\1c")
- (data $1.1 (i32.const 72) "\02\00\00\00\08\00\00\00t\00e\00r\00m")
+ (data $0 (i32.const 1036) ",")
+ (data $0.1 (i32.const 1048) "\02\00\00\00\18\00\00\00l\00o\00o\00p\00-\00f\00l\00o\00w\00.\00t\00s\00\00\00\00\00\1c")
+ (data $1.1 (i32.const 1096) "\02\00\00\00\08\00\00\00t\00e\00r\00m")
  (export "whileReturn" (func $loop-flow/whileReturn))
  (export "whileThrow" (func $loop-flow/whileThrow))
  (export "whileContinue" (func $loop-flow/whileContinue))
@@ -38,8 +37,8 @@
     i32.const 2
     i32.eq
     if
-     i32.const 80
-     i32.const 32
+     i32.const 1104
+     i32.const 1056
      i32.const 24
      i32.const 22
      call $~lib/builtins/abort
@@ -62,8 +61,8 @@
   return_call $byn$mgfn-shared$loop-flow/forAny
  )
  (func $loop-flow/whileThrow (result i32)
-  i32.const 80
-  i32.const 32
+  i32.const 1104
+  i32.const 1056
   i32.const 11
   i32.const 5
   call $~lib/builtins/abort
@@ -76,16 +75,16 @@
   unreachable
  )
  (func $loop-flow/forThrow (result i32)
-  i32.const 80
-  i32.const 32
+  i32.const 1104
+  i32.const 1056
   i32.const 41
   i32.const 5
   call $~lib/builtins/abort
   unreachable
  )
  (func $loop-flow/doThrow (result i32)
-  i32.const 80
-  i32.const 32
+  i32.const 1104
+  i32.const 1056
   i32.const 71
   i32.const 5
   call $~lib/builtins/abort
@@ -98,7 +97,7 @@
   i32.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 1056
    i32.const 29
    i32.const 1
    call $~lib/builtins/abort
@@ -110,7 +109,7 @@
   i32.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 1056
    i32.const 59
    i32.const 1
    call $~lib/builtins/abort
@@ -122,7 +121,7 @@
   i32.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 1056
    i32.const 83
    i32.const 1
    call $~lib/builtins/abort
@@ -141,8 +140,8 @@
     i32.const 2
     i32.eq
     if
-     i32.const 80
-     i32.const 32
+     i32.const 1104
+     i32.const 1056
      local.get $1
      i32.const 22
      call $~lib/builtins/abort

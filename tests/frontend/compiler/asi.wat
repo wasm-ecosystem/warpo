@@ -16,13 +16,13 @@
  (global $asi/callbackCalls (mut i32) (i32.const 0))
  (global $~argumentsLength (mut i32) (i32.const 0))
  (global $asi/callbackResult (mut i32) (i32.const 0))
- (global $~lib/memory/__data_end i32 (i32.const 108))
- (global $~lib/memory/__stack_pointer (mut i32) (i32.const 32876))
- (global $~lib/memory/__heap_base i32 (i32.const 32876))
+ (global $~lib/memory/__data_end i32 (i32.const 1132))
+ (global $~lib/memory/__stack_pointer (mut i32) (i32.const 33900))
+ (global $~lib/memory/__heap_base i32 (i32.const 33900))
  (memory $0 1)
- (data $0 (i32.const 12) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\0c\00\00\00a\00s\00i\00.\00t\00s\00")
- (data $1 (i32.const 44) "\1c\00\00\00\00\00\00\00\00\00\00\00\04\00\00\00\08\00\00\00\01\00\00\00\00\00\00\00\00\00\00\00")
- (data $2 (i32.const 76) "\1c\00\00\00\00\00\00\00\00\00\00\00\04\00\00\00\08\00\00\00\02\00\00\00\00\00\00\00\00\00\00\00")
+ (data $0 (i32.const 1036) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\0c\00\00\00a\00s\00i\00.\00t\00s\00")
+ (data $1 (i32.const 1068) "\1c\00\00\00\00\00\00\00\00\00\00\00\04\00\00\00\08\00\00\00\01\00\00\00\00\00\00\00\00\00\00\00")
+ (data $2 (i32.const 1100) "\1c\00\00\00\00\00\00\00\00\00\00\00\04\00\00\00\08\00\00\00\02\00\00\00\00\00\00\00\00\00\00\00")
  (table $0 3 3 funcref)
  (elem $0 (i32.const 1) $start:asi~anonymous|0 $asi/nestedFunction~nested)
  (export "memory" (memory $0))
@@ -59,7 +59,7 @@
   (drop
    (local.tee $nested
     (call $~lib/rt/__localtostack
-     (i32.const 96)
+     (i32.const 1120)
     )
    )
   )
@@ -102,7 +102,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 32)
+     (i32.const 1056)
      (i32.const 8)
      (i32.const 1)
     )
@@ -119,7 +119,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 32)
+     (i32.const 1056)
      (i32.const 9)
      (i32.const 1)
     )
@@ -130,7 +130,7 @@
    (block (result i32)
     (local.set $0
      (call $asi/invokeCallback
-      (i32.const 64)
+      (i32.const 1088)
      )
     )
     (call_indirect (type $0)
@@ -160,7 +160,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 32)
+     (i32.const 1056)
      (i32.const 22)
      (i32.const 1)
     )
@@ -177,7 +177,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 32)
+     (i32.const 1056)
      (i32.const 23)
      (i32.const 1)
     )
@@ -194,7 +194,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 32)
+     (i32.const 1056)
      (i32.const 24)
      (i32.const 1)
     )
@@ -211,7 +211,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 32)
+     (i32.const 1056)
      (i32.const 29)
      (i32.const 1)
     )

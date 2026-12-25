@@ -10,11 +10,11 @@
  (import "as-builtin-fn" "~lib/rt/__tmptostack" (func $~lib/rt/__tmptostack (param i32) (result i32)))
  (global $ternary/a (mut i32) (i32.const 0))
  (global $~argumentsLength (mut i32) (i32.const 0))
- (global $~lib/memory/__data_end i32 (i32.const 44))
- (global $~lib/memory/__stack_pointer (mut i32) (i32.const 32812))
- (global $~lib/memory/__heap_base i32 (i32.const 32812))
+ (global $~lib/memory/__data_end i32 (i32.const 1068))
+ (global $~lib/memory/__stack_pointer (mut i32) (i32.const 33836))
+ (global $~lib/memory/__heap_base i32 (i32.const 33836))
  (memory $0 1)
- (data $0 (i32.const 12) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\02\00\00\00a\00\00\00\00\00\00\00\00\00\00\00")
+ (data $0 (i32.const 1036) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\02\00\00\00a\00\00\00\00\00\00\00\00\00\00\00")
  (table $0 1 1 funcref)
  (elem $0 (i32.const 1))
  (export "test" (func $ternary/test))
@@ -63,7 +63,7 @@
   )
   (local.set $y
    (call $~lib/rt/__localtostack
-    (i32.const 32)
+    (i32.const 1056)
    )
   )
   (if

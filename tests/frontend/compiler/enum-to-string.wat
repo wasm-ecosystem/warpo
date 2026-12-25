@@ -13,7 +13,7 @@
  (global $enum-to-string/Enum.E2 i32 (i32.const 2))
  (global $~lib/shared/runtime/Runtime.Radical i32 (i32.const 1))
  (global $~lib/shared/runtime/Runtime.Incremental i32 (i32.const 2))
- (global $~lib/native/ASC_SHRINK_LEVEL i32 (i32.const 0))
+ (global $~lib/native/ASC_SHRINK_LEVEL i32 (i32.const 2))
  (global $enum-to-string/v (mut i32) (i32.const 0))
  (global $enum-to-string/EnumWithInit.E0 i32 (i32.const 1))
  (global $enum-to-string/EnumWithInit.E1 i32 (i32.const 2))
@@ -21,17 +21,17 @@
  (global $enum-to-string/EnumWithDup.E0 i32 (i32.const 1))
  (global $enum-to-string/EnumWithDup.E1 i32 (i32.const 2))
  (global $enum-to-string/EnumWithDup.E2 i32 (i32.const 1))
- (global $~lib/memory/__data_end i32 (i32.const 268))
- (global $~lib/memory/__stack_pointer (mut i32) (i32.const 33036))
- (global $~lib/memory/__heap_base i32 (i32.const 33036))
+ (global $~lib/memory/__data_end i32 (i32.const 1292))
+ (global $~lib/memory/__stack_pointer (mut i32) (i32.const 34060))
+ (global $~lib/memory/__heap_base i32 (i32.const 34060))
  (memory $0 1)
- (data $0 (i32.const 12) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\04\00\00\00E\002\00\00\00\00\00\00\00\00\00")
- (data $1 (i32.const 44) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\04\00\00\00E\001\00\00\00\00\00\00\00\00\00")
- (data $2 (i32.const 76) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\04\00\00\00E\000\00\00\00\00\00\00\00\00\00")
- (data $3 (i32.const 108) "<\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\"\00\00\00e\00n\00u\00m\00-\00t\00o\00-\00s\00t\00r\00i\00n\00g\00.\00t\00s\00\00\00\00\00\00\00\00\00\00\00")
- (data $4 (i32.const 172) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\06\00\00\00C\00E\002\00\00\00\00\00\00\00")
- (data $5 (i32.const 204) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\06\00\00\00C\00E\001\00\00\00\00\00\00\00")
- (data $6 (i32.const 236) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\06\00\00\00C\00E\000\00\00\00\00\00\00\00")
+ (data $0 (i32.const 1036) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\04\00\00\00E\002\00\00\00\00\00\00\00\00\00")
+ (data $1 (i32.const 1068) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\04\00\00\00E\001\00\00\00\00\00\00\00\00\00")
+ (data $2 (i32.const 1100) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\04\00\00\00E\000\00\00\00\00\00\00\00\00\00")
+ (data $3 (i32.const 1132) "<\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\"\00\00\00e\00n\00u\00m\00-\00t\00o\00-\00s\00t\00r\00i\00n\00g\00.\00t\00s\00\00\00\00\00\00\00\00\00\00\00")
+ (data $4 (i32.const 1196) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\06\00\00\00C\00E\002\00\00\00\00\00\00\00")
+ (data $5 (i32.const 1228) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\06\00\00\00C\00E\001\00\00\00\00\00\00\00")
+ (data $6 (i32.const 1260) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\06\00\00\00C\00E\000\00\00\00\00\00\00\00")
  (table $0 1 1 funcref)
  (elem $0 (i32.const 1))
  (export "memory" (memory $0))
@@ -44,7 +44,7 @@
    )
    (then
     (return
-     (i32.const 32)
+     (i32.const 1056)
     )
    )
   )
@@ -55,7 +55,7 @@
    )
    (then
     (return
-     (i32.const 64)
+     (i32.const 1088)
     )
    )
   )
@@ -66,7 +66,7 @@
    )
    (then
     (return
-     (i32.const 96)
+     (i32.const 1120)
     )
    )
   )
@@ -116,80 +116,12 @@
   )
   (drop
    (i32.lt_s
-    (i32.const 0)
+    (i32.const 2)
     (i32.const 2)
    )
   )
-  (if
-   (if (result i32)
-    (i32.ge_u
-     (local.get $len)
-     (i32.const 4)
-    )
-    (then
-     (i32.eqz
-      (i32.or
-       (i32.and
-        (local.get $ptr1)
-        (i32.const 7)
-       )
-       (i32.and
-        (local.get $ptr2)
-        (i32.const 7)
-       )
-      )
-     )
-    )
-    (else
-     (i32.const 0)
-    )
-   )
-   (then
-    (block $do-break|0
-     (loop $do-loop|0
-      (if
-       (i64.ne
-        (i64.load
-         (local.get $ptr1)
-        )
-        (i64.load
-         (local.get $ptr2)
-        )
-       )
-       (then
-        (br $do-break|0)
-       )
-      )
-      (local.set $ptr1
-       (i32.add
-        (local.get $ptr1)
-        (i32.const 8)
-       )
-      )
-      (local.set $ptr2
-       (i32.add
-        (local.get $ptr2)
-        (i32.const 8)
-       )
-      )
-      (local.set $len
-       (i32.sub
-        (local.get $len)
-        (i32.const 4)
-       )
-      )
-      (br_if $do-loop|0
-       (i32.ge_u
-        (local.get $len)
-        (i32.const 4)
-       )
-      )
-     )
-    )
-   )
-  )
-  (block $while-break|1
-   (loop $while-continue|1
+  (block $while-break|0
+   (loop $while-continue|0
     (if
      (block (result i32)
       (local.set $len
@@ -239,7 +171,7 @@
         (i32.const 2)
        )
       )
-      (br $while-continue|1)
+      (br $while-continue|0)
      )
     )
    )
@@ -329,7 +261,7 @@
    )
    (then
     (return
-     (i32.const 192)
+     (i32.const 1216)
     )
    )
   )
@@ -340,7 +272,7 @@
    )
    (then
     (return
-     (i32.const 224)
+     (i32.const 1248)
     )
    )
   )
@@ -351,7 +283,7 @@
    )
    (then
     (return
-     (i32.const 256)
+     (i32.const 1280)
     )
    )
   )
@@ -365,7 +297,7 @@
    )
    (then
     (return
-     (i32.const 32)
+     (i32.const 1056)
     )
    )
   )
@@ -376,7 +308,7 @@
    )
    (then
     (return
-     (i32.const 64)
+     (i32.const 1088)
     )
    )
   )
@@ -387,7 +319,7 @@
    )
    (then
     (return
-     (i32.const 96)
+     (i32.const 1120)
     )
    )
   )
@@ -401,7 +333,7 @@
    )
    (then
     (return
-     (i32.const 32)
+     (i32.const 1056)
     )
    )
   )
@@ -412,7 +344,7 @@
    )
    (then
     (return
-     (i32.const 64)
+     (i32.const 1088)
     )
    )
   )
@@ -423,7 +355,7 @@
    )
    (then
     (return
-     (i32.const 96)
+     (i32.const 1120)
     )
    )
   )
@@ -438,13 +370,13 @@
        (global.get $enum-to-string/Enum.E0)
       )
      )
-     (i32.const 96)
+     (i32.const 1120)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 128)
+     (i32.const 1152)
      (i32.const 7)
      (i32.const 1)
     )
@@ -459,13 +391,13 @@
        (global.get $enum-to-string/Enum.E1)
       )
      )
-     (i32.const 64)
+     (i32.const 1088)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 128)
+     (i32.const 1152)
      (i32.const 8)
      (i32.const 1)
     )
@@ -480,13 +412,13 @@
        (global.get $enum-to-string/Enum.E2)
       )
      )
-     (i32.const 32)
+     (i32.const 1056)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 128)
+     (i32.const 1152)
      (i32.const 9)
      (i32.const 1)
     )
@@ -504,13 +436,13 @@
        (global.get $enum-to-string/v)
       )
      )
-     (i32.const 32)
+     (i32.const 1056)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 128)
+     (i32.const 1152)
      (i32.const 12)
      (i32.const 1)
     )
@@ -525,13 +457,13 @@
        (i32.const 0)
       )
      )
-     (i32.const 256)
+     (i32.const 1280)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 128)
+     (i32.const 1152)
      (i32.const 22)
      (i32.const 1)
     )
@@ -546,13 +478,13 @@
        (i32.const 1)
       )
      )
-     (i32.const 224)
+     (i32.const 1248)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 128)
+     (i32.const 1152)
      (i32.const 23)
      (i32.const 1)
     )
@@ -567,13 +499,13 @@
        (i32.const 2)
       )
      )
-     (i32.const 192)
+     (i32.const 1216)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 128)
+     (i32.const 1152)
      (i32.const 24)
      (i32.const 1)
     )
@@ -588,13 +520,13 @@
        (global.get $enum-to-string/EnumWithInit.E0)
       )
      )
-     (i32.const 96)
+     (i32.const 1120)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 128)
+     (i32.const 1152)
      (i32.const 32)
      (i32.const 1)
     )
@@ -609,13 +541,13 @@
        (global.get $enum-to-string/EnumWithInit.E1)
       )
      )
-     (i32.const 64)
+     (i32.const 1088)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 128)
+     (i32.const 1152)
      (i32.const 33)
      (i32.const 1)
     )
@@ -630,13 +562,13 @@
        (global.get $enum-to-string/EnumWithInit.E2)
       )
      )
-     (i32.const 32)
+     (i32.const 1056)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 128)
+     (i32.const 1152)
      (i32.const 34)
      (i32.const 1)
     )
@@ -651,13 +583,13 @@
        (global.get $enum-to-string/EnumWithDup.E0)
       )
      )
-     (i32.const 32)
+     (i32.const 1056)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 128)
+     (i32.const 1152)
      (i32.const 42)
      (i32.const 1)
     )
@@ -672,13 +604,13 @@
        (global.get $enum-to-string/EnumWithDup.E1)
       )
      )
-     (i32.const 64)
+     (i32.const 1088)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 128)
+     (i32.const 1152)
      (i32.const 43)
      (i32.const 1)
     )
@@ -693,13 +625,13 @@
        (global.get $enum-to-string/EnumWithDup.E2)
       )
      )
-     (i32.const 32)
+     (i32.const 1056)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 128)
+     (i32.const 1152)
      (i32.const 44)
      (i32.const 1)
     )

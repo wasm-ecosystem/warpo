@@ -13,12 +13,12 @@
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
  (import "as-builtin-fn" "~lib/rt/__localtostack" (func $~lib/rt/__localtostack (param i32) (result i32)))
  (import "as-builtin-fn" "~lib/rt/__tmptostack" (func $~lib/rt/__tmptostack (param i32) (result i32)))
- (global $function-expression/f1 (mut i32) (i32.const 32))
+ (global $function-expression/f1 (mut i32) (i32.const 1056))
  (global $~argumentsLength (mut i32) (i32.const 0))
- (global $function-expression/f2 (mut i32) (i32.const 128))
- (global $function-expression/f3 (mut i32) (i32.const 160))
- (global $function-expression/f4 (mut i32) (i32.const 192))
- (global $function-expression/globalFunc (mut i32) (i32.const 480))
+ (global $function-expression/f2 (mut i32) (i32.const 1152))
+ (global $function-expression/f3 (mut i32) (i32.const 1184))
+ (global $function-expression/f4 (mut i32) (i32.const 1216))
+ (global $function-expression/globalFunc (mut i32) (i32.const 1504))
  (global $~lib/rt/itcms/white (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/iter (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/toSpace (mut i32) (i32.const 0))
@@ -32,40 +32,40 @@
  (global $~lib/rt/itcms/fromSpace (mut i32) (i32.const 0))
  (global $~lib/rt/tlsf/ROOT (mut i32) (i32.const 0))
  (global $~lib/native/ASC_LOW_MEMORY_LIMIT i32 (i32.const 0))
- (global $~lib/rt/__rtti_base i32 (i32.const 1088))
- (global $~lib/memory/__data_end i32 (i32.const 1132))
- (global $~lib/memory/__stack_pointer (mut i32) (i32.const 33900))
- (global $~lib/memory/__heap_base i32 (i32.const 33900))
+ (global $~lib/rt/__rtti_base i32 (i32.const 2112))
+ (global $~lib/memory/__data_end i32 (i32.const 2156))
+ (global $~lib/memory/__stack_pointer (mut i32) (i32.const 34924))
+ (global $~lib/memory/__heap_base i32 (i32.const 34924))
  (memory $0 1)
- (data $0 (i32.const 12) "\1c\00\00\00\00\00\00\00\00\00\00\00\04\00\00\00\08\00\00\00\01\00\00\00\00\00\00\00\00\00\00\00")
- (data $1 (i32.const 44) "<\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00,\00\00\00f\00u\00n\00c\00t\00i\00o\00n\00-\00e\00x\00p\00r\00e\00s\00s\00i\00o\00n\00.\00t\00s\00")
- (data $2 (i32.const 108) "\1c\00\00\00\00\00\00\00\00\00\00\00\04\00\00\00\08\00\00\00\02\00\00\00\00\00\00\00\00\00\00\00")
- (data $3 (i32.const 140) "\1c\00\00\00\00\00\00\00\00\00\00\00\05\00\00\00\08\00\00\00\03\00\00\00\00\00\00\00\00\00\00\00")
- (data $4 (i32.const 172) "\1c\00\00\00\00\00\00\00\00\00\00\00\06\00\00\00\08\00\00\00\04\00\00\00\00\00\00\00\00\00\00\00")
- (data $5 (i32.const 204) "\1c\00\00\00\00\00\00\00\00\00\00\00\07\00\00\00\08\00\00\00\05\00\00\00\00\00\00\00\00\00\00\00")
- (data $6 (i32.const 236) "\1c\00\00\00\00\00\00\00\00\00\00\00\07\00\00\00\08\00\00\00\06\00\00\00\00\00\00\00\00\00\00\00")
- (data $7 (i32.const 268) "\1c\00\00\00\00\00\00\00\00\00\00\00\07\00\00\00\08\00\00\00\07\00\00\00\00\00\00\00\00\00\00\00")
- (data $8 (i32.const 300) "\1c\00\00\00\00\00\00\00\00\00\00\00\07\00\00\00\08\00\00\00\08\00\00\00\00\00\00\00\00\00\00\00")
- (data $9 (i32.const 332) "\1c\00\00\00\00\00\00\00\00\00\00\00\07\00\00\00\08\00\00\00\t\00\00\00\00\00\00\00\00\00\00\00")
- (data $10 (i32.const 364) "\1c\00\00\00\00\00\00\00\00\00\00\00\07\00\00\00\08\00\00\00\n\00\00\00\00\00\00\00\00\00\00\00")
- (data $11 (i32.const 396) "\1c\00\00\00\00\00\00\00\00\00\00\00\06\00\00\00\08\00\00\00\0b\00\00\00\00\00\00\00\00\00\00\00")
- (data $12 (i32.const 428) "\1c\00\00\00\00\00\00\00\00\00\00\00\04\00\00\00\08\00\00\00\0c\00\00\00\00\00\00\00\00\00\00\00")
- (data $13 (i32.const 460) "\1c\00\00\00\00\00\00\00\00\00\00\00\08\00\00\00\08\00\00\00\r\00\00\00\00\00\00\00\00\00\00\00")
- (data $14 (i32.const 492) "\1c\00\00\00\00\00\00\00\00\00\00\00\04\00\00\00\08\00\00\00\0e\00\00\00\00\00\00\00\00\00\00\00")
- (data $15 (i32.const 524) "\1c\00\00\00\00\00\00\00\00\00\00\00\08\00\00\00\08\00\00\00\0f\00\00\00\00\00\00\00\00\00\00\00")
- (data $16 (i32.const 556) "<\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00 \00\00\00~\00l\00i\00b\00/\00r\00t\00/\00i\00t\00c\00m\00s\00.\00t\00s\00\00\00\00\00\00\00\00\00\00\00\00\00")
- (data $17 (i32.const 624) "\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
- (data $18 (i32.const 652) "<\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00$\00\00\00I\00n\00d\00e\00x\00 \00o\00u\00t\00 \00o\00f\00 \00r\00a\00n\00g\00e\00\00\00\00\00\00\00\00\00")
- (data $19 (i32.const 716) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\14\00\00\00~\00l\00i\00b\00/\00r\00t\00.\00t\00s\00\00\00\00\00\00\00\00\00")
- (data $20 (i32.const 764) "<\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00(\00\00\00A\00l\00l\00o\00c\00a\00t\00i\00o\00n\00 \00t\00o\00o\00 \00l\00a\00r\00g\00e\00\00\00\00\00")
- (data $21 (i32.const 832) "\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
- (data $22 (i32.const 864) "\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
- (data $23 (i32.const 892) "<\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\1e\00\00\00~\00l\00i\00b\00/\00r\00t\00/\00t\00l\00s\00f\00.\00t\00s\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
- (data $24 (i32.const 956) "\1c\00\00\00\00\00\00\00\00\00\00\00\04\00\00\00\08\00\00\00\10\00\00\00\00\00\00\00\00\00\00\00")
- (data $25 (i32.const 988) "\1c\00\00\00\00\00\00\00\00\00\00\00\08\00\00\00\08\00\00\00\11\00\00\00\00\00\00\00\00\00\00\00")
- (data $26 (i32.const 1020) "\1c\00\00\00\00\00\00\00\00\00\00\00\04\00\00\00\08\00\00\00\12\00\00\00\00\00\00\00\00\00\00\00")
- (data $27 (i32.const 1052) "\1c\00\00\00\00\00\00\00\00\00\00\00\04\00\00\00\08\00\00\00\13\00\00\00\00\00\00\00\00\00\00\00")
- (data $28 (i32.const 1088) "\n\00\00\00 \00\00\00 \00\00\00 \00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
+ (data $0 (i32.const 1036) "\1c\00\00\00\00\00\00\00\00\00\00\00\04\00\00\00\08\00\00\00\01\00\00\00\00\00\00\00\00\00\00\00")
+ (data $1 (i32.const 1068) "<\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00,\00\00\00f\00u\00n\00c\00t\00i\00o\00n\00-\00e\00x\00p\00r\00e\00s\00s\00i\00o\00n\00.\00t\00s\00")
+ (data $2 (i32.const 1132) "\1c\00\00\00\00\00\00\00\00\00\00\00\04\00\00\00\08\00\00\00\02\00\00\00\00\00\00\00\00\00\00\00")
+ (data $3 (i32.const 1164) "\1c\00\00\00\00\00\00\00\00\00\00\00\05\00\00\00\08\00\00\00\03\00\00\00\00\00\00\00\00\00\00\00")
+ (data $4 (i32.const 1196) "\1c\00\00\00\00\00\00\00\00\00\00\00\06\00\00\00\08\00\00\00\04\00\00\00\00\00\00\00\00\00\00\00")
+ (data $5 (i32.const 1228) "\1c\00\00\00\00\00\00\00\00\00\00\00\07\00\00\00\08\00\00\00\05\00\00\00\00\00\00\00\00\00\00\00")
+ (data $6 (i32.const 1260) "\1c\00\00\00\00\00\00\00\00\00\00\00\07\00\00\00\08\00\00\00\06\00\00\00\00\00\00\00\00\00\00\00")
+ (data $7 (i32.const 1292) "\1c\00\00\00\00\00\00\00\00\00\00\00\07\00\00\00\08\00\00\00\07\00\00\00\00\00\00\00\00\00\00\00")
+ (data $8 (i32.const 1324) "\1c\00\00\00\00\00\00\00\00\00\00\00\07\00\00\00\08\00\00\00\08\00\00\00\00\00\00\00\00\00\00\00")
+ (data $9 (i32.const 1356) "\1c\00\00\00\00\00\00\00\00\00\00\00\07\00\00\00\08\00\00\00\t\00\00\00\00\00\00\00\00\00\00\00")
+ (data $10 (i32.const 1388) "\1c\00\00\00\00\00\00\00\00\00\00\00\07\00\00\00\08\00\00\00\n\00\00\00\00\00\00\00\00\00\00\00")
+ (data $11 (i32.const 1420) "\1c\00\00\00\00\00\00\00\00\00\00\00\06\00\00\00\08\00\00\00\0b\00\00\00\00\00\00\00\00\00\00\00")
+ (data $12 (i32.const 1452) "\1c\00\00\00\00\00\00\00\00\00\00\00\04\00\00\00\08\00\00\00\0c\00\00\00\00\00\00\00\00\00\00\00")
+ (data $13 (i32.const 1484) "\1c\00\00\00\00\00\00\00\00\00\00\00\08\00\00\00\08\00\00\00\r\00\00\00\00\00\00\00\00\00\00\00")
+ (data $14 (i32.const 1516) "\1c\00\00\00\00\00\00\00\00\00\00\00\04\00\00\00\08\00\00\00\0e\00\00\00\00\00\00\00\00\00\00\00")
+ (data $15 (i32.const 1548) "\1c\00\00\00\00\00\00\00\00\00\00\00\08\00\00\00\08\00\00\00\0f\00\00\00\00\00\00\00\00\00\00\00")
+ (data $16 (i32.const 1580) "<\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00 \00\00\00~\00l\00i\00b\00/\00r\00t\00/\00i\00t\00c\00m\00s\00.\00t\00s\00\00\00\00\00\00\00\00\00\00\00\00\00")
+ (data $17 (i32.const 1648) "\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
+ (data $18 (i32.const 1676) "<\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00$\00\00\00I\00n\00d\00e\00x\00 \00o\00u\00t\00 \00o\00f\00 \00r\00a\00n\00g\00e\00\00\00\00\00\00\00\00\00")
+ (data $19 (i32.const 1740) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\14\00\00\00~\00l\00i\00b\00/\00r\00t\00.\00t\00s\00\00\00\00\00\00\00\00\00")
+ (data $20 (i32.const 1788) "<\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00(\00\00\00A\00l\00l\00o\00c\00a\00t\00i\00o\00n\00 \00t\00o\00o\00 \00l\00a\00r\00g\00e\00\00\00\00\00")
+ (data $21 (i32.const 1856) "\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
+ (data $22 (i32.const 1888) "\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
+ (data $23 (i32.const 1916) "<\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\1e\00\00\00~\00l\00i\00b\00/\00r\00t\00/\00t\00l\00s\00f\00.\00t\00s\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
+ (data $24 (i32.const 1980) "\1c\00\00\00\00\00\00\00\00\00\00\00\04\00\00\00\08\00\00\00\10\00\00\00\00\00\00\00\00\00\00\00")
+ (data $25 (i32.const 2012) "\1c\00\00\00\00\00\00\00\00\00\00\00\08\00\00\00\08\00\00\00\11\00\00\00\00\00\00\00\00\00\00\00")
+ (data $26 (i32.const 2044) "\1c\00\00\00\00\00\00\00\00\00\00\00\04\00\00\00\08\00\00\00\12\00\00\00\00\00\00\00\00\00\00\00")
+ (data $27 (i32.const 2076) "\1c\00\00\00\00\00\00\00\00\00\00\00\04\00\00\00\08\00\00\00\13\00\00\00\00\00\00\00\00\00\00\00")
+ (data $28 (i32.const 2112) "\n\00\00\00 \00\00\00 \00\00\00 \00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
  (table $0 20 20 funcref)
  (elem $0 (i32.const 1) $start:function-expression~anonymous|0 $start:function-expression~anonymous|1 $start:function-expression~someName|2 $start:function-expression~anonymous|3 $start:function-expression~anonymous|4 $start:function-expression~anonymous|5 $start:function-expression~anonymous|6 $function-expression/testOmittedReturn1~anonymous|0 $function-expression/testOmittedReturn2~anonymous|0 $function-expression/testOmittedReturn3~anonymous|0 $function-expression/testNullable~anonymous|0 $start:function-expression~anonymous|7~anonymous|0 $start:function-expression~anonymous|7 $function-expression/testLocal~anonymous|0~anonymous|0 $function-expression/testLocal~anonymous|0 $function-expression/testField~anonymous|0~anonymous|0 $function-expression/testField~anonymous|0 $function-expression/semanticallyAnonymous~fnDecl $function-expression/semanticallyAnonymous~fnDecl|0)
  (export "semanticallyAnonymous" (func $function-expression/semanticallyAnonymous))
@@ -128,7 +128,7 @@
  )
  (func $function-expression/testOmittedReturn1 (result i32)
   (return
-   (i32.const 320)
+   (i32.const 1344)
   )
  )
  (func $function-expression/testOmittedReturn2~anonymous|0 (param $a i32) (param $$1 i32) (result i32)
@@ -136,7 +136,7 @@
  )
  (func $function-expression/testOmittedReturn2 (result i32)
   (return
-   (i32.const 352)
+   (i32.const 1376)
   )
  )
  (func $function-expression/testOmittedReturn3~anonymous|0 (param $$0 i32) (param $$1 i32) (result i32)
@@ -144,7 +144,7 @@
  )
  (func $function-expression/testOmittedReturn3 (result i32)
   (return
-   (i32.const 384)
+   (i32.const 1408)
   )
  )
  (func $function-expression/testNullable~anonymous|0 (result i32)
@@ -155,7 +155,7 @@
    (local.get $b)
    (then
     (return
-     (i32.const 416)
+     (i32.const 1440)
     )
    )
    (else
@@ -177,7 +177,7 @@
   (local $myFunc i32)
   (local.set $myFunc
    (call $~lib/rt/__localtostack
-    (i32.const 448)
+    (i32.const 1472)
    )
   )
   (return
@@ -230,7 +230,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 64)
+     (i32.const 1088)
      (i32.const 55)
      (i32.const 3)
     )
@@ -250,7 +250,7 @@
   (local $myFunc i32)
   (local.set $myFunc
    (call $~lib/rt/__localtostack
-    (i32.const 512)
+    (i32.const 1536)
    )
   )
   (return
@@ -262,7 +262,7 @@
   (local $1 i32)
   (local.set $localFunc
    (call $~lib/rt/__localtostack
-    (i32.const 544)
+    (i32.const 1568)
    )
   )
   (if
@@ -309,7 +309,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 64)
+     (i32.const 1088)
      (i32.const 66)
      (i32.const 3)
     )
@@ -416,7 +416,7 @@
      (then
       (call $~lib/builtins/abort
        (i32.const 0)
-       (i32.const 576)
+       (i32.const 1600)
        (i32.const 127)
        (i32.const 18)
       )
@@ -441,7 +441,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 576)
+     (i32.const 1600)
      (i32.const 131)
      (i32.const 16)
     )
@@ -494,8 +494,8 @@
    )
    (then
     (call $~lib/builtins/abort
-     (i32.const 672)
-     (i32.const 736)
+     (i32.const 1696)
+     (i32.const 1760)
      (i32.const 22)
      (i32.const 28)
     )
@@ -594,7 +594,7 @@
       (then
        (call $~lib/builtins/abort
         (i32.const 0)
-        (i32.const 576)
+        (i32.const 1600)
         (i32.const 147)
         (i32.const 30)
        )
@@ -650,7 +650,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 576)
+     (i32.const 1600)
      (i32.const 296)
      (i32.const 14)
     )
@@ -791,7 +791,7 @@
        (then
         (call $~lib/builtins/abort
          (i32.const 0)
-         (i32.const 576)
+         (i32.const 1600)
          (i32.const 159)
          (i32.const 16)
         )
@@ -1083,7 +1083,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 912)
+     (i32.const 1936)
      (i32.const 245)
      (i32.const 14)
     )
@@ -1112,7 +1112,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 912)
+     (i32.const 1936)
      (i32.const 247)
      (i32.const 14)
     )
@@ -1208,7 +1208,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 912)
+     (i32.const 1936)
      (i32.const 261)
      (i32.const 14)
     )
@@ -1346,7 +1346,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 912)
+     (i32.const 1936)
      (i32.const 178)
      (i32.const 14)
     )
@@ -1371,7 +1371,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 912)
+     (i32.const 1936)
      (i32.const 180)
      (i32.const 14)
     )
@@ -1457,7 +1457,7 @@
      (then
       (call $~lib/builtins/abort
        (i32.const 0)
-       (i32.const 912)
+       (i32.const 1936)
        (i32.const 198)
        (i32.const 16)
       )
@@ -1520,7 +1520,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 912)
+     (i32.const 1936)
      (i32.const 210)
      (i32.const 14)
     )
@@ -1546,7 +1546,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 912)
+     (i32.const 1936)
      (i32.const 211)
      (i32.const 14)
     )
@@ -1649,7 +1649,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 912)
+     (i32.const 1936)
      (i32.const 228)
      (i32.const 14)
     )
@@ -1740,7 +1740,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 912)
+     (i32.const 1936)
      (i32.const 357)
      (i32.const 14)
     )
@@ -1801,7 +1801,7 @@
      (then
       (call $~lib/builtins/abort
        (i32.const 0)
-       (i32.const 912)
+       (i32.const 1936)
        (i32.const 365)
        (i32.const 16)
       )
@@ -1851,7 +1851,7 @@
      (then
       (call $~lib/builtins/abort
        (i32.const 0)
-       (i32.const 912)
+       (i32.const 1936)
        (i32.const 378)
        (i32.const 5)
       )
@@ -2143,7 +2143,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 912)
+     (i32.const 1936)
      (i32.const 532)
      (i32.const 3)
     )
@@ -2475,7 +2475,7 @@
        (then
         (call $~lib/builtins/abort
          (i32.const 0)
-         (i32.const 576)
+         (i32.const 1600)
          (i32.const 229)
          (i32.const 20)
         )
@@ -2627,8 +2627,8 @@
    )
    (then
     (call $~lib/builtins/abort
-     (i32.const 784)
-     (i32.const 912)
+     (i32.const 1808)
+     (i32.const 1936)
      (i32.const 435)
      (i32.const 29)
     )
@@ -2764,7 +2764,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 912)
+     (i32.const 1936)
      (i32.const 309)
      (i32.const 14)
     )
@@ -2842,7 +2842,7 @@
        (then
         (call $~lib/builtins/abort
          (i32.const 0)
-         (i32.const 912)
+         (i32.const 1936)
          (i32.const 322)
          (i32.const 18)
         )
@@ -3020,7 +3020,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 912)
+     (i32.const 1936)
      (i32.const 336)
      (i32.const 14)
     )
@@ -3152,7 +3152,7 @@
      (then
       (call $~lib/builtins/abort
        (i32.const 0)
-       (i32.const 912)
+       (i32.const 1936)
        (i32.const 472)
        (i32.const 16)
       )
@@ -3182,7 +3182,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 912)
+     (i32.const 1936)
      (i32.const 474)
      (i32.const 14)
     )
@@ -3243,8 +3243,8 @@
    )
    (then
     (call $~lib/builtins/abort
-     (i32.const 784)
-     (i32.const 576)
+     (i32.const 1808)
+     (i32.const 1600)
      (i32.const 262)
      (i32.const 31)
     )
@@ -3319,7 +3319,7 @@
   (local $myFunc i32)
   (local.set $myFunc
    (call $~lib/rt/__localtostack
-    (i32.const 976)
+    (i32.const 2000)
    )
   )
   (return
@@ -3344,7 +3344,7 @@
        (i32.const 9)
       )
      )
-     (i32.const 1008)
+     (i32.const 2032)
     )
    )
   )
@@ -3401,7 +3401,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 64)
+     (i32.const 1088)
      (i32.const 80)
      (i32.const 3)
     )
@@ -3424,7 +3424,7 @@
   (drop
    (local.tee $fnDecl
     (call $~lib/rt/__localtostack
-     (i32.const 1040)
+     (i32.const 2064)
     )
    )
   )
@@ -3432,13 +3432,13 @@
    (i32.eqz
     (i32.ne
      (local.get $fnDecl)
-     (i32.const 1072)
+     (i32.const 2096)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 64)
+     (i32.const 1088)
      (i32.const 92)
      (i32.const 3)
     )
@@ -3475,7 +3475,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 64)
+     (i32.const 1088)
      (i32.const 4)
      (i32.const 1)
     )
@@ -3507,7 +3507,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 64)
+     (i32.const 1088)
      (i32.const 9)
      (i32.const 1)
     )
@@ -3553,7 +3553,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 64)
+     (i32.const 1088)
      (i32.const 15)
      (i32.const 1)
     )
@@ -3564,7 +3564,7 @@
    (i32.eqz
     (i32.eq
      (call $function-expression/testOmitted
-      (i32.const 224)
+      (i32.const 1248)
      )
      (i32.const 3)
     )
@@ -3572,7 +3572,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 64)
+     (i32.const 1088)
      (i32.const 20)
      (i32.const 1)
     )
@@ -3583,7 +3583,7 @@
    (i32.eqz
     (i32.eq
      (call $function-expression/testOmitted
-      (i32.const 256)
+      (i32.const 1280)
      )
      (i32.const 1)
     )
@@ -3591,7 +3591,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 64)
+     (i32.const 1088)
      (i32.const 21)
      (i32.const 1)
     )
@@ -3602,7 +3602,7 @@
    (i32.eqz
     (i32.eq
      (call $function-expression/testOmitted
-      (i32.const 288)
+      (i32.const 1312)
      )
      (i32.const 42)
     )
@@ -3610,7 +3610,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 64)
+     (i32.const 1088)
      (i32.const 22)
      (i32.const 1)
     )
@@ -3648,7 +3648,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 64)
+     (i32.const 1088)
      (i32.const 33)
      (i32.const 1)
     )
@@ -3686,7 +3686,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 64)
+     (i32.const 1088)
      (i32.const 34)
      (i32.const 1)
     )
@@ -3724,7 +3724,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 64)
+     (i32.const 1088)
      (i32.const 35)
      (i32.const 1)
     )
@@ -3743,7 +3743,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 64)
+     (i32.const 1088)
      (i32.const 44)
      (i32.const 1)
     )
@@ -3754,7 +3754,7 @@
   (call $function-expression/testLocal)
   (global.set $~lib/rt/itcms/toSpace
    (call $~lib/rt/itcms/initLazy
-    (i32.const 624)
+    (i32.const 1648)
    )
   )
   (global.set $~lib/rt/itcms/threshold
@@ -3771,12 +3771,12 @@
   )
   (global.set $~lib/rt/itcms/pinSpace
    (call $~lib/rt/itcms/initLazy
-    (i32.const 832)
+    (i32.const 1856)
    )
   )
   (global.set $~lib/rt/itcms/fromSpace
    (call $~lib/rt/itcms/initLazy
-    (i32.const 864)
+    (i32.const 1888)
    )
   )
   (call $function-expression/testField)

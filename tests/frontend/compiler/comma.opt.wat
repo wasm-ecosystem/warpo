@@ -5,8 +5,8 @@
  (global $comma/a (mut i32) (i32.const 0))
  (global $comma/b (mut i32) (i32.const 0))
  (memory $0 1)
- (data $0 (i32.const 12) ",")
- (data $0.1 (i32.const 24) "\02\00\00\00\10\00\00\00c\00o\00m\00m\00a\00.\00t\00s")
+ (data $0 (i32.const 1036) ",")
+ (data $0.1 (i32.const 1048) "\02\00\00\00\10\00\00\00c\00o\00m\00m\00a\00.\00t\00s")
  (export "memory" (memory $0))
  (start $~start)
  (func $~start
@@ -23,7 +23,7 @@
   i32.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 1056
    i32.const 5
    i32.const 1
    call $~lib/builtins/abort
@@ -32,7 +32,7 @@
   global.get $comma/b
   if
    i32.const 0
-   i32.const 32
+   i32.const 1056
    i32.const 6
    i32.const 1
    call $~lib/builtins/abort
@@ -49,7 +49,7 @@
   i32.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 1056
    i32.const 9
    i32.const 1
    call $~lib/builtins/abort
@@ -60,7 +60,7 @@
   i32.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 1056
    i32.const 10
    i32.const 1
    call $~lib/builtins/abort
@@ -85,7 +85,7 @@
   i32.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 1056
    i32.const 20
    i32.const 1
    call $~lib/builtins/abort
@@ -114,7 +114,7 @@
   i32.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 1056
    i32.const 23
    i32.const 1
    call $~lib/builtins/abort

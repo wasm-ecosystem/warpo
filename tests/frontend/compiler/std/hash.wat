@@ -10,20 +10,20 @@
  (import "as-builtin-fn" "~lib/rt/__tmptostack" (func $~lib/rt/__tmptostack (param i32) (result i32)))
  (global $~lib/shared/runtime/Runtime.Radical i32 (i32.const 1))
  (global $~lib/shared/runtime/Runtime.Incremental i32 (i32.const 2))
- (global $~lib/memory/__data_end i32 (i32.const 380))
- (global $~lib/memory/__stack_pointer (mut i32) (i32.const 33148))
- (global $~lib/memory/__heap_base i32 (i32.const 33148))
+ (global $~lib/memory/__data_end i32 (i32.const 1404))
+ (global $~lib/memory/__stack_pointer (mut i32) (i32.const 34172))
+ (global $~lib/memory/__heap_base i32 (i32.const 34172))
  (memory $0 1)
- (data $0 (i32.const 12) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
- (data $1 (i32.const 44) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\02\00\00\00a\00\00\00\00\00\00\00\00\00\00\00")
- (data $2 (i32.const 76) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\04\00\00\00a\00b\00\00\00\00\00\00\00\00\00")
- (data $3 (i32.const 108) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\06\00\00\00a\00b\00c\00\00\00\00\00\00\00")
- (data $4 (i32.const 140) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\08\00\00\00a\00b\00c\00d\00\00\00\00\00")
- (data $5 (i32.const 172) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\n\00\00\00a\00b\00c\00d\00e\00\00\00")
- (data $6 (i32.const 204) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\0c\00\00\00a\00b\00c\00d\00e\00f\00")
- (data $7 (i32.const 236) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\0e\00\00\00a\00b\00c\00d\00e\00f\00g\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
- (data $8 (i32.const 284) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\10\00\00\00a\00b\00c\00d\00e\00f\00g\00h\00\00\00\00\00\00\00\00\00\00\00\00\00")
- (data $9 (i32.const 332) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\12\00\00\00a\00b\00c\00d\00e\00f\00g\00h\00i\00\00\00\00\00\00\00\00\00\00\00")
+ (data $0 (i32.const 1036) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
+ (data $1 (i32.const 1068) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\02\00\00\00a\00\00\00\00\00\00\00\00\00\00\00")
+ (data $2 (i32.const 1100) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\04\00\00\00a\00b\00\00\00\00\00\00\00\00\00")
+ (data $3 (i32.const 1132) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\06\00\00\00a\00b\00c\00\00\00\00\00\00\00")
+ (data $4 (i32.const 1164) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\08\00\00\00a\00b\00c\00d\00\00\00\00\00")
+ (data $5 (i32.const 1196) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\n\00\00\00a\00b\00c\00d\00e\00\00\00")
+ (data $6 (i32.const 1228) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\0c\00\00\00a\00b\00c\00d\00e\00f\00")
+ (data $7 (i32.const 1260) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\0e\00\00\00a\00b\00c\00d\00e\00f\00g\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
+ (data $8 (i32.const 1308) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\10\00\00\00a\00b\00c\00d\00e\00f\00g\00h\00\00\00\00\00\00\00\00\00\00\00\00\00")
+ (data $9 (i32.const 1356) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\12\00\00\00a\00b\00c\00d\00e\00f\00g\00h\00i\00\00\00\00\00\00\00\00\00\00\00")
  (table $0 1 1 funcref)
  (elem $0 (i32.const 1))
  (export "memory" (memory $0))
@@ -642,70 +642,70 @@
   (drop
    (call $std/hash/check
     (call $~lib/util/hash/HASH<~lib/string/String>
-     (i32.const 32)
+     (i32.const 1056)
     )
    )
   )
   (drop
    (call $std/hash/check
     (call $~lib/util/hash/HASH<~lib/string/String>
-     (i32.const 64)
+     (i32.const 1088)
     )
    )
   )
   (drop
    (call $std/hash/check
     (call $~lib/util/hash/HASH<~lib/string/String>
-     (i32.const 96)
+     (i32.const 1120)
     )
    )
   )
   (drop
    (call $std/hash/check
     (call $~lib/util/hash/HASH<~lib/string/String>
-     (i32.const 128)
+     (i32.const 1152)
     )
    )
   )
   (drop
    (call $std/hash/check
     (call $~lib/util/hash/HASH<~lib/string/String>
-     (i32.const 160)
+     (i32.const 1184)
     )
    )
   )
   (drop
    (call $std/hash/check
     (call $~lib/util/hash/HASH<~lib/string/String>
-     (i32.const 192)
+     (i32.const 1216)
     )
    )
   )
   (drop
    (call $std/hash/check
     (call $~lib/util/hash/HASH<~lib/string/String>
-     (i32.const 224)
+     (i32.const 1248)
     )
    )
   )
   (drop
    (call $std/hash/check
     (call $~lib/util/hash/HASH<~lib/string/String>
-     (i32.const 256)
+     (i32.const 1280)
     )
    )
   )
   (drop
    (call $std/hash/check
     (call $~lib/util/hash/HASH<~lib/string/String>
-     (i32.const 304)
+     (i32.const 1328)
     )
    )
   )
   (drop
    (call $std/hash/check
     (call $~lib/util/hash/HASH<~lib/string/String>
-     (i32.const 352)
+     (i32.const 1376)
     )
    )
   )

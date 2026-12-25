@@ -9,12 +9,12 @@
  (import "as-builtin-fn" "~lib/rt/__localtostack" (func $~lib/rt/__localtostack (param i32) (result i32)))
  (import "as-builtin-fn" "~lib/rt/__tmptostack" (func $~lib/rt/__tmptostack (param i32) (result i32)))
  (global $~argumentsLength (mut i32) (i32.const 0))
- (global $~lib/memory/__data_end i32 (i32.const 140))
- (global $~lib/memory/__stack_pointer (mut i32) (i32.const 32908))
- (global $~lib/memory/__heap_base i32 (i32.const 32908))
+ (global $~lib/memory/__data_end i32 (i32.const 1164))
+ (global $~lib/memory/__stack_pointer (mut i32) (i32.const 33932))
+ (global $~lib/memory/__heap_base i32 (i32.const 33932))
  (memory $0 1)
- (data $0 (i32.const 12) "\1c\00\00\00\00\00\00\00\00\00\00\00\04\00\00\00\08\00\00\00\01\00\00\00\00\00\00\00\00\00\00\00")
- (data $1 (i32.const 44) "\\\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00B\00\00\00c\00l\00o\00s\00u\00r\00e\00-\00p\00a\00r\00a\00m\00-\00s\00h\00a\00d\00o\00w\00s\00-\00c\00a\00p\00t\00u\00r\00e\00d\00.\00t\00s\00\00\00\00\00\00\00\00\00\00\00")
+ (data $0 (i32.const 1036) "\1c\00\00\00\00\00\00\00\00\00\00\00\04\00\00\00\08\00\00\00\01\00\00\00\00\00\00\00\00\00\00\00")
+ (data $1 (i32.const 1068) "\\\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00B\00\00\00c\00l\00o\00s\00u\00r\00e\00-\00p\00a\00r\00a\00m\00-\00s\00h\00a\00d\00o\00w\00s\00-\00c\00a\00p\00t\00u\00r\00e\00d\00.\00t\00s\00\00\00\00\00\00\00\00\00\00\00")
  (table $0 2 2 funcref)
  (elem $0 (i32.const 1) $closure-param-shadows-captured/test~inner)
  (export "test" (func $closure-param-shadows-captured/test))
@@ -33,7 +33,7 @@
   (drop
    (local.tee $inner
     (call $~lib/rt/__localtostack
-     (i32.const 32)
+     (i32.const 1056)
     )
    )
   )
@@ -62,7 +62,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 64)
+     (i32.const 1088)
      (i32.const 8)
      (i32.const 3)
     )
@@ -94,7 +94,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 64)
+     (i32.const 1088)
      (i32.const 9)
      (i32.const 3)
     )

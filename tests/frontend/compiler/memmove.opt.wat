@@ -5,8 +5,8 @@
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
  (global $memmove/dest (mut i32) (i32.const 0))
  (memory $0 1)
- (data $1 (i32.const 44) ",")
- (data $1.1 (i32.const 56) "\02\00\00\00\14\00\00\00m\00e\00m\00m\00o\00v\00e\00.\00t\00s")
+ (data $1 (i32.const 1068) ",")
+ (data $1.1 (i32.const 1080) "\02\00\00\00\14\00\00\00m\00e\00m\00m\00o\00v\00e\00.\00t\00s")
  (export "memory" (memory $0))
  (start $~start)
  (func $memmove/memmove (param $0 i32) (param $1 i32) (param $2 i32) (result i32)
@@ -192,175 +192,175 @@
   local.get $3
  )
  (func $~start
-  i32.const 8
+  i32.const 1024
   i64.const 1229782938247303441
   i64.store
-  i32.const 16
+  i32.const 1032
   i64.const 2459565876494606882
   i64.store
-  i32.const 24
+  i32.const 1040
   i64.const 3689348814741910323
   i64.store
-  i32.const 32
+  i32.const 1048
   i64.const 4919131752989213764
   i64.store
-  i32.const 9
-  i32.const 24
+  i32.const 1025
+  i32.const 1040
   i32.const 4
   call $memmove/memmove
   global.set $memmove/dest
   global.get $memmove/dest
-  i32.const 9
+  i32.const 1025
   i32.ne
   if
    i32.const 0
-   i32.const 64
+   i32.const 1088
    i32.const 52
    i32.const 1
    call $~lib/builtins/abort
    unreachable
   end
-  i32.const 8
+  i32.const 1024
   i64.load
   i64.const 1229783084848853777
   i64.ne
   if
    i32.const 0
-   i32.const 64
+   i32.const 1088
    i32.const 53
    i32.const 1
    call $~lib/builtins/abort
    unreachable
   end
-  i32.const 8
-  i32.const 8
+  i32.const 1024
+  i32.const 1024
   i32.const 32
   call $memmove/memmove
   global.set $memmove/dest
   global.get $memmove/dest
-  i32.const 8
+  i32.const 1024
   i32.ne
   if
    i32.const 0
-   i32.const 64
+   i32.const 1088
    i32.const 56
    i32.const 1
    call $~lib/builtins/abort
    unreachable
   end
-  i32.const 8
+  i32.const 1024
   i64.load
   i64.const 1229783084848853777
   i64.ne
   if
    i32.const 0
-   i32.const 64
+   i32.const 1088
    i32.const 57
    i32.const 1
    call $~lib/builtins/abort
    unreachable
   end
-  i32.const 16
+  i32.const 1032
   i64.load
   i64.const 2459565876494606882
   i64.ne
   if
    i32.const 0
-   i32.const 64
+   i32.const 1088
    i32.const 58
    i32.const 1
    call $~lib/builtins/abort
    unreachable
   end
-  i32.const 24
+  i32.const 1040
   i64.load
   i64.const 3689348814741910323
   i64.ne
   if
    i32.const 0
-   i32.const 64
+   i32.const 1088
    i32.const 59
    i32.const 1
    call $~lib/builtins/abort
    unreachable
   end
-  i32.const 32
+  i32.const 1048
   i64.load
   i64.const 4919131752989213764
   i64.ne
   if
    i32.const 0
-   i32.const 64
+   i32.const 1088
    i32.const 60
    i32.const 1
    call $~lib/builtins/abort
    unreachable
   end
-  i32.const 13
-  i32.const 36
+  i32.const 1029
+  i32.const 1052
   i32.const 3
   call $memmove/memmove
   global.set $memmove/dest
-  i32.const 8
+  i32.const 1024
   i64.load
   i64.const 4919131679688438545
   i64.ne
   if
    i32.const 0
-   i32.const 64
+   i32.const 1088
    i32.const 63
    i32.const 1
    call $~lib/builtins/abort
    unreachable
   end
-  i32.const 16
-  i32.const 24
+  i32.const 1032
+  i32.const 1040
   i32.const 15
   call $memmove/memmove
   global.set $memmove/dest
-  i32.const 8
+  i32.const 1024
   i64.load
   i64.const 4919131679688438545
   i64.ne
   if
    i32.const 0
-   i32.const 64
+   i32.const 1088
    i32.const 66
    i32.const 1
    call $~lib/builtins/abort
    unreachable
   end
-  i32.const 16
+  i32.const 1032
   i64.load
   i64.const 3689348814741910323
   i64.ne
   if
    i32.const 0
-   i32.const 64
+   i32.const 1088
    i32.const 67
    i32.const 1
    call $~lib/builtins/abort
    unreachable
   end
-  i32.const 24
+  i32.const 1040
   i64.load
   i64.const 3694152654344438852
   i64.ne
   if
    i32.const 0
-   i32.const 64
+   i32.const 1088
    i32.const 68
    i32.const 1
    call $~lib/builtins/abort
    unreachable
   end
-  i32.const 32
+  i32.const 1048
   i64.load
   i64.const 4919131752989213764
   i64.ne
   if
    i32.const 0
-   i32.const 64
+   i32.const 1088
    i32.const 69
    i32.const 1
    call $~lib/builtins/abort

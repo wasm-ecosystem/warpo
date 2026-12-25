@@ -5,8 +5,8 @@
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
  (global $memset/dest (mut i32) (i32.const 0))
  (memory $0 1)
- (data $0 (i32.const 12) ",")
- (data $0.1 (i32.const 24) "\02\00\00\00\12\00\00\00m\00e\00m\00s\00e\00t\00.\00t\00s")
+ (data $0 (i32.const 1036) ",")
+ (data $0.1 (i32.const 1048) "\02\00\00\00\12\00\00\00m\00e\00m\00s\00e\00t\00.\00t\00s")
  (export "memory" (memory $0))
  (start $~start)
  (func $memset/memset (param $0 i32) (param $1 i32) (param $2 i32)
@@ -229,19 +229,19 @@
   end
  )
  (func $~start
-  i32.const 32828
+  i32.const 33852
   global.set $memset/dest
-  i32.const 32828
+  i32.const 33852
   i32.const 1
   i32.const 16
   call $memset/memset
-  i32.const 32828
+  i32.const 33852
   i32.load8_u
   i32.const 1
   i32.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 1056
    i32.const 66
    i32.const 1
    call $~lib/builtins/abort
@@ -255,7 +255,7 @@
   i32.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 1056
    i32.const 67
    i32.const 1
    call $~lib/builtins/abort
@@ -273,7 +273,7 @@
   i32.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 1056
    i32.const 71
    i32.const 1
    call $~lib/builtins/abort
@@ -287,7 +287,7 @@
   i32.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 1056
    i32.const 72
    i32.const 1
    call $~lib/builtins/abort
@@ -301,7 +301,7 @@
   i32.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 1056
    i32.const 73
    i32.const 1
    call $~lib/builtins/abort
@@ -315,7 +315,7 @@
   i32.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 1056
    i32.const 74
    i32.const 1
    call $~lib/builtins/abort

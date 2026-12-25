@@ -83,8 +83,10 @@ public:
     assert(configJson_.is_object());
   }
 
-  frontend::Config createConfig() const {
+  frontend::Config createConfig(passes::Config const &passConfig) const {
     frontend::Config config = frontend::Config::getDefault();
+    config.optimizationLevel = passConfig.optimizeLevel;
+    config.shrinkLevel = passConfig.shrinkLevel;
     config.useColorfulDiagMessage = false;
     config.features = common::Features::bulkMemory() | common::Features::mutableGlobals() |
                       common::Features::signExtension() | common::Features::multiValue() | common::Features::tailCall();
@@ -160,9 +162,11 @@ public:
   }
 };
 
+passes::Config getPassConfig(TestConfigJson const &testConfig);
+
 frontend::CompilationResult compile(TestConfigJson const &configJson, std::filesystem::path const &tsPath) {
   std::vector<std::string> const entries{tsPath.string()};
-  return frontend::compile(nullptr, entries, configJson.createConfig());
+  return frontend::compile(nullptr, entries, configJson.createConfig(getPassConfig(configJson)));
 }
 
 [[nodiscard]] TestResult runModuleOnWarp(TestConfigJson const &configJson, std::filesystem::path const &tsPath,

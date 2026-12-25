@@ -4,9 +4,9 @@
  (type $2 (func))
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
  (memory $0 1)
- (data $0 (i32.const 12) "\1c")
- (data $0.1 (i32.const 24) "\02\00\00\00\n\00\00\00i\00f\00.\00t\00s\00\00\00\1c")
- (data $1.1 (i32.const 56) "\02\00\00\00\n\00\00\00e\00r\00r\00o\00r")
+ (data $0 (i32.const 1036) "\1c")
+ (data $0.1 (i32.const 1048) "\02\00\00\00\n\00\00\00i\00f\00.\00t\00s\00\00\00\1c")
+ (data $1.1 (i32.const 1080) "\02\00\00\00\n\00\00\00e\00r\00r\00o\00r")
  (export "ifThenElse" (func $if/ifThenElse))
  (export "ifThen" (func $if/ifThen))
  (export "ifThenElseBlock" (func $if/ifThenElse))
@@ -31,8 +31,8 @@
   if (result i32)
    i32.const 1
   else
-   i32.const 64
-   i32.const 32
+   i32.const 1088
+   i32.const 1056
    i32.const 32
    i32.const 8
    call $~lib/builtins/abort
@@ -44,7 +44,7 @@
   call $if/ifThen
   if
    i32.const 0
-   i32.const 32
+   i32.const 1056
    i32.const 14
    i32.const 1
    call $~lib/builtins/abort
@@ -56,7 +56,7 @@
   i32.ne
   if
    i32.const 0
-   i32.const 32
+   i32.const 1056
    i32.const 15
    i32.const 1
    call $~lib/builtins/abort

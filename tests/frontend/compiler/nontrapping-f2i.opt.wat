@@ -4,8 +4,8 @@
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
  (global $~started (mut i32) (i32.const 0))
  (memory $0 1)
- (data $0 (i32.const 12) "<")
- (data $0.1 (i32.const 24) "\02\00\00\00$\00\00\00n\00o\00n\00t\00r\00a\00p\00p\00i\00n\00g\00-\00f\002\00i\00.\00t\00s")
+ (data $0 (i32.const 1036) "<")
+ (data $0.1 (i32.const 1048) "\02\00\00\00$\00\00\00n\00o\00n\00t\00r\00a\00p\00p\00i\00n\00g\00-\00f\002\00i\00.\00t\00s")
  (export "memory" (memory $0))
  (export "_start" (func $~start))
  (func $~start
@@ -20,7 +20,7 @@
    i32.ne
    if
     i32.const 0
-    i32.const 32
+    i32.const 1056
     i32.const 2
     i32.const 1
     call $~lib/builtins/abort
@@ -32,7 +32,7 @@
    i32.ne
    if
     i32.const 0
-    i32.const 32
+    i32.const 1056
     i32.const 3
     i32.const 1
     call $~lib/builtins/abort
@@ -42,7 +42,7 @@
    i32.trunc_f32_s
    if
     i32.const 0
-    i32.const 32
+    i32.const 1056
     i32.const 4
     i32.const 1
     call $~lib/builtins/abort
@@ -54,7 +54,7 @@
    i64.ne
    if
     i32.const 0
-    i32.const 32
+    i32.const 1056
     i32.const 7
     i32.const 1
     call $~lib/builtins/abort
@@ -66,7 +66,7 @@
    i64.ne
    if
     i32.const 0
-    i32.const 32
+    i32.const 1056
     i32.const 8
     i32.const 1
     call $~lib/builtins/abort
@@ -78,7 +78,7 @@
    i32.eqz
    if
     i32.const 0
-    i32.const 32
+    i32.const 1056
     i32.const 9
     i32.const 1
     call $~lib/builtins/abort
@@ -90,7 +90,7 @@
    i32.ne
    if
     i32.const 0
-    i32.const 32
+    i32.const 1056
     i32.const 12
     i32.const 1
     call $~lib/builtins/abort
@@ -100,7 +100,7 @@
    i32.trunc_f32_u
    if
     i32.const 0
-    i32.const 32
+    i32.const 1056
     i32.const 13
     i32.const 1
     call $~lib/builtins/abort
@@ -110,7 +110,7 @@
    i32.trunc_f32_u
    if
     i32.const 0
-    i32.const 32
+    i32.const 1056
     i32.const 14
     i32.const 1
     call $~lib/builtins/abort
@@ -122,7 +122,7 @@
    i64.ne
    if
     i32.const 0
-    i32.const 32
+    i32.const 1056
     i32.const 17
     i32.const 1
     call $~lib/builtins/abort
@@ -134,7 +134,7 @@
    i64.ne
    if
     i32.const 0
-    i32.const 32
+    i32.const 1056
     i32.const 18
     i32.const 1
     call $~lib/builtins/abort
@@ -146,7 +146,7 @@
    i32.eqz
    if
     i32.const 0
-    i32.const 32
+    i32.const 1056
     i32.const 19
     i32.const 1
     call $~lib/builtins/abort
@@ -158,7 +158,7 @@
    i32.ne
    if
     i32.const 0
-    i32.const 32
+    i32.const 1056
     i32.const 22
     i32.const 1
     call $~lib/builtins/abort
@@ -170,7 +170,7 @@
    i32.ne
    if
     i32.const 0
-    i32.const 32
+    i32.const 1056
     i32.const 23
     i32.const 1
     call $~lib/builtins/abort
@@ -180,7 +180,7 @@
    i32.trunc_f64_s
    if
     i32.const 0
-    i32.const 32
+    i32.const 1056
     i32.const 24
     i32.const 1
     call $~lib/builtins/abort
@@ -192,7 +192,7 @@
    i64.ne
    if
     i32.const 0
-    i32.const 32
+    i32.const 1056
     i32.const 27
     i32.const 1
     call $~lib/builtins/abort
@@ -204,7 +204,7 @@
    i64.ne
    if
     i32.const 0
-    i32.const 32
+    i32.const 1056
     i32.const 28
     i32.const 1
     call $~lib/builtins/abort
@@ -216,7 +216,7 @@
    i32.eqz
    if
     i32.const 0
-    i32.const 32
+    i32.const 1056
     i32.const 29
     i32.const 1
     call $~lib/builtins/abort
@@ -228,7 +228,7 @@
    i32.ne
    if
     i32.const 0
-    i32.const 32
+    i32.const 1056
     i32.const 32
     i32.const 1
     call $~lib/builtins/abort
@@ -238,7 +238,7 @@
    i32.trunc_f64_u
    if
     i32.const 0
-    i32.const 32
+    i32.const 1056
     i32.const 33
     i32.const 1
     call $~lib/builtins/abort
@@ -248,7 +248,7 @@
    i32.trunc_f64_u
    if
     i32.const 0
-    i32.const 32
+    i32.const 1056
     i32.const 34
     i32.const 1
     call $~lib/builtins/abort
@@ -260,7 +260,7 @@
    i64.ne
    if
     i32.const 0
-    i32.const 32
+    i32.const 1056
     i32.const 37
     i32.const 1
     call $~lib/builtins/abort
@@ -272,7 +272,7 @@
    i64.ne
    if
     i32.const 0
-    i32.const 32
+    i32.const 1056
     i32.const 38
     i32.const 1
     call $~lib/builtins/abort
@@ -284,7 +284,7 @@
    i32.eqz
    if
     i32.const 0
-    i32.const 32
+    i32.const 1056
     i32.const 39
     i32.const 1
     call $~lib/builtins/abort

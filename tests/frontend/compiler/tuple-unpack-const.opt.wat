@@ -18,21 +18,21 @@
  (global $~lib/rt/itcms/white (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/fromSpace (mut i32) (i32.const 0))
  (global $~lib/rt/tlsf/ROOT (mut i32) (i32.const 0))
- (global $~lib/memory/__stack_pointer (mut i32) (i32.const 33276))
+ (global $~lib/memory/__stack_pointer (mut i32) (i32.const 34300))
  (memory $0 1)
- (data $0 (i32.const 12) "<")
- (data $0.1 (i32.const 24) "\02\00\00\00(\00\00\00A\00l\00l\00o\00c\00a\00t\00i\00o\00n\00 \00t\00o\00o\00 \00l\00a\00r\00g\00e\00\00\00\00\00<")
- (data $1.1 (i32.const 88) "\02\00\00\00 \00\00\00~\00l\00i\00b\00/\00r\00t\00/\00i\00t\00c\00m\00s\00.\00t\00s")
- (data $4 (i32.const 204) "<")
- (data $4.1 (i32.const 216) "\02\00\00\00$\00\00\00I\00n\00d\00e\00x\00 \00o\00u\00t\00 \00o\00f\00 \00r\00a\00n\00g\00e")
- (data $5 (i32.const 268) ",")
- (data $5.1 (i32.const 280) "\02\00\00\00\14\00\00\00~\00l\00i\00b\00/\00r\00t\00.\00t\00s")
- (data $7 (i32.const 348) "<")
- (data $7.1 (i32.const 360) "\02\00\00\00\1e\00\00\00~\00l\00i\00b\00/\00r\00t\00/\00t\00l\00s\00f\00.\00t\00s")
- (data $8 (i32.const 412) "<")
- (data $8.1 (i32.const 424) "\02\00\00\00*\00\00\00t\00u\00p\00l\00e\00-\00u\00n\00p\00a\00c\00k\00-\00c\00o\00n\00s\00t\00.\00t\00s")
- (data $9 (i32.const 480) "\06\00\00\00 \00\00\00 \00\00\00 ")
- (data $9.1 (i32.const 504) " ")
+ (data $0 (i32.const 1036) "<")
+ (data $0.1 (i32.const 1048) "\02\00\00\00(\00\00\00A\00l\00l\00o\00c\00a\00t\00i\00o\00n\00 \00t\00o\00o\00 \00l\00a\00r\00g\00e\00\00\00\00\00<")
+ (data $1.1 (i32.const 1112) "\02\00\00\00 \00\00\00~\00l\00i\00b\00/\00r\00t\00/\00i\00t\00c\00m\00s\00.\00t\00s")
+ (data $4 (i32.const 1228) "<")
+ (data $4.1 (i32.const 1240) "\02\00\00\00$\00\00\00I\00n\00d\00e\00x\00 \00o\00u\00t\00 \00o\00f\00 \00r\00a\00n\00g\00e")
+ (data $5 (i32.const 1292) ",")
+ (data $5.1 (i32.const 1304) "\02\00\00\00\14\00\00\00~\00l\00i\00b\00/\00r\00t\00.\00t\00s")
+ (data $7 (i32.const 1372) "<")
+ (data $7.1 (i32.const 1384) "\02\00\00\00\1e\00\00\00~\00l\00i\00b\00/\00r\00t\00/\00t\00l\00s\00f\00.\00t\00s")
+ (data $8 (i32.const 1436) "<")
+ (data $8.1 (i32.const 1448) "\02\00\00\00*\00\00\00t\00u\00p\00l\00e\00-\00u\00n\00p\00a\00c\00k\00-\00c\00o\00n\00s\00t\00.\00t\00s")
+ (data $9 (i32.const 1504) "\06\00\00\00 \00\00\00 \00\00\00 ")
+ (data $9.1 (i32.const 1528) " ")
  (export "_start" (func $tuple-unpack-const/_start))
  (export "memory" (memory $0))
  (start $~start)
@@ -58,7 +58,7 @@
     i32.ne
     if
      i32.const 0
-     i32.const 96
+     i32.const 1120
      i32.const 159
      i32.const 16
      call $~lib/builtins/abort
@@ -116,7 +116,7 @@
     local.get $1
    else
     i32.const 0
-    i32.const 96
+    i32.const 1120
     i32.const 147
     i32.const 30
     call $~lib/builtins/abort
@@ -136,13 +136,13 @@
     i32.load offset=8
     i32.eqz
     local.get $0
-    i32.const 33276
+    i32.const 34300
     i32.lt_u
     i32.and
     i32.eqz
     if
      i32.const 0
-     i32.const 96
+     i32.const 1120
      i32.const 127
      i32.const 18
      call $~lib/builtins/abort
@@ -156,7 +156,7 @@
    i32.eqz
    if
     i32.const 0
-    i32.const 96
+    i32.const 1120
     i32.const 131
     i32.const 16
     call $~lib/builtins/abort
@@ -185,12 +185,12 @@
    i32.const 1
   else
    local.get $0
-   i32.const 480
+   i32.const 1504
    i32.load
    i32.gt_u
    if
-    i32.const 224
-    i32.const 288
+    i32.const 1248
+    i32.const 1312
     i32.const 22
     i32.const 28
     call $~lib/builtins/abort
@@ -199,7 +199,7 @@
    local.get $0
    i32.const 2
    i32.shl
-   i32.const 484
+   i32.const 1508
    i32.add
    i32.load
    i32.const 32
@@ -248,7 +248,7 @@
   i32.eqz
   if
    i32.const 0
-   i32.const 368
+   i32.const 1392
    i32.const 245
    i32.const 14
    call $~lib/builtins/abort
@@ -262,7 +262,7 @@
   i32.lt_u
   if
    i32.const 0
-   i32.const 368
+   i32.const 1392
    i32.const 247
    i32.const 14
    call $~lib/builtins/abort
@@ -312,7 +312,7 @@
   i32.eqz
   if
    i32.const 0
-   i32.const 368
+   i32.const 1392
    i32.const 261
    i32.const 14
    call $~lib/builtins/abort
@@ -393,7 +393,7 @@
   i32.eqz
   if
    i32.const 0
-   i32.const 368
+   i32.const 1392
    i32.const 178
    i32.const 14
    call $~lib/builtins/abort
@@ -407,7 +407,7 @@
   i32.eqz
   if
    i32.const 0
-   i32.const 368
+   i32.const 1392
    i32.const 180
    i32.const 14
    call $~lib/builtins/abort
@@ -467,7 +467,7 @@
    i32.eqz
    if
     i32.const 0
-    i32.const 368
+    i32.const 1392
     i32.const 198
     i32.const 16
     call $~lib/builtins/abort
@@ -500,7 +500,7 @@
   i32.lt_u
   if
    i32.const 0
-   i32.const 368
+   i32.const 1392
    i32.const 210
    i32.const 14
    call $~lib/builtins/abort
@@ -515,7 +515,7 @@
   i32.ne
   if
    i32.const 0
-   i32.const 368
+   i32.const 1392
    i32.const 211
    i32.const 14
    call $~lib/builtins/abort
@@ -570,7 +570,7 @@
   i32.eqz
   if
    i32.const 0
-   i32.const 368
+   i32.const 1392
    i32.const 228
    i32.const 14
    call $~lib/builtins/abort
@@ -643,7 +643,7 @@
    i64.lt_u
    if
     i32.const 0
-    i32.const 368
+    i32.const 1392
     i32.const 357
     i32.const 14
     call $~lib/builtins/abort
@@ -668,7 +668,7 @@
     i32.gt_u
     if
      i32.const 0
-     i32.const 368
+     i32.const 1392
      i32.const 365
      i32.const 16
      call $~lib/builtins/abort
@@ -695,7 +695,7 @@
     i32.gt_u
     if
      i32.const 0
-     i32.const 368
+     i32.const 1392
      i32.const 378
      i32.const 5
      call $~lib/builtins/abort
@@ -766,10 +766,10 @@
   if
    unreachable
   end
-  i32.const 33280
+  i32.const 34304
   i32.const 0
   i32.store
-  i32.const 34848
+  i32.const 35872
   i32.const 0
   i32.store
   i32.const 0
@@ -782,7 +782,7 @@
     local.get $0
     i32.const 2
     i32.shl
-    i32.const 33280
+    i32.const 34304
     i32.add
     i32.const 0
     i32.store offset=4
@@ -800,7 +800,7 @@
       i32.add
       i32.const 2
       i32.shl
-      i32.const 33280
+      i32.const 34304
       i32.add
       i32.const 0
       i32.store offset=96
@@ -818,14 +818,14 @@
     br $for-loop|0
    end
   end
-  i32.const 33280
-  i32.const 34852
+  i32.const 34304
+  i32.const 35876
   memory.size
   i64.extend_i32_s
   i64.const 16
   i64.shl
   call $~lib/rt/tlsf/addMemory
-  i32.const 33280
+  i32.const 34304
   global.set $~lib/rt/tlsf/ROOT
  )
  (func $~lib/rt/tlsf/searchBlock (param $0 i32) (param $1 i32) (result i32)
@@ -883,7 +883,7 @@
   i32.eqz
   if
    i32.const 0
-   i32.const 368
+   i32.const 1392
    i32.const 309
    i32.const 14
    call $~lib/builtins/abort
@@ -935,7 +935,7 @@
     i32.eqz
     if
      i32.const 0
-     i32.const 368
+     i32.const 1392
      i32.const 322
      i32.const 18
      call $~lib/builtins/abort
@@ -967,8 +967,8 @@
   i32.const 1073741804
   i32.ge_u
   if
-   i32.const 32
-   i32.const 96
+   i32.const 1056
+   i32.const 1120
    i32.const 262
    i32.const 31
    call $~lib/builtins/abort
@@ -1062,7 +1062,7 @@
          local.set $2
          loop $while-continue|0
           local.get $2
-          i32.const 33276
+          i32.const 34300
           i32.lt_u
           if
            local.get $2
@@ -1151,14 +1151,14 @@
         i32.ne
         if
          i32.const 0
-         i32.const 96
+         i32.const 1120
          i32.const 229
          i32.const 20
          call $~lib/builtins/abort
          unreachable
         end
         local.get $2
-        i32.const 33276
+        i32.const 34300
         i32.lt_u
         if
          local.get $2
@@ -1181,7 +1181,7 @@
          i32.const 4
          i32.add
          local.tee $3
-         i32.const 33276
+         i32.const 34300
          i32.ge_u
          if
           global.get $~lib/rt/tlsf/ROOT
@@ -1211,7 +1211,7 @@
           end
           if
            i32.const 0
-           i32.const 368
+           i32.const 1392
            i32.const 532
            i32.const 3
            call $~lib/builtins/abort
@@ -1286,8 +1286,8 @@
   i32.const 1073741820
   i32.gt_u
   if
-   i32.const 32
-   i32.const 368
+   i32.const 1056
+   i32.const 1392
    i32.const 435
    i32.const 29
    call $~lib/builtins/abort
@@ -1383,7 +1383,7 @@
    i32.eqz
    if
     i32.const 0
-    i32.const 368
+    i32.const 1392
     i32.const 472
     i32.const 16
     call $~lib/builtins/abort
@@ -1398,7 +1398,7 @@
   i32.gt_u
   if
    i32.const 0
-   i32.const 368
+   i32.const 1392
    i32.const 474
    i32.const 14
    call $~lib/builtins/abort
@@ -1417,7 +1417,7 @@
   i32.and
   if
    i32.const 0
-   i32.const 368
+   i32.const 1392
    i32.const 336
    i32.const 14
    call $~lib/builtins/abort
@@ -1518,7 +1518,7 @@
   i32.const 0
   i32.store align=1
   global.get $~lib/memory/__stack_pointer
-  i32.const 508
+  i32.const 1532
   i32.lt_s
   if
    unreachable
@@ -1578,7 +1578,7 @@
    i32.eqz
    if
     i32.const 0
-    i32.const 96
+    i32.const 1120
     i32.const 296
     i32.const 14
     call $~lib/builtins/abort
@@ -1633,7 +1633,7 @@
   i32.ne
   if
    i32.const 0
-   i32.const 432
+   i32.const 1456
    i32.const 12
    i32.const 3
    call $~lib/builtins/abort
@@ -1644,7 +1644,7 @@
   i32.ne
   if
    i32.const 0
-   i32.const 432
+   i32.const 1456
    i32.const 13
    i32.const 3
    call $~lib/builtins/abort
@@ -1655,7 +1655,7 @@
   i32.ne
   if
    i32.const 0
-   i32.const 432
+   i32.const 1456
    i32.const 14
    i32.const 3
    call $~lib/builtins/abort
@@ -1667,7 +1667,7 @@
   i32.ne
   if
    i32.const 0
-   i32.const 432
+   i32.const 1456
    i32.const 15
    i32.const 3
    call $~lib/builtins/abort
@@ -1747,41 +1747,41 @@
   memory.size
   i32.const 16
   i32.shl
-  i32.const 33276
+  i32.const 34300
   i32.sub
   i32.const 1
   i32.shr_u
   global.set $~lib/rt/itcms/threshold
-  i32.const 148
-  i32.const 144
+  i32.const 1172
+  i32.const 1168
   i32.store
-  i32.const 152
-  i32.const 144
+  i32.const 1176
+  i32.const 1168
   i32.store
-  i32.const 144
+  i32.const 1168
   global.set $~lib/rt/itcms/pinSpace
-  i32.const 180
-  i32.const 176
+  i32.const 1204
+  i32.const 1200
   i32.store
-  i32.const 184
-  i32.const 176
+  i32.const 1208
+  i32.const 1200
   i32.store
-  i32.const 176
+  i32.const 1200
   global.set $~lib/rt/itcms/toSpace
-  i32.const 324
-  i32.const 320
+  i32.const 1348
+  i32.const 1344
   i32.store
-  i32.const 328
-  i32.const 320
+  i32.const 1352
+  i32.const 1344
   i32.store
-  i32.const 320
+  i32.const 1344
   global.set $~lib/rt/itcms/fromSpace
   call $tuple-unpack-const/_start
   i32.const 100
   i32.ne
   if
    i32.const 0
-   i32.const 432
+   i32.const 1456
    i32.const 19
    i32.const 1
    call $~lib/builtins/abort
