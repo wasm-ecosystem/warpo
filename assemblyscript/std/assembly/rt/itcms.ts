@@ -1,3 +1,5 @@
+import { HASH } from "../util/hash";
+import { allocateManaged } from "./tlsf";
 import { BLOCK, BLOCK_OVERHEAD, OBJECT_OVERHEAD, OBJECT_MAXSIZE, TOTAL_OVERHEAD, DEBUG, TRACE, RTRACE } from "./common";
 import { TypeinfoFlags } from "../shared/typeinfo";
 import { E_ALLOCATION_TOO_LARGE, E_ALREADY_PINNED, E_NOT_PINNED } from "../util/error";
@@ -11,16 +13,17 @@ import { E_ALLOCATION_TOO_LARGE, E_ALREADY_PINNED, E_NOT_PINNED } from "../util/
 // │ WHITE*      │ Unprocessed                                     │
 // │ BLACK*      │ Processed                                       │
 // │ GRAY        │ Processed with unprocessed children             │
-// │ TRANSPARENT │ Manually pinned (always reachable)              │
 // └─────────────┴─────────────────────────────────────────────────┘
-// * flipped between cycles
+// * flipped when preparing the next full trace
 
 // @ts-ignore: decorator
 @lazy let white = 0;
 // @ts-ignore: decorator
 @inline const gray = 2;
 // @ts-ignore: decorator
-@inline const transparent = 3;
+@inline const PINNED: usize = 1;
+// @ts-ignore: decorator
+@inline const STATIC: usize = 2;
 // @ts-ignore: decorator
 @inline const COLOR_MASK = 3;
 
@@ -41,20 +44,31 @@ import { E_ALLOCATION_TOO_LARGE, E_ALREADY_PINNED, E_NOT_PINNED } from "../util/
 // @ts-ignore: decorator
 @lazy let state = STATE_IDLE;
 
+// Retain marks for at most three young collections per full trace.
+// While marks persist, the write barrier covers idle time and sweep too.
 // @ts-ignore: decorator
-@lazy let fromSpace = initLazy(changetype<Object>(memory.data(offsetof<Object>())));
+@lazy let youngOnly = false;
 // @ts-ignore: decorator
-@lazy let toSpace = initLazy(changetype<Object>(memory.data(offsetof<Object>())));
+@lazy let youngCycles: i32 = 0;
 // @ts-ignore: decorator
-@lazy let pinSpace = initLazy(changetype<Object>(memory.data(offsetof<Object>())));
+@lazy let rememberedWrites: usize = 0;
 // @ts-ignore: decorator
-@lazy let iter: Object = changetype<Object>(0); // unsafe initializion below
+@lazy let whiteChildWrites: usize = 0;
+// @ts-ignore: decorator
+@lazy let scheduleFullTrace = false;
 
-function initLazy(space: Object): Object {
-  space.nextWithColor = changetype<usize>(space);
-  space.prev = space;
-  return space;
-}
+// Sweep follows the allocation list. Marking only changes the gray stack,
+// so visiting a live object never has to unlink it from the heap.
+// @ts-ignore: decorator
+@lazy let objects: usize = 0;
+// @ts-ignore: decorator
+@lazy let survivors: usize = 0;
+// @ts-ignore: decorator
+@lazy let pins: usize = 0;
+// @ts-ignore: decorator
+@lazy let pending: usize = 0;
+// @ts-ignore: decorator
+@lazy let sweep: usize = 0;
 
 /** Visit cookie indicating scanning of an object. */
 // @ts-ignore: decorator
@@ -68,7 +82,7 @@ function initLazy(space: Object): Object {
 // ╞═══════════════════════════════════════════════════════════╤═══╡
 // │                              next                         │ C │ = nextWithColor
 // ├───────────────────────────────────────────────────────────┴───┤
-// │                              prev                             │
+// │                      heap link or pin record                  │
 // ├───────────────────────────────────────────────────────────────┤
 // │                              rtId                             │
 // ├───────────────────────────────────────────────────────────────┤
@@ -81,31 +95,16 @@ function initLazy(space: Object): Object {
 @unmanaged class Object extends BLOCK {
   /** @ts-ignore:no initializer. Pointer to the next object with color flags stored in the alignment bits. */
   nextWithColor: usize; // *u32
-  /** @ts-ignore:no initializer. Pointer to the previous object. */
-  prev: Object; // *u32
+  /** @ts-ignore:no initializer. Tagged heap link, or a pointer to a Pin holding the link. */
+  link: usize;
   /** @ts-ignore:no initializer. Runtime id. */
   rtId: u32;
   /** @ts-ignore:no initializer. Runtime size. */
   rtSize: u32;
 
-  /** Gets the pointer to the next object. */
-  get next(): Object {
-    return changetype<Object>(this.nextWithColor & ~COLOR_MASK);
-  }
-
-  /** Sets the pointer to the next object. */
-  set next(obj: Object) {
-    this.nextWithColor = changetype<usize>(obj) | (this.nextWithColor & COLOR_MASK);
-  }
-
   /** Gets this object's color. */
   get color(): i32 {
     return i32(this.nextWithColor & COLOR_MASK);
-  }
-
-  /** Sets this object's color. */
-  set color(color: i32) {
-    this.nextWithColor = (this.nextWithColor & ~COLOR_MASK) | color;
   }
 
   /** Gets the size of this object in memory. */
@@ -120,45 +119,25 @@ function initLazy(space: Object): Object {
     return rtId <= idof<string>() || (__typeinfo(rtId) & TypeinfoFlags.POINTERFREE) != 0;
   }
 
-  /** Unlinks this object from its list. */
-  unlink(): void {
-    let next = this.next;
-    if (next == null) {
-      if (DEBUG) assert(this.prev == null && changetype<usize>(this) < __heap_base);
-      return; // static data not yet linked
-    }
-    let prev = this.prev;
-    if (DEBUG) assert(prev);
-    next.prev = prev;
-    prev.next = next;
-  }
-
-  /** Links this object to the specified list, with the given color. */
-  linkTo(list: Object, withColor: i32): void {
-    let prev = list.prev;
-    this.nextWithColor = changetype<usize>(list) | withColor;
-    this.prev = prev;
-    prev.next = this;
-    list.prev = this;
-  }
-
-  /** Marks this object as gray, that is reachable with unscanned children. */
   makeGray(): void {
-    if (this == iter) iter = assert(this.prev);
-    this.unlink();
-    this.linkTo(toSpace, this.isPointerfree ? i32(!white) : gray);
+    if (this.isPointerfree) {
+      this.nextWithColor = usize(!white);
+    } else {
+      this.nextWithColor = pending | gray;
+      pending = changetype<usize>(this);
+    }
   }
 }
 
-/** Visits all objects considered to be program roots. */
 function visitRoots(cookie: u32): void {
   __visit_globals(cookie);
-  let pn = pinSpace;
-  let iter = pn.next;
-  while (iter != pn) {
-    if (DEBUG) assert(iter.color == transparent);
-    __visit_members(changetype<usize>(iter) + TOTAL_OVERHEAD, cookie);
-    iter = iter.next;
+  let p = pins;
+  while (p) {
+    let rec = changetype<Pin>(p);
+    let obj = changetype<Object>(rec.ptr - TOTAL_OVERHEAD);
+    if (obj.color != gray) obj.nextWithColor = usize(!white);
+    __visit_members(rec.ptr, cookie);
+    p = rec.next;
   }
 }
 
@@ -171,79 +150,94 @@ function visitStack(cookie: u32): void {
   }
 }
 
-/** Performs a single step according to the current state. */
-function step(): usize {
-  // Magic constants responsible for pause times. Obtained experimentally
-  // using the compiler compiling itself. 2048 budget pro run by default.
+/** Scan one pending object after publishing its black color. */
+// @ts-ignore: decorator
+@inline function drain(): void {
+  let obj = changetype<Object>(pending);
+  pending = obj.nextWithColor & ~3;
+  obj.nextWithColor = usize(!white);
+  __visit_members(changetype<usize>(obj) + TOTAL_OVERHEAD, VISIT_SCAN);
+}
+
+function step(allowYoung: bool): usize {
   const MARKCOST = isDefined(ASC_GC_MARKCOST) ? ASC_GC_MARKCOST : 1;
   const SWEEPCOST = isDefined(ASC_GC_SWEEPCOST) ? ASC_GC_SWEEPCOST : 10;
-  let obj: Object;
-  switch (state) {
-    case STATE_IDLE: {
-      state = STATE_MARK;
-      visitCount = 0;
-      visitRoots(VISIT_SCAN);
-      iter = toSpace;
-      return visitCount * MARKCOST;
-    }
-    case STATE_MARK: {
-      let black = i32(!white);
-      obj = iter.next;
-      while (obj != toSpace) {
-        iter = obj;
-        if (obj.color != black) {
-          // skip already-blacks (pointerfree)
-          obj.color = black;
-          visitCount = 0;
-          __visit_members(changetype<usize>(obj) + TOTAL_OVERHEAD, VISIT_SCAN);
-          return visitCount * MARKCOST;
-        }
-        obj = obj.next;
-      }
-      visitCount = 0;
-      visitRoots(VISIT_SCAN);
-      obj = iter.next;
-      if (obj == toSpace) {
-        visitStack(VISIT_SCAN);
-        obj = iter.next;
-        while (obj != toSpace) {
-          if (obj.color != black) {
-            obj.color = black;
-            __visit_members(changetype<usize>(obj) + TOTAL_OVERHEAD, VISIT_SCAN);
-          }
-          obj = obj.next;
-        }
-        let from = fromSpace;
-        fromSpace = toSpace;
-        toSpace = from;
-        white = black;
-        iter = from.next;
-        state = STATE_SWEEP;
-      }
-      return visitCount * MARKCOST;
-    }
-    case STATE_SWEEP: {
-      obj = iter;
-      if (obj != toSpace) {
-        iter = obj.next;
-        if (DEBUG) assert(obj.color == i32(!white)); // old white
-        free(obj);
-        return SWEEPCOST;
-      }
-      toSpace.nextWithColor = changetype<usize>(toSpace);
-      toSpace.prev = toSpace;
+  if (state == STATE_SWEEP) {
+    if (!sweep) {
       state = STATE_IDLE;
-      break;
+      return 0;
+    }
+    let deadColor = youngOnly ? white : i32(!white);
+    let count: usize = 0;
+    do {
+      let addr = sweep;
+      let obj = changetype<Object>(addr);
+      let link = obj.link;
+      let next = youngOnly ? survivors : objects;
+      if (link & PINNED) {
+        let rec = changetype<Pin>(link & ~PINNED);
+        sweep = rec.link & ~3;
+        rec.link = next | (rec.link & STATIC);
+      } else {
+        sweep = link & ~3;
+        if (obj.color == deadColor) {
+          free(obj);
+          continue;
+        }
+        obj.link = next | (link & STATIC);
+      }
+      if (youngOnly) survivors = addr;
+      else objects = addr;
+    } while (++count < min<usize>(64, GRANULARITY / max<usize>(1, SWEEPCOST)) && sweep);
+    return count * SWEEPCOST;
+  }
+  visitCount = 0;
+  if (state == STATE_IDLE) {
+    state = STATE_MARK;
+    visitRoots(VISIT_SCAN);
+  } else if (pending) {
+    do {
+      drain();
+    } while (pending && <usize>visitCount < min<usize>(128, GRANULARITY / max<usize>(1, MARKCOST)));
+  } else {
+    visitRoots(VISIT_SCAN);
+    if (!pending) {
+      visitStack(VISIT_SCAN);
+      while (pending) drain();
+      // Retain the black objects separately while the next cycle traces
+      // only new allocations. Explicit collection and finalizers require
+      // a full trace. Avoid keeping an extra generation in low-memory mode.
+      // A high proportion of writes from marked parents suggests that
+      // long-lived containers are replacing their children. Trace the
+      // skipped generation before granting another allocation budget.
+      scheduleFullTrace = youngOnly && rememberedWrites > whiteChildWrites >> 2;
+      whiteChildWrites = 0;
+      rememberedWrites = 0;
+      youngOnly =
+        allowYoung && !scheduleFullTrace && youngCycles < 3 && !ASC_LOW_MEMORY_LIMIT && !isDefined(__finalize);
+      // New allocations always bypass this sweep.
+      sweep = objects;
+      if (youngOnly) {
+        ++youngCycles;
+        objects = 0;
+      } else {
+        // Rejoin all skipped generations for the next full trace.
+        white = i32(!white);
+        youngCycles = 0;
+        objects = survivors;
+        survivors = 0;
+      }
+      state = STATE_SWEEP;
     }
   }
-  return 0;
+  return visitCount * MARKCOST;
 }
 
 /** Frees an object. */
 function free(obj: Object): void {
   if (changetype<usize>(obj) < __heap_base) {
     obj.nextWithColor = 0; // may become linked again
-    obj.prev = changetype<Object>(0);
+    obj.link = 0;
   } else {
     if (isDefined(ASC_GC_TESTING)) memory.fill(changetype<usize>(obj) + TOTAL_OVERHEAD, 0xde, obj.rtSize);
     total -= obj.size;
@@ -261,10 +255,12 @@ function free(obj: Object): void {
 export function __new(size: usize, id: i32): usize {
   if (size >= OBJECT_MAXSIZE) throw new Error(E_ALLOCATION_TOO_LARGE);
   if (total >= threshold) interrupt();
-  let obj = changetype<Object>(__alloc(OBJECT_OVERHEAD + size) - BLOCK_OVERHEAD);
+  let obj = changetype<Object>(allocateManaged(OBJECT_OVERHEAD + size) - BLOCK_OVERHEAD);
   obj.rtId = id;
   obj.rtSize = <u32>size;
-  obj.linkTo(fromSpace, white); // inits next/prev
+  obj.nextWithColor = white;
+  obj.link = objects;
+  objects = changetype<usize>(obj);
   total += obj.size;
   let ptr = changetype<usize>(obj) + TOTAL_OVERHEAD;
   // may be visited before being fully initialized, so must fill
@@ -278,6 +274,7 @@ export function __renew(oldPtr: usize, size: usize): usize {
   let oldObj = changetype<Object>(oldPtr - TOTAL_OVERHEAD);
   // Update object size if its block is large enough
   if (size <= (oldObj.mmInfo & ~3) - OBJECT_OVERHEAD) {
+    if (oldObj.rtId == idof<string>()) oldObj.nextWithColor &= COLOR_MASK;
     oldObj.rtSize = <u32>size;
     return oldPtr;
   }
@@ -291,13 +288,19 @@ export function __renew(oldPtr: usize, size: usize): usize {
 // @ts-ignore: decorator
 @global @unsafe
 export function __link(parentPtr: usize, childPtr: usize, expectMultiple: bool): void {
-  // Write barrier is unnecessary if non-incremental
+  // A black survivor can acquire young children between collections.
   if (!childPtr) return;
   if (DEBUG) assert(parentPtr);
+  if (state != STATE_MARK && !youngOnly) return;
   let child = changetype<Object>(childPtr - TOTAL_OVERHEAD);
-  if (child.color == white) {
+  if (child.color == white || (childPtr <= __heap_base && !child.link)) {
     let parent = changetype<Object>(parentPtr - TOTAL_OVERHEAD);
+    // An unregistered static object has no current-cycle color. Its first
+    // visit initializes both links and queues its children.
+    if (parentPtr <= __heap_base && !parent.link) return;
     let parentColor = parent.color;
+    ++whiteChildWrites;
+    if (parentColor != white) ++rememberedWrites;
     if (parentColor == i32(!white)) {
       // Maintain the invariant that no black object may point to a white object.
       if (expectMultiple) {
@@ -306,11 +309,8 @@ export function __link(parentPtr: usize, childPtr: usize, expectMultiple: bool):
         parent.makeGray();
       } else {
         // Move the barrier "forward". Suitable for objects receiving isolated stores.
-        child.makeGray();
+        __visit(childPtr, VISIT_SCAN);
       }
-    } else if (parentColor == transparent && state == STATE_MARK) {
-      // Pinned objects are considered 'black' during the mark phase.
-      child.makeGray();
     }
   }
 }
@@ -323,6 +323,11 @@ export function __link(parentPtr: usize, childPtr: usize, expectMultiple: bool):
 export function __visit(ptr: usize, cookie: i32): void {
   if (!ptr) return;
   let obj = changetype<Object>(ptr - TOTAL_OVERHEAD);
+  if (ptr <= __heap_base && !obj.link) {
+    obj.nextWithColor = white;
+    obj.link = objects | STATIC;
+    objects = changetype<usize>(obj);
+  }
   if (obj.color == white) {
     obj.makeGray();
     ++visitCount;
@@ -332,15 +337,33 @@ export function __visit(ptr: usize, cookie: i32): void {
 // @ts-ignore: decorator
 @global @unsafe
 export function __pin(ptr: usize): usize {
-  if (ptr) {
-    let obj = changetype<Object>(ptr - TOTAL_OVERHEAD);
-    if (obj.color == transparent) {
-      throw new Error(E_ALREADY_PINNED);
-    }
-    obj.unlink(); // from fromSpace
-    obj.linkTo(pinSpace, transparent);
+  if (!ptr) return ptr;
+  let obj = changetype<Object>(ptr - TOTAL_OVERHEAD);
+  if (obj.link & PINNED) throw new Error(E_ALREADY_PINNED);
+  if (ptr <= __heap_base && !obj.link) {
+    obj.nextWithColor = white;
+    obj.link = objects | STATIC;
+    objects = changetype<usize>(obj);
   }
+  let rec = changetype<Pin>(__alloc(offsetof<Pin>()));
+  rec.ptr = ptr;
+  rec.link = obj.link;
+  rec.next = pins;
+  rec.prev = 0;
+  if (pins) changetype<Pin>(pins).prev = changetype<usize>(rec);
+  pins = changetype<usize>(rec);
+  obj.link = pins | PINNED;
+  if (state == STATE_MARK || youngOnly) __visit(ptr, VISIT_SCAN);
   return ptr;
+}
+
+// Keep the heap link here while pinned. Both pin and unpin are constant
+// time and leave pending gray links intact.
+@unmanaged class Pin {
+  ptr: usize;
+  link: usize;
+  next: usize;
+  prev: usize;
 }
 
 // @ts-ignore: decorator
@@ -348,17 +371,18 @@ export function __pin(ptr: usize): usize {
 export function __unpin(ptr: usize): void {
   if (!ptr) return;
   let obj = changetype<Object>(ptr - TOTAL_OVERHEAD);
-  if (obj.color != transparent) {
-    throw new Error(E_NOT_PINNED);
-  }
-  if (state == STATE_MARK) {
-    // We may be right at the point after marking roots for the second time and
-    // entering the sweep phase, in which case the object would be missed if it
-    // is not only pinned but also a root. Make sure it isn't missed.
-    obj.makeGray();
+  let link = obj.link;
+  if (!(link & PINNED)) throw new Error(E_NOT_PINNED);
+  let rec = changetype<Pin>(link & ~PINNED);
+  if (rec.prev) changetype<Pin>(rec.prev).next = rec.next;
+  else pins = rec.next;
+  if (rec.next) changetype<Pin>(rec.next).prev = rec.prev;
+  obj.link = rec.link;
+  __free(changetype<usize>(rec));
+  if (state == STATE_MARK || youngOnly) {
+    if (obj.color != gray) obj.makeGray();
   } else {
-    obj.unlink();
-    obj.linkTo(fromSpace, white);
+    obj.nextWithColor = white;
   }
 }
 
@@ -366,13 +390,12 @@ export function __unpin(ptr: usize): void {
 @global @unsafe
 export function __collect(): void {
   if (TRACE) trace("GC (full) at", 1, total);
-  if (state > STATE_IDLE) {
-    // finish current cycle
-    while (state != STATE_IDLE) step();
-  }
-  // perform a full cycle
-  step();
-  while (state != STATE_IDLE) step();
+  // Finish any partial trace, including its remembered edges, before
+  // tracing the whole heap from the current roots.
+  while (state != STATE_IDLE || youngOnly) step(false);
+  do {
+    step(false);
+  } while (state != STATE_IDLE);
   threshold = <usize>((<u64>total * IDLEFACTOR) / 100) + GRANULARITY;
   if (TRACE) trace("GC (full) done at cur/max", 2, total, memory.size() << 16);
 }
@@ -398,9 +421,13 @@ function interrupt(): void {
   if (TRACE) trace("GC (auto) at", 1, total);
   let budget: isize = (GRANULARITY * STEPFACTOR) / 100;
   do {
-    budget -= step();
+    budget -= step(true);
     if (state == STATE_IDLE) {
       if (TRACE) trace("└ GC (auto) done at cur/max", 2, total, memory.size() << 16);
+      if (scheduleFullTrace) {
+        threshold = total;
+        return;
+      }
       if (IDLEFACTOR % 100 == 0) {
         // optimization for the default GC parameters which idle factor is 200%
         threshold = total * (IDLEFACTOR / 100) + GRANULARITY;
@@ -412,4 +439,21 @@ function interrupt(): void {
   } while (budget > 0);
   if (TRACE) trace("└ GC (auto) ongoing at", 1, total);
   threshold = total + GRANULARITY * usize(total - threshold < GRANULARITY);
+}
+
+// Strings never use the gray-stack link. The upper 30 bits suffice for
+// bucket indexing since every slot is at least four bytes. Preserve the
+// color and tolerate losing the cache whenever the collector marks a key.
+// ReuseGuardedCall relies on an immediate repeat leaving memory unchanged.
+// @ts-ignore: decorator
+@global @unsafe
+export function __stringBucketHash(ptr: usize): u32 {
+  if (!ptr) return 0;
+  let obj = changetype<Object>(ptr - TOTAL_OVERHEAD);
+  let cacheable = obj.rtId == idof<string>();
+  let info = obj.nextWithColor;
+  if (cacheable && info >>> 2) return info >>> 2;
+  let hash = HASH<string>(changetype<string>(ptr)) & 0x3fffffff;
+  if (cacheable) obj.nextWithColor = (hash << 2) | info;
+  return hash;
 }

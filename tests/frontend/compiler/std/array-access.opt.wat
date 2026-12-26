@@ -1,7 +1,6 @@
 (module
  (type $0 (func (param i32) (result i32)))
  (type $1 (func (param i32 i32 i32 i32)))
- (type $2 (func (param i32 i32) (result i32)))
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
  (memory $0 1)
  (data $0 (i32.const 12) "<")
@@ -19,11 +18,48 @@
  (export "stringArrayArrayMethodCall" (func $std/array-access/stringArrayArrayMethodCall))
  (export "functionArrayElementCall" (func $std/array-access/functionArrayElementCall))
  (export "memory" (memory $0))
- (func $~lib/array/Array<~lib/array/Array<i32>>#__get (param $0 i32) (param $1 i32) (result i32)
-  local.get $1
+ (func $std/array-access/i32ArrayArrayElementAccess (param $0 i32) (result i32)
+  block $folding-inner0
+   local.get $0
+   i32.load offset=12
+   i32.eqz
+   br_if $folding-inner0
+   local.get $0
+   i32.load offset=4
+   i32.load
+   local.tee $0
+   i32.eqz
+   if
+    i32.const 144
+    i32.const 96
+    i32.const 128
+    i32.const 40
+    call $~lib/builtins/abort
+    unreachable
+   end
+   local.get $0
+   i32.load offset=12
+   i32.const 1
+   i32.le_u
+   br_if $folding-inner0
+   local.get $0
+   i32.load offset=4
+   i32.const 4
+   i32.add
+   i32.load
+   return
+  end
+  i32.const 32
+  i32.const 96
+  i32.const 124
+  i32.const 42
+  call $~lib/builtins/abort
+  unreachable
+ )
+ (func $std/array-access/stringArrayPropertyAccess (param $0 i32) (result i32)
   local.get $0
   i32.load offset=12
-  i32.ge_u
+  i32.eqz
   if
    i32.const 32
    i32.const 96
@@ -34,10 +70,6 @@
   end
   local.get $0
   i32.load offset=4
-  local.get $1
-  i32.const 2
-  i32.shl
-  i32.add
   i32.load
   local.tee $0
   i32.eqz
@@ -50,15 +82,16 @@
    unreachable
   end
   local.get $0
- )
- (func $std/array-access/i32ArrayArrayElementAccess (param $0 i32) (result i32)
-  local.get $0
-  i32.const 0
-  call $~lib/array/Array<~lib/array/Array<i32>>#__get
-  local.tee $0
-  i32.load offset=12
+  i32.const 20
+  i32.sub
+  i32.load offset=16
   i32.const 1
-  i32.le_u
+  i32.shr_u
+ )
+ (func $std/array-access/stringArrayMethodCall (param $0 i32) (result i32)
+  local.get $0
+  i32.load offset=12
+  i32.eqz
   if
    i32.const 32
    i32.const 96
@@ -69,21 +102,17 @@
   end
   local.get $0
   i32.load offset=4
-  i32.const 4
-  i32.add
   i32.load
- )
- (func $std/array-access/stringArrayPropertyAccess (param $0 i32) (result i32)
-  local.get $0
-  i32.const 0
-  call $~lib/array/Array<~lib/array/Array<i32>>#__get
-  i32.const 20
-  i32.sub
-  i32.load offset=16
-  i32.const 1
-  i32.shr_u
- )
- (func $~lib/string/String#startsWith (param $0 i32) (result i32)
+  local.tee $0
+  i32.eqz
+  if
+   i32.const 144
+   i32.const 96
+   i32.const 128
+   i32.const 40
+   call $~lib/builtins/abort
+   unreachable
+  end
   local.get $0
   i32.const 20
   i32.sub
@@ -91,37 +120,129 @@
   drop
   i32.const 1
  )
- (func $std/array-access/stringArrayMethodCall (param $0 i32) (result i32)
-  local.get $0
-  i32.const 0
-  call $~lib/array/Array<~lib/array/Array<i32>>#__get
-  return_call $~lib/string/String#startsWith
- )
  (func $std/array-access/stringArrayArrayPropertyAccess (param $0 i32) (result i32)
-  local.get $0
-  i32.const 0
-  call $~lib/array/Array<~lib/array/Array<i32>>#__get
-  i32.const 1
-  call $~lib/array/Array<~lib/array/Array<i32>>#__get
-  i32.const 20
-  i32.sub
-  i32.load offset=16
-  i32.const 1
-  i32.shr_u
+  block $folding-inner1
+   block $folding-inner0
+    local.get $0
+    i32.load offset=12
+    i32.eqz
+    br_if $folding-inner0
+    local.get $0
+    i32.load offset=4
+    i32.load
+    local.tee $0
+    i32.eqz
+    br_if $folding-inner1
+    local.get $0
+    i32.load offset=12
+    i32.const 1
+    i32.le_u
+    br_if $folding-inner0
+    local.get $0
+    i32.load offset=4
+    i32.const 4
+    i32.add
+    i32.load
+    local.tee $0
+    i32.eqz
+    br_if $folding-inner1
+    local.get $0
+    i32.const 20
+    i32.sub
+    i32.load offset=16
+    i32.const 1
+    i32.shr_u
+    return
+   end
+   i32.const 32
+   i32.const 96
+   i32.const 124
+   i32.const 42
+   call $~lib/builtins/abort
+   unreachable
+  end
+  i32.const 144
+  i32.const 96
+  i32.const 128
+  i32.const 40
+  call $~lib/builtins/abort
+  unreachable
  )
  (func $std/array-access/stringArrayArrayMethodCall (param $0 i32) (result i32)
-  local.get $0
-  i32.const 0
-  call $~lib/array/Array<~lib/array/Array<i32>>#__get
-  i32.const 1
-  call $~lib/array/Array<~lib/array/Array<i32>>#__get
-  return_call $~lib/string/String#startsWith
+  block $folding-inner1
+   block $folding-inner0
+    local.get $0
+    i32.load offset=12
+    i32.eqz
+    br_if $folding-inner0
+    local.get $0
+    i32.load offset=4
+    i32.load
+    local.tee $0
+    i32.eqz
+    br_if $folding-inner1
+    local.get $0
+    i32.load offset=12
+    i32.const 1
+    i32.le_u
+    br_if $folding-inner0
+    local.get $0
+    i32.load offset=4
+    i32.const 4
+    i32.add
+    i32.load
+    local.tee $0
+    i32.eqz
+    br_if $folding-inner1
+    local.get $0
+    i32.const 20
+    i32.sub
+    i32.load offset=16
+    drop
+    i32.const 1
+    return
+   end
+   i32.const 32
+   i32.const 96
+   i32.const 124
+   i32.const 42
+   call $~lib/builtins/abort
+   unreachable
+  end
+  i32.const 144
+  i32.const 96
+  i32.const 128
+  i32.const 40
+  call $~lib/builtins/abort
+  unreachable
  )
  (func $std/array-access/functionArrayElementCall (param $0 i32) (result i32)
+  local.get $0
+  i32.load offset=12
+  i32.eqz
+  if
+   i32.const 32
+   i32.const 96
+   i32.const 124
+   i32.const 42
+   call $~lib/builtins/abort
+   unreachable
+  end
+  local.get $0
+  i32.load offset=4
+  i32.load
+  local.tee $0
+  i32.eqz
+  if
+   i32.const 144
+   i32.const 96
+   i32.const 128
+   i32.const 40
+   call $~lib/builtins/abort
+   unreachable
+  end
   i32.const 123
   local.get $0
-  i32.const 0
-  call $~lib/array/Array<~lib/array/Array<i32>>#__get
   i32.load
   return_call_indirect (type $0)
  )

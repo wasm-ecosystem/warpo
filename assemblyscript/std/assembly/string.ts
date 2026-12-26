@@ -136,6 +136,20 @@ class StringIterator implements Iterator<string> {
     return out;
   }
 
+  private __concat3(middle: String, right: String): String {
+    let a: usize = this.length << 1;
+    let b: usize = middle.length << 1;
+    let c: usize = right.length << 1;
+    // Each managed object is smaller than 1 GiB, so the sum fits in usize.
+    let size = a + b + c;
+    if (!size) return changetype<String>("");
+    let out = __new(size, idof<String>());
+    memory.copy(out, changetype<usize>(this), a);
+    memory.copy(out + a, changetype<usize>(middle), b);
+    memory.copy(out + a + b, changetype<usize>(right), c);
+    return changetype<String>(out);
+  }
+
   endsWith(search: String, end: i32 = String.MAX_LENGTH): bool {
     end = min(max(end, 0), this.length);
     let searchLength = <isize>search.length;

@@ -1,6 +1,6 @@
 /// <reference path="./rt/index.d.ts" />
 
-import { HASH } from "./util/hash";
+import { BUCKET_HASH } from "./util/hash";
 
 // A deterministic hash set based on CloseTable from https://github.com/jorendorff/dht
 
@@ -128,11 +128,11 @@ export class Set<T> implements Iterable<T> {
 
   @operator("[]")
   has(key: T): bool {
-    return this.find(key, HASH<T>(key)) != null;
+    return this.find(key, BUCKET_HASH<T>(key)) != null;
   }
 
   add(key: T): this {
-    let hashCode = HASH<T>(key);
+    let hashCode = BUCKET_HASH<T>(key);
     let entry = this.find(key, hashCode); // unmanaged!
     if (!entry) {
       // check if rehashing is necessary
@@ -167,7 +167,7 @@ export class Set<T> implements Iterable<T> {
   }
 
   delete(key: T): bool {
-    let entry = this.find(key, HASH<T>(key)); // unmanaged!
+    let entry = this.find(key, BUCKET_HASH<T>(key)); // unmanaged!
     if (!entry) return false;
     entry.taggedNext |= EMPTY;
     --this.entriesCount;
@@ -197,7 +197,7 @@ export class Set<T> implements Iterable<T> {
         let newEntry = changetype<SetEntry<T>>(newPtr); // unmanaged!
         let oldEntryKey = oldEntry.key;
         newEntry.key = oldEntryKey;
-        let newBucketIndex = HASH<T>(oldEntryKey) & newBucketsMask;
+        let newBucketIndex = BUCKET_HASH<T>(oldEntryKey) & newBucketsMask;
         let newBucketPtrBase = changetype<usize>(newBuckets) + <usize>newBucketIndex * BUCKET_SIZE;
         newEntry.taggedNext = load<usize>(newBucketPtrBase);
         store<usize>(newBucketPtrBase, newPtr);

@@ -462,10 +462,53 @@ function initialize(): void {
   ROOT = root;
 }
 
+// Keep a used block as a source of aligned small allocations. Every slice
+// has a regular TLSF header so freeing and coalescing need no special cases.
+// @ts-ignore: decorator
+@lazy let reserve: usize = 0;
+
+function flushReserve(): void {
+  let p = reserve;
+  if (p) {
+    reserve = 0;
+    freeBlock(ROOT, changetype<Block>(p));
+  }
+}
+
+export function allocateManaged(size: usize): usize {
+  if (size > SB_SIZE - BLOCK_OVERHEAD) return __alloc(size);
+  let bytes = computeSize(size) + BLOCK_OVERHEAD;
+  let p = reserve;
+  if (!p || (load<usize>(p) & ~TAGS_MASK) < bytes + BLOCK_MINSIZE) {
+    flushReserve();
+    if (!ROOT) initialize();
+    let block = searchBlock(ROOT, bytes - BLOCK_OVERHEAD);
+    if (!block) return __alloc(size);
+    removeBlock(ROOT, block);
+    let capacity = block.mmInfo & ~TAGS_MASK;
+    if (capacity < bytes + BLOCK_MINSIZE) {
+      prepareBlock(ROOT, block, bytes - BLOCK_OVERHEAD);
+      return changetype<usize>(block) + BLOCK_OVERHEAD;
+    }
+    prepareBlock(ROOT, block, min<usize>(capacity, 16384 - BLOCK_OVERHEAD));
+    p = changetype<usize>(block);
+  }
+  // A preceding free can set LEFTFREE between successive allocations.
+  let info = load<usize>(p);
+  reserve = p + bytes;
+  store<usize>(reserve, (info & ~TAGS_MASK) - bytes);
+  store<usize>(p, (bytes - BLOCK_OVERHEAD) | (info & LEFTFREE));
+  return p + BLOCK_OVERHEAD;
+}
+
 /** Allocates a block of the specified size. */
 export function allocateBlock(root: Root, size: usize): Block {
   let payloadSize = prepareSize(size);
   let block = searchBlock(root, payloadSize);
+  if (!block && reserve) {
+    flushReserve();
+    block = searchBlock(root, payloadSize);
+  }
   if (!block) {
     growMemory(root, payloadSize);
     block = changetype<Block>(searchBlock(root, payloadSize));

@@ -2,26 +2,28 @@
  (type $0 (func (param f64 f64 f64) (result i32)))
  (type $1 (func (param f32 f32 f32) (result i32)))
  (type $2 (func (param f64) (result f64)))
- (type $3 (func (param f32) (result f32)))
- (type $4 (func (param f64 f64 f64 f64) (result i32)))
- (type $5 (func (param f32 f32 f32 f32) (result i32)))
- (type $6 (func (param f32 f32) (result i32)))
- (type $7 (func (param f64 f64) (result f64)))
- (type $8 (func (result f64)))
- (type $9 (func (param i64)))
- (type $10 (func (param f64 f64) (result i32)))
+ (type $3 (func (param f32 f32) (result i32)))
+ (type $4 (func (param f64 f64) (result i32)))
+ (type $5 (func (param f32) (result f32)))
+ (type $6 (func (param f64 f64 f64 f64) (result i32)))
+ (type $7 (func (param f32 f32 f32 f32) (result i32)))
+ (type $8 (func (param f64 f64) (result f64)))
+ (type $9 (func (result f64)))
+ (type $10 (func (param i64)))
  (type $11 (func (param f64 i32) (result f64)))
- (type $12 (func (param i32 i32 i32 i32)))
- (type $13 (func (param f32 i32) (result f32)))
- (type $14 (func (param f64 i32 f64) (result i32)))
- (type $15 (func (param f32 i32 f32) (result i32)))
- (type $16 (func (param i64) (result i32)))
- (type $17 (func (param f32 f32) (result f32)))
- (type $18 (func (param f64 f64 i32) (result f64)))
- (type $19 (func (param f64) (result i32)))
- (type $20 (func (param i64 i64) (result i64)))
- (type $21 (func (param i32 i32) (result i32)))
- (type $22 (func))
+ (type $12 (func (param f64 f64 f64) (result f64)))
+ (type $13 (func (param i32 i32 i32 i32)))
+ (type $14 (func (param f32 i32) (result f32)))
+ (type $15 (func (param f32 f32 f32) (result f32)))
+ (type $16 (func (param f64 i32 f64) (result i32)))
+ (type $17 (func (param f32 i32 f32) (result i32)))
+ (type $18 (func (param i64) (result i32)))
+ (type $19 (func (param f32 f32) (result f32)))
+ (type $20 (func (param f64 f64 i32) (result f64)))
+ (type $21 (func (param f64) (result i32)))
+ (type $22 (func (param i64 i64) (result i64)))
+ (type $23 (func (param i32 i32) (result i32)))
+ (type $24 (func))
  (import "env" "Math.E" (global $std/math/JSMath.E f64))
  (import "env" "Math.LN2" (global $std/math/JSMath.LN2 f64))
  (import "env" "Math.LN10" (global $std/math/JSMath.LN10 f64))
@@ -257,8 +259,81 @@
   f64.reinterpret_i64
   f64.mul
  )
- (func $std/math/check<f64> (param $0 f64) (param $1 f64) (param $2 f64) (result i32)
+ (func $std/math/ulperr (param $0 f64) (param $1 f64) (param $2 f64) (result f64)
   (local $3 i32)
+  local.get $1
+  local.get $1
+  f64.ne
+  local.get $0
+  local.get $0
+  f64.ne
+  i32.and
+  if
+   f64.const 0
+   return
+  end
+  local.get $0
+  local.get $1
+  f64.eq
+  if
+   local.get $0
+   i64.reinterpret_f64
+   i64.const 63
+   i64.shr_u
+   i32.wrap_i64
+   local.get $1
+   i64.reinterpret_f64
+   i64.const 63
+   i64.shr_u
+   i32.wrap_i64
+   i32.eq
+   if
+    local.get $2
+    return
+   end
+   f64.const inf
+   return
+  end
+  local.get $0
+  local.get $0
+  f64.sub
+  f64.const 0
+  f64.ne
+  if (result f64)
+   local.get $1
+   f64.const 0.5
+   f64.mul
+   local.set $1
+   f64.const 8988465674311579538646525e283
+   local.get $0
+   f64.copysign
+  else
+   local.get $0
+  end
+  local.get $1
+  f64.sub
+  i32.const 1075
+  local.get $1
+  i64.reinterpret_f64
+  i64.const 52
+  i64.shr_u
+  i64.const 2047
+  i64.and
+  i32.wrap_i64
+  local.tee $3
+  if (result i32)
+   local.get $3
+  else
+   local.get $3
+   i32.const 1
+   i32.add
+  end
+  i32.sub
+  call $~lib/math/NativeMath.scalbn
+  local.get $2
+  f64.add
+ )
+ (func $std/math/check<f64> (param $0 f64) (param $1 f64) (result i32)
   local.get $0
   local.get $1
   f64.eq
@@ -275,77 +350,10 @@
    f64.ne
    return
   end
-  block $__inlined_func$std/math/ulperr (result f64)
-   f64.const 0
-   local.get $1
-   local.get $1
-   f64.ne
-   local.get $0
-   local.get $0
-   f64.ne
-   i32.and
-   br_if $__inlined_func$std/math/ulperr
-   drop
-   local.get $0
-   local.get $1
-   f64.eq
-   if
-    local.get $2
-    local.get $0
-    i64.reinterpret_f64
-    i64.const 63
-    i64.shr_u
-    i32.wrap_i64
-    local.get $1
-    i64.reinterpret_f64
-    i64.const 63
-    i64.shr_u
-    i32.wrap_i64
-    i32.eq
-    br_if $__inlined_func$std/math/ulperr
-    drop
-    f64.const inf
-    br $__inlined_func$std/math/ulperr
-   end
-   local.get $0
-   local.get $0
-   f64.sub
-   f64.const 0
-   f64.ne
-   if (result f64)
-    local.get $1
-    f64.const 0.5
-    f64.mul
-    local.set $1
-    f64.const 8988465674311579538646525e283
-    local.get $0
-    f64.copysign
-   else
-    local.get $0
-   end
-   local.get $1
-   f64.sub
-   i32.const 1075
-   local.get $1
-   i64.reinterpret_f64
-   i64.const 52
-   i64.shr_u
-   i64.const 2047
-   i64.and
-   i32.wrap_i64
-   local.tee $3
-   if (result i32)
-    local.get $3
-   else
-    local.get $3
-    i32.const 1
-    i32.add
-   end
-   i32.sub
-   call $~lib/math/NativeMath.scalbn
-   local.get $2
-   f64.add
-  end
+  local.get $0
+  local.get $1
+  f64.const 0
+  call $std/math/ulperr
   f64.abs
   f64.const 1.5
   f64.ge
@@ -431,8 +439,78 @@
   f32.reinterpret_i32
   f32.mul
  )
- (func $std/math/check<f32> (param $0 f32) (param $1 f32) (param $2 f32) (result i32)
+ (func $std/math/ulperrf (param $0 f32) (param $1 f32) (param $2 f32) (result f32)
   (local $3 i32)
+  local.get $1
+  local.get $1
+  f32.ne
+  local.get $0
+  local.get $0
+  f32.ne
+  i32.and
+  if
+   f32.const 0
+   return
+  end
+  local.get $0
+  local.get $1
+  f32.eq
+  if
+   local.get $0
+   i32.reinterpret_f32
+   i32.const 31
+   i32.shr_u
+   local.get $1
+   i32.reinterpret_f32
+   i32.const 31
+   i32.shr_u
+   i32.eq
+   if
+    local.get $2
+    return
+   end
+   f32.const inf
+   return
+  end
+  local.get $0
+  local.get $0
+  f32.sub
+  f32.const 0
+  f32.ne
+  if (result f32)
+   local.get $1
+   f32.const 0.5
+   f32.mul
+   local.set $1
+   f32.const 1701411834604692317316873e14
+   local.get $0
+   f32.copysign
+  else
+   local.get $0
+  end
+  local.get $1
+  f32.sub
+  i32.const 150
+  local.get $1
+  i32.reinterpret_f32
+  i32.const 23
+  i32.shr_u
+  i32.const 255
+  i32.and
+  local.tee $3
+  if (result i32)
+   local.get $3
+  else
+   local.get $3
+   i32.const 1
+   i32.add
+  end
+  i32.sub
+  call $~lib/math/NativeMathf.scalbn
+  local.get $2
+  f32.add
+ )
+ (func $std/math/check<f32> (param $0 f32) (param $1 f32) (result i32)
   local.get $0
   local.get $1
   f32.eq
@@ -449,74 +527,10 @@
    f32.ne
    return
   end
-  block $__inlined_func$std/math/ulperrf$1 (result f32)
-   f32.const 0
-   local.get $1
-   local.get $1
-   f32.ne
-   local.get $0
-   local.get $0
-   f32.ne
-   i32.and
-   br_if $__inlined_func$std/math/ulperrf$1
-   drop
-   local.get $0
-   local.get $1
-   f32.eq
-   if
-    local.get $2
-    local.get $0
-    i32.reinterpret_f32
-    i32.const 31
-    i32.shr_u
-    local.get $1
-    i32.reinterpret_f32
-    i32.const 31
-    i32.shr_u
-    i32.eq
-    br_if $__inlined_func$std/math/ulperrf$1
-    drop
-    f32.const inf
-    br $__inlined_func$std/math/ulperrf$1
-   end
-   local.get $0
-   local.get $0
-   f32.sub
-   f32.const 0
-   f32.ne
-   if (result f32)
-    local.get $1
-    f32.const 0.5
-    f32.mul
-    local.set $1
-    f32.const 1701411834604692317316873e14
-    local.get $0
-    f32.copysign
-   else
-    local.get $0
-   end
-   local.get $1
-   f32.sub
-   i32.const 150
-   local.get $1
-   i32.reinterpret_f32
-   i32.const 23
-   i32.shr_u
-   i32.const 255
-   i32.and
-   local.tee $3
-   if (result i32)
-    local.get $3
-   else
-    local.get $3
-    i32.const 1
-    i32.add
-   end
-   i32.sub
-   call $~lib/math/NativeMathf.scalbn
-   local.get $2
-   f32.add
-  end
+  local.get $0
+  local.get $1
+  f32.const 0
+  call $std/math/ulperrf
   f32.abs
   f32.const 1.5
   f32.ge
@@ -527,20 +541,130 @@
   i32.const 1
  )
  (func $std/math/test_scalbn (param $0 f64) (param $1 i32) (param $2 f64) (result i32)
-  local.get $0
-  local.get $1
-  call $~lib/math/NativeMath.scalbn
-  local.get $2
-  f64.const 0
-  return_call $std/math/check<f64>
+  block $__inlined_func$std/math/check<f64>$2 (result i32)
+   i32.const 1
+   local.get $2
+   local.get $0
+   local.get $1
+   call $~lib/math/NativeMath.scalbn
+   local.tee $0
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$2
+   drop
+   local.get $0
+   local.get $0
+   f64.ne
+   local.get $2
+   local.get $2
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$2
+   drop
+   i32.const 0
+   local.get $0
+   local.get $2
+   f64.const 0
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$2
+   drop
+   i32.const 1
+  end
  )
  (func $std/math/test_scalbnf (param $0 f32) (param $1 i32) (param $2 f32) (result i32)
-  local.get $0
-  local.get $1
-  call $~lib/math/NativeMathf.scalbn
-  local.get $2
-  f32.const 0
-  return_call $std/math/check<f32>
+  block $__inlined_func$std/math/check<f32>$3 (result i32)
+   i32.const 1
+   local.get $2
+   local.get $0
+   local.get $1
+   call $~lib/math/NativeMathf.scalbn
+   local.tee $0
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$3
+   drop
+   local.get $0
+   local.get $0
+   f32.ne
+   local.get $2
+   local.get $2
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$3
+   drop
+   i32.const 0
+   local.get $0
+   local.get $2
+   f32.const 0
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$3
+   drop
+   i32.const 1
+  end
+ )
+ (func $std/math/test_abs (param $0 f64) (param $1 f64) (result i32)
+  block $__inlined_func$std/math/check<f64>$4 (result i32)
+   i32.const 1
+   local.get $1
+   local.get $0
+   f64.abs
+   local.tee $0
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$4
+   drop
+   local.get $0
+   local.get $0
+   f64.ne
+   local.get $1
+   local.get $1
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$4
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   f64.const 0
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$4
+   drop
+   i32.const 1
+  end
+ )
+ (func $std/math/test_absf (param $0 f32) (param $1 f32) (result i32)
+  block $__inlined_func$std/math/check<f32>$5 (result i32)
+   i32.const 1
+   local.get $1
+   local.get $0
+   f32.abs
+   local.tee $0
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$5
+   drop
+   local.get $0
+   local.get $0
+   f32.ne
+   local.get $1
+   local.get $1
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$5
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   f32.const 0
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$5
+   drop
+   i32.const 1
+  end
  )
  (func $~lib/math/R (param $0 f64) (result f64)
   local.get $0
@@ -590,213 +714,280 @@
   (local $4 i32)
   (local $5 i32)
   (local $6 f64)
-  block $__inlined_func$~lib/math/NativeMath.acos$2 (result f64)
-   local.get $0
-   i64.reinterpret_f64
-   i64.const 32
-   i64.shr_u
-   i32.wrap_i64
-   local.tee $5
-   i32.const 2147483647
-   i32.and
-   local.tee $4
-   i32.const 1072693248
-   i32.ge_u
-   if
+  block $__inlined_func$std/math/check<f64>$6 (result i32)
+   i32.const 1
+   local.get $1
+   block $__inlined_func$~lib/math/NativeMath.acos (result f64)
     local.get $0
     i64.reinterpret_f64
+    i64.const 32
+    i64.shr_u
     i32.wrap_i64
-    local.get $4
+    local.tee $5
+    i32.const 2147483647
+    i32.and
+    local.tee $4
     i32.const 1072693248
-    i32.sub
-    i32.or
-    i32.eqz
+    i32.ge_u
     if
-     f64.const 3.141592653589793
-     local.get $5
-     i32.const 0
-     i32.lt_s
-     br_if $__inlined_func$~lib/math/NativeMath.acos$2
-     drop
+     local.get $0
+     i64.reinterpret_f64
+     i32.wrap_i64
+     local.get $4
+     i32.const 1072693248
+     i32.sub
+     i32.or
+     i32.eqz
+     if
+      f64.const 3.141592653589793
+      local.get $5
+      i32.const 0
+      i32.lt_s
+      br_if $__inlined_func$~lib/math/NativeMath.acos
+      drop
+      f64.const 0
+      br $__inlined_func$~lib/math/NativeMath.acos
+     end
      f64.const 0
-     br $__inlined_func$~lib/math/NativeMath.acos$2
+     local.get $0
+     local.get $0
+     f64.sub
+     f64.div
+     br $__inlined_func$~lib/math/NativeMath.acos
     end
-    f64.const 0
-    local.get $0
-    local.get $0
-    f64.sub
-    f64.div
-    br $__inlined_func$~lib/math/NativeMath.acos$2
-   end
-   local.get $4
-   i32.const 1071644672
-   i32.lt_u
-   if
-    f64.const 1.5707963267948966
     local.get $4
-    i32.const 1012924416
-    i32.le_u
-    br_if $__inlined_func$~lib/math/NativeMath.acos$2
-    drop
-    f64.const 1.5707963267948966
-    local.get $0
-    f64.const 6.123233995736766e-17
-    local.get $0
-    local.get $0
-    local.get $0
-    f64.mul
-    call $~lib/math/R
-    f64.mul
-    f64.sub
-    f64.sub
-    f64.sub
-    br $__inlined_func$~lib/math/NativeMath.acos$2
-   end
-   local.get $5
-   i32.const 0
-   i32.lt_s
-   if
-    f64.const 1.5707963267948966
+    i32.const 1071644672
+    i32.lt_u
+    if
+     f64.const 1.5707963267948966
+     local.get $4
+     i32.const 1012924416
+     i32.le_u
+     br_if $__inlined_func$~lib/math/NativeMath.acos
+     drop
+     f64.const 1.5707963267948966
+     local.get $0
+     f64.const 6.123233995736766e-17
+     local.get $0
+     local.get $0
+     local.get $0
+     f64.mul
+     call $~lib/math/R
+     f64.mul
+     f64.sub
+     f64.sub
+     f64.sub
+     br $__inlined_func$~lib/math/NativeMath.acos
+    end
+    local.get $5
+    i32.const 0
+    i32.lt_s
+    if
+     f64.const 1.5707963267948966
+     local.get $0
+     f64.const 0.5
+     f64.mul
+     f64.const 0.5
+     f64.add
+     local.tee $0
+     f64.sqrt
+     local.tee $3
+     local.get $0
+     call $~lib/math/R
+     local.get $3
+     f64.mul
+     f64.const -6.123233995736766e-17
+     f64.add
+     f64.add
+     f64.sub
+     f64.const 2
+     f64.mul
+     br $__inlined_func$~lib/math/NativeMath.acos
+    end
+    f64.const 0.5
     local.get $0
     f64.const 0.5
     f64.mul
-    f64.const 0.5
-    f64.add
-    local.tee $0
-    f64.sqrt
+    f64.sub
     local.tee $3
-    local.get $0
-    call $~lib/math/R
+    f64.sqrt
+    local.tee $6
+    i64.reinterpret_f64
+    i64.const -4294967296
+    i64.and
+    f64.reinterpret_i64
+    local.tee $0
     local.get $3
+    call $~lib/math/R
+    local.get $6
     f64.mul
-    f64.const -6.123233995736766e-17
-    f64.add
-    f64.add
+    local.get $3
+    local.get $0
+    local.get $0
+    f64.mul
     f64.sub
+    local.get $6
+    local.get $0
+    f64.add
+    f64.div
+    f64.add
+    f64.add
     f64.const 2
     f64.mul
-    br $__inlined_func$~lib/math/NativeMath.acos$2
    end
-   f64.const 0.5
-   local.get $0
-   f64.const 0.5
-   f64.mul
-   f64.sub
-   local.tee $3
-   f64.sqrt
-   local.tee $6
-   i64.reinterpret_f64
-   i64.const -4294967296
-   i64.and
-   f64.reinterpret_i64
    local.tee $0
-   local.get $3
-   call $~lib/math/R
-   local.get $6
-   f64.mul
-   local.get $3
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$6
+   drop
    local.get $0
    local.get $0
-   f64.mul
-   f64.sub
-   local.get $6
+   f64.ne
+   local.get $1
+   local.get $1
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$6
+   drop
+   i32.const 0
    local.get $0
-   f64.add
-   f64.div
-   f64.add
-   f64.add
-   f64.const 2
-   f64.mul
+   local.get $1
+   local.get $2
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$6
+   drop
+   i32.const 1
   end
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f64>
  )
  (func $std/math/test_acosf (param $0 f32) (param $1 f32) (param $2 f32) (result i32)
   (local $3 f32)
   (local $4 i32)
   (local $5 i32)
   (local $6 f32)
-  block $__inlined_func$~lib/math/NativeMathf.acos$689 (result f32)
-   local.get $0
-   i32.reinterpret_f32
-   local.tee $5
-   i32.const 2147483647
-   i32.and
-   local.tee $4
-   i32.const 1065353216
-   i32.ge_u
-   if
-    f32.const 3.141592502593994
-    f32.const 0
+  block $__inlined_func$std/math/check<f32>$10 (result i32)
+   i32.const 1
+   local.get $1
+   block $__inlined_func$~lib/math/NativeMathf.acos$1 (result f32)
+    local.get $0
+    i32.reinterpret_f32
+    local.tee $5
+    i32.const 2147483647
+    i32.and
+    local.tee $4
+    i32.const 1065353216
+    i32.ge_u
+    if
+     f32.const 3.141592502593994
+     f32.const 0
+     local.get $5
+     i32.const 0
+     i32.lt_s
+     select
+     local.get $4
+     i32.const 1065353216
+     i32.eq
+     br_if $__inlined_func$~lib/math/NativeMathf.acos$1
+     drop
+     f32.const 0
+     local.get $0
+     local.get $0
+     f32.sub
+     f32.div
+     br $__inlined_func$~lib/math/NativeMathf.acos$1
+    end
+    local.get $4
+    i32.const 1056964608
+    i32.lt_u
+    if
+     f32.const 1.570796251296997
+     local.get $4
+     i32.const 847249408
+     i32.le_u
+     br_if $__inlined_func$~lib/math/NativeMathf.acos$1
+     drop
+     f32.const 1.570796251296997
+     local.get $0
+     f32.const 7.549789415861596e-08
+     local.get $0
+     local.get $0
+     local.get $0
+     f32.mul
+     local.tee $0
+     local.get $0
+     local.get $0
+     f32.const -0.008656363002955914
+     f32.mul
+     f32.const -0.04274342209100723
+     f32.add
+     f32.mul
+     f32.const 0.16666586697101593
+     f32.add
+     f32.mul
+     local.get $0
+     f32.const -0.7066296339035034
+     f32.mul
+     f32.const 1
+     f32.add
+     f32.div
+     f32.mul
+     f32.sub
+     f32.sub
+     f32.sub
+     br $__inlined_func$~lib/math/NativeMathf.acos$1
+    end
     local.get $5
     i32.const 0
     i32.lt_s
-    select
-    local.get $4
-    i32.const 1065353216
-    i32.eq
-    br_if $__inlined_func$~lib/math/NativeMathf.acos$689
-    drop
-    f32.const 0
-    local.get $0
-    local.get $0
-    f32.sub
-    f32.div
-    br $__inlined_func$~lib/math/NativeMathf.acos$689
-   end
-   local.get $4
-   i32.const 1056964608
-   i32.lt_u
-   if
-    f32.const 1.570796251296997
-    local.get $4
-    i32.const 847249408
-    i32.le_u
-    br_if $__inlined_func$~lib/math/NativeMathf.acos$689
-    drop
-    f32.const 1.570796251296997
-    local.get $0
-    f32.const 7.549789415861596e-08
-    local.get $0
-    local.get $0
-    local.get $0
-    f32.mul
-    local.tee $0
-    local.get $0
-    local.get $0
-    f32.const -0.008656363002955914
-    f32.mul
-    f32.const -0.04274342209100723
-    f32.add
-    f32.mul
-    f32.const 0.16666586697101593
-    f32.add
-    f32.mul
-    local.get $0
-    f32.const -0.7066296339035034
-    f32.mul
-    f32.const 1
-    f32.add
-    f32.div
-    f32.mul
-    f32.sub
-    f32.sub
-    f32.sub
-    br $__inlined_func$~lib/math/NativeMathf.acos$689
-   end
-   local.get $5
-   i32.const 0
-   i32.lt_s
-   if
-    f32.const 1.570796251296997
+    if
+     f32.const 1.570796251296997
+     local.get $0
+     f32.const 0.5
+     f32.mul
+     f32.const 0.5
+     f32.add
+     local.tee $0
+     f32.sqrt
+     local.tee $3
+     local.get $0
+     local.get $0
+     local.get $0
+     f32.const -0.008656363002955914
+     f32.mul
+     f32.const -0.04274342209100723
+     f32.add
+     f32.mul
+     f32.const 0.16666586697101593
+     f32.add
+     f32.mul
+     local.get $0
+     f32.const -0.7066296339035034
+     f32.mul
+     f32.const 1
+     f32.add
+     f32.div
+     local.get $3
+     f32.mul
+     f32.const -7.549789415861596e-08
+     f32.add
+     f32.add
+     f32.sub
+     f32.const 2
+     f32.mul
+     br $__inlined_func$~lib/math/NativeMathf.acos$1
+    end
+    f32.const 0.5
     local.get $0
     f32.const 0.5
     f32.mul
-    f32.const 0.5
-    f32.add
+    f32.sub
     local.tee $0
     f32.sqrt
+    local.tee $6
+    i32.reinterpret_f32
+    i32.const -4096
+    i32.and
+    f32.reinterpret_i32
     local.tee $3
     local.get $0
     local.get $0
@@ -815,65 +1006,46 @@
     f32.const 1
     f32.add
     f32.div
+    local.get $6
+    f32.mul
+    local.get $0
+    local.get $3
     local.get $3
     f32.mul
-    f32.const -7.549789415861596e-08
-    f32.add
-    f32.add
     f32.sub
+    local.get $6
+    local.get $3
+    f32.add
+    f32.div
+    f32.add
+    f32.add
     f32.const 2
     f32.mul
-    br $__inlined_func$~lib/math/NativeMathf.acos$689
    end
-   f32.const 0.5
-   local.get $0
-   f32.const 0.5
-   f32.mul
-   f32.sub
    local.tee $0
-   f32.sqrt
-   local.tee $6
-   i32.reinterpret_f32
-   i32.const -4096
-   i32.and
-   f32.reinterpret_i32
-   local.tee $3
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$10
+   drop
    local.get $0
    local.get $0
+   f32.ne
+   local.get $1
+   local.get $1
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$10
+   drop
+   i32.const 0
    local.get $0
-   f32.const -0.008656363002955914
-   f32.mul
-   f32.const -0.04274342209100723
-   f32.add
-   f32.mul
-   f32.const 0.16666586697101593
-   f32.add
-   f32.mul
-   local.get $0
-   f32.const -0.7066296339035034
-   f32.mul
-   f32.const 1
-   f32.add
-   f32.div
-   local.get $6
-   f32.mul
-   local.get $0
-   local.get $3
-   local.get $3
-   f32.mul
-   f32.sub
-   local.get $6
-   local.get $3
-   f32.add
-   f32.div
-   f32.add
-   f32.add
-   f32.const 2
-   f32.mul
+   local.get $1
+   local.get $2
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$10
+   drop
+   i32.const 1
   end
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f32>
  )
  (func $~lib/math/NativeMath.log1p (param $0 f64) (result f64)
   (local $1 f64)
@@ -1312,73 +1484,97 @@
  )
  (func $std/math/test_acosh (param $0 f64) (param $1 f64) (param $2 f64) (result i32)
   (local $3 i64)
-  block $__inlined_func$~lib/math/NativeMath.acosh$6 (result f64)
-   local.get $0
-   local.get $0
-   f64.sub
-   f64.const 0
-   f64.div
-   local.get $0
-   i64.reinterpret_f64
-   local.tee $3
-   i64.const 4607182418800017408
-   i64.lt_s
-   br_if $__inlined_func$~lib/math/NativeMath.acosh$6
-   drop
-   local.get $3
-   i64.const 52
-   i64.shr_u
-   i64.const 2047
-   i64.and
-   local.tee $3
-   i64.const 1024
-   i64.lt_u
-   if
-    local.get $0
-    f64.const -1
-    f64.add
-    local.tee $0
+  block $__inlined_func$std/math/check<f64>$11 (result i32)
+   i32.const 1
+   local.get $1
+   block $__inlined_func$~lib/math/NativeMath.acosh$2 (result f64)
     local.get $0
     local.get $0
-    f64.mul
-    local.get $0
-    local.get $0
-    f64.add
-    f64.add
-    f64.sqrt
-    f64.add
-    call $~lib/math/NativeMath.log1p
-    br $__inlined_func$~lib/math/NativeMath.acosh$6
-   end
-   local.get $3
-   i64.const 1049
-   i64.lt_u
-   if
-    local.get $0
-    local.get $0
-    f64.add
-    f64.const 1
-    local.get $0
-    local.get $0
-    local.get $0
-    f64.mul
-    f64.const -1
-    f64.add
-    f64.sqrt
-    f64.add
-    f64.div
     f64.sub
+    f64.const 0
+    f64.div
+    local.get $0
+    i64.reinterpret_f64
+    local.tee $3
+    i64.const 4607182418800017408
+    i64.lt_s
+    br_if $__inlined_func$~lib/math/NativeMath.acosh$2
+    drop
+    local.get $3
+    i64.const 52
+    i64.shr_u
+    i64.const 2047
+    i64.and
+    local.tee $3
+    i64.const 1024
+    i64.lt_u
+    if
+     local.get $0
+     f64.const -1
+     f64.add
+     local.tee $0
+     local.get $0
+     local.get $0
+     f64.mul
+     local.get $0
+     local.get $0
+     f64.add
+     f64.add
+     f64.sqrt
+     f64.add
+     call $~lib/math/NativeMath.log1p
+     br $__inlined_func$~lib/math/NativeMath.acosh$2
+    end
+    local.get $3
+    i64.const 1049
+    i64.lt_u
+    if
+     local.get $0
+     local.get $0
+     f64.add
+     f64.const 1
+     local.get $0
+     local.get $0
+     local.get $0
+     f64.mul
+     f64.const -1
+     f64.add
+     f64.sqrt
+     f64.add
+     f64.div
+     f64.sub
+     call $~lib/math/NativeMath.log
+     br $__inlined_func$~lib/math/NativeMath.acosh$2
+    end
+    local.get $0
     call $~lib/math/NativeMath.log
-    br $__inlined_func$~lib/math/NativeMath.acosh$6
+    f64.const 0.6931471805599453
+    f64.add
    end
+   local.tee $0
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$11
+   drop
    local.get $0
-   call $~lib/math/NativeMath.log
-   f64.const 0.6931471805599453
-   f64.add
+   local.get $0
+   f64.ne
+   local.get $1
+   local.get $1
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$11
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$11
+   drop
+   i32.const 1
   end
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f64>
  )
  (func $~lib/math/NativeMathf.log1p (param $0 f32) (result f32)
   (local $1 f32)
@@ -1658,249 +1854,333 @@
  )
  (func $std/math/test_acoshf (param $0 f32) (param $1 f32) (param $2 f32) (result i32)
   (local $3 i32)
-  block $__inlined_func$~lib/math/NativeMathf.acosh$7 (result f32)
-   local.get $0
-   i32.reinterpret_f32
-   local.tee $3
-   i32.const 2147483647
-   i32.and
-   i32.const 1073741824
-   i32.lt_u
-   if
+  block $__inlined_func$std/math/check<f32>$12 (result i32)
+   i32.const 1
+   local.get $1
+   block $__inlined_func$~lib/math/NativeMathf.acosh$3 (result f32)
     local.get $0
-    f32.const -1
-    f32.add
-    local.tee $0
+    i32.reinterpret_f32
+    local.tee $3
+    i32.const 2147483647
+    i32.and
+    i32.const 1073741824
+    i32.lt_u
+    if
+     local.get $0
+     f32.const -1
+     f32.add
+     local.tee $0
+     local.get $0
+     local.get $0
+     f32.const 2
+     f32.add
+     f32.mul
+     f32.sqrt
+     f32.add
+     call $~lib/math/NativeMathf.log1p
+     br $__inlined_func$~lib/math/NativeMathf.acosh$3
+    end
+    local.get $3
+    i32.const 1166016512
+    i32.lt_u
+    if
+     local.get $0
+     local.get $0
+     f32.add
+     f32.const 1
+     local.get $0
+     local.get $0
+     local.get $0
+     f32.mul
+     f32.const -1
+     f32.add
+     f32.sqrt
+     f32.add
+     f32.div
+     f32.sub
+     call $~lib/math/NativeMathf.log
+     br $__inlined_func$~lib/math/NativeMathf.acosh$3
+    end
     local.get $0
-    local.get $0
-    f32.const 2
-    f32.add
-    f32.mul
-    f32.sqrt
-    f32.add
-    call $~lib/math/NativeMathf.log1p
-    br $__inlined_func$~lib/math/NativeMathf.acosh$7
-   end
-   local.get $3
-   i32.const 1166016512
-   i32.lt_u
-   if
-    local.get $0
-    local.get $0
-    f32.add
-    f32.const 1
-    local.get $0
-    local.get $0
-    local.get $0
-    f32.mul
-    f32.const -1
-    f32.add
-    f32.sqrt
-    f32.add
-    f32.div
-    f32.sub
     call $~lib/math/NativeMathf.log
-    br $__inlined_func$~lib/math/NativeMathf.acosh$7
+    f32.const 0.6931471824645996
+    f32.add
    end
+   local.tee $0
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$12
+   drop
    local.get $0
-   call $~lib/math/NativeMathf.log
-   f32.const 0.6931471824645996
-   f32.add
+   local.get $0
+   f32.ne
+   local.get $1
+   local.get $1
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$12
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$12
+   drop
+   i32.const 1
   end
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f32>
  )
  (func $std/math/test_asin (param $0 f64) (param $1 f64) (param $2 f64) (result i32)
   (local $3 f64)
   (local $4 i32)
   (local $5 f64)
   (local $6 i32)
-  block $__inlined_func$~lib/math/NativeMath.asin$8 (result f64)
-   local.get $0
-   i64.reinterpret_f64
-   i64.const 32
-   i64.shr_u
-   i32.wrap_i64
-   local.tee $6
-   i32.const 2147483647
-   i32.and
-   local.tee $4
-   i32.const 1072693248
-   i32.ge_u
-   if
-    local.get $0
-    f64.const 1.5707963267948966
-    f64.mul
-    f64.const 7.52316384526264e-37
-    f64.add
+  block $__inlined_func$std/math/check<f64>$13 (result i32)
+   i32.const 1
+   local.get $1
+   block $__inlined_func$~lib/math/NativeMath.asin$4 (result f64)
     local.get $0
     i64.reinterpret_f64
+    i64.const 32
+    i64.shr_u
     i32.wrap_i64
-    local.get $4
-    i32.const 1072693248
-    i32.sub
-    i32.or
-    i32.eqz
-    br_if $__inlined_func$~lib/math/NativeMath.asin$8
-    drop
-    f64.const 0
-    local.get $0
-    local.get $0
-    f64.sub
-    f64.div
-    br $__inlined_func$~lib/math/NativeMath.asin$8
-   end
-   local.get $4
-   i32.const 1071644672
-   i32.lt_u
-   if
-    local.get $0
-    local.get $4
-    i32.const 1045430272
-    i32.lt_u
-    local.get $4
-    i32.const 1048576
-    i32.ge_u
+    local.tee $6
+    i32.const 2147483647
     i32.and
-    br_if $__inlined_func$~lib/math/NativeMath.asin$8
-    drop
+    local.tee $4
+    i32.const 1072693248
+    i32.ge_u
+    if
+     local.get $0
+     f64.const 1.5707963267948966
+     f64.mul
+     f64.const 7.52316384526264e-37
+     f64.add
+     local.get $0
+     i64.reinterpret_f64
+     i32.wrap_i64
+     local.get $4
+     i32.const 1072693248
+     i32.sub
+     i32.or
+     i32.eqz
+     br_if $__inlined_func$~lib/math/NativeMath.asin$4
+     drop
+     f64.const 0
+     local.get $0
+     local.get $0
+     f64.sub
+     f64.div
+     br $__inlined_func$~lib/math/NativeMath.asin$4
+    end
+    local.get $4
+    i32.const 1071644672
+    i32.lt_u
+    if
+     local.get $0
+     local.get $4
+     i32.const 1045430272
+     i32.lt_u
+     local.get $4
+     i32.const 1048576
+     i32.ge_u
+     i32.and
+     br_if $__inlined_func$~lib/math/NativeMath.asin$4
+     drop
+     local.get $0
+     local.get $0
+     local.get $0
+     local.get $0
+     f64.mul
+     call $~lib/math/R
+     f64.mul
+     f64.add
+     br $__inlined_func$~lib/math/NativeMath.asin$4
+    end
+    f64.const 0.5
     local.get $0
-    local.get $0
-    local.get $0
-    local.get $0
+    f64.abs
+    f64.const 0.5
     f64.mul
-    call $~lib/math/R
-    f64.mul
-    f64.add
-    br $__inlined_func$~lib/math/NativeMath.asin$8
-   end
-   f64.const 0.5
-   local.get $0
-   f64.abs
-   f64.const 0.5
-   f64.mul
-   f64.sub
-   local.tee $3
-   f64.sqrt
-   local.set $0
-   local.get $3
-   call $~lib/math/R
-   local.set $5
-   local.get $4
-   i32.const 1072640819
-   i32.ge_u
-   if (result f64)
-    f64.const 1.5707963267948966
-    local.get $0
-    local.get $0
-    local.get $5
-    f64.mul
-    f64.add
-    f64.const 2
-    f64.mul
-    f64.const -6.123233995736766e-17
-    f64.add
     f64.sub
-   else
-    f64.const 0.7853981633974483
-    local.get $0
-    local.get $0
-    f64.add
-    local.get $5
-    f64.mul
-    f64.const 6.123233995736766e-17
-    local.get $3
-    local.get $0
-    i64.reinterpret_f64
-    i64.const -4294967296
-    i64.and
-    f64.reinterpret_i64
     local.tee $3
+    f64.sqrt
+    local.set $0
     local.get $3
-    f64.mul
-    f64.sub
-    local.get $0
-    local.get $3
-    f64.add
-    f64.div
+    call $~lib/math/R
+    local.set $5
+    local.get $4
+    i32.const 1072640819
+    i32.ge_u
+    if (result f64)
+     f64.const 1.5707963267948966
+     local.get $0
+     local.get $0
+     local.get $5
+     f64.mul
+     f64.add
+     f64.const 2
+     f64.mul
+     f64.const -6.123233995736766e-17
+     f64.add
+     f64.sub
+    else
+     f64.const 0.7853981633974483
+     local.get $0
+     local.get $0
+     f64.add
+     local.get $5
+     f64.mul
+     f64.const 6.123233995736766e-17
+     local.get $3
+     local.get $0
+     i64.reinterpret_f64
+     i64.const -4294967296
+     i64.and
+     f64.reinterpret_i64
+     local.tee $3
+     local.get $3
+     f64.mul
+     f64.sub
+     local.get $0
+     local.get $3
+     f64.add
+     f64.div
+     local.tee $0
+     local.get $0
+     f64.add
+     f64.sub
+     f64.sub
+     f64.const 0.7853981633974483
+     local.get $3
+     local.get $3
+     f64.add
+     f64.sub
+     f64.sub
+     f64.sub
+    end
     local.tee $0
+    f64.neg
     local.get $0
-    f64.add
-    f64.sub
-    f64.sub
-    f64.const 0.7853981633974483
-    local.get $3
-    local.get $3
-    f64.add
-    f64.sub
-    f64.sub
-    f64.sub
+    local.get $6
+    i32.const 0
+    i32.lt_s
+    select
    end
    local.tee $0
-   f64.neg
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$13
+   drop
    local.get $0
-   local.get $6
+   local.get $0
+   f64.ne
+   local.get $1
+   local.get $1
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$13
+   drop
    i32.const 0
-   i32.lt_s
-   select
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$13
+   drop
+   i32.const 1
   end
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f64>
  )
  (func $std/math/test_asinf (param $0 f32) (param $1 f32) (param $2 f32) (result i32)
   (local $3 i32)
   (local $4 f32)
   (local $5 f64)
-  block $__inlined_func$~lib/math/NativeMathf.asin$690 (result f32)
-   local.get $0
-   i32.reinterpret_f32
-   i32.const 2147483647
-   i32.and
-   local.tee $3
-   i32.const 1065353216
-   i32.ge_u
-   if
+  block $__inlined_func$std/math/check<f32>$16 (result i32)
+   i32.const 1
+   local.get $1
+   block $__inlined_func$~lib/math/NativeMathf.asin$5 (result f32)
     local.get $0
-    f32.const 1.5707963705062866
-    f32.mul
-    f32.const 7.52316384526264e-37
-    f32.add
-    local.get $3
-    i32.const 1065353216
-    i32.eq
-    br_if $__inlined_func$~lib/math/NativeMathf.asin$690
-    drop
-    f32.const 0
-    local.get $0
-    local.get $0
-    f32.sub
-    f32.div
-    br $__inlined_func$~lib/math/NativeMathf.asin$690
-   end
-   local.get $3
-   i32.const 1056964608
-   i32.lt_u
-   if
-    local.get $0
-    local.get $3
-    i32.const 964689920
-    i32.lt_u
-    local.get $3
-    i32.const 8388608
-    i32.ge_u
+    i32.reinterpret_f32
+    i32.const 2147483647
     i32.and
-    br_if $__inlined_func$~lib/math/NativeMathf.asin$690
-    drop
+    local.tee $3
+    i32.const 1065353216
+    i32.ge_u
+    if
+     local.get $0
+     f32.const 1.5707963705062866
+     f32.mul
+     f32.const 7.52316384526264e-37
+     f32.add
+     local.get $3
+     i32.const 1065353216
+     i32.eq
+     br_if $__inlined_func$~lib/math/NativeMathf.asin$5
+     drop
+     f32.const 0
+     local.get $0
+     local.get $0
+     f32.sub
+     f32.div
+     br $__inlined_func$~lib/math/NativeMathf.asin$5
+    end
+    local.get $3
+    i32.const 1056964608
+    i32.lt_u
+    if
+     local.get $0
+     local.get $3
+     i32.const 964689920
+     i32.lt_u
+     local.get $3
+     i32.const 8388608
+     i32.ge_u
+     i32.and
+     br_if $__inlined_func$~lib/math/NativeMathf.asin$5
+     drop
+     local.get $0
+     local.get $0
+     local.get $0
+     local.get $0
+     f32.mul
+     local.tee $0
+     local.get $0
+     local.get $0
+     f32.const -0.008656363002955914
+     f32.mul
+     f32.const -0.04274342209100723
+     f32.add
+     f32.mul
+     f32.const 0.16666586697101593
+     f32.add
+     f32.mul
+     local.get $0
+     f32.const -0.7066296339035034
+     f32.mul
+     f32.const 1
+     f32.add
+     f32.div
+     f32.mul
+     f32.add
+     br $__inlined_func$~lib/math/NativeMathf.asin$5
+    end
+    f64.const 1.5707963705062866
+    f32.const 0.5
     local.get $0
-    local.get $0
-    local.get $0
-    local.get $0
+    f32.abs
+    f32.const 0.5
     f32.mul
-    local.tee $0
-    local.get $0
-    local.get $0
+    f32.sub
+    local.tee $4
+    f64.promote_f32
+    f64.sqrt
+    local.tee $5
+    local.get $5
+    local.get $4
+    local.get $4
+    local.get $4
     f32.const -0.008656363002955914
     f32.mul
     f32.const -0.04274342209100723
@@ -1909,201 +2189,237 @@
     f32.const 0.16666586697101593
     f32.add
     f32.mul
-    local.get $0
+    local.get $4
     f32.const -0.7066296339035034
     f32.mul
     f32.const 1
     f32.add
     f32.div
-    f32.mul
-    f32.add
-    br $__inlined_func$~lib/math/NativeMathf.asin$690
+    f64.promote_f32
+    f64.mul
+    f64.add
+    f64.const 2
+    f64.mul
+    f64.sub
+    f32.demote_f64
+    local.get $0
+    f32.copysign
    end
-   f64.const 1.5707963705062866
-   f32.const 0.5
+   local.tee $0
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$16
+   drop
    local.get $0
+   local.get $0
+   f32.ne
+   local.get $1
+   local.get $1
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$16
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperrf
    f32.abs
-   f32.const 0.5
-   f32.mul
-   f32.sub
-   local.tee $4
-   f64.promote_f32
-   f64.sqrt
-   local.tee $5
-   local.get $5
-   local.get $4
-   local.get $4
-   local.get $4
-   f32.const -0.008656363002955914
-   f32.mul
-   f32.const -0.04274342209100723
-   f32.add
-   f32.mul
-   f32.const 0.16666586697101593
-   f32.add
-   f32.mul
-   local.get $4
-   f32.const -0.7066296339035034
-   f32.mul
-   f32.const 1
-   f32.add
-   f32.div
-   f64.promote_f32
-   f64.mul
-   f64.add
-   f64.const 2
-   f64.mul
-   f64.sub
-   f32.demote_f64
-   local.get $0
-   f32.copysign
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$16
+   drop
+   i32.const 1
   end
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f32>
  )
  (func $std/math/test_asinh (param $0 f64) (param $1 f64) (param $2 f64) (result i32)
   (local $3 f64)
   (local $4 i64)
   (local $5 i64)
-  local.get $0
-  i64.reinterpret_f64
-  local.tee $5
-  i64.const 52
-  i64.shr_u
-  i64.const 2047
-  i64.and
-  local.set $4
-  local.get $5
-  i64.const 9223372036854775807
-  i64.and
-  f64.reinterpret_i64
-  local.set $3
-  local.get $4
-  i64.const 1049
-  i64.ge_u
-  if (result f64)
-   local.get $3
-   call $~lib/math/NativeMath.log
-   f64.const 0.6931471805599453
-   f64.add
-  else
+  block $__inlined_func$std/math/check<f64>$17 (result i32)
+   local.get $0
+   i64.reinterpret_f64
+   local.tee $5
+   i64.const 52
+   i64.shr_u
+   i64.const 2047
+   i64.and
+   local.set $4
+   local.get $5
+   i64.const 9223372036854775807
+   i64.and
+   f64.reinterpret_i64
+   local.set $3
+   i32.const 1
+   local.get $1
    local.get $4
-   i64.const 1024
+   i64.const 1049
    i64.ge_u
    if (result f64)
     local.get $3
-    local.get $3
-    f64.add
-    f64.const 1
-    local.get $3
-    local.get $3
-    f64.mul
-    f64.const 1
-    f64.add
-    f64.sqrt
-    local.get $3
-    f64.add
-    f64.div
-    f64.add
     call $~lib/math/NativeMath.log
+    f64.const 0.6931471805599453
+    f64.add
    else
     local.get $4
-    i64.const 997
+    i64.const 1024
     i64.ge_u
     if (result f64)
      local.get $3
      local.get $3
+     f64.add
+     f64.const 1
+     local.get $3
      local.get $3
      f64.mul
-     local.tee $3
-     local.get $3
      f64.const 1
      f64.add
      f64.sqrt
-     f64.const 1
+     local.get $3
      f64.add
      f64.div
      f64.add
-     call $~lib/math/NativeMath.log1p
+     call $~lib/math/NativeMath.log
     else
-     local.get $3
+     local.get $4
+     i64.const 997
+     i64.ge_u
+     if (result f64)
+      local.get $3
+      local.get $3
+      local.get $3
+      f64.mul
+      local.tee $3
+      local.get $3
+      f64.const 1
+      f64.add
+      f64.sqrt
+      f64.const 1
+      f64.add
+      f64.div
+      f64.add
+      call $~lib/math/NativeMath.log1p
+     else
+      local.get $3
+     end
     end
    end
+   local.get $0
+   f64.copysign
+   local.tee $0
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$17
+   drop
+   local.get $0
+   local.get $0
+   f64.ne
+   local.get $1
+   local.get $1
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$17
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$17
+   drop
+   i32.const 1
   end
-  local.get $0
-  f64.copysign
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f64>
  )
  (func $std/math/test_asinhf (param $0 f32) (param $1 f32) (param $2 f32) (result i32)
   (local $3 f32)
   (local $4 i32)
-  local.get $0
-  i32.reinterpret_f32
-  i32.const 2147483647
-  i32.and
-  local.tee $4
-  f32.reinterpret_i32
-  local.set $3
-  local.get $4
-  i32.const 1166016512
-  i32.ge_u
-  if (result f32)
-   local.get $3
-   call $~lib/math/NativeMathf.log
-   f32.const 0.6931471824645996
-   f32.add
-  else
+  block $__inlined_func$std/math/check<f32>$18 (result i32)
+   local.get $0
+   i32.reinterpret_f32
+   i32.const 2147483647
+   i32.and
+   local.tee $4
+   f32.reinterpret_i32
+   local.set $3
+   i32.const 1
+   local.get $1
    local.get $4
-   i32.const 1073741824
+   i32.const 1166016512
    i32.ge_u
    if (result f32)
     local.get $3
-    local.get $3
-    f32.add
-    f32.const 1
-    local.get $3
-    local.get $3
-    f32.mul
-    f32.const 1
-    f32.add
-    f32.sqrt
-    local.get $3
-    f32.add
-    f32.div
-    f32.add
     call $~lib/math/NativeMathf.log
+    f32.const 0.6931471824645996
+    f32.add
    else
     local.get $4
-    i32.const 964689920
+    i32.const 1073741824
     i32.ge_u
     if (result f32)
      local.get $3
      local.get $3
+     f32.add
+     f32.const 1
+     local.get $3
      local.get $3
      f32.mul
-     local.tee $3
-     local.get $3
      f32.const 1
      f32.add
      f32.sqrt
-     f32.const 1
+     local.get $3
      f32.add
      f32.div
      f32.add
-     call $~lib/math/NativeMathf.log1p
+     call $~lib/math/NativeMathf.log
     else
-     local.get $3
+     local.get $4
+     i32.const 964689920
+     i32.ge_u
+     if (result f32)
+      local.get $3
+      local.get $3
+      local.get $3
+      f32.mul
+      local.tee $3
+      local.get $3
+      f32.const 1
+      f32.add
+      f32.sqrt
+      f32.const 1
+      f32.add
+      f32.div
+      f32.add
+      call $~lib/math/NativeMathf.log1p
+     else
+      local.get $3
+     end
     end
    end
+   local.get $0
+   f32.copysign
+   local.tee $0
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$18
+   drop
+   local.get $0
+   local.get $0
+   f32.ne
+   local.get $1
+   local.get $1
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$18
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$18
+   drop
+   i32.const 1
   end
-  local.get $0
-  f32.copysign
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f32>
  )
  (func $~lib/math/NativeMath.atan (param $0 f64) (result f64)
   (local $1 f64)
@@ -2320,11 +2636,35 @@
   f64.copysign
  )
  (func $std/math/test_atan (param $0 f64) (param $1 f64) (param $2 f64) (result i32)
-  local.get $0
-  call $~lib/math/NativeMath.atan
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f64>
+  block $__inlined_func$std/math/check<f64>$19 (result i32)
+   i32.const 1
+   local.get $1
+   local.get $0
+   call $~lib/math/NativeMath.atan
+   local.tee $0
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$19
+   drop
+   local.get $0
+   local.get $0
+   f64.ne
+   local.get $1
+   local.get $1
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$19
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$19
+   drop
+   i32.const 1
+  end
  )
  (func $~lib/math/NativeMathf.atan (param $0 f32) (result f32)
   (local $1 i32)
@@ -2514,117 +2854,189 @@
   f32.copysign
  )
  (func $std/math/test_atanf (param $0 f32) (param $1 f32) (param $2 f32) (result i32)
-  local.get $0
-  call $~lib/math/NativeMathf.atan
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f32>
+  block $__inlined_func$std/math/check<f32>$20 (result i32)
+   i32.const 1
+   local.get $1
+   local.get $0
+   call $~lib/math/NativeMathf.atan
+   local.tee $0
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$20
+   drop
+   local.get $0
+   local.get $0
+   f32.ne
+   local.get $1
+   local.get $1
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$20
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$20
+   drop
+   i32.const 1
+  end
  )
  (func $std/math/test_atanh (param $0 f64) (param $1 f64) (param $2 f64) (result i32)
   (local $3 f64)
   (local $4 i64)
   (local $5 f64)
-  local.get $0
-  f64.abs
-  local.set $3
-  local.get $0
-  i64.reinterpret_f64
-  i64.const 52
-  i64.shr_u
-  i64.const 2047
-  i64.and
-  local.tee $4
-  i64.const 1022
-  i64.lt_u
-  if (result f64)
-   local.get $4
-   i64.const 991
-   i64.ge_u
+  block $__inlined_func$std/math/check<f64>$21 (result i32)
+   local.get $0
+   f64.abs
+   local.set $3
+   i32.const 1
+   local.get $1
+   local.get $0
+   i64.reinterpret_f64
+   i64.const 52
+   i64.shr_u
+   i64.const 2047
+   i64.and
+   local.tee $4
+   i64.const 1022
+   i64.lt_u
    if (result f64)
+    local.get $4
+    i64.const 991
+    i64.ge_u
+    if (result f64)
+     local.get $3
+     local.get $3
+     f64.add
+     local.tee $5
+     local.get $5
+     local.get $3
+     f64.mul
+     f64.const 1
+     local.get $3
+     f64.sub
+     f64.div
+     f64.add
+     call $~lib/math/NativeMath.log1p
+     f64.const 0.5
+     f64.mul
+    else
+     local.get $3
+    end
+   else
     local.get $3
-    local.get $3
-    f64.add
-    local.tee $5
-    local.get $5
-    local.get $3
-    f64.mul
     f64.const 1
     local.get $3
     f64.sub
     f64.div
-    f64.add
+    f64.const 2
+    f64.mul
     call $~lib/math/NativeMath.log1p
     f64.const 0.5
     f64.mul
-   else
-    local.get $3
    end
-  else
-   local.get $3
-   f64.const 1
-   local.get $3
-   f64.sub
-   f64.div
-   f64.const 2
-   f64.mul
-   call $~lib/math/NativeMath.log1p
-   f64.const 0.5
-   f64.mul
+   local.get $0
+   f64.copysign
+   local.tee $0
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$21
+   drop
+   local.get $0
+   local.get $0
+   f64.ne
+   local.get $1
+   local.get $1
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$21
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$21
+   drop
+   i32.const 1
   end
-  local.get $0
-  f64.copysign
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f64>
  )
  (func $std/math/test_atanhf (param $0 f32) (param $1 f32) (param $2 f32) (result i32)
   (local $3 f32)
   (local $4 i32)
-  local.get $0
-  f32.abs
-  local.set $3
-  local.get $0
-  i32.reinterpret_f32
-  local.tee $4
-  i32.const 1056964608
-  i32.lt_u
-  if (result f32)
-   local.get $3
-   local.get $3
-   f32.add
-   local.get $3
-   f32.const 1
-   local.get $3
-   f32.sub
-   f32.div
-   f32.const 1
-   f32.add
-   f32.mul
-   call $~lib/math/NativeMathf.log1p
-   f32.const 0.5
-   f32.mul
-   local.get $3
-   local.get $4
-   i32.const 796917760
-   i32.ge_u
-   select
-  else
-   local.get $3
-   f32.const 1
-   local.get $3
-   f32.sub
-   f32.div
-   f32.const 2
-   f32.mul
-   call $~lib/math/NativeMathf.log1p
-   f32.const 0.5
-   f32.mul
+  block $__inlined_func$std/math/check<f32>$22 (result i32)
+   local.get $0
+   f32.abs
+   local.set $3
+   i32.const 1
+   local.get $1
+   local.get $0
+   i32.reinterpret_f32
+   local.tee $4
+   i32.const 1056964608
+   i32.lt_u
+   if (result f32)
+    local.get $3
+    local.get $3
+    f32.add
+    local.get $3
+    f32.const 1
+    local.get $3
+    f32.sub
+    f32.div
+    f32.const 1
+    f32.add
+    f32.mul
+    call $~lib/math/NativeMathf.log1p
+    f32.const 0.5
+    f32.mul
+    local.get $3
+    local.get $4
+    i32.const 796917760
+    i32.ge_u
+    select
+   else
+    local.get $3
+    f32.const 1
+    local.get $3
+    f32.sub
+    f32.div
+    f32.const 2
+    f32.mul
+    call $~lib/math/NativeMathf.log1p
+    f32.const 0.5
+    f32.mul
+   end
+   local.get $0
+   f32.copysign
+   local.tee $0
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$22
+   drop
+   local.get $0
+   local.get $0
+   f32.ne
+   local.get $1
+   local.get $1
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$22
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$22
+   drop
+   i32.const 1
   end
-  local.get $0
-  f32.copysign
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f32>
  )
  (func $std/math/test_atan2 (param $0 f64) (param $1 f64) (param $2 f64) (param $3 f64) (result i32)
   (local $4 i32)
@@ -2632,437 +3044,468 @@
   (local $6 i32)
   (local $7 i64)
   (local $8 i32)
-  block $__inlined_func$~lib/math/NativeMath.atan2$15 (result f64)
-   local.get $1
-   local.get $0
-   f64.add
-   local.get $0
-   local.get $0
-   f64.ne
-   local.get $1
-   local.get $1
-   f64.ne
-   i32.or
-   br_if $__inlined_func$~lib/math/NativeMath.atan2$15
-   drop
-   local.get $1
-   i64.reinterpret_f64
-   local.tee $7
-   i64.const 32
-   i64.shr_u
-   i32.wrap_i64
-   local.set $5
-   local.get $7
-   i32.wrap_i64
-   local.tee $8
-   local.get $5
-   i32.const 1072693248
-   i32.sub
-   i32.or
-   i32.eqz
-   if
+  block $__inlined_func$std/math/check<f64>$23 (result i32)
+   i32.const 1
+   local.get $2
+   block $__inlined_func$~lib/math/NativeMath.atan2$10 (result f64)
+    local.get $1
     local.get $0
-    call $~lib/math/NativeMath.atan
-    br $__inlined_func$~lib/math/NativeMath.atan2$15
-   end
-   local.get $5
-   i32.const 30
-   i32.shr_u
-   i32.const 2
-   i32.and
-   local.get $0
-   i64.reinterpret_f64
-   local.tee $7
-   i64.const 32
-   i64.shr_u
-   i32.wrap_i64
-   local.tee $6
-   i32.const 31
-   i32.shr_u
-   i32.or
-   local.set $4
-   local.get $6
-   i32.const 2147483647
-   i32.and
-   local.tee $6
-   local.get $7
-   i32.wrap_i64
-   i32.or
-   i32.eqz
-   if
-    block $break|0
-     block $case3|0
-      block $case2|0
-       local.get $4
-       i32.eqz
-       local.get $4
-       i32.const 1
-       i32.eq
-       i32.or
-       i32.eqz
-       if
-        local.get $4
-        i32.const 2
-        i32.eq
-        br_if $case2|0
-        local.get $4
-        i32.const 3
-        i32.eq
-        br_if $case3|0
-        br $break|0
-       end
-       local.get $0
-       br $__inlined_func$~lib/math/NativeMath.atan2$15
-      end
-      f64.const 3.141592653589793
-      br $__inlined_func$~lib/math/NativeMath.atan2$15
-     end
-     f64.const -3.141592653589793
-     br $__inlined_func$~lib/math/NativeMath.atan2$15
-    end
-   end
-   block $folding-inner0
+    f64.add
+    local.get $0
+    local.get $0
+    f64.ne
+    local.get $1
+    local.get $1
+    f64.ne
+    i32.or
+    br_if $__inlined_func$~lib/math/NativeMath.atan2$10
+    drop
+    local.get $1
+    i64.reinterpret_f64
+    local.tee $7
+    i64.const 32
+    i64.shr_u
+    i32.wrap_i64
+    local.set $5
+    local.get $7
+    i32.wrap_i64
+    local.tee $8
     local.get $5
-    i32.const 2147483647
-    i32.and
-    local.tee $5
-    local.get $8
+    i32.const 1072693248
+    i32.sub
     i32.or
     i32.eqz
-    br_if $folding-inner0
-    local.get $5
-    i32.const 2146435072
-    i32.eq
     if
+     local.get $0
+     call $~lib/math/NativeMath.atan
+     br $__inlined_func$~lib/math/NativeMath.atan2$10
+    end
+    local.get $5
+    i32.const 30
+    i32.shr_u
+    i32.const 2
+    i32.and
+    local.get $0
+    i64.reinterpret_f64
+    local.tee $7
+    i64.const 32
+    i64.shr_u
+    i32.wrap_i64
+    local.tee $6
+    i32.const 31
+    i32.shr_u
+    i32.or
+    local.set $4
+    local.get $6
+    i32.const 2147483647
+    i32.and
+    local.tee $6
+    local.get $7
+    i32.wrap_i64
+    i32.or
+    i32.eqz
+    if
+     block $break|0
+      block $case3|0
+       block $case2|0
+        local.get $4
+        i32.eqz
+        local.get $4
+        i32.const 1
+        i32.eq
+        i32.or
+        i32.eqz
+        if
+         local.get $4
+         i32.const 2
+         i32.eq
+         br_if $case2|0
+         local.get $4
+         i32.const 3
+         i32.eq
+         br_if $case3|0
+         br $break|0
+        end
+        local.get $0
+        br $__inlined_func$~lib/math/NativeMath.atan2$10
+       end
+       f64.const 3.141592653589793
+       br $__inlined_func$~lib/math/NativeMath.atan2$10
+      end
+      f64.const -3.141592653589793
+      br $__inlined_func$~lib/math/NativeMath.atan2$10
+     end
+    end
+    block $folding-inner0
+     local.get $5
+     i32.const 2147483647
+     i32.and
+     local.tee $5
+     local.get $8
+     i32.or
+     i32.eqz
+     br_if $folding-inner0
+     local.get $5
+     i32.const 2146435072
+     i32.eq
+     if
+      local.get $6
+      i32.const 2146435072
+      i32.eq
+      if (result f64)
+       f64.const 2.356194490192345
+       f64.const 0.7853981633974483
+       local.get $4
+       i32.const 2
+       i32.and
+       select
+       local.tee $0
+       f64.neg
+       local.get $0
+       local.get $4
+       i32.const 1
+       i32.and
+       select
+      else
+       f64.const 3.141592653589793
+       f64.const 0
+       local.get $4
+       i32.const 2
+       i32.and
+       select
+       local.tee $0
+       f64.neg
+       local.get $0
+       local.get $4
+       i32.const 1
+       i32.and
+       select
+      end
+      br $__inlined_func$~lib/math/NativeMath.atan2$10
+     end
      local.get $6
      i32.const 2146435072
      i32.eq
+     local.get $5
+     i32.const 67108864
+     i32.add
+     local.get $6
+     i32.lt_u
+     i32.or
+     br_if $folding-inner0
+     local.get $6
+     i32.const 67108864
+     i32.add
+     local.get $5
+     i32.lt_u
+     i32.const 0
+     local.get $4
+     i32.const 2
+     i32.and
+     select
      if (result f64)
-      f64.const 2.356194490192345
-      f64.const 0.7853981633974483
-      local.get $4
-      i32.const 2
-      i32.and
-      select
-      local.tee $0
-      f64.neg
-      local.get $0
-      local.get $4
-      i32.const 1
-      i32.and
-      select
-     else
-      f64.const 3.141592653589793
       f64.const 0
-      local.get $4
-      i32.const 2
-      i32.and
-      select
-      local.tee $0
-      f64.neg
+     else
       local.get $0
-      local.get $4
-      i32.const 1
-      i32.and
-      select
+      local.get $1
+      f64.div
+      f64.abs
+      call $~lib/math/NativeMath.atan
      end
-     br $__inlined_func$~lib/math/NativeMath.atan2$15
-    end
-    local.get $6
-    i32.const 2146435072
-    i32.eq
-    local.get $5
-    i32.const 67108864
-    i32.add
-    local.get $6
-    i32.lt_u
-    i32.or
-    br_if $folding-inner0
-    local.get $6
-    i32.const 67108864
-    i32.add
-    local.get $5
-    i32.lt_u
-    i32.const 0
-    local.get $4
-    i32.const 2
-    i32.and
-    select
-    if (result f64)
-     f64.const 0
-    else
-     local.get $0
-     local.get $1
-     f64.div
-     f64.abs
-     call $~lib/math/NativeMath.atan
-    end
-    local.set $0
-    block $break|1
-     block $case3|1
-      block $case2|1
-       block $case1|1
-        block $case0|1
-         local.get $4
-         br_table $case0|1 $case1|1 $case2|1 $case3|1 $break|1
+     local.set $0
+     block $break|1
+      block $case3|1
+       block $case2|1
+        block $case1|1
+         block $case0|1
+          local.get $4
+          br_table $case0|1 $case1|1 $case2|1 $case3|1 $break|1
+         end
+         local.get $0
+         br $__inlined_func$~lib/math/NativeMath.atan2$10
         end
         local.get $0
-        br $__inlined_func$~lib/math/NativeMath.atan2$15
+        f64.neg
+        br $__inlined_func$~lib/math/NativeMath.atan2$10
        end
+       f64.const 3.141592653589793
        local.get $0
-       f64.neg
-       br $__inlined_func$~lib/math/NativeMath.atan2$15
+       f64.const -1.2246467991473532e-16
+       f64.add
+       f64.sub
+       br $__inlined_func$~lib/math/NativeMath.atan2$10
       end
-      f64.const 3.141592653589793
       local.get $0
       f64.const -1.2246467991473532e-16
       f64.add
-      f64.sub
-      br $__inlined_func$~lib/math/NativeMath.atan2$15
+      f64.const -3.141592653589793
+      f64.add
+      br $__inlined_func$~lib/math/NativeMath.atan2$10
      end
-     local.get $0
-     f64.const -1.2246467991473532e-16
-     f64.add
-     f64.const -3.141592653589793
-     f64.add
-     br $__inlined_func$~lib/math/NativeMath.atan2$15
+     unreachable
     end
-    unreachable
+    f64.const -1.5707963267948966
+    f64.const 1.5707963267948966
+    local.get $4
+    i32.const 1
+    i32.and
+    select
    end
-   f64.const -1.5707963267948966
-   f64.const 1.5707963267948966
-   local.get $4
+   local.tee $0
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$23
+   drop
+   local.get $0
+   local.get $0
+   f64.ne
+   local.get $2
+   local.get $2
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$23
+   drop
+   i32.const 0
+   local.get $0
+   local.get $2
+   local.get $3
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$23
+   drop
    i32.const 1
-   i32.and
-   select
   end
-  local.get $2
-  local.get $3
-  return_call $std/math/check<f64>
  )
  (func $std/math/test_atan2f (param $0 f32) (param $1 f32) (param $2 f32) (param $3 f32) (result i32)
   (local $4 i32)
   (local $5 i32)
   (local $6 i32)
-  block $__inlined_func$~lib/math/NativeMathf.atan2$16 (result f32)
-   local.get $1
-   local.get $0
-   f32.add
-   local.get $0
-   local.get $0
-   f32.ne
-   local.get $1
-   local.get $1
-   f32.ne
-   i32.or
-   br_if $__inlined_func$~lib/math/NativeMathf.atan2$16
-   drop
-   local.get $1
-   i32.reinterpret_f32
-   local.tee $5
-   i32.const 1065353216
-   i32.eq
-   if
+  block $__inlined_func$std/math/check<f32>$24 (result i32)
+   i32.const 1
+   local.get $2
+   block $__inlined_func$~lib/math/NativeMathf.atan2$11 (result f32)
+    local.get $1
     local.get $0
-    call $~lib/math/NativeMathf.atan
-    br $__inlined_func$~lib/math/NativeMathf.atan2$16
-   end
-   local.get $5
-   i32.const 30
-   i32.shr_u
-   i32.const 2
-   i32.and
-   local.get $0
-   i32.reinterpret_f32
-   local.tee $6
-   i32.const 31
-   i32.shr_u
-   i32.or
-   local.set $4
-   local.get $6
-   i32.const 2147483647
-   i32.and
-   local.tee $6
-   i32.eqz
-   if
-    block $break|0
-     block $case3|0
-      block $case2|0
-       local.get $4
-       i32.eqz
-       local.get $4
-       i32.const 1
-       i32.eq
-       i32.or
-       i32.eqz
-       if
-        local.get $4
-        i32.const 2
-        i32.eq
-        br_if $case2|0
-        local.get $4
-        i32.const 3
-        i32.eq
-        br_if $case3|0
-        br $break|0
-       end
-       local.get $0
-       br $__inlined_func$~lib/math/NativeMathf.atan2$16
-      end
-      f32.const 3.1415927410125732
-      br $__inlined_func$~lib/math/NativeMathf.atan2$16
-     end
-     f32.const -3.1415927410125732
-     br $__inlined_func$~lib/math/NativeMathf.atan2$16
-    end
-   end
-   block $folding-inner0
-    local.get $5
-    i32.const 2147483647
-    i32.and
+    f32.add
+    local.get $0
+    local.get $0
+    f32.ne
+    local.get $1
+    local.get $1
+    f32.ne
+    i32.or
+    br_if $__inlined_func$~lib/math/NativeMathf.atan2$11
+    drop
+    local.get $1
+    i32.reinterpret_f32
     local.tee $5
-    i32.eqz
-    br_if $folding-inner0
-    local.get $5
-    i32.const 2139095040
+    i32.const 1065353216
     i32.eq
     if
+     local.get $0
+     call $~lib/math/NativeMathf.atan
+     br $__inlined_func$~lib/math/NativeMathf.atan2$11
+    end
+    local.get $5
+    i32.const 30
+    i32.shr_u
+    i32.const 2
+    i32.and
+    local.get $0
+    i32.reinterpret_f32
+    local.tee $6
+    i32.const 31
+    i32.shr_u
+    i32.or
+    local.set $4
+    local.get $6
+    i32.const 2147483647
+    i32.and
+    local.tee $6
+    i32.eqz
+    if
+     block $break|0
+      block $case3|0
+       block $case2|0
+        local.get $4
+        i32.eqz
+        local.get $4
+        i32.const 1
+        i32.eq
+        i32.or
+        i32.eqz
+        if
+         local.get $4
+         i32.const 2
+         i32.eq
+         br_if $case2|0
+         local.get $4
+         i32.const 3
+         i32.eq
+         br_if $case3|0
+         br $break|0
+        end
+        local.get $0
+        br $__inlined_func$~lib/math/NativeMathf.atan2$11
+       end
+       f32.const 3.1415927410125732
+       br $__inlined_func$~lib/math/NativeMathf.atan2$11
+      end
+      f32.const -3.1415927410125732
+      br $__inlined_func$~lib/math/NativeMathf.atan2$11
+     end
+    end
+    block $folding-inner0
+     local.get $5
+     i32.const 2147483647
+     i32.and
+     local.tee $5
+     i32.eqz
+     br_if $folding-inner0
+     local.get $5
+     i32.const 2139095040
+     i32.eq
+     if
+      local.get $6
+      i32.const 2139095040
+      i32.eq
+      if (result f32)
+       f32.const 2.356194496154785
+       f32.const 0.7853981852531433
+       local.get $4
+       i32.const 2
+       i32.and
+       select
+       local.tee $0
+       f32.neg
+       local.get $0
+       local.get $4
+       i32.const 1
+       i32.and
+       select
+      else
+       f32.const 3.1415927410125732
+       f32.const 0
+       local.get $4
+       i32.const 2
+       i32.and
+       select
+       local.tee $0
+       f32.neg
+       local.get $0
+       local.get $4
+       i32.const 1
+       i32.and
+       select
+      end
+      br $__inlined_func$~lib/math/NativeMathf.atan2$11
+     end
      local.get $6
      i32.const 2139095040
      i32.eq
+     local.get $5
+     i32.const 218103808
+     i32.add
+     local.get $6
+     i32.lt_u
+     i32.or
+     br_if $folding-inner0
+     local.get $6
+     i32.const 218103808
+     i32.add
+     local.get $5
+     i32.lt_u
+     i32.const 0
+     local.get $4
+     i32.const 2
+     i32.and
+     select
      if (result f32)
-      f32.const 2.356194496154785
-      f32.const 0.7853981852531433
-      local.get $4
-      i32.const 2
-      i32.and
-      select
-      local.tee $0
-      f32.neg
-      local.get $0
-      local.get $4
-      i32.const 1
-      i32.and
-      select
-     else
-      f32.const 3.1415927410125732
       f32.const 0
-      local.get $4
-      i32.const 2
-      i32.and
-      select
-      local.tee $0
-      f32.neg
+     else
       local.get $0
-      local.get $4
-      i32.const 1
-      i32.and
-      select
+      local.get $1
+      f32.div
+      f32.abs
+      call $~lib/math/NativeMathf.atan
      end
-     br $__inlined_func$~lib/math/NativeMathf.atan2$16
-    end
-    local.get $6
-    i32.const 2139095040
-    i32.eq
-    local.get $5
-    i32.const 218103808
-    i32.add
-    local.get $6
-    i32.lt_u
-    i32.or
-    br_if $folding-inner0
-    local.get $6
-    i32.const 218103808
-    i32.add
-    local.get $5
-    i32.lt_u
-    i32.const 0
-    local.get $4
-    i32.const 2
-    i32.and
-    select
-    if (result f32)
-     f32.const 0
-    else
-     local.get $0
-     local.get $1
-     f32.div
-     f32.abs
-     call $~lib/math/NativeMathf.atan
-    end
-    local.set $0
-    block $break|1
-     block $case3|1
-      block $case2|1
-       block $case1|1
-        block $case0|1
-         local.get $4
-         br_table $case0|1 $case1|1 $case2|1 $case3|1 $break|1
+     local.set $0
+     block $break|1
+      block $case3|1
+       block $case2|1
+        block $case1|1
+         block $case0|1
+          local.get $4
+          br_table $case0|1 $case1|1 $case2|1 $case3|1 $break|1
+         end
+         local.get $0
+         br $__inlined_func$~lib/math/NativeMathf.atan2$11
         end
         local.get $0
-        br $__inlined_func$~lib/math/NativeMathf.atan2$16
+        f32.neg
+        br $__inlined_func$~lib/math/NativeMathf.atan2$11
        end
+       f32.const 3.1415927410125732
        local.get $0
-       f32.neg
-       br $__inlined_func$~lib/math/NativeMathf.atan2$16
+       f32.const 8.742277657347586e-08
+       f32.add
+       f32.sub
+       br $__inlined_func$~lib/math/NativeMathf.atan2$11
       end
-      f32.const 3.1415927410125732
       local.get $0
       f32.const 8.742277657347586e-08
       f32.add
-      f32.sub
-      br $__inlined_func$~lib/math/NativeMathf.atan2$16
+      f32.const -3.1415927410125732
+      f32.add
+      br $__inlined_func$~lib/math/NativeMathf.atan2$11
      end
-     local.get $0
-     f32.const 8.742277657347586e-08
-     f32.add
-     f32.const -3.1415927410125732
-     f32.add
-     br $__inlined_func$~lib/math/NativeMathf.atan2$16
+     unreachable
     end
-    unreachable
+    f32.const -1.5707963705062866
+    f32.const 1.5707963705062866
+    local.get $4
+    i32.const 1
+    i32.and
+    select
    end
-   f32.const -1.5707963705062866
-   f32.const 1.5707963705062866
-   local.get $4
+   local.tee $0
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$24
+   drop
+   local.get $0
+   local.get $0
+   f32.ne
+   local.get $2
+   local.get $2
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$24
+   drop
+   i32.const 0
+   local.get $0
+   local.get $2
+   local.get $3
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$24
+   drop
    i32.const 1
-   i32.and
-   select
   end
-  local.get $2
-  local.get $3
-  return_call $std/math/check<f32>
  )
  (func $std/math/test_cbrt (param $0 f64) (param $1 f64) (param $2 f64) (result i32)
   (local $3 f64)
   (local $4 i32)
   (local $5 f64)
   (local $6 i64)
-  block $__inlined_func$~lib/math/NativeMath.cbrt$17 (result f64)
-   local.get $0
-   local.get $0
-   f64.add
-   local.get $0
-   i64.reinterpret_f64
-   local.tee $6
-   i64.const 32
-   i64.shr_u
-   i32.wrap_i64
-   i32.const 2147483647
-   i32.and
-   local.tee $4
-   i32.const 2146435072
-   i32.ge_u
-   br_if $__inlined_func$~lib/math/NativeMath.cbrt$17
-   drop
-   local.get $4
-   i32.const 1048576
-   i32.lt_u
-   if (result i32)
+  block $__inlined_func$std/math/check<f64>$25 (result i32)
+   i32.const 1
+   local.get $1
+   block $__inlined_func$~lib/math/NativeMath.cbrt$12 (result f64)
     local.get $0
     local.get $0
-    f64.const 18014398509481984
-    f64.mul
+    f64.add
+    local.get $0
     i64.reinterpret_f64
     local.tee $6
     i64.const 32
@@ -3071,191 +3514,318 @@
     i32.const 2147483647
     i32.and
     local.tee $4
-    i32.eqz
-    br_if $__inlined_func$~lib/math/NativeMath.cbrt$17
+    i32.const 2146435072
+    i32.ge_u
+    br_if $__inlined_func$~lib/math/NativeMath.cbrt$12
     drop
     local.get $4
-    i32.const 3
-    i32.div_u
-    i32.const 696219795
-    i32.add
-   else
-    local.get $4
-    i32.const 3
-    i32.div_u
-    i32.const 715094163
-    i32.add
+    i32.const 1048576
+    i32.lt_u
+    if (result i32)
+     local.get $0
+     local.get $0
+     f64.const 18014398509481984
+     f64.mul
+     i64.reinterpret_f64
+     local.tee $6
+     i64.const 32
+     i64.shr_u
+     i32.wrap_i64
+     i32.const 2147483647
+     i32.and
+     local.tee $4
+     i32.eqz
+     br_if $__inlined_func$~lib/math/NativeMath.cbrt$12
+     drop
+     local.get $4
+     i32.const 3
+     i32.div_u
+     i32.const 696219795
+     i32.add
+    else
+     local.get $4
+     i32.const 3
+     i32.div_u
+     i32.const 715094163
+     i32.add
+    end
+    i64.extend_i32_u
+    i64.const 32
+    i64.shl
+    local.get $6
+    i64.const -9223372036854775808
+    i64.and
+    i64.or
+    f64.reinterpret_i64
+    local.tee $5
+    local.get $5
+    f64.mul
+    local.get $5
+    local.get $0
+    f64.div
+    f64.mul
+    local.set $3
+    local.get $0
+    local.get $5
+    local.get $3
+    local.get $3
+    f64.const 1.6214297201053545
+    f64.mul
+    f64.const -1.8849797954337717
+    f64.add
+    f64.mul
+    f64.const 1.87595182427177
+    f64.add
+    local.get $3
+    local.get $3
+    f64.mul
+    local.get $3
+    f64.mul
+    local.get $3
+    f64.const 0.14599619288661245
+    f64.mul
+    f64.const -0.758397934778766
+    f64.add
+    f64.mul
+    f64.add
+    f64.mul
+    i64.reinterpret_f64
+    i64.const 2147483648
+    i64.add
+    i64.const -1073741824
+    i64.and
+    f64.reinterpret_i64
+    local.tee $0
+    local.get $0
+    f64.mul
+    f64.div
+    local.set $3
+    local.get $0
+    local.get $0
+    local.get $3
+    local.get $0
+    f64.sub
+    local.get $0
+    local.get $0
+    f64.add
+    local.get $3
+    f64.add
+    f64.div
+    f64.mul
+    f64.add
    end
-   i64.extend_i32_u
-   i64.const 32
-   i64.shl
-   local.get $6
-   i64.const -9223372036854775808
-   i64.and
-   i64.or
-   f64.reinterpret_i64
-   local.tee $5
-   local.get $5
-   f64.mul
-   local.get $5
-   local.get $0
-   f64.div
-   f64.mul
-   local.set $3
-   local.get $0
-   local.get $5
-   local.get $3
-   local.get $3
-   f64.const 1.6214297201053545
-   f64.mul
-   f64.const -1.8849797954337717
-   f64.add
-   f64.mul
-   f64.const 1.87595182427177
-   f64.add
-   local.get $3
-   local.get $3
-   f64.mul
-   local.get $3
-   f64.mul
-   local.get $3
-   f64.const 0.14599619288661245
-   f64.mul
-   f64.const -0.758397934778766
-   f64.add
-   f64.mul
-   f64.add
-   f64.mul
-   i64.reinterpret_f64
-   i64.const 2147483648
-   i64.add
-   i64.const -1073741824
-   i64.and
-   f64.reinterpret_i64
    local.tee $0
-   local.get $0
-   f64.mul
-   f64.div
-   local.set $3
-   local.get $0
-   local.get $0
-   local.get $3
-   local.get $0
-   f64.sub
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$25
+   drop
    local.get $0
    local.get $0
-   f64.add
-   local.get $3
-   f64.add
-   f64.div
-   f64.mul
-   f64.add
+   f64.ne
+   local.get $1
+   local.get $1
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$25
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$25
+   drop
+   i32.const 1
   end
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f64>
  )
  (func $std/math/test_cbrtf (param $0 f32) (param $1 f32) (param $2 f32) (result i32)
   (local $3 f64)
   (local $4 f64)
   (local $5 i32)
   (local $6 i32)
-  block $__inlined_func$~lib/math/NativeMathf.cbrt$18 (result f32)
-   local.get $0
-   local.get $0
-   f32.add
-   local.get $0
-   i32.reinterpret_f32
-   local.tee $6
-   i32.const 2147483647
-   i32.and
-   local.tee $5
-   i32.const 2139095040
-   i32.ge_u
-   br_if $__inlined_func$~lib/math/NativeMathf.cbrt$18
-   drop
-   local.get $5
-   i32.const 8388608
-   i32.lt_u
-   if (result i32)
+  block $__inlined_func$std/math/check<f32>$26 (result i32)
+   i32.const 1
+   local.get $1
+   block $__inlined_func$~lib/math/NativeMathf.cbrt$13 (result f32)
     local.get $0
-    local.get $5
-    i32.eqz
-    br_if $__inlined_func$~lib/math/NativeMathf.cbrt$18
-    drop
     local.get $0
-    f32.const 16777216
-    f32.mul
+    f32.add
+    local.get $0
     i32.reinterpret_f32
     local.tee $6
     i32.const 2147483647
     i32.and
-    i32.const 3
-    i32.div_u
-    i32.const 642849266
-    i32.add
-   else
+    local.tee $5
+    i32.const 2139095040
+    i32.ge_u
+    br_if $__inlined_func$~lib/math/NativeMathf.cbrt$13
+    drop
     local.get $5
-    i32.const 3
-    i32.div_u
-    i32.const 709958130
-    i32.add
+    i32.const 8388608
+    i32.lt_u
+    if (result i32)
+     local.get $0
+     local.get $5
+     i32.eqz
+     br_if $__inlined_func$~lib/math/NativeMathf.cbrt$13
+     drop
+     local.get $0
+     f32.const 16777216
+     f32.mul
+     i32.reinterpret_f32
+     local.tee $6
+     i32.const 2147483647
+     i32.and
+     i32.const 3
+     i32.div_u
+     i32.const 642849266
+     i32.add
+    else
+     local.get $5
+     i32.const 3
+     i32.div_u
+     i32.const 709958130
+     i32.add
+    end
+    local.get $6
+    i32.const -2147483648
+    i32.and
+    i32.or
+    f32.reinterpret_i32
+    f64.promote_f32
+    local.tee $3
+    local.get $3
+    f64.mul
+    local.get $3
+    f64.mul
+    local.set $4
+    local.get $3
+    local.get $0
+    f64.promote_f32
+    local.get $0
+    f64.promote_f32
+    f64.add
+    local.get $4
+    f64.add
+    f64.mul
+    local.get $0
+    f64.promote_f32
+    local.get $4
+    f64.add
+    local.get $4
+    f64.add
+    f64.div
+    local.tee $3
+    local.get $3
+    f64.mul
+    local.get $3
+    f64.mul
+    local.set $4
+    local.get $3
+    local.get $0
+    f64.promote_f32
+    local.get $0
+    f64.promote_f32
+    f64.add
+    local.get $4
+    f64.add
+    f64.mul
+    local.get $0
+    f64.promote_f32
+    local.get $4
+    f64.add
+    local.get $4
+    f64.add
+    f64.div
+    f32.demote_f64
    end
-   local.get $6
-   i32.const -2147483648
-   i32.and
-   i32.or
-   f32.reinterpret_i32
-   f64.promote_f32
-   local.tee $3
-   local.get $3
-   f64.mul
-   local.get $3
-   f64.mul
-   local.set $4
-   local.get $3
+   local.tee $0
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$26
+   drop
    local.get $0
-   f64.promote_f32
    local.get $0
-   f64.promote_f32
-   f64.add
-   local.get $4
-   f64.add
-   f64.mul
+   f32.ne
+   local.get $1
+   local.get $1
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$26
+   drop
+   i32.const 0
    local.get $0
-   f64.promote_f32
-   local.get $4
-   f64.add
-   local.get $4
-   f64.add
-   f64.div
-   local.tee $3
-   local.get $3
-   f64.mul
-   local.get $3
-   f64.mul
-   local.set $4
-   local.get $3
-   local.get $0
-   f64.promote_f32
-   local.get $0
-   f64.promote_f32
-   f64.add
-   local.get $4
-   f64.add
-   f64.mul
-   local.get $0
-   f64.promote_f32
-   local.get $4
-   f64.add
-   local.get $4
-   f64.add
-   f64.div
-   f32.demote_f64
+   local.get $1
+   local.get $2
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$26
+   drop
+   i32.const 1
   end
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f32>
+ )
+ (func $std/math/test_ceil (param $0 f64) (param $1 f64) (result i32)
+  block $__inlined_func$std/math/check<f64>$27 (result i32)
+   i32.const 1
+   local.get $1
+   local.get $0
+   f64.ceil
+   local.tee $0
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$27
+   drop
+   local.get $0
+   local.get $0
+   f64.ne
+   local.get $1
+   local.get $1
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$27
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   f64.const 0
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$27
+   drop
+   i32.const 1
+  end
+ )
+ (func $std/math/test_ceilf (param $0 f32) (param $1 f32) (result i32)
+  block $__inlined_func$std/math/check<f32>$28 (result i32)
+   i32.const 1
+   local.get $1
+   local.get $0
+   f32.ceil
+   local.tee $0
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$28
+   drop
+   local.get $0
+   local.get $0
+   f32.ne
+   local.get $1
+   local.get $1
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$28
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   f32.const 0
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$28
+   drop
+   i32.const 1
+  end
  )
  (func $~lib/math/pio2_large_quot (param $0 i64) (result i32)
   (local $1 i64)
@@ -3958,11 +4528,35 @@
   select
  )
  (func $std/math/test_cos (param $0 f64) (param $1 f64) (param $2 f64) (result i32)
-  local.get $0
-  call $~lib/math/NativeMath.cos
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f64>
+  block $__inlined_func$std/math/check<f64>$29 (result i32)
+   i32.const 1
+   local.get $1
+   local.get $0
+   call $~lib/math/NativeMath.cos
+   local.tee $0
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$29
+   drop
+   local.get $0
+   local.get $0
+   f64.ne
+   local.get $1
+   local.get $1
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$29
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$29
+   drop
+   i32.const 1
+  end
  )
  (func $std/math/test_cosf (param $0 f32) (param $1 f32) (param $2 f32) (result i32)
   (local $3 f64)
@@ -3974,452 +4568,476 @@
   (local $9 i64)
   (local $10 i32)
   (local $11 i64)
-  block $__inlined_func$~lib/math/NativeMathf.cos$19 (result f32)
-   local.get $0
-   i32.reinterpret_f32
-   local.tee $7
-   i32.const 2147483647
-   i32.and
-   local.tee $5
-   i32.const 1061752794
-   i32.le_u
-   if
-    f32.const 1
-    local.get $5
-    i32.const 964689920
-    i32.lt_u
-    br_if $__inlined_func$~lib/math/NativeMathf.cos$19
-    drop
+  block $__inlined_func$std/math/check<f32>$30 (result i32)
+   i32.const 1
+   local.get $1
+   block $__inlined_func$~lib/math/NativeMathf.cos$14 (result f32)
     local.get $0
-    f64.promote_f32
-    local.tee $3
-    local.get $3
-    f64.mul
-    local.tee $3
-    local.get $3
-    f64.mul
-    local.set $4
-    local.get $3
-    f64.const -0.499999997251031
-    f64.mul
-    f64.const 1
-    f64.add
-    local.get $4
-    f64.const 0.04166662332373906
-    f64.mul
-    f64.add
-    local.get $4
-    local.get $3
-    f64.mul
-    local.get $3
-    f64.const 2.439044879627741e-05
-    f64.mul
-    f64.const -0.001388676377460993
-    f64.add
-    f64.mul
-    f64.add
-    f32.demote_f64
-    br $__inlined_func$~lib/math/NativeMathf.cos$19
-   end
-   local.get $7
-   i32.const 31
-   i32.shr_u
-   local.set $7
-   local.get $5
-   i32.const 1081824209
-   i32.le_u
-   if
-    local.get $5
-    i32.const 1075235811
-    i32.gt_u
-    if (result f32)
-     local.get $0
-     f64.promote_f32
-     f64.const 3.141592653589793
-     f64.add
-     local.get $0
-     f64.promote_f32
-     f64.const -3.141592653589793
-     f64.add
-     local.get $7
-     select
-     local.tee $3
-     local.get $3
-     f64.mul
-     local.tee $3
-     local.get $3
-     f64.mul
-     local.set $4
-     local.get $3
-     f64.const -0.499999997251031
-     f64.mul
-     f64.const 1
-     f64.add
-     local.get $4
-     f64.const 0.04166662332373906
-     f64.mul
-     f64.add
-     local.get $4
-     local.get $3
-     f64.mul
-     local.get $3
-     f64.const 2.439044879627741e-05
-     f64.mul
-     f64.const -0.001388676377460993
-     f64.add
-     f64.mul
-     f64.add
-     f32.demote_f64
-     f32.neg
-    else
-     local.get $7
-     if (result f64)
-      local.get $0
-      f64.promote_f32
-      f64.const 1.5707963267948966
-      f64.add
-      local.tee $3
-      local.get $3
-      f64.mul
-      local.tee $4
-      local.get $3
-      f64.mul
-     else
-      f64.const 1.5707963267948966
-      local.get $0
-      f64.promote_f32
-      f64.sub
-      local.tee $3
-      local.get $3
-      f64.mul
-      local.tee $4
-      local.get $3
-      f64.mul
-     end
-     local.set $8
-     local.get $3
-     local.get $8
-     local.get $4
-     f64.const 0.008333329385889463
-     f64.mul
-     f64.const -0.16666666641626524
-     f64.add
-     f64.mul
-     f64.add
-     local.get $8
-     local.get $4
-     local.get $4
-     f64.mul
-     f64.mul
-     local.get $4
-     f64.const 2.718311493989822e-06
-     f64.mul
-     f64.const -1.9839334836096632e-04
-     f64.add
-     f64.mul
-     f64.add
-     f32.demote_f64
-    end
-    br $__inlined_func$~lib/math/NativeMathf.cos$19
-   end
-   local.get $5
-   i32.const 1088565717
-   i32.le_u
-   if
-    local.get $5
-    i32.const 1085271519
-    i32.gt_u
-    if (result f32)
-     local.get $0
-     f64.promote_f32
-     f64.const 6.283185307179586
-     f64.add
-     local.get $0
-     f64.promote_f32
-     f64.const -6.283185307179586
-     f64.add
-     local.get $7
-     select
-     local.tee $3
-     local.get $3
-     f64.mul
-     local.tee $3
-     local.get $3
-     f64.mul
-     local.set $4
-     local.get $3
-     f64.const -0.499999997251031
-     f64.mul
-     f64.const 1
-     f64.add
-     local.get $4
-     f64.const 0.04166662332373906
-     f64.mul
-     f64.add
-     local.get $4
-     local.get $3
-     f64.mul
-     local.get $3
-     f64.const 2.439044879627741e-05
-     f64.mul
-     f64.const -0.001388676377460993
-     f64.add
-     f64.mul
-     f64.add
-     f32.demote_f64
-    else
-     local.get $7
-     if (result f64)
-      local.get $0
-      f32.neg
-      f64.promote_f32
-      f64.const -4.71238898038469
-      f64.add
-      local.tee $3
-      local.get $3
-      f64.mul
-      local.tee $4
-      local.get $3
-      f64.mul
-     else
-      local.get $0
-      f64.promote_f32
-      f64.const -4.71238898038469
-      f64.add
-      local.tee $3
-      local.get $3
-      f64.mul
-      local.tee $4
-      local.get $3
-      f64.mul
-     end
-     local.set $8
-     local.get $3
-     local.get $8
-     local.get $4
-     f64.const 0.008333329385889463
-     f64.mul
-     f64.const -0.16666666641626524
-     f64.add
-     f64.mul
-     f64.add
-     local.get $8
-     local.get $4
-     local.get $4
-     f64.mul
-     f64.mul
-     local.get $4
-     f64.const 2.718311493989822e-06
-     f64.mul
-     f64.const -1.9839334836096632e-04
-     f64.add
-     f64.mul
-     f64.add
-     f32.demote_f64
-    end
-    br $__inlined_func$~lib/math/NativeMathf.cos$19
-   end
-   local.get $0
-   local.get $0
-   f32.sub
-   local.get $5
-   i32.const 2139095040
-   i32.ge_u
-   br_if $__inlined_func$~lib/math/NativeMathf.cos$19
-   drop
-   block $__inlined_func$~lib/math/rempio2f$8 (result i32)
-    local.get $5
-    i32.const 1305022427
-    i32.lt_u
-    if
-     local.get $0
-     f64.promote_f32
-     local.get $0
-     f64.promote_f32
-     f64.const 0.6366197723675814
-     f64.mul
-     f64.nearest
-     local.tee $3
-     f64.const 1.5707963109016418
-     f64.mul
-     f64.sub
-     local.get $3
-     f64.const 1.5893254773528196e-08
-     f64.mul
-     f64.sub
-     global.set $~lib/math/rempio2f_y
-     local.get $3
-     i32.trunc_f64_s
-     br $__inlined_func$~lib/math/rempio2f$8
-    end
-    local.get $5
-    i32.const 23
-    i32.shr_u
-    i32.const 152
-    i32.sub
-    local.tee $10
-    i32.const 63
+    i32.reinterpret_f32
+    local.tee $7
+    i32.const 2147483647
     i32.and
-    i64.extend_i32_s
-    local.set $6
-    f64.const 8.515303950216386e-20
-    local.get $0
-    f64.promote_f32
-    f64.copysign
-    local.get $5
-    i32.const 8388607
-    i32.and
-    i32.const 8388608
-    i32.or
-    i64.extend_i32_s
-    local.tee $11
-    local.get $10
-    i32.const 6
-    i32.shr_s
-    i32.const 3
-    i32.shl
-    i32.const 4608
-    i32.add
     local.tee $5
-    i64.load
-    local.get $6
-    i64.shl
+    i32.const 1061752794
+    i32.le_u
+    if
+     f32.const 1
+     local.get $5
+     i32.const 964689920
+     i32.lt_u
+     br_if $__inlined_func$~lib/math/NativeMathf.cos$14
+     drop
+     local.get $0
+     f64.promote_f32
+     local.tee $3
+     local.get $3
+     f64.mul
+     local.tee $3
+     local.get $3
+     f64.mul
+     local.set $4
+     local.get $3
+     f64.const -0.499999997251031
+     f64.mul
+     f64.const 1
+     f64.add
+     local.get $4
+     f64.const 0.04166662332373906
+     f64.mul
+     f64.add
+     local.get $4
+     local.get $3
+     f64.mul
+     local.get $3
+     f64.const 2.439044879627741e-05
+     f64.mul
+     f64.const -0.001388676377460993
+     f64.add
+     f64.mul
+     f64.add
+     f32.demote_f64
+     br $__inlined_func$~lib/math/NativeMathf.cos$14
+    end
+    local.get $7
+    i32.const 31
+    i32.shr_u
+    local.set $7
     local.get $5
-    i64.load offset=8
-    local.tee $9
-    i64.const 64
-    local.get $6
-    i64.sub
-    i64.shr_u
-    i64.or
-    i64.mul
-    local.get $6
-    i64.const 32
-    i64.gt_u
-    if (result i64)
-     local.get $9
+    i32.const 1081824209
+    i32.le_u
+    if
+     local.get $5
+     i32.const 1075235811
+     i32.gt_u
+     if (result f32)
+      local.get $0
+      f64.promote_f32
+      f64.const 3.141592653589793
+      f64.add
+      local.get $0
+      f64.promote_f32
+      f64.const -3.141592653589793
+      f64.add
+      local.get $7
+      select
+      local.tee $3
+      local.get $3
+      f64.mul
+      local.tee $3
+      local.get $3
+      f64.mul
+      local.set $4
+      local.get $3
+      f64.const -0.499999997251031
+      f64.mul
+      f64.const 1
+      f64.add
+      local.get $4
+      f64.const 0.04166662332373906
+      f64.mul
+      f64.add
+      local.get $4
+      local.get $3
+      f64.mul
+      local.get $3
+      f64.const 2.439044879627741e-05
+      f64.mul
+      f64.const -0.001388676377460993
+      f64.add
+      f64.mul
+      f64.add
+      f32.demote_f64
+      f32.neg
+     else
+      local.get $7
+      if (result f64)
+       local.get $0
+       f64.promote_f32
+       f64.const 1.5707963267948966
+       f64.add
+       local.tee $3
+       local.get $3
+       f64.mul
+       local.tee $4
+       local.get $3
+       f64.mul
+      else
+       f64.const 1.5707963267948966
+       local.get $0
+       f64.promote_f32
+       f64.sub
+       local.tee $3
+       local.get $3
+       f64.mul
+       local.tee $4
+       local.get $3
+       f64.mul
+      end
+      local.set $8
+      local.get $3
+      local.get $8
+      local.get $4
+      f64.const 0.008333329385889463
+      f64.mul
+      f64.const -0.16666666641626524
+      f64.add
+      f64.mul
+      f64.add
+      local.get $8
+      local.get $4
+      local.get $4
+      f64.mul
+      f64.mul
+      local.get $4
+      f64.const 2.718311493989822e-06
+      f64.mul
+      f64.const -1.9839334836096632e-04
+      f64.add
+      f64.mul
+      f64.add
+      f32.demote_f64
+     end
+     br $__inlined_func$~lib/math/NativeMathf.cos$14
+    end
+    local.get $5
+    i32.const 1088565717
+    i32.le_u
+    if
+     local.get $5
+     i32.const 1085271519
+     i32.gt_u
+     if (result f32)
+      local.get $0
+      f64.promote_f32
+      f64.const 6.283185307179586
+      f64.add
+      local.get $0
+      f64.promote_f32
+      f64.const -6.283185307179586
+      f64.add
+      local.get $7
+      select
+      local.tee $3
+      local.get $3
+      f64.mul
+      local.tee $3
+      local.get $3
+      f64.mul
+      local.set $4
+      local.get $3
+      f64.const -0.499999997251031
+      f64.mul
+      f64.const 1
+      f64.add
+      local.get $4
+      f64.const 0.04166662332373906
+      f64.mul
+      f64.add
+      local.get $4
+      local.get $3
+      f64.mul
+      local.get $3
+      f64.const 2.439044879627741e-05
+      f64.mul
+      f64.const -0.001388676377460993
+      f64.add
+      f64.mul
+      f64.add
+      f32.demote_f64
+     else
+      local.get $7
+      if (result f64)
+       local.get $0
+       f32.neg
+       f64.promote_f32
+       f64.const -4.71238898038469
+       f64.add
+       local.tee $3
+       local.get $3
+       f64.mul
+       local.tee $4
+       local.get $3
+       f64.mul
+      else
+       local.get $0
+       f64.promote_f32
+       f64.const -4.71238898038469
+       f64.add
+       local.tee $3
+       local.get $3
+       f64.mul
+       local.tee $4
+       local.get $3
+       f64.mul
+      end
+      local.set $8
+      local.get $3
+      local.get $8
+      local.get $4
+      f64.const 0.008333329385889463
+      f64.mul
+      f64.const -0.16666666641626524
+      f64.add
+      f64.mul
+      f64.add
+      local.get $8
+      local.get $4
+      local.get $4
+      f64.mul
+      f64.mul
+      local.get $4
+      f64.const 2.718311493989822e-06
+      f64.mul
+      f64.const -1.9839334836096632e-04
+      f64.add
+      f64.mul
+      f64.add
+      f32.demote_f64
+     end
+     br $__inlined_func$~lib/math/NativeMathf.cos$14
+    end
+    local.get $0
+    local.get $0
+    f32.sub
+    local.get $5
+    i32.const 2139095040
+    i32.ge_u
+    br_if $__inlined_func$~lib/math/NativeMathf.cos$14
+    drop
+    block $__inlined_func$~lib/math/rempio2f$8 (result i32)
+     local.get $5
+     i32.const 1305022427
+     i32.lt_u
+     if
+      local.get $0
+      f64.promote_f32
+      local.get $0
+      f64.promote_f32
+      f64.const 0.6366197723675814
+      f64.mul
+      f64.nearest
+      local.tee $3
+      f64.const 1.5707963109016418
+      f64.mul
+      f64.sub
+      local.get $3
+      f64.const 1.5893254773528196e-08
+      f64.mul
+      f64.sub
+      global.set $~lib/math/rempio2f_y
+      local.get $3
+      i32.trunc_f64_s
+      br $__inlined_func$~lib/math/rempio2f$8
+     end
+     local.get $5
+     i32.const 23
+     i32.shr_u
+     i32.const 152
+     i32.sub
+     local.tee $10
+     i32.const 63
+     i32.and
+     i64.extend_i32_s
+     local.set $6
+     f64.const 8.515303950216386e-20
+     local.get $0
+     f64.promote_f32
+     f64.copysign
+     local.get $5
+     i32.const 8388607
+     i32.and
+     i32.const 8388608
+     i32.or
+     i64.extend_i32_s
+     local.tee $11
+     local.get $10
+     i32.const 6
+     i32.shr_s
+     i32.const 3
+     i32.shl
+     i32.const 4608
+     i32.add
+     local.tee $5
+     i64.load
      local.get $6
-     i64.const 32
-     i64.sub
      i64.shl
      local.get $5
-     i64.load offset=16
-     i64.const 96
+     i64.load offset=8
+     local.tee $9
+     i64.const 64
      local.get $6
      i64.sub
      i64.shr_u
      i64.or
-    else
-     local.get $9
-     i64.const 32
+     i64.mul
      local.get $6
-     i64.sub
+     i64.const 32
+     i64.gt_u
+     if (result i64)
+      local.get $9
+      local.get $6
+      i64.const 32
+      i64.sub
+      i64.shl
+      local.get $5
+      i64.load offset=16
+      i64.const 96
+      local.get $6
+      i64.sub
+      i64.shr_u
+      i64.or
+     else
+      local.get $9
+      i64.const 32
+      local.get $6
+      i64.sub
+      i64.shr_u
+     end
+     local.get $11
+     i64.mul
+     i64.const 32
      i64.shr_u
+     i64.add
+     local.tee $6
+     i64.const 2
+     i64.shl
+     local.tee $9
+     f64.convert_i64_s
+     f64.mul
+     global.set $~lib/math/rempio2f_y
+     i32.const 0
+     local.get $6
+     i64.const 62
+     i64.shr_u
+     local.get $9
+     i64.const 63
+     i64.shr_u
+     i64.add
+     i32.wrap_i64
+     local.tee $5
+     i32.sub
+     local.get $5
+     local.get $7
+     select
     end
-    local.get $11
-    i64.mul
-    i64.const 32
-    i64.shr_u
-    i64.add
-    local.tee $6
-    i64.const 2
-    i64.shl
-    local.tee $9
-    f64.convert_i64_s
-    f64.mul
-    global.set $~lib/math/rempio2f_y
-    i32.const 0
-    local.get $6
-    i64.const 62
-    i64.shr_u
-    local.get $9
-    i64.const 63
-    i64.shr_u
-    i64.add
-    i32.wrap_i64
-    local.tee $5
-    i32.sub
+    local.set $5
+    global.get $~lib/math/rempio2f_y
+    local.set $3
     local.get $5
-    local.get $7
+    i32.const 1
+    i32.and
+    if (result f32)
+     local.get $3
+     local.get $3
+     local.get $3
+     f64.mul
+     local.tee $4
+     local.get $3
+     f64.mul
+     local.tee $3
+     local.get $4
+     f64.const 0.008333329385889463
+     f64.mul
+     f64.const -0.16666666641626524
+     f64.add
+     f64.mul
+     f64.add
+     local.get $3
+     local.get $4
+     local.get $4
+     f64.mul
+     f64.mul
+     local.get $4
+     f64.const 2.718311493989822e-06
+     f64.mul
+     f64.const -1.9839334836096632e-04
+     f64.add
+     f64.mul
+     f64.add
+     f32.demote_f64
+    else
+     local.get $3
+     local.get $3
+     f64.mul
+     local.tee $3
+     local.get $3
+     f64.mul
+     local.set $4
+     local.get $3
+     f64.const -0.499999997251031
+     f64.mul
+     f64.const 1
+     f64.add
+     local.get $4
+     f64.const 0.04166662332373906
+     f64.mul
+     f64.add
+     local.get $4
+     local.get $3
+     f64.mul
+     local.get $3
+     f64.const 2.439044879627741e-05
+     f64.mul
+     f64.const -0.001388676377460993
+     f64.add
+     f64.mul
+     f64.add
+     f32.demote_f64
+    end
+    local.tee $0
+    f32.neg
+    local.get $0
+    local.get $5
+    i32.const 1
+    i32.add
+    i32.const 2
+    i32.and
     select
    end
-   local.set $5
-   global.get $~lib/math/rempio2f_y
-   local.set $3
-   local.get $5
-   i32.const 1
-   i32.and
-   if (result f32)
-    local.get $3
-    local.get $3
-    local.get $3
-    f64.mul
-    local.tee $4
-    local.get $3
-    f64.mul
-    local.tee $3
-    local.get $4
-    f64.const 0.008333329385889463
-    f64.mul
-    f64.const -0.16666666641626524
-    f64.add
-    f64.mul
-    f64.add
-    local.get $3
-    local.get $4
-    local.get $4
-    f64.mul
-    f64.mul
-    local.get $4
-    f64.const 2.718311493989822e-06
-    f64.mul
-    f64.const -1.9839334836096632e-04
-    f64.add
-    f64.mul
-    f64.add
-    f32.demote_f64
-   else
-    local.get $3
-    local.get $3
-    f64.mul
-    local.tee $3
-    local.get $3
-    f64.mul
-    local.set $4
-    local.get $3
-    f64.const -0.499999997251031
-    f64.mul
-    f64.const 1
-    f64.add
-    local.get $4
-    f64.const 0.04166662332373906
-    f64.mul
-    f64.add
-    local.get $4
-    local.get $3
-    f64.mul
-    local.get $3
-    f64.const 2.439044879627741e-05
-    f64.mul
-    f64.const -0.001388676377460993
-    f64.add
-    f64.mul
-    f64.add
-    f32.demote_f64
-   end
    local.tee $0
-   f32.neg
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$30
+   drop
    local.get $0
-   local.get $5
+   local.get $0
+   f32.ne
+   local.get $1
+   local.get $1
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$30
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$30
+   drop
    i32.const 1
-   i32.add
-   i32.const 2
-   i32.and
-   select
   end
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f32>
  )
  (func $~lib/math/NativeMath.expm1 (param $0 f64) (result f64)
   (local $1 f64)
@@ -4910,70 +5528,94 @@
  (func $std/math/test_cosh (param $0 f64) (param $1 f64) (param $2 f64) (result i32)
   (local $3 i32)
   (local $4 i64)
-  block $__inlined_func$~lib/math/NativeMath.cosh$20 (result f64)
-   local.get $0
-   i64.reinterpret_f64
-   i64.const 9223372036854775807
-   i64.and
-   local.tee $4
-   f64.reinterpret_i64
-   local.set $0
-   local.get $4
-   i64.const 32
-   i64.shr_u
-   i32.wrap_i64
-   local.tee $3
-   i32.const 1072049730
-   i32.lt_u
-   if
-    f64.const 1
-    local.get $3
-    i32.const 1045430272
+  block $__inlined_func$std/math/check<f64>$31 (result i32)
+   i32.const 1
+   local.get $1
+   block $__inlined_func$~lib/math/NativeMath.cosh$15 (result f64)
+    local.get $0
+    i64.reinterpret_f64
+    i64.const 9223372036854775807
+    i64.and
+    local.tee $4
+    f64.reinterpret_i64
+    local.set $0
+    local.get $4
+    i64.const 32
+    i64.shr_u
+    i32.wrap_i64
+    local.tee $3
+    i32.const 1072049730
     i32.lt_u
-    br_if $__inlined_func$~lib/math/NativeMath.cosh$20
-    drop
+    if
+     f64.const 1
+     local.get $3
+     i32.const 1045430272
+     i32.lt_u
+     br_if $__inlined_func$~lib/math/NativeMath.cosh$15
+     drop
+     local.get $0
+     call $~lib/math/NativeMath.expm1
+     local.tee $0
+     local.get $0
+     f64.mul
+     local.get $0
+     local.get $0
+     f64.add
+     f64.const 2
+     f64.add
+     f64.div
+     f64.const 1
+     f64.add
+     br $__inlined_func$~lib/math/NativeMath.cosh$15
+    end
+    local.get $3
+    i32.const 1082535490
+    i32.lt_u
+    if
+     local.get $0
+     call $~lib/math/NativeMath.exp
+     local.tee $0
+     f64.const 1
+     local.get $0
+     f64.div
+     f64.add
+     f64.const 0.5
+     f64.mul
+     br $__inlined_func$~lib/math/NativeMath.cosh$15
+    end
     local.get $0
-    call $~lib/math/NativeMath.expm1
-    local.tee $0
-    local.get $0
-    f64.mul
-    local.get $0
-    local.get $0
+    f64.const -1416.0996898839683
     f64.add
-    f64.const 2
-    f64.add
-    f64.div
-    f64.const 1
-    f64.add
-    br $__inlined_func$~lib/math/NativeMath.cosh$20
-   end
-   local.get $3
-   i32.const 1082535490
-   i32.lt_u
-   if
-    local.get $0
     call $~lib/math/NativeMath.exp
-    local.tee $0
-    f64.const 1
-    local.get $0
-    f64.div
-    f64.add
-    f64.const 0.5
+    f64.const 2247116418577894884661631e283
     f64.mul
-    br $__inlined_func$~lib/math/NativeMath.cosh$20
+    f64.const 2247116418577894884661631e283
+    f64.mul
    end
+   local.tee $0
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$31
+   drop
    local.get $0
-   f64.const -1416.0996898839683
-   f64.add
-   call $~lib/math/NativeMath.exp
-   f64.const 2247116418577894884661631e283
-   f64.mul
-   f64.const 2247116418577894884661631e283
-   f64.mul
+   local.get $0
+   f64.ne
+   local.get $1
+   local.get $1
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$31
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$31
+   drop
+   i32.const 1
   end
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f64>
  )
  (func $~lib/math/NativeMathf.expm1 (param $0 f32) (result f32)
   (local $1 i32)
@@ -5322,94 +5964,214 @@
  )
  (func $std/math/test_coshf (param $0 f32) (param $1 f32) (param $2 f32) (result i32)
   (local $3 i32)
-  block $__inlined_func$~lib/math/NativeMathf.cosh$21 (result f32)
-   local.get $0
-   i32.reinterpret_f32
-   i32.const 2147483647
-   i32.and
-   local.tee $3
-   f32.reinterpret_i32
-   local.set $0
-   local.get $3
-   i32.const 1060205079
-   i32.lt_u
-   if
-    f32.const 1
+  block $__inlined_func$std/math/check<f32>$32 (result i32)
+   i32.const 1
+   local.get $1
+   block $__inlined_func$~lib/math/NativeMathf.cosh$16 (result f32)
+    local.get $0
+    i32.reinterpret_f32
+    i32.const 2147483647
+    i32.and
+    local.tee $3
+    f32.reinterpret_i32
+    local.set $0
     local.get $3
-    i32.const 964689920
+    i32.const 1060205079
     i32.lt_u
-    br_if $__inlined_func$~lib/math/NativeMathf.cosh$21
-    drop
+    if
+     f32.const 1
+     local.get $3
+     i32.const 964689920
+     i32.lt_u
+     br_if $__inlined_func$~lib/math/NativeMathf.cosh$16
+     drop
+     local.get $0
+     call $~lib/math/NativeMathf.expm1
+     local.tee $0
+     local.get $0
+     f32.mul
+     local.get $0
+     local.get $0
+     f32.add
+     f32.const 2
+     f32.add
+     f32.div
+     f32.const 1
+     f32.add
+     br $__inlined_func$~lib/math/NativeMathf.cosh$16
+    end
+    local.get $3
+    i32.const 1118925335
+    i32.lt_u
+    if
+     local.get $0
+     call $~lib/math/NativeMathf.exp
+     local.tee $0
+     f32.const 0.5
+     f32.mul
+     f32.const 0.5
+     local.get $0
+     f32.div
+     f32.add
+     br $__inlined_func$~lib/math/NativeMathf.cosh$16
+    end
     local.get $0
-    call $~lib/math/NativeMathf.expm1
-    local.tee $0
-    local.get $0
-    f32.mul
-    local.get $0
-    local.get $0
+    f32.const -162.88958740234375
     f32.add
-    f32.const 2
-    f32.add
-    f32.div
-    f32.const 1
-    f32.add
-    br $__inlined_func$~lib/math/NativeMathf.cosh$21
-   end
-   local.get $3
-   i32.const 1118925335
-   i32.lt_u
-   if
-    local.get $0
     call $~lib/math/NativeMathf.exp
-    local.tee $0
-    f32.const 0.5
+    f32.const 1661534994731144841129758e11
     f32.mul
-    f32.const 0.5
-    local.get $0
-    f32.div
-    f32.add
-    br $__inlined_func$~lib/math/NativeMathf.cosh$21
+    f32.const 1661534994731144841129758e11
+    f32.mul
    end
+   local.tee $0
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$32
+   drop
    local.get $0
-   f32.const -162.88958740234375
-   f32.add
-   call $~lib/math/NativeMathf.exp
-   f32.const 1661534994731144841129758e11
-   f32.mul
-   f32.const 1661534994731144841129758e11
-   f32.mul
+   local.get $0
+   f32.ne
+   local.get $1
+   local.get $1
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$32
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$32
+   drop
+   i32.const 1
   end
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f32>
  )
  (func $std/math/test_exp (param $0 f64) (param $1 f64) (param $2 f64) (result i32)
-  local.get $0
-  call $~lib/math/NativeMath.exp
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f64>
+  block $__inlined_func$std/math/check<f64>$33 (result i32)
+   i32.const 1
+   local.get $1
+   local.get $0
+   call $~lib/math/NativeMath.exp
+   local.tee $0
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$33
+   drop
+   local.get $0
+   local.get $0
+   f64.ne
+   local.get $1
+   local.get $1
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$33
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$33
+   drop
+   i32.const 1
+  end
  )
  (func $std/math/test_expf (param $0 f32) (param $1 f32) (param $2 f32) (result i32)
-  local.get $0
-  call $~lib/math/NativeMathf.exp
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f32>
+  block $__inlined_func$std/math/check<f32>$34 (result i32)
+   i32.const 1
+   local.get $1
+   local.get $0
+   call $~lib/math/NativeMathf.exp
+   local.tee $0
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$34
+   drop
+   local.get $0
+   local.get $0
+   f32.ne
+   local.get $1
+   local.get $1
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$34
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$34
+   drop
+   i32.const 1
+  end
  )
  (func $std/math/test_expm1 (param $0 f64) (param $1 f64) (param $2 f64) (result i32)
-  local.get $0
-  call $~lib/math/NativeMath.expm1
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f64>
+  block $__inlined_func$std/math/check<f64>$35 (result i32)
+   i32.const 1
+   local.get $1
+   local.get $0
+   call $~lib/math/NativeMath.expm1
+   local.tee $0
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$35
+   drop
+   local.get $0
+   local.get $0
+   f64.ne
+   local.get $1
+   local.get $1
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$35
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$35
+   drop
+   i32.const 1
+  end
  )
  (func $std/math/test_expm1f (param $0 f32) (param $1 f32) (param $2 f32) (result i32)
-  local.get $0
-  call $~lib/math/NativeMathf.expm1
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f32>
+  block $__inlined_func$std/math/check<f32>$36 (result i32)
+   i32.const 1
+   local.get $1
+   local.get $0
+   call $~lib/math/NativeMathf.expm1
+   local.tee $0
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$36
+   drop
+   local.get $0
+   local.get $0
+   f32.ne
+   local.get $1
+   local.get $1
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$36
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$36
+   drop
+   i32.const 1
+  end
  )
  (func $std/math/test_exp2 (param $0 f64) (param $1 f64) (param $2 f64) (result i32)
   (local $3 f64)
@@ -5419,204 +6181,228 @@
   (local $7 i64)
   (local $8 i32)
   (local $9 f64)
-  block $__inlined_func$~lib/util/math/exp2_lut$1 (result f64)
-   local.get $0
-   i64.reinterpret_f64
-   local.tee $4
-   i64.const 52
-   i64.shr_u
-   i32.wrap_i64
-   i32.const 2047
-   i32.and
-   local.tee $5
-   i32.const 969
-   i32.sub
-   i32.const 63
-   i32.ge_u
-   if
-    f64.const 1
-    local.get $5
+  block $__inlined_func$std/math/check<f64>$37 (result i32)
+   i32.const 1
+   local.get $1
+   block $__inlined_func$~lib/util/math/exp2_lut$1 (result f64)
+    local.get $0
+    i64.reinterpret_f64
+    local.tee $4
+    i64.const 52
+    i64.shr_u
+    i32.wrap_i64
+    i32.const 2047
+    i32.and
+    local.tee $5
     i32.const 969
     i32.sub
-    i32.const -2147483648
-    i32.ge_u
-    br_if $__inlined_func$~lib/util/math/exp2_lut$1
-    drop
-    local.get $5
-    i32.const 1033
+    i32.const 63
     i32.ge_u
     if
-     f64.const 0
-     local.get $4
-     i64.const -4503599627370496
-     i64.eq
-     br_if $__inlined_func$~lib/util/math/exp2_lut$1
-     drop
-     local.get $0
      f64.const 1
-     f64.add
      local.get $5
-     i32.const 2047
+     i32.const 969
+     i32.sub
+     i32.const -2147483648
      i32.ge_u
      br_if $__inlined_func$~lib/util/math/exp2_lut$1
      drop
-     f64.const inf
+     local.get $5
+     i32.const 1033
+     i32.ge_u
+     if
+      f64.const 0
+      local.get $4
+      i64.const -4503599627370496
+      i64.eq
+      br_if $__inlined_func$~lib/util/math/exp2_lut$1
+      drop
+      local.get $0
+      f64.const 1
+      f64.add
+      local.get $5
+      i32.const 2047
+      i32.ge_u
+      br_if $__inlined_func$~lib/util/math/exp2_lut$1
+      drop
+      f64.const inf
+      local.get $4
+      i64.const 0
+      i64.ge_s
+      br_if $__inlined_func$~lib/util/math/exp2_lut$1
+      drop
+      f64.const 0
+      local.get $4
+      i64.const -4570929321408987136
+      i64.ge_u
+      br_if $__inlined_func$~lib/util/math/exp2_lut$1
+      drop
+     end
+     local.get $5
+     i32.const 0
      local.get $4
-     i64.const 0
-     i64.ge_s
-     br_if $__inlined_func$~lib/util/math/exp2_lut$1
-     drop
-     f64.const 0
-     local.get $4
-     i64.const -4570929321408987136
-     i64.ge_u
-     br_if $__inlined_func$~lib/util/math/exp2_lut$1
-     drop
+     i64.const 1
+     i64.shl
+     i64.const -9143996093422370816
+     i64.le_u
+     select
+     local.set $5
     end
-    local.get $5
-    i32.const 0
-    local.get $4
+    local.get $0
+    f64.const 52776558133248
+    f64.add
+    local.tee $3
+    i64.reinterpret_f64
+    local.tee $7
+    i64.const 45
+    i64.shl
+    local.get $7
+    i64.const 127
+    i64.and
     i64.const 1
     i64.shl
-    i64.const -9143996093422370816
-    i64.le_u
-    select
-    local.set $5
-   end
-   local.get $0
-   f64.const 52776558133248
-   f64.add
-   local.tee $3
-   i64.reinterpret_f64
-   local.tee $7
-   i64.const 45
-   i64.shl
-   local.get $7
-   i64.const 127
-   i64.and
-   i64.const 1
-   i64.shl
-   i32.wrap_i64
-   local.tee $8
-   i32.const 3
-   i32.shl
-   i32.const 4640
-   i32.add
-   i64.load offset=8
-   i64.add
-   local.set $4
-   local.get $0
-   local.get $3
-   f64.const -52776558133248
-   f64.add
-   f64.sub
-   local.tee $0
-   local.get $0
-   f64.mul
-   local.set $3
-   local.get $8
-   i32.const 3
-   i32.shl
-   i32.const 4640
-   i32.add
-   f64.load
-   local.get $0
-   f64.const 0.6931471805599453
-   f64.mul
-   f64.add
-   local.get $3
-   local.get $0
-   f64.const 0.0555041086686087
-   f64.mul
-   f64.const 0.24022650695909065
-   f64.add
-   f64.mul
-   f64.add
-   local.get $3
-   local.get $3
-   f64.mul
-   local.get $0
-   f64.const 1.3332074570119598e-03
-   f64.mul
-   f64.const 0.009618131975721055
-   f64.add
-   f64.mul
-   f64.add
-   local.set $0
-   local.get $5
-   i32.eqz
-   if
-    block $__inlined_func$~lib/util/math/specialcase2$1 (result f64)
-     local.get $7
-     i64.const 2147483648
-     i64.and
-     i64.eqz
-     if
+    i32.wrap_i64
+    local.tee $8
+    i32.const 3
+    i32.shl
+    i32.const 4640
+    i32.add
+    i64.load offset=8
+    i64.add
+    local.set $4
+    local.get $0
+    local.get $3
+    f64.const -52776558133248
+    f64.add
+    f64.sub
+    local.tee $0
+    local.get $0
+    f64.mul
+    local.set $3
+    local.get $8
+    i32.const 3
+    i32.shl
+    i32.const 4640
+    i32.add
+    f64.load
+    local.get $0
+    f64.const 0.6931471805599453
+    f64.mul
+    f64.add
+    local.get $3
+    local.get $0
+    f64.const 0.0555041086686087
+    f64.mul
+    f64.const 0.24022650695909065
+    f64.add
+    f64.mul
+    f64.add
+    local.get $3
+    local.get $3
+    f64.mul
+    local.get $0
+    f64.const 1.3332074570119598e-03
+    f64.mul
+    f64.const 0.009618131975721055
+    f64.add
+    f64.mul
+    f64.add
+    local.set $0
+    local.get $5
+    i32.eqz
+    if
+     block $__inlined_func$~lib/util/math/specialcase2$1 (result f64)
+      local.get $7
+      i64.const 2147483648
+      i64.and
+      i64.eqz
+      if
+       local.get $4
+       i64.const 4503599627370496
+       i64.sub
+       f64.reinterpret_i64
+       local.tee $3
+       local.get $0
+       f64.mul
+       local.get $3
+       f64.add
+       f64.const 2
+       f64.mul
+       br $__inlined_func$~lib/util/math/specialcase2$1
+      end
       local.get $4
-      i64.const 4503599627370496
-      i64.sub
+      i64.const 4602678819172646912
+      i64.add
       f64.reinterpret_i64
+      local.tee $6
+      local.get $0
+      f64.mul
+      local.get $6
+      f64.add
       local.tee $3
-      local.get $0
-      f64.mul
-      local.get $3
-      f64.add
-      f64.const 2
-      f64.mul
-      br $__inlined_func$~lib/util/math/specialcase2$1
-     end
-     local.get $4
-     i64.const 4602678819172646912
-     i64.add
-     f64.reinterpret_i64
-     local.tee $6
-     local.get $0
-     f64.mul
-     local.get $6
-     f64.add
-     local.tee $3
-     f64.const 1
-     f64.lt
-     if (result f64)
-      local.get $3
       f64.const 1
-      f64.add
-      local.tee $9
-      f64.const 1
-      local.get $9
-      f64.sub
-      local.get $3
-      f64.add
-      local.get $6
-      local.get $3
-      f64.sub
-      local.get $6
-      local.get $0
+      f64.lt
+      if (result f64)
+       local.get $3
+       f64.const 1
+       f64.add
+       local.tee $9
+       f64.const 1
+       local.get $9
+       f64.sub
+       local.get $3
+       f64.add
+       local.get $6
+       local.get $3
+       f64.sub
+       local.get $6
+       local.get $0
+       f64.mul
+       f64.add
+       f64.add
+       f64.add
+       f64.const -1
+       f64.add
+      else
+       local.get $3
+      end
+      f64.const 2.2250738585072014e-308
       f64.mul
-      f64.add
-      f64.add
-      f64.add
-      f64.const -1
-      f64.add
-     else
-      local.get $3
      end
-     f64.const 2.2250738585072014e-308
-     f64.mul
+     br $__inlined_func$~lib/util/math/exp2_lut$1
     end
-    br $__inlined_func$~lib/util/math/exp2_lut$1
+    local.get $4
+    f64.reinterpret_i64
+    local.tee $3
+    local.get $0
+    f64.mul
+    local.get $3
+    f64.add
    end
-   local.get $4
-   f64.reinterpret_i64
-   local.tee $3
+   local.tee $0
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$37
+   drop
    local.get $0
-   f64.mul
-   local.get $3
-   f64.add
+   local.get $0
+   f64.ne
+   local.get $1
+   local.get $1
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$37
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$37
+   drop
+   i32.const 1
   end
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f64>
  )
  (func $std/math/test_exp2f (param $0 f32) (param $1 f32) (param $2 f32) (result i32)
   (local $3 f64)
@@ -5624,95 +6410,181 @@
   (local $5 i32)
   (local $6 i32)
   (local $7 f64)
-  block $__inlined_func$~lib/util/math/exp2f_lut$1 (result f32)
-   local.get $0
-   i32.reinterpret_f32
-   local.tee $5
-   i32.const 20
-   i32.shr_u
-   i32.const 2047
-   i32.and
-   local.tee $6
-   i32.const 1072
-   i32.ge_u
-   if
-    f32.const 0
-    local.get $5
-    i32.const -8388608
-    i32.eq
-    br_if $__inlined_func$~lib/util/math/exp2f_lut$1
-    drop
+  block $__inlined_func$std/math/check<f32>$38 (result i32)
+   i32.const 1
+   local.get $1
+   block $__inlined_func$~lib/util/math/exp2f_lut$1 (result f32)
     local.get $0
-    local.get $0
-    f32.add
-    local.get $6
-    i32.const 2040
+    i32.reinterpret_f32
+    local.tee $5
+    i32.const 20
+    i32.shr_u
+    i32.const 2047
+    i32.and
+    local.tee $6
+    i32.const 1072
     i32.ge_u
-    br_if $__inlined_func$~lib/util/math/exp2f_lut$1
-    drop
+    if
+     f32.const 0
+     local.get $5
+     i32.const -8388608
+     i32.eq
+     br_if $__inlined_func$~lib/util/math/exp2f_lut$1
+     drop
+     local.get $0
+     local.get $0
+     f32.add
+     local.get $6
+     i32.const 2040
+     i32.ge_u
+     br_if $__inlined_func$~lib/util/math/exp2f_lut$1
+     drop
+     local.get $0
+     f32.const 1701411834604692317316873e14
+     f32.mul
+     local.get $0
+     f32.const 0
+     f32.gt
+     br_if $__inlined_func$~lib/util/math/exp2f_lut$1
+     drop
+     f32.const 0
+     local.get $0
+     f32.const -150
+     f32.le
+     br_if $__inlined_func$~lib/util/math/exp2f_lut$1
+     drop
+    end
     local.get $0
-    f32.const 1701411834604692317316873e14
-    f32.mul
-    local.get $0
-    f32.const 0
-    f32.gt
-    br_if $__inlined_func$~lib/util/math/exp2f_lut$1
-    drop
-    f32.const 0
-    local.get $0
-    f32.const -150
-    f32.le
-    br_if $__inlined_func$~lib/util/math/exp2f_lut$1
-    drop
+    f64.promote_f32
+    local.tee $3
+    f64.const 211106232532992
+    f64.add
+    local.tee $7
+    i64.reinterpret_f64
+    local.set $4
+    local.get $3
+    local.get $7
+    f64.const -211106232532992
+    f64.add
+    f64.sub
+    local.tee $3
+    f64.const 0.6931471806916203
+    f64.mul
+    f64.const 1
+    f64.add
+    local.get $3
+    f64.const 0.05550361559341535
+    f64.mul
+    f64.const 0.2402284522445722
+    f64.add
+    local.get $3
+    local.get $3
+    f64.mul
+    f64.mul
+    f64.add
+    local.get $4
+    i32.wrap_i64
+    i32.const 31
+    i32.and
+    i32.const 3
+    i32.shl
+    i32.const 6688
+    i32.add
+    i64.load
+    local.get $4
+    i64.const 47
+    i64.shl
+    i64.add
+    f64.reinterpret_i64
+    f64.mul
+    f32.demote_f64
    end
+   local.tee $0
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$38
+   drop
    local.get $0
-   f64.promote_f32
-   local.tee $3
-   f64.const 211106232532992
-   f64.add
-   local.tee $7
-   i64.reinterpret_f64
-   local.set $4
-   local.get $3
-   local.get $7
-   f64.const -211106232532992
-   f64.add
-   f64.sub
-   local.tee $3
-   f64.const 0.6931471806916203
-   f64.mul
-   f64.const 1
-   f64.add
-   local.get $3
-   f64.const 0.05550361559341535
-   f64.mul
-   f64.const 0.2402284522445722
-   f64.add
-   local.get $3
-   local.get $3
-   f64.mul
-   f64.mul
-   f64.add
-   local.get $4
-   i32.wrap_i64
-   i32.const 31
-   i32.and
-   i32.const 3
-   i32.shl
-   i32.const 6688
-   i32.add
-   i64.load
-   local.get $4
-   i64.const 47
-   i64.shl
-   i64.add
-   f64.reinterpret_i64
-   f64.mul
-   f32.demote_f64
+   local.get $0
+   f32.ne
+   local.get $1
+   local.get $1
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$38
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$38
+   drop
+   i32.const 1
   end
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f32>
+ )
+ (func $std/math/test_floor (param $0 f64) (param $1 f64) (result i32)
+  block $__inlined_func$std/math/check<f64>$39 (result i32)
+   i32.const 1
+   local.get $1
+   local.get $0
+   f64.floor
+   local.tee $0
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$39
+   drop
+   local.get $0
+   local.get $0
+   f64.ne
+   local.get $1
+   local.get $1
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$39
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   f64.const 0
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$39
+   drop
+   i32.const 1
+  end
+ )
+ (func $std/math/test_floorf (param $0 f32) (param $1 f32) (result i32)
+  block $__inlined_func$std/math/check<f32>$40 (result i32)
+   i32.const 1
+   local.get $1
+   local.get $0
+   f32.floor
+   local.tee $0
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$40
+   drop
+   local.get $0
+   local.get $0
+   f32.ne
+   local.get $1
+   local.get $1
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$40
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   f32.const 0
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$40
+   drop
+   i32.const 1
+  end
  )
  (func $std/math/test_hypot (param $0 f64) (param $1 f64) (param $2 f64) (param $3 f64) (result i32)
   (local $4 i64)
@@ -5726,284 +6598,380 @@
   (local $12 f64)
   (local $13 f64)
   (local $14 i64)
-  block $__inlined_func$~lib/math/NativeMath.hypot$24 (result f64)
-   local.get $0
-   i64.reinterpret_f64
-   i64.const 9223372036854775807
-   i64.and
-   local.tee $5
-   local.get $1
-   i64.reinterpret_f64
-   i64.const 9223372036854775807
-   i64.and
-   local.tee $4
-   i64.lt_u
-   if
-    local.get $5
-    local.set $14
-    local.get $4
-    local.set $5
-    local.get $14
-    local.set $4
-   end
-   local.get $4
-   f64.reinterpret_i64
-   local.tee $0
-   local.get $4
-   i64.const 52
-   i64.shr_u
-   i32.wrap_i64
-   local.tee $10
-   i32.const 2047
-   i32.eq
-   br_if $__inlined_func$~lib/math/NativeMath.hypot$24
-   drop
-   local.get $5
-   f64.reinterpret_i64
-   local.tee $1
-   local.get $4
-   i64.eqz
-   local.get $5
-   i64.const 52
-   i64.shr_u
-   i32.wrap_i64
-   local.tee $11
-   i32.const 2047
-   i32.eq
-   i32.or
-   br_if $__inlined_func$~lib/math/NativeMath.hypot$24
-   drop
-   local.get $1
-   local.get $0
-   f64.add
-   local.get $11
-   local.get $10
-   i32.sub
-   i32.const 64
-   i32.gt_s
-   br_if $__inlined_func$~lib/math/NativeMath.hypot$24
-   drop
-   f64.const 1
-   local.set $9
-   local.get $11
-   i32.const 1533
-   i32.gt_u
-   if (result f64)
-    f64.const 5260135901548373507240989e186
-    local.set $9
+  block $__inlined_func$std/math/check<f64>$41 (result i32)
+   i32.const 1
+   local.get $2
+   block $__inlined_func$~lib/math/NativeMath.hypot$19 (result f64)
     local.get $0
-    f64.const 1.90109156629516e-211
-    f64.mul
-    local.set $0
+    i64.reinterpret_f64
+    i64.const 9223372036854775807
+    i64.and
+    local.tee $5
     local.get $1
-    f64.const 1.90109156629516e-211
-    f64.mul
-   else
+    i64.reinterpret_f64
+    i64.const 9223372036854775807
+    i64.and
+    local.tee $4
+    i64.lt_u
+    if
+     local.get $5
+     local.set $14
+     local.get $4
+     local.set $5
+     local.get $14
+     local.set $4
+    end
+    local.get $4
+    f64.reinterpret_i64
+    local.tee $0
+    local.get $4
+    i64.const 52
+    i64.shr_u
+    i32.wrap_i64
+    local.tee $10
+    i32.const 2047
+    i32.eq
+    br_if $__inlined_func$~lib/math/NativeMath.hypot$19
+    drop
+    local.get $5
+    f64.reinterpret_i64
+    local.tee $1
+    local.get $4
+    i64.eqz
+    local.get $5
+    i64.const 52
+    i64.shr_u
+    i32.wrap_i64
+    local.tee $11
+    i32.const 2047
+    i32.eq
+    i32.or
+    br_if $__inlined_func$~lib/math/NativeMath.hypot$19
+    drop
+    local.get $1
+    local.get $0
+    f64.add
+    local.get $11
     local.get $10
-    i32.const 573
-    i32.lt_u
+    i32.sub
+    i32.const 64
+    i32.gt_s
+    br_if $__inlined_func$~lib/math/NativeMath.hypot$19
+    drop
+    f64.const 1
+    local.set $9
+    local.get $11
+    i32.const 1533
+    i32.gt_u
     if (result f64)
-     f64.const 1.90109156629516e-211
+     f64.const 5260135901548373507240989e186
      local.set $9
      local.get $0
-     f64.const 5260135901548373507240989e186
+     f64.const 1.90109156629516e-211
      f64.mul
      local.set $0
      local.get $1
-     f64.const 5260135901548373507240989e186
+     f64.const 1.90109156629516e-211
      f64.mul
     else
-     local.get $1
+     local.get $10
+     i32.const 573
+     i32.lt_u
+     if (result f64)
+      f64.const 1.90109156629516e-211
+      local.set $9
+      local.get $0
+      f64.const 5260135901548373507240989e186
+      f64.mul
+      local.set $0
+      local.get $1
+      f64.const 5260135901548373507240989e186
+      f64.mul
+     else
+      local.get $1
+     end
     end
+    local.tee $6
+    local.get $6
+    local.get $6
+    f64.const 134217729
+    f64.mul
+    local.tee $1
+    f64.sub
+    local.get $1
+    f64.add
+    local.tee $7
+    f64.sub
+    local.set $12
+    local.get $0
+    local.get $0
+    local.get $0
+    f64.const 134217729
+    f64.mul
+    local.tee $1
+    f64.sub
+    local.get $1
+    f64.add
+    local.tee $8
+    f64.sub
+    local.set $13
+    local.get $9
+    local.get $8
+    local.get $8
+    f64.mul
+    local.get $0
+    local.get $0
+    f64.mul
+    local.tee $1
+    f64.sub
+    local.get $8
+    local.get $8
+    f64.add
+    local.get $13
+    f64.add
+    local.get $13
+    f64.mul
+    f64.add
+    local.get $7
+    local.get $7
+    f64.mul
+    local.get $6
+    local.get $6
+    f64.mul
+    local.tee $0
+    f64.sub
+    local.get $7
+    local.get $7
+    f64.add
+    local.get $12
+    f64.add
+    local.get $12
+    f64.mul
+    f64.add
+    f64.add
+    local.get $1
+    f64.add
+    local.get $0
+    f64.add
+    f64.sqrt
+    f64.mul
    end
-   local.tee $6
-   local.get $6
-   local.get $6
-   f64.const 134217729
-   f64.mul
-   local.tee $1
-   f64.sub
-   local.get $1
-   f64.add
-   local.tee $7
-   f64.sub
-   local.set $12
-   local.get $0
-   local.get $0
-   local.get $0
-   f64.const 134217729
-   f64.mul
-   local.tee $1
-   f64.sub
-   local.get $1
-   f64.add
-   local.tee $8
-   f64.sub
-   local.set $13
-   local.get $9
-   local.get $8
-   local.get $8
-   f64.mul
-   local.get $0
-   local.get $0
-   f64.mul
-   local.tee $1
-   f64.sub
-   local.get $8
-   local.get $8
-   f64.add
-   local.get $13
-   f64.add
-   local.get $13
-   f64.mul
-   f64.add
-   local.get $7
-   local.get $7
-   f64.mul
-   local.get $6
-   local.get $6
-   f64.mul
    local.tee $0
-   f64.sub
-   local.get $7
-   local.get $7
-   f64.add
-   local.get $12
-   f64.add
-   local.get $12
-   f64.mul
-   f64.add
-   f64.add
-   local.get $1
-   f64.add
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$41
+   drop
    local.get $0
-   f64.add
-   f64.sqrt
-   f64.mul
+   local.get $0
+   f64.ne
+   local.get $2
+   local.get $2
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$41
+   drop
+   i32.const 0
+   local.get $0
+   local.get $2
+   local.get $3
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$41
+   drop
+   i32.const 1
   end
-  local.get $2
-  local.get $3
-  return_call $std/math/check<f64>
  )
  (func $std/math/test_hypotf (param $0 f32) (param $1 f32) (param $2 f32) (param $3 f32) (result i32)
   (local $4 i32)
   (local $5 f32)
   (local $6 i32)
   (local $7 i32)
-  block $__inlined_func$~lib/math/NativeMathf.hypot$25 (result f32)
-   local.get $0
-   i32.reinterpret_f32
-   i32.const 2147483647
-   i32.and
-   local.tee $6
-   local.get $1
-   i32.reinterpret_f32
-   i32.const 2147483647
-   i32.and
-   local.tee $4
-   i32.lt_u
-   if
-    local.get $6
-    local.set $7
-    local.get $4
-    local.set $6
-    local.get $7
-    local.set $4
-   end
-   local.get $4
-   f32.reinterpret_i32
-   local.tee $5
-   local.get $4
-   i32.const 2139095040
-   i32.eq
-   br_if $__inlined_func$~lib/math/NativeMathf.hypot$25
-   drop
-   local.get $6
-   f32.reinterpret_i32
-   local.tee $0
-   local.get $5
-   f32.add
-   local.get $4
-   i32.eqz
-   local.get $6
-   i32.const 2139095040
-   i32.ge_u
-   i32.or
-   local.get $6
-   local.get $4
-   i32.sub
-   i32.const 209715200
-   i32.ge_u
-   i32.or
-   br_if $__inlined_func$~lib/math/NativeMathf.hypot$25
-   drop
-   f32.const 1
-   local.set $1
-   local.get $6
-   i32.const 1568669696
-   i32.ge_u
-   if (result f32)
-    f32.const 1237940039285380274899124e3
-    local.set $1
-    local.get $5
-    f32.const 8.077935669463161e-28
-    f32.mul
-    local.set $5
+  block $__inlined_func$std/math/check<f32>$42 (result i32)
+   i32.const 1
+   local.get $2
+   block $__inlined_func$~lib/math/NativeMathf.hypot$20 (result f32)
     local.get $0
-    f32.const 8.077935669463161e-28
-    f32.mul
-   else
-    local.get $4
-    i32.const 562036736
+    i32.reinterpret_f32
+    i32.const 2147483647
+    i32.and
+    local.tee $6
+    local.get $1
+    i32.reinterpret_f32
+    i32.const 2147483647
+    i32.and
+    local.tee $4
     i32.lt_u
+    if
+     local.get $6
+     local.set $7
+     local.get $4
+     local.set $6
+     local.get $7
+     local.set $4
+    end
+    local.get $4
+    f32.reinterpret_i32
+    local.tee $5
+    local.get $4
+    i32.const 2139095040
+    i32.eq
+    br_if $__inlined_func$~lib/math/NativeMathf.hypot$20
+    drop
+    local.get $6
+    f32.reinterpret_i32
+    local.tee $0
+    local.get $5
+    f32.add
+    local.get $4
+    i32.eqz
+    local.get $6
+    i32.const 2139095040
+    i32.ge_u
+    i32.or
+    local.get $6
+    local.get $4
+    i32.sub
+    i32.const 209715200
+    i32.ge_u
+    i32.or
+    br_if $__inlined_func$~lib/math/NativeMathf.hypot$20
+    drop
+    f32.const 1
+    local.set $1
+    local.get $6
+    i32.const 1568669696
+    i32.ge_u
     if (result f32)
-     f32.const 8.077935669463161e-28
+     f32.const 1237940039285380274899124e3
      local.set $1
      local.get $5
-     f32.const 1237940039285380274899124e3
+     f32.const 8.077935669463161e-28
      f32.mul
      local.set $5
      local.get $0
-     f32.const 1237940039285380274899124e3
+     f32.const 8.077935669463161e-28
      f32.mul
     else
-     local.get $0
+     local.get $4
+     i32.const 562036736
+     i32.lt_u
+     if (result f32)
+      f32.const 8.077935669463161e-28
+      local.set $1
+      local.get $5
+      f32.const 1237940039285380274899124e3
+      f32.mul
+      local.set $5
+      local.get $0
+      f32.const 1237940039285380274899124e3
+      f32.mul
+     else
+      local.get $0
+     end
     end
+    local.set $0
+    local.get $1
+    local.get $0
+    f64.promote_f32
+    local.get $0
+    f64.promote_f32
+    f64.mul
+    local.get $5
+    f64.promote_f32
+    local.get $5
+    f64.promote_f32
+    f64.mul
+    f64.add
+    f32.demote_f64
+    f32.sqrt
+    f32.mul
    end
-   local.set $0
-   local.get $1
+   local.tee $0
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$42
+   drop
    local.get $0
-   f64.promote_f32
    local.get $0
-   f64.promote_f32
-   f64.mul
-   local.get $5
-   f64.promote_f32
-   local.get $5
-   f64.promote_f32
-   f64.mul
-   f64.add
-   f32.demote_f64
-   f32.sqrt
-   f32.mul
+   f32.ne
+   local.get $2
+   local.get $2
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$42
+   drop
+   i32.const 0
+   local.get $0
+   local.get $2
+   local.get $3
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$42
+   drop
+   i32.const 1
   end
-  local.get $2
-  local.get $3
-  return_call $std/math/check<f32>
  )
  (func $std/math/test_log (param $0 f64) (param $1 f64) (param $2 f64) (result i32)
-  local.get $0
-  call $~lib/math/NativeMath.log
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f64>
+  block $__inlined_func$std/math/check<f64>$43 (result i32)
+   i32.const 1
+   local.get $1
+   local.get $0
+   call $~lib/math/NativeMath.log
+   local.tee $0
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$43
+   drop
+   local.get $0
+   local.get $0
+   f64.ne
+   local.get $1
+   local.get $1
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$43
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$43
+   drop
+   i32.const 1
+  end
  )
  (func $std/math/test_logf (param $0 f32) (param $1 f32) (result i32)
-  local.get $0
-  call $~lib/math/NativeMathf.log
-  local.get $1
-  f32.const 0
-  return_call $std/math/check<f32>
+  block $__inlined_func$std/math/check<f32>$44 (result i32)
+   i32.const 1
+   local.get $1
+   local.get $0
+   call $~lib/math/NativeMathf.log
+   local.tee $0
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$44
+   drop
+   local.get $0
+   local.get $0
+   f32.ne
+   local.get $1
+   local.get $1
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$44
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   f32.const 0
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$44
+   drop
+   i32.const 1
+  end
  )
  (func $std/math/test_log10 (param $0 f64) (param $1 f64) (param $2 f64) (result i32)
   (local $3 f64)
@@ -6015,197 +6983,221 @@
   (local $9 i32)
   (local $10 i32)
   (local $11 f64)
-  block $__inlined_func$~lib/math/NativeMath.log10$26 (result f64)
-   local.get $0
-   i64.reinterpret_f64
-   local.tee $6
-   i64.const 32
-   i64.shr_u
-   i32.wrap_i64
-   local.tee $4
-   i32.const 31
-   i32.shr_u
-   local.tee $9
-   local.get $4
-   i32.const 1048576
-   i32.lt_u
-   i32.or
-   if
-    f64.const -1
+  block $__inlined_func$std/math/check<f64>$45 (result i32)
+   i32.const 1
+   local.get $1
+   block $__inlined_func$~lib/math/NativeMath.log10$21 (result f64)
     local.get $0
-    local.get $0
-    f64.mul
-    f64.div
-    local.get $6
-    i64.const 1
-    i64.shl
-    i64.eqz
-    br_if $__inlined_func$~lib/math/NativeMath.log10$26
-    drop
-    local.get $0
-    local.get $0
-    f64.sub
-    f64.const 0
-    f64.div
-    local.get $9
-    br_if $__inlined_func$~lib/math/NativeMath.log10$26
-    drop
-    i32.const -54
-    local.set $10
-    local.get $0
-    f64.const 18014398509481984
-    f64.mul
     i64.reinterpret_f64
     local.tee $6
     i64.const 32
     i64.shr_u
     i32.wrap_i64
-    local.set $4
-   else
+    local.tee $4
+    i32.const 31
+    i32.shr_u
+    local.tee $9
     local.get $4
-    i32.const 2146435072
-    i32.ge_u
+    i32.const 1048576
+    i32.lt_u
+    i32.or
     if
+     f64.const -1
      local.get $0
-     br $__inlined_func$~lib/math/NativeMath.log10$26
-    else
-     f64.const 0
+     local.get $0
+     f64.mul
+     f64.div
      local.get $6
-     i64.const 32
+     i64.const 1
      i64.shl
      i64.eqz
-     local.get $4
-     i32.const 1072693248
-     i32.eq
-     i32.and
-     br_if $__inlined_func$~lib/math/NativeMath.log10$26
+     br_if $__inlined_func$~lib/math/NativeMath.log10$21
      drop
+     local.get $0
+     local.get $0
+     f64.sub
+     f64.const 0
+     f64.div
+     local.get $9
+     br_if $__inlined_func$~lib/math/NativeMath.log10$21
+     drop
+     i32.const -54
+     local.set $10
+     local.get $0
+     f64.const 18014398509481984
+     f64.mul
+     i64.reinterpret_f64
+     local.tee $6
+     i64.const 32
+     i64.shr_u
+     i32.wrap_i64
+     local.set $4
+    else
+     local.get $4
+     i32.const 2146435072
+     i32.ge_u
+     if
+      local.get $0
+      br $__inlined_func$~lib/math/NativeMath.log10$21
+     else
+      f64.const 0
+      local.get $6
+      i64.const 32
+      i64.shl
+      i64.eqz
+      local.get $4
+      i32.const 1072693248
+      i32.eq
+      i32.and
+      br_if $__inlined_func$~lib/math/NativeMath.log10$21
+      drop
+     end
     end
+    local.get $6
+    i64.const 4294967295
+    i64.and
+    local.get $4
+    i32.const 614242
+    i32.add
+    local.tee $4
+    i32.const 1048575
+    i32.and
+    i32.const 1072079006
+    i32.add
+    i64.extend_i32_u
+    i64.const 32
+    i64.shl
+    i64.or
+    f64.reinterpret_i64
+    f64.const -1
+    f64.add
+    local.tee $3
+    f64.const 0.5
+    f64.mul
+    local.get $3
+    f64.mul
+    local.set $5
+    local.get $3
+    local.get $3
+    f64.const 2
+    f64.add
+    f64.div
+    local.tee $7
+    local.get $7
+    f64.mul
+    local.tee $8
+    local.get $8
+    f64.mul
+    local.set $0
+    local.get $3
+    local.get $3
+    local.get $5
+    f64.sub
+    i64.reinterpret_f64
+    i64.const -4294967296
+    i64.and
+    f64.reinterpret_i64
+    local.tee $3
+    f64.sub
+    local.get $5
+    f64.sub
+    local.get $7
+    local.get $5
+    local.get $8
+    local.get $0
+    local.get $0
+    local.get $0
+    f64.const 0.14798198605116586
+    f64.mul
+    f64.const 0.1818357216161805
+    f64.add
+    f64.mul
+    f64.const 0.2857142874366239
+    f64.add
+    f64.mul
+    f64.const 0.6666666666666735
+    f64.add
+    f64.mul
+    local.get $0
+    local.get $0
+    local.get $0
+    f64.const 0.15313837699209373
+    f64.mul
+    f64.const 0.22222198432149784
+    f64.add
+    f64.mul
+    f64.const 0.3999999999940942
+    f64.add
+    f64.mul
+    f64.add
+    f64.add
+    f64.mul
+    f64.add
+    local.set $0
+    local.get $10
+    local.get $4
+    i32.const 20
+    i32.shr_u
+    i32.const 1023
+    i32.sub
+    i32.add
+    f64.convert_i32_s
+    local.tee $7
+    f64.const 0.30102999566361177
+    f64.mul
+    local.tee $8
+    local.get $3
+    f64.const 0.4342944818781689
+    f64.mul
+    local.tee $11
+    f64.add
+    local.set $5
+    local.get $7
+    f64.const 3.694239077158931e-13
+    f64.mul
+    local.get $0
+    local.get $3
+    f64.add
+    f64.const 2.5082946711645275e-11
+    f64.mul
+    f64.add
+    local.get $0
+    f64.const 0.4342944818781689
+    f64.mul
+    f64.add
+    local.get $8
+    local.get $5
+    f64.sub
+    local.get $11
+    f64.add
+    f64.add
+    local.get $5
+    f64.add
    end
-   local.get $6
-   i64.const 4294967295
-   i64.and
-   local.get $4
-   i32.const 614242
-   i32.add
-   local.tee $4
-   i32.const 1048575
-   i32.and
-   i32.const 1072079006
-   i32.add
-   i64.extend_i32_u
-   i64.const 32
-   i64.shl
-   i64.or
-   f64.reinterpret_i64
-   f64.const -1
-   f64.add
-   local.tee $3
-   f64.const 0.5
-   f64.mul
-   local.get $3
-   f64.mul
-   local.set $5
-   local.get $3
-   local.get $3
-   f64.const 2
-   f64.add
-   f64.div
-   local.tee $7
-   local.get $7
-   f64.mul
-   local.tee $8
-   local.get $8
-   f64.mul
-   local.set $0
-   local.get $3
-   local.get $3
-   local.get $5
-   f64.sub
-   i64.reinterpret_f64
-   i64.const -4294967296
-   i64.and
-   f64.reinterpret_i64
-   local.tee $3
-   f64.sub
-   local.get $5
-   f64.sub
-   local.get $7
-   local.get $5
-   local.get $8
+   local.tee $0
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$45
+   drop
    local.get $0
    local.get $0
+   f64.ne
+   local.get $1
+   local.get $1
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$45
+   drop
+   i32.const 0
    local.get $0
-   f64.const 0.14798198605116586
-   f64.mul
-   f64.const 0.1818357216161805
-   f64.add
-   f64.mul
-   f64.const 0.2857142874366239
-   f64.add
-   f64.mul
-   f64.const 0.6666666666666735
-   f64.add
-   f64.mul
-   local.get $0
-   local.get $0
-   local.get $0
-   f64.const 0.15313837699209373
-   f64.mul
-   f64.const 0.22222198432149784
-   f64.add
-   f64.mul
-   f64.const 0.3999999999940942
-   f64.add
-   f64.mul
-   f64.add
-   f64.add
-   f64.mul
-   f64.add
-   local.set $0
-   local.get $10
-   local.get $4
-   i32.const 20
-   i32.shr_u
-   i32.const 1023
-   i32.sub
-   i32.add
-   f64.convert_i32_s
-   local.tee $7
-   f64.const 0.30102999566361177
-   f64.mul
-   local.tee $8
-   local.get $3
-   f64.const 0.4342944818781689
-   f64.mul
-   local.tee $11
-   f64.add
-   local.set $5
-   local.get $7
-   f64.const 3.694239077158931e-13
-   f64.mul
-   local.get $0
-   local.get $3
-   f64.add
-   f64.const 2.5082946711645275e-11
-   f64.mul
-   f64.add
-   local.get $0
-   f64.const 0.4342944818781689
-   f64.mul
-   f64.add
-   local.get $8
-   local.get $5
-   f64.sub
-   local.get $11
-   f64.add
-   f64.add
-   local.get $5
-   f64.add
+   local.get $1
+   local.get $2
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$45
+   drop
+   i32.const 1
   end
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f64>
  )
  (func $std/math/test_log10f (param $0 f32) (param $1 f32) (param $2 f32) (result i32)
   (local $3 i32)
@@ -6216,167 +7208,239 @@
   (local $8 i32)
   (local $9 i32)
   (local $10 f32)
-  block $__inlined_func$~lib/math/NativeMathf.log10$27 (result f32)
-   local.get $0
-   i32.reinterpret_f32
-   local.tee $3
-   i32.const 31
-   i32.shr_u
-   local.tee $8
-   local.get $3
-   i32.const 8388608
-   i32.lt_u
-   i32.or
-   if
-    f32.const -1
+  block $__inlined_func$std/math/check<f32>$46 (result i32)
+   i32.const 1
+   local.get $1
+   block $__inlined_func$~lib/math/NativeMathf.log10$22 (result f32)
     local.get $0
+    i32.reinterpret_f32
+    local.tee $3
+    i32.const 31
+    i32.shr_u
+    local.tee $8
+    local.get $3
+    i32.const 8388608
+    i32.lt_u
+    i32.or
+    if
+     f32.const -1
+     local.get $0
+     local.get $0
+     f32.mul
+     f32.div
+     local.get $3
+     i32.const 1
+     i32.shl
+     i32.eqz
+     br_if $__inlined_func$~lib/math/NativeMathf.log10$22
+     drop
+     local.get $0
+     local.get $0
+     f32.sub
+     f32.const 0
+     f32.div
+     local.get $8
+     br_if $__inlined_func$~lib/math/NativeMathf.log10$22
+     drop
+     i32.const -25
+     local.set $9
+     local.get $0
+     f32.const 33554432
+     f32.mul
+     i32.reinterpret_f32
+     local.set $3
+    else
+     local.get $3
+     i32.const 2139095040
+     i32.ge_u
+     if
+      local.get $0
+      br $__inlined_func$~lib/math/NativeMathf.log10$22
+     else
+      f32.const 0
+      local.get $3
+      i32.const 1065353216
+      i32.eq
+      br_if $__inlined_func$~lib/math/NativeMathf.log10$22
+      drop
+     end
+    end
+    local.get $3
+    i32.const 4913933
+    i32.add
+    local.tee $3
+    i32.const 8388607
+    i32.and
+    i32.const 1060439283
+    i32.add
+    f32.reinterpret_i32
+    f32.const -1
+    f32.add
+    local.tee $0
+    local.get $0
+    f32.const 2
+    f32.add
+    f32.div
+    local.tee $5
+    local.get $5
+    f32.mul
+    local.tee $6
+    local.get $6
+    f32.mul
+    local.set $4
+    local.get $9
+    local.get $3
+    i32.const 23
+    i32.shr_u
+    i32.const 127
+    i32.sub
+    i32.add
+    f32.convert_i32_s
+    local.tee $10
+    f32.const 7.903415166765626e-07
+    f32.mul
+    local.get $0
+    local.get $0
+    local.get $0
+    f32.const 0.5
+    f32.mul
     local.get $0
     f32.mul
-    f32.div
-    local.get $3
-    i32.const 1
-    i32.shl
-    i32.eqz
-    br_if $__inlined_func$~lib/math/NativeMathf.log10$27
-    drop
-    local.get $0
+    local.tee $0
+    f32.sub
+    i32.reinterpret_f32
+    i32.const -4096
+    i32.and
+    f32.reinterpret_i32
+    local.tee $7
+    f32.sub
     local.get $0
     f32.sub
-    f32.const 0
-    f32.div
-    local.get $8
-    br_if $__inlined_func$~lib/math/NativeMathf.log10$27
-    drop
-    i32.const -25
-    local.set $9
+    local.get $5
     local.get $0
-    f32.const 33554432
+    local.get $6
+    local.get $4
+    f32.const 0.2849878668785095
     f32.mul
-    i32.reinterpret_f32
-    local.set $3
-   else
-    local.get $3
-    i32.const 2139095040
-    i32.ge_u
-    if
-     local.get $0
-     br $__inlined_func$~lib/math/NativeMathf.log10$27
-    else
-     f32.const 0
-     local.get $3
-     i32.const 1065353216
-     i32.eq
-     br_if $__inlined_func$~lib/math/NativeMathf.log10$27
-     drop
-    end
+    f32.const 0.6666666269302368
+    f32.add
+    f32.mul
+    local.get $4
+    local.get $4
+    f32.const 0.24279078841209412
+    f32.mul
+    f32.const 0.40000972151756287
+    f32.add
+    f32.mul
+    f32.add
+    f32.add
+    f32.mul
+    f32.add
+    local.tee $0
+    local.get $7
+    f32.add
+    f32.const -3.168997136526741e-05
+    f32.mul
+    f32.add
+    local.get $0
+    f32.const 0.434326171875
+    f32.mul
+    f32.add
+    local.get $7
+    f32.const 0.434326171875
+    f32.mul
+    f32.add
+    local.get $10
+    f32.const 0.3010292053222656
+    f32.mul
+    f32.add
    end
-   local.get $3
-   i32.const 4913933
-   i32.add
-   local.tee $3
-   i32.const 8388607
-   i32.and
-   i32.const 1060439283
-   i32.add
-   f32.reinterpret_i32
-   f32.const -1
-   f32.add
    local.tee $0
-   local.get $0
-   f32.const 2
-   f32.add
-   f32.div
-   local.tee $5
-   local.get $5
-   f32.mul
-   local.tee $6
-   local.get $6
-   f32.mul
-   local.set $4
-   local.get $9
-   local.get $3
-   i32.const 23
-   i32.shr_u
-   i32.const 127
-   i32.sub
-   i32.add
-   f32.convert_i32_s
-   local.tee $10
-   f32.const 7.903415166765626e-07
-   f32.mul
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$46
+   drop
    local.get $0
    local.get $0
+   f32.ne
+   local.get $1
+   local.get $1
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$46
+   drop
+   i32.const 0
    local.get $0
-   f32.const 0.5
-   f32.mul
-   local.get $0
-   f32.mul
-   local.tee $0
-   f32.sub
-   i32.reinterpret_f32
-   i32.const -4096
-   i32.and
-   f32.reinterpret_i32
-   local.tee $7
-   f32.sub
-   local.get $0
-   f32.sub
-   local.get $5
-   local.get $0
-   local.get $6
-   local.get $4
-   f32.const 0.2849878668785095
-   f32.mul
-   f32.const 0.6666666269302368
-   f32.add
-   f32.mul
-   local.get $4
-   local.get $4
-   f32.const 0.24279078841209412
-   f32.mul
-   f32.const 0.40000972151756287
-   f32.add
-   f32.mul
-   f32.add
-   f32.add
-   f32.mul
-   f32.add
-   local.tee $0
-   local.get $7
-   f32.add
-   f32.const -3.168997136526741e-05
-   f32.mul
-   f32.add
-   local.get $0
-   f32.const 0.434326171875
-   f32.mul
-   f32.add
-   local.get $7
-   f32.const 0.434326171875
-   f32.mul
-   f32.add
-   local.get $10
-   f32.const 0.3010292053222656
-   f32.mul
-   f32.add
+   local.get $1
+   local.get $2
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$46
+   drop
+   i32.const 1
   end
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f32>
  )
  (func $std/math/test_log1p (param $0 f64) (param $1 f64) (param $2 f64) (result i32)
-  local.get $0
-  call $~lib/math/NativeMath.log1p
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f64>
+  block $__inlined_func$std/math/check<f64>$47 (result i32)
+   i32.const 1
+   local.get $1
+   local.get $0
+   call $~lib/math/NativeMath.log1p
+   local.tee $0
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$47
+   drop
+   local.get $0
+   local.get $0
+   f64.ne
+   local.get $1
+   local.get $1
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$47
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$47
+   drop
+   i32.const 1
+  end
  )
  (func $std/math/test_log1pf (param $0 f32) (param $1 f32) (param $2 f32) (result i32)
-  local.get $0
-  call $~lib/math/NativeMathf.log1p
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f32>
+  block $__inlined_func$std/math/check<f32>$48 (result i32)
+   i32.const 1
+   local.get $1
+   local.get $0
+   call $~lib/math/NativeMathf.log1p
+   local.tee $0
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$48
+   drop
+   local.get $0
+   local.get $0
+   f32.ne
+   local.get $1
+   local.get $1
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$48
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$48
+   drop
+   i32.const 1
+  end
  )
  (func $std/math/test_log2 (param $0 f64) (param $1 f64) (param $2 f64) (result i32)
   (local $3 f64)
@@ -6389,47 +7453,211 @@
   (local $10 f64)
   (local $11 f64)
   (local $12 i32)
-  block $__inlined_func$~lib/util/math/log2_lut$1 (result f64)
-   local.get $0
-   i64.reinterpret_f64
-   local.tee $5
-   i64.const 4606800540372828160
-   i64.sub
-   i64.const 581272283906048
-   i64.lt_u
-   if
+  block $__inlined_func$std/math/check<f64>$49 (result i32)
+   i32.const 1
+   local.get $1
+   block $__inlined_func$~lib/util/math/log2_lut$1 (result f64)
     local.get $0
-    f64.const -1
+    i64.reinterpret_f64
+    local.tee $5
+    i64.const 4606800540372828160
+    i64.sub
+    i64.const 581272283906048
+    i64.lt_u
+    if
+     local.get $0
+     f64.const -1
+     f64.add
+     local.tee $0
+     i64.reinterpret_f64
+     i64.const -4294967296
+     i64.and
+     f64.reinterpret_i64
+     local.tee $8
+     f64.const 1.4426950407214463
+     f64.mul
+     local.set $6
+     local.get $0
+     local.get $0
+     f64.mul
+     local.tee $3
+     local.get $3
+     f64.mul
+     local.set $7
+     local.get $6
+     local.get $3
+     local.get $0
+     f64.const 0.48089834696298744
+     f64.mul
+     f64.const -0.7213475204444817
+     f64.add
+     f64.mul
+     local.tee $10
+     f64.add
+     local.tee $11
+     local.get $0
+     local.get $8
+     f64.sub
+     f64.const 1.4426950407214463
+     f64.mul
+     local.get $0
+     f64.const 1.6751713164886512e-10
+     f64.mul
+     f64.add
+     local.get $6
+     local.get $11
+     f64.sub
+     local.get $10
+     f64.add
+     f64.add
+     local.get $7
+     local.get $0
+     f64.const 0.2885390081805197
+     f64.mul
+     f64.const -0.360673760222145
+     f64.add
+     local.get $3
+     local.get $0
+     f64.const 0.2060992861022954
+     f64.mul
+     f64.const -0.24044917405728863
+     f64.add
+     f64.mul
+     f64.add
+     local.get $7
+     local.get $0
+     f64.const 0.1603032746063156
+     f64.mul
+     f64.const -0.18033596705327856
+     f64.add
+     local.get $3
+     local.get $0
+     f64.const 0.13046826811283835
+     f64.mul
+     f64.const -0.14483316576701266
+     f64.add
+     f64.mul
+     f64.add
+     f64.mul
+     f64.add
+     f64.mul
+     f64.add
+     f64.add
+     br $__inlined_func$~lib/util/math/log2_lut$1
+    end
+    local.get $5
+    i64.const 48
+    i64.shr_u
+    i32.wrap_i64
+    local.tee $4
+    i32.const 16
+    i32.sub
+    i32.const 32736
+    i32.ge_u
+    if
+     f64.const -1
+     local.get $0
+     local.get $0
+     f64.mul
+     f64.div
+     local.get $5
+     i64.const 1
+     i64.shl
+     i64.eqz
+     br_if $__inlined_func$~lib/util/math/log2_lut$1
+     drop
+     local.get $0
+     local.get $5
+     i64.const 9218868437227405312
+     i64.eq
+     br_if $__inlined_func$~lib/util/math/log2_lut$1
+     drop
+     local.get $0
+     local.get $0
+     f64.sub
+     local.tee $3
+     local.get $3
+     f64.div
+     i32.const 1
+     local.get $4
+     i32.const 32752
+     i32.and
+     i32.const 32752
+     i32.eq
+     local.get $4
+     i32.const 32768
+     i32.and
+     select
+     br_if $__inlined_func$~lib/util/math/log2_lut$1
+     drop
+     local.get $0
+     f64.const 4503599627370496
+     f64.mul
+     i64.reinterpret_f64
+     i64.const 234187180623265792
+     i64.sub
+     local.set $5
+    end
+    local.get $5
+    i64.const 4604367669032910848
+    i64.sub
+    local.tee $9
+    i64.const 46
+    i64.shr_u
+    i64.const 63
+    i64.and
+    i32.wrap_i64
+    local.set $4
+    local.get $9
+    i64.const 52
+    i64.shr_s
+    f64.convert_i64_s
+    local.get $4
+    i32.const 4
+    i32.shl
+    local.tee $4
+    i32.const 6944
+    i32.add
+    local.tee $12
+    f64.load offset=8
     f64.add
+    local.tee $3
+    local.get $5
+    local.get $9
+    i64.const -4503599627370496
+    i64.and
+    i64.sub
+    f64.reinterpret_i64
+    local.get $4
+    i32.const 7968
+    i32.add
+    local.tee $4
+    f64.load
+    f64.sub
+    local.get $4
+    f64.load offset=8
+    f64.sub
+    local.get $12
+    f64.load
+    f64.mul
     local.tee $0
     i64.reinterpret_f64
     i64.const -4294967296
     i64.and
     f64.reinterpret_i64
-    local.tee $8
+    local.tee $7
     f64.const 1.4426950407214463
     f64.mul
+    local.tee $8
+    f64.add
     local.set $6
-    local.get $0
-    local.get $0
-    f64.mul
-    local.tee $3
     local.get $3
-    f64.mul
-    local.set $7
     local.get $6
-    local.get $3
-    local.get $0
-    f64.const 0.48089834696298744
-    f64.mul
-    f64.const -0.7213475204444817
-    f64.add
-    f64.mul
-    local.tee $10
-    f64.add
-    local.tee $11
-    local.get $0
+    f64.sub
     local.get $8
+    f64.add
+    local.get $0
+    local.get $7
     f64.sub
     f64.const 1.4426950407214463
     f64.mul
@@ -6437,203 +7665,63 @@
     f64.const 1.6751713164886512e-10
     f64.mul
     f64.add
-    local.get $6
-    local.get $11
-    f64.sub
-    local.get $10
     f64.add
-    f64.add
-    local.get $7
-    local.get $0
-    f64.const 0.2885390081805197
-    f64.mul
-    f64.const -0.360673760222145
-    f64.add
-    local.get $3
-    local.get $0
-    f64.const 0.2060992861022954
-    f64.mul
-    f64.const -0.24044917405728863
-    f64.add
-    f64.mul
-    f64.add
-    local.get $7
-    local.get $0
-    f64.const 0.1603032746063156
-    f64.mul
-    f64.const -0.18033596705327856
-    f64.add
-    local.get $3
-    local.get $0
-    f64.const 0.13046826811283835
-    f64.mul
-    f64.const -0.14483316576701266
-    f64.add
-    f64.mul
-    f64.add
-    f64.mul
-    f64.add
-    f64.mul
-    f64.add
-    f64.add
-    br $__inlined_func$~lib/util/math/log2_lut$1
-   end
-   local.get $5
-   i64.const 48
-   i64.shr_u
-   i32.wrap_i64
-   local.tee $4
-   i32.const 16
-   i32.sub
-   i32.const 32736
-   i32.ge_u
-   if
-    f64.const -1
     local.get $0
     local.get $0
     f64.mul
-    f64.div
-    local.get $5
-    i64.const 1
-    i64.shl
-    i64.eqz
-    br_if $__inlined_func$~lib/util/math/log2_lut$1
-    drop
-    local.get $0
-    local.get $5
-    i64.const 9218868437227405312
-    i64.eq
-    br_if $__inlined_func$~lib/util/math/log2_lut$1
-    drop
-    local.get $0
-    local.get $0
-    f64.sub
     local.tee $3
-    local.get $3
-    f64.div
-    i32.const 1
-    local.get $4
-    i32.const 32752
-    i32.and
-    i32.const 32752
-    i32.eq
-    local.get $4
-    i32.const 32768
-    i32.and
-    select
-    br_if $__inlined_func$~lib/util/math/log2_lut$1
-    drop
     local.get $0
-    f64.const 4503599627370496
+    f64.const 0.4808983469629985
     f64.mul
-    i64.reinterpret_f64
-    i64.const 234187180623265792
-    i64.sub
-    local.set $5
+    f64.const -0.7213475204444882
+    f64.add
+    local.get $3
+    local.get $0
+    f64.const 0.2885390073180969
+    f64.mul
+    f64.const -0.36067375954075914
+    f64.add
+    f64.mul
+    f64.add
+    local.get $3
+    local.get $3
+    f64.mul
+    local.get $0
+    f64.const 0.2061202382173603
+    f64.mul
+    f64.const -0.2404693555628422
+    f64.add
+    f64.mul
+    f64.add
+    f64.mul
+    f64.add
+    local.get $6
+    f64.add
    end
-   local.get $5
-   i64.const 4604367669032910848
-   i64.sub
-   local.tee $9
-   i64.const 46
-   i64.shr_u
-   i64.const 63
-   i64.and
-   i32.wrap_i64
-   local.set $4
-   local.get $9
-   i64.const 52
-   i64.shr_s
-   f64.convert_i64_s
-   local.get $4
-   i32.const 4
-   i32.shl
-   local.tee $4
-   i32.const 6944
-   i32.add
-   local.tee $12
-   f64.load offset=8
-   f64.add
-   local.tee $3
-   local.get $5
-   local.get $9
-   i64.const -4503599627370496
-   i64.and
-   i64.sub
-   f64.reinterpret_i64
-   local.get $4
-   i32.const 7968
-   i32.add
-   local.tee $4
-   f64.load
-   f64.sub
-   local.get $4
-   f64.load offset=8
-   f64.sub
-   local.get $12
-   f64.load
-   f64.mul
    local.tee $0
-   i64.reinterpret_f64
-   i64.const -4294967296
-   i64.and
-   f64.reinterpret_i64
-   local.tee $7
-   f64.const 1.4426950407214463
-   f64.mul
-   local.tee $8
-   f64.add
-   local.set $6
-   local.get $3
-   local.get $6
-   f64.sub
-   local.get $8
-   f64.add
-   local.get $0
-   local.get $7
-   f64.sub
-   f64.const 1.4426950407214463
-   f64.mul
-   local.get $0
-   f64.const 1.6751713164886512e-10
-   f64.mul
-   f64.add
-   f64.add
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$49
+   drop
    local.get $0
    local.get $0
-   f64.mul
-   local.tee $3
+   f64.ne
+   local.get $1
+   local.get $1
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$49
+   drop
+   i32.const 0
    local.get $0
-   f64.const 0.4808983469629985
-   f64.mul
-   f64.const -0.7213475204444882
-   f64.add
-   local.get $3
-   local.get $0
-   f64.const 0.2885390073180969
-   f64.mul
-   f64.const -0.36067375954075914
-   f64.add
-   f64.mul
-   f64.add
-   local.get $3
-   local.get $3
-   f64.mul
-   local.get $0
-   f64.const 0.2061202382173603
-   f64.mul
-   f64.const -0.2404693555628422
-   f64.add
-   f64.mul
-   f64.add
-   f64.mul
-   f64.add
-   local.get $6
-   f64.add
+   local.get $1
+   local.get $2
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$49
+   drop
+   i32.const 1
   end
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f64>
  )
  (func $std/math/test_log2f (param $0 f32) (param $1 f32) (param $2 f32) (result i32)
   (local $3 i32)
@@ -6642,110 +7730,262 @@
   (local $6 f64)
   (local $7 f32)
   (local $8 i32)
-  block $__inlined_func$~lib/util/math/log2f_lut$1 (result f32)
-   local.get $0
-   i32.reinterpret_f32
-   local.tee $3
-   i32.const 8388608
-   i32.sub
-   i32.const 2130706432
-   i32.ge_u
-   if
-    f32.const -inf
-    local.get $3
-    i32.const 1
-    i32.shl
-    local.tee $4
-    i32.eqz
-    br_if $__inlined_func$~lib/util/math/log2f_lut$1
-    drop
+  block $__inlined_func$std/math/check<f32>$50 (result i32)
+   i32.const 1
+   local.get $1
+   block $__inlined_func$~lib/util/math/log2f_lut$1 (result f32)
     local.get $0
-    local.get $3
-    i32.const 2139095040
-    i32.eq
-    br_if $__inlined_func$~lib/util/math/log2f_lut$1
-    drop
-    local.get $0
-    local.get $0
-    f32.sub
-    local.tee $7
-    local.get $7
-    f32.div
-    local.get $3
-    i32.const 31
-    i32.shr_u
-    local.get $4
-    i32.const -16777216
-    i32.ge_u
-    i32.or
-    br_if $__inlined_func$~lib/util/math/log2f_lut$1
-    drop
-    local.get $0
-    f32.const 8388608
-    f32.mul
     i32.reinterpret_f32
-    i32.const 192937984
+    local.tee $3
+    i32.const 8388608
     i32.sub
-    local.set $3
+    i32.const 2130706432
+    i32.ge_u
+    if
+     f32.const -inf
+     local.get $3
+     i32.const 1
+     i32.shl
+     local.tee $4
+     i32.eqz
+     br_if $__inlined_func$~lib/util/math/log2f_lut$1
+     drop
+     local.get $0
+     local.get $3
+     i32.const 2139095040
+     i32.eq
+     br_if $__inlined_func$~lib/util/math/log2f_lut$1
+     drop
+     local.get $0
+     local.get $0
+     f32.sub
+     local.tee $7
+     local.get $7
+     f32.div
+     local.get $3
+     i32.const 31
+     i32.shr_u
+     local.get $4
+     i32.const -16777216
+     i32.ge_u
+     i32.or
+     br_if $__inlined_func$~lib/util/math/log2f_lut$1
+     drop
+     local.get $0
+     f32.const 8388608
+     f32.mul
+     i32.reinterpret_f32
+     i32.const 192937984
+     i32.sub
+     local.set $3
+    end
+    local.get $3
+    i32.const 1060306944
+    i32.sub
+    local.tee $4
+    i32.const 19
+    i32.shr_u
+    i32.const 15
+    i32.and
+    local.set $8
+    local.get $3
+    local.get $4
+    i32.const -8388608
+    i32.and
+    i32.sub
+    f32.reinterpret_i32
+    f64.promote_f32
+    local.get $8
+    i32.const 4
+    i32.shl
+    i32.const 8992
+    i32.add
+    local.tee $3
+    f64.load
+    f64.mul
+    f64.const -1
+    f64.add
+    local.tee $5
+    local.get $5
+    f64.mul
+    local.set $6
+    local.get $5
+    f64.const 0.4811247078767291
+    f64.mul
+    f64.const -0.7213476299867769
+    f64.add
+    local.get $6
+    f64.const -0.36051725506874704
+    f64.mul
+    f64.add
+    local.get $6
+    f64.mul
+    local.get $5
+    f64.const 1.4426950186867042
+    f64.mul
+    local.get $3
+    f64.load offset=8
+    local.get $4
+    i32.const 23
+    i32.shr_s
+    f64.convert_i32_s
+    f64.add
+    f64.add
+    f64.add
+    f32.demote_f64
    end
-   local.get $3
-   i32.const 1060306944
-   i32.sub
-   local.tee $4
-   i32.const 19
-   i32.shr_u
-   i32.const 15
-   i32.and
-   local.set $8
-   local.get $3
-   local.get $4
-   i32.const -8388608
-   i32.and
-   i32.sub
-   f32.reinterpret_i32
-   f64.promote_f32
-   local.get $8
-   i32.const 4
-   i32.shl
-   i32.const 8992
-   i32.add
-   local.tee $3
-   f64.load
-   f64.mul
-   f64.const -1
-   f64.add
-   local.tee $5
-   local.get $5
-   f64.mul
-   local.set $6
-   local.get $5
-   f64.const 0.4811247078767291
-   f64.mul
-   f64.const -0.7213476299867769
-   f64.add
-   local.get $6
-   f64.const -0.36051725506874704
-   f64.mul
-   f64.add
-   local.get $6
-   f64.mul
-   local.get $5
-   f64.const 1.4426950186867042
-   f64.mul
-   local.get $3
-   f64.load offset=8
-   local.get $4
-   i32.const 23
-   i32.shr_s
-   f64.convert_i32_s
-   f64.add
-   f64.add
-   f64.add
-   f32.demote_f64
+   local.tee $0
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$50
+   drop
+   local.get $0
+   local.get $0
+   f32.ne
+   local.get $1
+   local.get $1
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$50
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$50
+   drop
+   i32.const 1
   end
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f32>
+ )
+ (func $std/math/test_max (param $0 f64) (param $1 f64) (param $2 f64) (result i32)
+  block $__inlined_func$std/math/check<f64>$51 (result i32)
+   i32.const 1
+   local.get $2
+   local.get $0
+   local.get $1
+   f64.max
+   local.tee $0
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$51
+   drop
+   local.get $0
+   local.get $0
+   f64.ne
+   local.get $2
+   local.get $2
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$51
+   drop
+   i32.const 0
+   local.get $0
+   local.get $2
+   f64.const 0
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$51
+   drop
+   i32.const 1
+  end
+ )
+ (func $std/math/test_maxf (param $0 f32) (param $1 f32) (param $2 f32) (result i32)
+  block $__inlined_func$std/math/check<f32>$52 (result i32)
+   i32.const 1
+   local.get $2
+   local.get $0
+   local.get $1
+   f32.max
+   local.tee $0
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$52
+   drop
+   local.get $0
+   local.get $0
+   f32.ne
+   local.get $2
+   local.get $2
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$52
+   drop
+   i32.const 0
+   local.get $0
+   local.get $2
+   f32.const 0
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$52
+   drop
+   i32.const 1
+  end
+ )
+ (func $std/math/test_min (param $0 f64) (param $1 f64) (param $2 f64) (result i32)
+  block $__inlined_func$std/math/check<f64>$53 (result i32)
+   i32.const 1
+   local.get $2
+   local.get $0
+   local.get $1
+   f64.min
+   local.tee $0
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$53
+   drop
+   local.get $0
+   local.get $0
+   f64.ne
+   local.get $2
+   local.get $2
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$53
+   drop
+   i32.const 0
+   local.get $0
+   local.get $2
+   f64.const 0
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$53
+   drop
+   i32.const 1
+  end
+ )
+ (func $std/math/test_minf (param $0 f32) (param $1 f32) (param $2 f32) (result i32)
+  block $__inlined_func$std/math/check<f32>$54 (result i32)
+   i32.const 1
+   local.get $2
+   local.get $0
+   local.get $1
+   f32.min
+   local.tee $0
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$54
+   drop
+   local.get $0
+   local.get $0
+   f32.ne
+   local.get $2
+   local.get $2
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$54
+   drop
+   i32.const 0
+   local.get $0
+   local.get $2
+   f32.const 0
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$54
+   drop
+   i32.const 1
+  end
  )
  (func $std/math/test_mod (param $0 f64) (param $1 f64) (param $2 f64) (result i32)
   (local $3 i64)
@@ -6754,205 +7994,229 @@
   (local $6 i64)
   (local $7 i64)
   (local $8 i64)
-  block $__inlined_func$~lib/math/NativeMath.mod$30 (result f64)
-   local.get $0
-   local.get $0
-   f64.trunc
-   f64.sub
-   local.get $0
-   f64.copysign
-   local.get $1
-   f64.abs
-   f64.const 1
-   f64.eq
-   br_if $__inlined_func$~lib/math/NativeMath.mod$30
-   drop
-   local.get $1
-   i64.reinterpret_f64
-   local.tee $4
-   i64.const 52
-   i64.shr_u
-   i64.const 2047
-   i64.and
-   local.set $7
-   local.get $4
-   i64.const 1
-   i64.shl
-   local.tee $3
-   i64.eqz
-   local.get $0
-   i64.reinterpret_f64
-   local.tee $6
-   i64.const 52
-   i64.shr_u
-   i64.const 2047
-   i64.and
-   local.tee $5
-   i64.const 2047
-   i64.eq
-   i32.or
-   local.get $1
-   local.get $1
-   f64.ne
-   i32.or
-   if
+  block $__inlined_func$std/math/check<f64>$55 (result i32)
+   i32.const 1
+   local.get $2
+   block $__inlined_func$~lib/math/NativeMath.mod$25 (result f64)
     local.get $0
+    local.get $0
+    f64.trunc
+    f64.sub
+    local.get $0
+    f64.copysign
     local.get $1
-    f64.mul
-    local.tee $0
-    local.get $0
-    f64.div
-    br $__inlined_func$~lib/math/NativeMath.mod$30
-   end
-   local.get $6
-   i64.const 1
-   i64.shl
-   local.tee $8
-   local.get $3
-   i64.le_u
-   if
-    local.get $0
-    local.get $3
-    local.get $8
-    i64.ne
-    f64.convert_i32_u
-    f64.mul
-    br $__inlined_func$~lib/math/NativeMath.mod$30
-   end
-   local.get $5
-   i64.eqz
-   if (result i64)
-    local.get $6
+    f64.abs
+    f64.const 1
+    f64.eq
+    br_if $__inlined_func$~lib/math/NativeMath.mod$25
+    drop
+    local.get $1
+    i64.reinterpret_f64
+    local.tee $4
+    i64.const 52
+    i64.shr_u
+    i64.const 2047
+    i64.and
+    local.set $7
+    local.get $4
     i64.const 1
-    local.get $5
-    local.get $6
-    i64.const 12
     i64.shl
-    i64.clz
-    i64.sub
+    local.tee $3
+    i64.eqz
+    local.get $0
+    i64.reinterpret_f64
+    local.tee $6
+    i64.const 52
+    i64.shr_u
+    i64.const 2047
+    i64.and
     local.tee $5
-    i64.sub
-    i64.shl
-   else
-    local.get $6
-    i64.const 4503599627370495
-    i64.and
-    i64.const 4503599627370496
-    i64.or
-   end
-   local.set $3
-   local.get $7
-   i64.eqz
-   if (result i64)
-    local.get $4
-    i64.const 1
-    local.get $7
-    local.get $4
-    i64.const 12
-    i64.shl
-    i64.clz
-    i64.sub
-    local.tee $7
-    i64.sub
-    i64.shl
-   else
-    local.get $4
-    i64.const 4503599627370495
-    i64.and
-    i64.const 4503599627370496
-    i64.or
-   end
-   local.set $4
-   local.get $6
-   i64.const 63
-   i64.shr_u
-   local.set $6
-   loop $while-continue|0
-    local.get $5
-    local.get $7
-    i64.gt_s
+    i64.const 2047
+    i64.eq
+    i32.or
+    local.get $1
+    local.get $1
+    f64.ne
+    i32.or
     if
+     local.get $0
+     local.get $1
+     f64.mul
+     local.tee $0
+     local.get $0
+     f64.div
+     br $__inlined_func$~lib/math/NativeMath.mod$25
+    end
+    local.get $6
+    i64.const 1
+    i64.shl
+    local.tee $8
+    local.get $3
+    i64.le_u
+    if
+     local.get $0
+     local.get $3
+     local.get $8
+     i64.ne
+     f64.convert_i32_u
+     f64.mul
+     br $__inlined_func$~lib/math/NativeMath.mod$25
+    end
+    local.get $5
+    i64.eqz
+    if (result i64)
+     local.get $6
+     i64.const 1
+     local.get $5
+     local.get $6
+     i64.const 12
+     i64.shl
+     i64.clz
+     i64.sub
+     local.tee $5
+     i64.sub
+     i64.shl
+    else
+     local.get $6
+     i64.const 4503599627370495
+     i64.and
+     i64.const 4503599627370496
+     i64.or
+    end
+    local.set $3
+    local.get $7
+    i64.eqz
+    if (result i64)
+     local.get $4
+     i64.const 1
+     local.get $7
+     local.get $4
+     i64.const 12
+     i64.shl
+     i64.clz
+     i64.sub
+     local.tee $7
+     i64.sub
+     i64.shl
+    else
+     local.get $4
+     i64.const 4503599627370495
+     i64.and
+     i64.const 4503599627370496
+     i64.or
+    end
+    local.set $4
+    local.get $6
+    i64.const 63
+    i64.shr_u
+    local.set $6
+    loop $while-continue|0
+     local.get $5
+     local.get $7
+     i64.gt_s
+     if
+      local.get $3
+      local.get $4
+      i64.ge_u
+      if (result i64)
+       local.get $0
+       f64.const 0
+       f64.mul
+       local.get $3
+       local.get $4
+       i64.eq
+       br_if $__inlined_func$~lib/math/NativeMath.mod$25
+       drop
+       local.get $3
+       local.get $4
+       i64.sub
+      else
+       local.get $3
+      end
+      i64.const 1
+      i64.shl
+      local.set $3
+      local.get $5
+      i64.const 1
+      i64.sub
+      local.set $5
+      br $while-continue|0
+     end
+    end
+    local.get $3
+    local.get $4
+    i64.ge_u
+    if
+     local.get $0
+     f64.const 0
+     f64.mul
      local.get $3
      local.get $4
-     i64.ge_u
-     if (result i64)
-      local.get $0
-      f64.const 0
-      f64.mul
-      local.get $3
-      local.get $4
-      i64.eq
-      br_if $__inlined_func$~lib/math/NativeMath.mod$30
-      drop
-      local.get $3
-      local.get $4
-      i64.sub
-     else
-      local.get $3
-     end
-     i64.const 1
-     i64.shl
-     local.set $3
-     local.get $5
-     i64.const 1
+     i64.eq
+     br_if $__inlined_func$~lib/math/NativeMath.mod$25
+     drop
+     local.get $3
+     local.get $4
      i64.sub
-     local.set $5
-     br $while-continue|0
+     local.set $3
     end
-   end
-   local.get $3
-   local.get $4
-   i64.ge_u
-   if
-    local.get $0
-    f64.const 0
-    f64.mul
+    local.get $5
     local.get $3
-    local.get $4
-    i64.eq
-    br_if $__inlined_func$~lib/math/NativeMath.mod$30
-    drop
-    local.get $3
-    local.get $4
+    i64.const 11
+    i64.shl
+    i64.clz
+    local.tee $4
     i64.sub
-    local.set $3
+    local.set $5
+    local.get $6
+    i64.const 63
+    i64.shl
+    local.get $3
+    local.get $4
+    i64.shl
+    local.tee $3
+    i64.const 4503599627370496
+    i64.sub
+    local.get $5
+    i64.const 52
+    i64.shl
+    i64.or
+    local.get $3
+    i64.const 1
+    local.get $5
+    i64.sub
+    i64.shr_u
+    local.get $5
+    i64.const 0
+    i64.gt_s
+    select
+    i64.or
+    f64.reinterpret_i64
    end
-   local.get $5
-   local.get $3
-   i64.const 11
-   i64.shl
-   i64.clz
-   local.tee $4
-   i64.sub
-   local.set $5
-   local.get $6
-   i64.const 63
-   i64.shl
-   local.get $3
-   local.get $4
-   i64.shl
-   local.tee $3
-   i64.const 4503599627370496
-   i64.sub
-   local.get $5
-   i64.const 52
-   i64.shl
-   i64.or
-   local.get $3
-   i64.const 1
-   local.get $5
-   i64.sub
-   i64.shr_u
-   local.get $5
-   i64.const 0
-   i64.gt_s
-   select
-   i64.or
-   f64.reinterpret_i64
+   local.tee $0
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$55
+   drop
+   local.get $0
+   local.get $0
+   f64.ne
+   local.get $2
+   local.get $2
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$55
+   drop
+   i32.const 0
+   local.get $0
+   local.get $2
+   f64.const 0
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$55
+   drop
+   i32.const 1
   end
-  local.get $2
-  f64.const 0
-  return_call $std/math/check<f64>
  )
  (func $std/math/test_modf (param $0 f32) (param $1 f32) (param $2 f32) (result i32)
   (local $3 i32)
@@ -6961,201 +8225,225 @@
   (local $6 i32)
   (local $7 i32)
   (local $8 i32)
-  block $__inlined_func$~lib/math/NativeMathf.mod$31 (result f32)
-   local.get $0
-   local.get $0
-   f32.trunc
-   f32.sub
-   local.get $0
-   f32.copysign
-   local.get $1
-   f32.abs
-   f32.const 1
-   f32.eq
-   br_if $__inlined_func$~lib/math/NativeMathf.mod$31
-   drop
-   local.get $1
-   i32.reinterpret_f32
-   local.tee $4
-   i32.const 23
-   i32.shr_u
-   i32.const 255
-   i32.and
-   local.set $7
-   local.get $4
+  block $__inlined_func$std/math/check<f32>$56 (result i32)
    i32.const 1
-   i32.shl
-   local.tee $3
-   i32.eqz
-   local.get $0
-   i32.reinterpret_f32
-   local.tee $6
-   i32.const 23
-   i32.shr_u
-   i32.const 255
-   i32.and
-   local.tee $5
-   i32.const 255
-   i32.eq
-   i32.or
-   local.get $1
-   local.get $1
-   f32.ne
-   i32.or
-   if
+   local.get $2
+   block $__inlined_func$~lib/math/NativeMathf.mod$26 (result f32)
     local.get $0
+    local.get $0
+    f32.trunc
+    f32.sub
+    local.get $0
+    f32.copysign
     local.get $1
-    f32.mul
-    local.tee $0
-    local.get $0
-    f32.div
-    br $__inlined_func$~lib/math/NativeMathf.mod$31
-   end
-   local.get $6
-   i32.const 1
-   i32.shl
-   local.tee $8
-   local.get $3
-   i32.le_u
-   if
-    local.get $0
-    local.get $3
-    local.get $8
-    i32.ne
-    f32.convert_i32_u
-    f32.mul
-    br $__inlined_func$~lib/math/NativeMathf.mod$31
-   end
-   local.get $5
-   if (result i32)
-    local.get $6
-    i32.const 8388607
+    f32.abs
+    f32.const 1
+    f32.eq
+    br_if $__inlined_func$~lib/math/NativeMathf.mod$26
+    drop
+    local.get $1
+    i32.reinterpret_f32
+    local.tee $4
+    i32.const 23
+    i32.shr_u
+    i32.const 255
     i32.and
-    i32.const 8388608
-    i32.or
-   else
-    local.get $6
+    local.set $7
+    local.get $4
     i32.const 1
-    local.get $5
-    local.get $6
-    i32.const 9
     i32.shl
-    i32.clz
-    i32.sub
+    local.tee $3
+    i32.eqz
+    local.get $0
+    i32.reinterpret_f32
+    local.tee $6
+    i32.const 23
+    i32.shr_u
+    i32.const 255
+    i32.and
     local.tee $5
-    i32.sub
-    i32.shl
-   end
-   local.set $3
-   local.get $7
-   if (result i32)
-    local.get $4
-    i32.const 8388607
-    i32.and
-    i32.const 8388608
+    i32.const 255
+    i32.eq
     i32.or
-   else
-    local.get $4
-    i32.const 1
-    local.get $7
-    local.get $4
-    i32.const 9
-    i32.shl
-    i32.clz
-    i32.sub
-    local.tee $7
-    i32.sub
-    i32.shl
-   end
-   local.set $4
-   local.get $6
-   i32.const -2147483648
-   i32.and
-   local.set $6
-   loop $while-continue|0
-    local.get $5
-    local.get $7
-    i32.gt_s
+    local.get $1
+    local.get $1
+    f32.ne
+    i32.or
     if
+     local.get $0
+     local.get $1
+     f32.mul
+     local.tee $0
+     local.get $0
+     f32.div
+     br $__inlined_func$~lib/math/NativeMathf.mod$26
+    end
+    local.get $6
+    i32.const 1
+    i32.shl
+    local.tee $8
+    local.get $3
+    i32.le_u
+    if
+     local.get $0
+     local.get $3
+     local.get $8
+     i32.ne
+     f32.convert_i32_u
+     f32.mul
+     br $__inlined_func$~lib/math/NativeMathf.mod$26
+    end
+    local.get $5
+    if (result i32)
+     local.get $6
+     i32.const 8388607
+     i32.and
+     i32.const 8388608
+     i32.or
+    else
+     local.get $6
+     i32.const 1
+     local.get $5
+     local.get $6
+     i32.const 9
+     i32.shl
+     i32.clz
+     i32.sub
+     local.tee $5
+     i32.sub
+     i32.shl
+    end
+    local.set $3
+    local.get $7
+    if (result i32)
+     local.get $4
+     i32.const 8388607
+     i32.and
+     i32.const 8388608
+     i32.or
+    else
+     local.get $4
+     i32.const 1
+     local.get $7
+     local.get $4
+     i32.const 9
+     i32.shl
+     i32.clz
+     i32.sub
+     local.tee $7
+     i32.sub
+     i32.shl
+    end
+    local.set $4
+    local.get $6
+    i32.const -2147483648
+    i32.and
+    local.set $6
+    loop $while-continue|0
+     local.get $5
+     local.get $7
+     i32.gt_s
+     if
+      local.get $3
+      local.get $4
+      i32.ge_u
+      if (result i32)
+       local.get $0
+       f32.const 0
+       f32.mul
+       local.get $3
+       local.get $4
+       i32.eq
+       br_if $__inlined_func$~lib/math/NativeMathf.mod$26
+       drop
+       local.get $3
+       local.get $4
+       i32.sub
+      else
+       local.get $3
+      end
+      i32.const 1
+      i32.shl
+      local.set $3
+      local.get $5
+      i32.const 1
+      i32.sub
+      local.set $5
+      br $while-continue|0
+     end
+    end
+    local.get $3
+    local.get $4
+    i32.ge_u
+    if
+     local.get $0
+     f32.const 0
+     f32.mul
      local.get $3
      local.get $4
-     i32.ge_u
-     if (result i32)
-      local.get $0
-      f32.const 0
-      f32.mul
-      local.get $3
-      local.get $4
-      i32.eq
-      br_if $__inlined_func$~lib/math/NativeMathf.mod$31
-      drop
-      local.get $3
-      local.get $4
-      i32.sub
-     else
-      local.get $3
-     end
-     i32.const 1
-     i32.shl
-     local.set $3
-     local.get $5
-     i32.const 1
+     i32.eq
+     br_if $__inlined_func$~lib/math/NativeMathf.mod$26
+     drop
+     local.get $3
+     local.get $4
      i32.sub
-     local.set $5
-     br $while-continue|0
+     local.set $3
     end
-   end
-   local.get $3
-   local.get $4
-   i32.ge_u
-   if
-    local.get $0
-    f32.const 0
-    f32.mul
+    local.get $5
     local.get $3
-    local.get $4
-    i32.eq
-    br_if $__inlined_func$~lib/math/NativeMathf.mod$31
-    drop
-    local.get $3
-    local.get $4
+    i32.const 8
+    i32.shl
+    i32.clz
+    local.tee $4
     i32.sub
-    local.set $3
+    local.set $5
+    local.get $6
+    local.get $3
+    local.get $4
+    i32.shl
+    local.tee $3
+    i32.const 8388608
+    i32.sub
+    local.get $5
+    i32.const 23
+    i32.shl
+    i32.or
+    local.get $3
+    i32.const 1
+    local.get $5
+    i32.sub
+    i32.shr_u
+    local.get $5
+    i32.const 0
+    i32.gt_s
+    select
+    i32.or
+    f32.reinterpret_i32
    end
-   local.get $5
-   local.get $3
-   i32.const 8
-   i32.shl
-   i32.clz
-   local.tee $4
-   i32.sub
-   local.set $5
-   local.get $6
-   local.get $3
-   local.get $4
-   i32.shl
-   local.tee $3
-   i32.const 8388608
-   i32.sub
-   local.get $5
-   i32.const 23
-   i32.shl
-   i32.or
-   local.get $3
-   i32.const 1
-   local.get $5
-   i32.sub
-   i32.shr_u
-   local.get $5
+   local.tee $0
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$56
+   drop
+   local.get $0
+   local.get $0
+   f32.ne
+   local.get $2
+   local.get $2
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$56
+   drop
    i32.const 0
-   i32.gt_s
-   select
-   i32.or
-   f32.reinterpret_i32
+   local.get $0
+   local.get $2
+   f32.const 0
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$56
+   drop
+   i32.const 1
   end
-  local.get $2
-  f32.const 0
-  return_call $std/math/check<f32>
  )
  (func $~lib/math/NativeMath.pow (param $0 f64) (param $1 f64) (result f64)
   (local $2 i64)
@@ -7871,12 +9159,36 @@
   end
  )
  (func $std/math/test_pow (param $0 f64) (param $1 f64) (param $2 f64) (param $3 f64) (result i32)
-  local.get $0
-  local.get $1
-  call $~lib/math/NativeMath.pow
-  local.get $2
-  local.get $3
-  return_call $std/math/check<f64>
+  block $__inlined_func$std/math/check<f64>$57 (result i32)
+   i32.const 1
+   local.get $2
+   local.get $0
+   local.get $1
+   call $~lib/math/NativeMath.pow
+   local.tee $0
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$57
+   drop
+   local.get $0
+   local.get $0
+   f64.ne
+   local.get $2
+   local.get $2
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$57
+   drop
+   i32.const 0
+   local.get $0
+   local.get $2
+   local.get $3
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$57
+   drop
+   i32.const 1
+  end
  )
  (func $~lib/math/NativeMathf.pow (param $0 f32) (param $1 f32) (result f32)
   (local $2 i32)
@@ -8303,12 +9615,36 @@
   end
  )
  (func $std/math/test_powf (param $0 f32) (param $1 f32) (param $2 f32) (param $3 f32) (result i32)
-  local.get $0
-  local.get $1
-  call $~lib/math/NativeMathf.pow
-  local.get $2
-  local.get $3
-  return_call $std/math/check<f32>
+  block $__inlined_func$std/math/check<f32>$58 (result i32)
+   i32.const 1
+   local.get $2
+   local.get $0
+   local.get $1
+   call $~lib/math/NativeMathf.pow
+   local.tee $0
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$58
+   drop
+   local.get $0
+   local.get $0
+   f32.ne
+   local.get $2
+   local.get $2
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$58
+   drop
+   i32.const 0
+   local.get $0
+   local.get $2
+   local.get $3
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$58
+   drop
+   i32.const 1
+  end
  )
  (func $~lib/math/NativeMath.seedRandom (param $0 i64)
   (local $1 i32)
@@ -8429,71 +9765,167 @@
  )
  (func $std/math/test_round (param $0 f64) (param $1 f64) (result i32)
   (local $2 f64)
-  local.get $0
-  f64.ceil
-  local.tee $2
-  local.get $2
-  f64.const -1
-  f64.add
-  local.get $2
-  f64.const -0.5
-  f64.add
-  local.get $0
-  f64.le
-  select
-  local.get $1
-  f64.const 0
-  return_call $std/math/check<f64>
+  block $__inlined_func$std/math/check<f64>$64 (result i32)
+   i32.const 1
+   local.get $1
+   local.get $0
+   f64.ceil
+   local.tee $2
+   local.get $2
+   f64.const -1
+   f64.add
+   local.get $2
+   f64.const -0.5
+   f64.add
+   local.get $0
+   f64.le
+   select
+   local.tee $0
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$64
+   drop
+   local.get $0
+   local.get $0
+   f64.ne
+   local.get $1
+   local.get $1
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$64
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   f64.const 0
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$64
+   drop
+   i32.const 1
+  end
  )
  (func $std/math/test_roundf (param $0 f32) (param $1 f32) (result i32)
   (local $2 f32)
-  local.get $0
-  f32.ceil
-  local.tee $2
-  local.get $2
-  f32.const -1
-  f32.add
-  local.get $2
-  f32.const -0.5
-  f32.add
-  local.get $0
-  f32.le
-  select
-  local.get $1
-  f32.const 0
-  return_call $std/math/check<f32>
+  block $__inlined_func$std/math/check<f32>$66 (result i32)
+   i32.const 1
+   local.get $1
+   local.get $0
+   f32.ceil
+   local.tee $2
+   local.get $2
+   f32.const -1
+   f32.add
+   local.get $2
+   f32.const -0.5
+   f32.add
+   local.get $0
+   f32.le
+   select
+   local.tee $0
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$66
+   drop
+   local.get $0
+   local.get $0
+   f32.ne
+   local.get $1
+   local.get $1
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$66
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   f32.const 0
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$66
+   drop
+   i32.const 1
+  end
  )
  (func $std/math/test_sign (param $0 f64) (param $1 f64) (result i32)
-  f64.const 1
-  f64.const -1
-  local.get $0
-  local.get $0
-  f64.const 0
-  f64.lt
-  select
-  local.get $0
-  f64.const 0
-  f64.gt
-  select
-  local.get $1
-  f64.const 0
-  return_call $std/math/check<f64>
+  block $__inlined_func$std/math/check<f64>$68 (result i32)
+   i32.const 1
+   local.get $1
+   f64.const 1
+   f64.const -1
+   local.get $0
+   local.get $0
+   f64.const 0
+   f64.lt
+   select
+   local.get $0
+   f64.const 0
+   f64.gt
+   select
+   local.tee $0
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$68
+   drop
+   local.get $0
+   local.get $0
+   f64.ne
+   local.get $1
+   local.get $1
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$68
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   f64.const 0
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$68
+   drop
+   i32.const 1
+  end
  )
  (func $std/math/test_signf (param $0 f32) (param $1 f32) (result i32)
-  f32.const 1
-  f32.const -1
-  local.get $0
-  local.get $0
-  f32.const 0
-  f32.lt
-  select
-  local.get $0
-  f32.const 0
-  f32.gt
-  select
-  local.get $1
-  f32.const 0
-  return_call $std/math/check<f32>
+  block $__inlined_func$std/math/check<f32>$70 (result i32)
+   i32.const 1
+   local.get $1
+   f32.const 1
+   f32.const -1
+   local.get $0
+   local.get $0
+   f32.const 0
+   f32.lt
+   select
+   local.get $0
+   f32.const 0
+   f32.gt
+   select
+   local.tee $0
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$70
+   drop
+   local.get $0
+   local.get $0
+   f32.ne
+   local.get $1
+   local.get $1
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$70
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   f32.const 0
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$70
+   drop
+   i32.const 1
+  end
  )
  (func $std/math/test_rem (param $0 f64) (param $1 f64) (param $2 f64) (result i32)
   (local $3 i64)
@@ -8503,234 +9935,258 @@
   (local $7 i32)
   (local $8 i64)
   (local $9 f64)
-  block $__inlined_func$~lib/math/NativeMath.rem$37 (result f64)
-   local.get $1
-   i64.reinterpret_f64
-   local.tee $5
-   i64.const 52
-   i64.shr_u
-   i64.const 2047
-   i64.and
-   local.set $6
-   local.get $5
-   i64.const 1
-   i64.shl
-   i64.eqz
-   local.get $0
-   i64.reinterpret_f64
-   local.tee $8
-   i64.const 52
-   i64.shr_u
-   i64.const 2047
-   i64.and
-   local.tee $3
-   i64.const 2047
-   i64.eq
-   i32.or
-   local.get $1
-   local.get $1
-   f64.ne
-   i32.or
-   if
-    local.get $0
+  block $__inlined_func$std/math/check<f64>$71 (result i32)
+   i32.const 1
+   local.get $2
+   block $__inlined_func$~lib/math/NativeMath.rem$27 (result f64)
     local.get $1
-    f64.mul
-    local.tee $0
-    local.get $0
-    f64.div
-    br $__inlined_func$~lib/math/NativeMath.rem$37
-   end
-   local.get $0
-   local.get $8
-   i64.const 1
-   i64.shl
-   i64.eqz
-   br_if $__inlined_func$~lib/math/NativeMath.rem$37
-   drop
-   local.get $3
-   i64.eqz
-   if (result i64)
-    local.get $8
-    i64.const 1
-    local.get $3
-    local.get $8
-    i64.const 12
-    i64.shl
-    i64.clz
-    i64.sub
-    local.tee $3
-    i64.sub
-    i64.shl
-   else
-    local.get $8
-    i64.const 4503599627370495
+    i64.reinterpret_f64
+    local.tee $5
+    i64.const 52
+    i64.shr_u
+    i64.const 2047
     i64.and
-    i64.const 4503599627370496
-    i64.or
-   end
-   local.set $4
-   local.get $6
-   i64.eqz
-   if (result i64)
+    local.set $6
     local.get $5
     i64.const 1
-    local.get $6
-    local.get $5
-    i64.const 12
     i64.shl
-    i64.clz
-    i64.sub
-    local.tee $6
-    i64.sub
-    i64.shl
-   else
-    local.get $5
-    i64.const 4503599627370495
-    i64.and
-    i64.const 4503599627370496
-    i64.or
-   end
-   local.set $5
-   block $do-break|0
-    local.get $3
-    local.get $6
-    i64.lt_s
-    if
-     local.get $3
-     i64.const 1
-     i64.add
-     local.get $6
-     i64.eq
-     br_if $do-break|0
-     local.get $0
-     br $__inlined_func$~lib/math/NativeMath.rem$37
-    end
-    loop $while-continue|1
-     local.get $3
-     local.get $6
-     i64.gt_s
-     if
-      local.get $4
-      local.get $5
-      i64.ge_u
-      if (result i64)
-       local.get $7
-       i32.const 1
-       i32.add
-       local.set $7
-       local.get $4
-       local.get $5
-       i64.sub
-      else
-       local.get $4
-      end
-      i64.const 1
-      i64.shl
-      local.set $4
-      local.get $7
-      i32.const 1
-      i32.shl
-      local.set $7
-      local.get $3
-      i64.const 1
-      i64.sub
-      local.set $3
-      br $while-continue|1
-     end
-    end
-    local.get $4
-    local.get $5
-    i64.ge_u
-    if
-     local.get $7
-     i32.const 1
-     i32.add
-     local.set $7
-     local.get $4
-     local.get $5
-     i64.sub
-     local.set $4
-    end
-    local.get $4
     i64.eqz
+    local.get $0
+    i64.reinterpret_f64
+    local.tee $8
+    i64.const 52
+    i64.shr_u
+    i64.const 2047
+    i64.and
+    local.tee $3
+    i64.const 2047
+    i64.eq
+    i32.or
+    local.get $1
+    local.get $1
+    f64.ne
+    i32.or
     if
-     i64.const -60
-     local.set $3
-    else
+     local.get $0
+     local.get $1
+     f64.mul
+     local.tee $0
+     local.get $0
+     f64.div
+     br $__inlined_func$~lib/math/NativeMath.rem$27
+    end
+    local.get $0
+    local.get $8
+    i64.const 1
+    i64.shl
+    i64.eqz
+    br_if $__inlined_func$~lib/math/NativeMath.rem$27
+    drop
+    local.get $3
+    i64.eqz
+    if (result i64)
+     local.get $8
+     i64.const 1
      local.get $3
-     local.get $4
-     i64.const 11
+     local.get $8
+     i64.const 12
      i64.shl
      i64.clz
-     local.tee $5
      i64.sub
-     local.set $3
+     local.tee $3
+     i64.sub
+     i64.shl
+    else
+     local.get $8
+     i64.const 4503599627370495
+     i64.and
+     i64.const 4503599627370496
+     i64.or
+    end
+    local.set $4
+    local.get $6
+    i64.eqz
+    if (result i64)
+     local.get $5
+     i64.const 1
+     local.get $6
+     local.get $5
+     i64.const 12
+     i64.shl
+     i64.clz
+     i64.sub
+     local.tee $6
+     i64.sub
+     i64.shl
+    else
+     local.get $5
+     i64.const 4503599627370495
+     i64.and
+     i64.const 4503599627370496
+     i64.or
+    end
+    local.set $5
+    block $do-break|0
+     local.get $3
+     local.get $6
+     i64.lt_s
+     if
+      local.get $3
+      i64.const 1
+      i64.add
+      local.get $6
+      i64.eq
+      br_if $do-break|0
+      local.get $0
+      br $__inlined_func$~lib/math/NativeMath.rem$27
+     end
+     loop $while-continue|1
+      local.get $3
+      local.get $6
+      i64.gt_s
+      if
+       local.get $4
+       local.get $5
+       i64.ge_u
+       if (result i64)
+        local.get $7
+        i32.const 1
+        i32.add
+        local.set $7
+        local.get $4
+        local.get $5
+        i64.sub
+       else
+        local.get $4
+       end
+       i64.const 1
+       i64.shl
+       local.set $4
+       local.get $7
+       i32.const 1
+       i32.shl
+       local.set $7
+       local.get $3
+       i64.const 1
+       i64.sub
+       local.set $3
+       br $while-continue|1
+      end
+     end
      local.get $4
      local.get $5
-     i64.shl
-     local.set $4
+     i64.ge_u
+     if
+      local.get $7
+      i32.const 1
+      i32.add
+      local.set $7
+      local.get $4
+      local.get $5
+      i64.sub
+      local.set $4
+     end
+     local.get $4
+     i64.eqz
+     if
+      i64.const -60
+      local.set $3
+     else
+      local.get $3
+      local.get $4
+      i64.const 11
+      i64.shl
+      i64.clz
+      local.tee $5
+      i64.sub
+      local.set $3
+      local.get $4
+      local.get $5
+      i64.shl
+      local.set $4
+     end
     end
-   end
-   local.get $7
-   i32.const 1
-   i32.and
-   local.get $4
-   i64.const 4503599627370496
-   i64.sub
-   local.get $3
-   i64.const 52
-   i64.shl
-   i64.or
-   local.get $4
-   i64.const 1
-   local.get $3
-   i64.sub
-   i64.shr_u
-   local.get $3
-   i64.const 0
-   i64.gt_s
-   select
-   f64.reinterpret_i64
-   local.tee $0
-   local.get $0
-   f64.add
-   local.tee $9
-   local.get $1
-   f64.abs
-   local.tee $1
-   f64.eq
-   i32.and
-   local.get $1
-   local.get $9
-   f64.lt
-   i32.or
-   local.get $3
-   i64.const 1
-   i64.add
-   local.get $6
-   i64.eq
-   i32.and
-   local.get $3
-   local.get $6
-   i64.eq
-   i32.or
-   if
+    local.get $7
+    i32.const 1
+    i32.and
+    local.get $4
+    i64.const 4503599627370496
+    i64.sub
+    local.get $3
+    i64.const 52
+    i64.shl
+    i64.or
+    local.get $4
+    i64.const 1
+    local.get $3
+    i64.sub
+    i64.shr_u
+    local.get $3
+    i64.const 0
+    i64.gt_s
+    select
+    f64.reinterpret_i64
+    local.tee $0
     local.get $0
+    f64.add
+    local.tee $9
     local.get $1
-    f64.sub
-    local.set $0
+    f64.abs
+    local.tee $1
+    f64.eq
+    i32.and
+    local.get $1
+    local.get $9
+    f64.lt
+    i32.or
+    local.get $3
+    i64.const 1
+    i64.add
+    local.get $6
+    i64.eq
+    i32.and
+    local.get $3
+    local.get $6
+    i64.eq
+    i32.or
+    if
+     local.get $0
+     local.get $1
+     f64.sub
+     local.set $0
+    end
+    local.get $0
+    f64.neg
+    local.get $0
+    local.get $8
+    i64.const 0
+    i64.lt_s
+    select
    end
+   local.tee $0
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$71
+   drop
    local.get $0
-   f64.neg
    local.get $0
-   local.get $8
-   i64.const 0
-   i64.lt_s
-   select
+   f64.ne
+   local.get $2
+   local.get $2
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$71
+   drop
+   i32.const 0
+   local.get $0
+   local.get $2
+   f64.const 0
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$71
+   drop
+   i32.const 1
   end
-  local.get $2
-  f64.const 0
-  return_call $std/math/check<f64>
  )
  (func $std/math/test_remf (param $0 f32) (param $1 f32) (param $2 f32) (result i32)
   (local $3 i32)
@@ -8740,233 +10196,257 @@
   (local $7 i32)
   (local $8 i32)
   (local $9 f32)
-  block $__inlined_func$~lib/math/NativeMathf.rem$38 (result f32)
-   local.get $1
-   i32.reinterpret_f32
-   local.tee $5
-   i32.const 23
-   i32.shr_u
-   i32.const 255
-   i32.and
-   local.set $6
-   local.get $5
+  block $__inlined_func$std/math/check<f32>$72 (result i32)
    i32.const 1
-   i32.shl
-   i32.eqz
-   local.get $0
-   i32.reinterpret_f32
-   local.tee $8
-   i32.const 23
-   i32.shr_u
-   i32.const 255
-   i32.and
-   local.tee $3
-   i32.const 255
-   i32.eq
-   i32.or
-   local.get $1
-   local.get $1
-   f32.ne
-   i32.or
-   if
-    local.get $0
+   local.get $2
+   block $__inlined_func$~lib/math/NativeMathf.rem$28 (result f32)
     local.get $1
-    f32.mul
-    local.tee $0
+    i32.reinterpret_f32
+    local.tee $5
+    i32.const 23
+    i32.shr_u
+    i32.const 255
+    i32.and
+    local.set $6
+    local.get $5
+    i32.const 1
+    i32.shl
+    i32.eqz
     local.get $0
-    f32.div
-    br $__inlined_func$~lib/math/NativeMathf.rem$38
-   end
-   local.get $0
-   local.get $8
-   i32.const 1
-   i32.shl
-   i32.eqz
-   br_if $__inlined_func$~lib/math/NativeMathf.rem$38
-   drop
-   local.get $3
-   if (result i32)
-    local.get $8
-    i32.const 8388607
+    i32.reinterpret_f32
+    local.tee $8
+    i32.const 23
+    i32.shr_u
+    i32.const 255
     i32.and
-    i32.const 8388608
-    i32.or
-   else
-    local.get $8
-    i32.const 1
-    local.get $3
-    local.get $8
-    i32.const 9
-    i32.shl
-    i32.clz
-    i32.sub
     local.tee $3
-    i32.sub
-    i32.shl
-   end
-   local.set $4
-   local.get $6
-   if (result i32)
-    local.get $5
-    i32.const 8388607
-    i32.and
-    i32.const 8388608
+    i32.const 255
+    i32.eq
     i32.or
-   else
-    local.get $5
-    i32.const 1
-    local.get $6
-    local.get $5
-    i32.const 9
-    i32.shl
-    i32.clz
-    i32.sub
-    local.tee $6
-    i32.sub
-    i32.shl
-   end
-   local.set $7
-   i32.const 0
-   local.set $5
-   block $do-break|0
-    local.get $3
-    local.get $6
-    i32.lt_s
+    local.get $1
+    local.get $1
+    f32.ne
+    i32.or
     if
-     local.get $3
-     i32.const 1
-     i32.add
-     local.get $6
-     i32.eq
-     br_if $do-break|0
      local.get $0
-     br $__inlined_func$~lib/math/NativeMathf.rem$38
+     local.get $1
+     f32.mul
+     local.tee $0
+     local.get $0
+     f32.div
+     br $__inlined_func$~lib/math/NativeMathf.rem$28
     end
-    loop $while-continue|1
-     local.get $3
-     local.get $6
-     i32.gt_s
-     if
-      local.get $4
-      local.get $7
-      i32.ge_u
-      if (result i32)
-       local.get $5
-       i32.const 1
-       i32.add
-       local.set $5
-       local.get $4
-       local.get $7
-       i32.sub
-      else
-       local.get $4
-      end
-      i32.const 1
-      i32.shl
-      local.set $4
-      local.get $5
-      i32.const 1
-      i32.shl
-      local.set $5
-      local.get $3
-      i32.const 1
-      i32.sub
-      local.set $3
-      br $while-continue|1
-     end
-    end
-    local.get $4
-    local.get $7
-    i32.ge_u
-    if
-     local.get $5
+    local.get $0
+    local.get $8
+    i32.const 1
+    i32.shl
+    i32.eqz
+    br_if $__inlined_func$~lib/math/NativeMathf.rem$28
+    drop
+    local.get $3
+    if (result i32)
+     local.get $8
+     i32.const 8388607
+     i32.and
+     i32.const 8388608
+     i32.or
+    else
+     local.get $8
      i32.const 1
-     i32.add
-     local.set $5
-     local.get $4
-     local.get $7
-     i32.sub
-     local.set $4
-    end
-    local.get $4
-    if
      local.get $3
-     local.get $4
-     i32.const 8
+     local.get $8
+     i32.const 9
      i32.shl
      i32.clz
-     local.tee $7
      i32.sub
-     local.set $3
+     local.tee $3
+     i32.sub
+     i32.shl
+    end
+    local.set $4
+    local.get $6
+    if (result i32)
+     local.get $5
+     i32.const 8388607
+     i32.and
+     i32.const 8388608
+     i32.or
+    else
+     local.get $5
+     i32.const 1
+     local.get $6
+     local.get $5
+     i32.const 9
+     i32.shl
+     i32.clz
+     i32.sub
+     local.tee $6
+     i32.sub
+     i32.shl
+    end
+    local.set $7
+    i32.const 0
+    local.set $5
+    block $do-break|0
+     local.get $3
+     local.get $6
+     i32.lt_s
+     if
+      local.get $3
+      i32.const 1
+      i32.add
+      local.get $6
+      i32.eq
+      br_if $do-break|0
+      local.get $0
+      br $__inlined_func$~lib/math/NativeMathf.rem$28
+     end
+     loop $while-continue|1
+      local.get $3
+      local.get $6
+      i32.gt_s
+      if
+       local.get $4
+       local.get $7
+       i32.ge_u
+       if (result i32)
+        local.get $5
+        i32.const 1
+        i32.add
+        local.set $5
+        local.get $4
+        local.get $7
+        i32.sub
+       else
+        local.get $4
+       end
+       i32.const 1
+       i32.shl
+       local.set $4
+       local.get $5
+       i32.const 1
+       i32.shl
+       local.set $5
+       local.get $3
+       i32.const 1
+       i32.sub
+       local.set $3
+       br $while-continue|1
+      end
+     end
      local.get $4
      local.get $7
-     i32.shl
-     local.set $4
-    else
-     i32.const -30
-     local.set $3
+     i32.ge_u
+     if
+      local.get $5
+      i32.const 1
+      i32.add
+      local.set $5
+      local.get $4
+      local.get $7
+      i32.sub
+      local.set $4
+     end
+     local.get $4
+     if
+      local.get $3
+      local.get $4
+      i32.const 8
+      i32.shl
+      i32.clz
+      local.tee $7
+      i32.sub
+      local.set $3
+      local.get $4
+      local.get $7
+      i32.shl
+      local.set $4
+     else
+      i32.const -30
+      local.set $3
+     end
     end
-   end
-   local.get $5
-   i32.const 1
-   i32.and
-   local.get $4
-   i32.const 8388608
-   i32.sub
-   local.get $3
-   i32.const 23
-   i32.shl
-   i32.or
-   local.get $4
-   i32.const 1
-   local.get $3
-   i32.sub
-   i32.shr_u
-   local.get $3
-   i32.const 0
-   i32.gt_s
-   select
-   f32.reinterpret_i32
-   local.tee $0
-   local.get $0
-   f32.add
-   local.tee $9
-   local.get $1
-   f32.abs
-   local.tee $1
-   f32.eq
-   i32.and
-   local.get $1
-   local.get $9
-   f32.lt
-   i32.or
-   local.get $3
-   i32.const 1
-   i32.add
-   local.get $6
-   i32.eq
-   i32.and
-   local.get $3
-   local.get $6
-   i32.eq
-   i32.or
-   if
+    local.get $5
+    i32.const 1
+    i32.and
+    local.get $4
+    i32.const 8388608
+    i32.sub
+    local.get $3
+    i32.const 23
+    i32.shl
+    i32.or
+    local.get $4
+    i32.const 1
+    local.get $3
+    i32.sub
+    i32.shr_u
+    local.get $3
+    i32.const 0
+    i32.gt_s
+    select
+    f32.reinterpret_i32
+    local.tee $0
     local.get $0
+    f32.add
+    local.tee $9
     local.get $1
-    f32.sub
-    local.set $0
+    f32.abs
+    local.tee $1
+    f32.eq
+    i32.and
+    local.get $1
+    local.get $9
+    f32.lt
+    i32.or
+    local.get $3
+    i32.const 1
+    i32.add
+    local.get $6
+    i32.eq
+    i32.and
+    local.get $3
+    local.get $6
+    i32.eq
+    i32.or
+    if
+     local.get $0
+     local.get $1
+     f32.sub
+     local.set $0
+    end
+    local.get $0
+    f32.neg
+    local.get $0
+    local.get $8
+    i32.const 0
+    i32.lt_s
+    select
    end
+   local.tee $0
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$72
+   drop
    local.get $0
-   f32.neg
    local.get $0
-   local.get $8
+   f32.ne
+   local.get $2
+   local.get $2
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$72
+   drop
    i32.const 0
-   i32.lt_s
-   select
+   local.get $0
+   local.get $2
+   f32.const 0
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$72
+   drop
+   i32.const 1
   end
-  local.get $2
-  f32.const 0
-  return_call $std/math/check<f32>
  )
  (func $~lib/math/NativeMath.sin (param $0 f64) (result f64)
   (local $1 f64)
@@ -9365,11 +10845,35 @@
   select
  )
  (func $std/math/test_sin (param $0 f64) (param $1 f64) (param $2 f64) (result i32)
-  local.get $0
-  call $~lib/math/NativeMath.sin
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f64>
+  block $__inlined_func$std/math/check<f64>$73 (result i32)
+   i32.const 1
+   local.get $1
+   local.get $0
+   call $~lib/math/NativeMath.sin
+   local.tee $0
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$73
+   drop
+   local.get $0
+   local.get $0
+   f64.ne
+   local.get $1
+   local.get $1
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$73
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$73
+   drop
+   i32.const 1
+  end
  )
  (func $std/math/test_sinf (param $0 f32) (param $1 f32) (param $2 f32) (result i32)
   (local $3 f64)
@@ -9381,652 +10885,786 @@
   (local $9 i64)
   (local $10 i32)
   (local $11 i64)
-  block $__inlined_func$~lib/math/NativeMathf.sin$39 (result f32)
-   local.get $0
-   i32.reinterpret_f32
-   local.tee $8
-   i32.const 2147483647
-   i32.and
-   local.tee $5
-   i32.const 1061752794
-   i32.le_u
-   if
+  block $__inlined_func$std/math/check<f32>$74 (result i32)
+   i32.const 1
+   local.get $1
+   block $__inlined_func$~lib/math/NativeMathf.sin$29 (result f32)
     local.get $0
-    local.get $5
-    i32.const 964689920
-    i32.lt_u
-    br_if $__inlined_func$~lib/math/NativeMathf.sin$39
-    drop
-    local.get $0
-    f64.promote_f32
-    local.tee $4
-    local.get $4
-    f64.mul
-    local.tee $3
-    local.get $4
-    f64.mul
-    local.set $6
-    local.get $4
-    local.get $6
-    local.get $3
-    f64.const 0.008333329385889463
-    f64.mul
-    f64.const -0.16666666641626524
-    f64.add
-    f64.mul
-    f64.add
-    local.get $6
-    local.get $3
-    local.get $3
-    f64.mul
-    f64.mul
-    local.get $3
-    f64.const 2.718311493989822e-06
-    f64.mul
-    f64.const -1.9839334836096632e-04
-    f64.add
-    f64.mul
-    f64.add
-    f32.demote_f64
-    br $__inlined_func$~lib/math/NativeMathf.sin$39
-   end
-   local.get $8
-   i32.const 31
-   i32.shr_u
-   local.set $8
-   local.get $5
-   i32.const 1081824209
-   i32.le_u
-   if
-    local.get $5
-    i32.const 1075235811
-    i32.le_u
-    if
-     local.get $8
-     if (result f32)
-      local.get $0
-      f64.promote_f32
-      f64.const 1.5707963267948966
-      f64.add
-      local.tee $3
-      local.get $3
-      f64.mul
-      local.tee $3
-      local.get $3
-      f64.mul
-      local.set $4
-      local.get $3
-      f64.const -0.499999997251031
-      f64.mul
-      f64.const 1
-      f64.add
-      local.get $4
-      f64.const 0.04166662332373906
-      f64.mul
-      f64.add
-      local.get $4
-      local.get $3
-      f64.mul
-      local.get $3
-      f64.const 2.439044879627741e-05
-      f64.mul
-      f64.const -0.001388676377460993
-      f64.add
-      f64.mul
-      f64.add
-      f32.demote_f64
-      f32.neg
-     else
-      local.get $0
-      f64.promote_f32
-      f64.const -1.5707963267948966
-      f64.add
-      local.tee $3
-      local.get $3
-      f64.mul
-      local.tee $3
-      local.get $3
-      f64.mul
-      local.set $4
-      local.get $3
-      f64.const -0.499999997251031
-      f64.mul
-      f64.const 1
-      f64.add
-      local.get $4
-      f64.const 0.04166662332373906
-      f64.mul
-      f64.add
-      local.get $4
-      local.get $3
-      f64.mul
-      local.get $3
-      f64.const 2.439044879627741e-05
-      f64.mul
-      f64.const -0.001388676377460993
-      f64.add
-      f64.mul
-      f64.add
-      f32.demote_f64
-     end
-     br $__inlined_func$~lib/math/NativeMathf.sin$39
-    end
-    local.get $0
-    f64.promote_f32
-    f64.const 3.141592653589793
-    f64.add
-    local.get $0
-    f64.promote_f32
-    f64.const -3.141592653589793
-    f64.add
-    local.get $8
-    select
-    f64.neg
-    local.tee $4
-    local.get $4
-    f64.mul
-    local.tee $3
-    local.get $4
-    f64.mul
-    local.set $6
-    local.get $4
-    local.get $6
-    local.get $3
-    f64.const 0.008333329385889463
-    f64.mul
-    f64.const -0.16666666641626524
-    f64.add
-    f64.mul
-    f64.add
-    local.get $6
-    local.get $3
-    local.get $3
-    f64.mul
-    f64.mul
-    local.get $3
-    f64.const 2.718311493989822e-06
-    f64.mul
-    f64.const -1.9839334836096632e-04
-    f64.add
-    f64.mul
-    f64.add
-    f32.demote_f64
-    br $__inlined_func$~lib/math/NativeMathf.sin$39
-   end
-   local.get $5
-   i32.const 1088565717
-   i32.le_u
-   if
-    local.get $5
-    i32.const 1085271519
-    i32.le_u
-    if
-     local.get $8
-     if (result f32)
-      local.get $0
-      f64.promote_f32
-      f64.const 4.71238898038469
-      f64.add
-      local.tee $3
-      local.get $3
-      f64.mul
-      local.tee $3
-      local.get $3
-      f64.mul
-      local.set $4
-      local.get $3
-      f64.const -0.499999997251031
-      f64.mul
-      f64.const 1
-      f64.add
-      local.get $4
-      f64.const 0.04166662332373906
-      f64.mul
-      f64.add
-      local.get $4
-      local.get $3
-      f64.mul
-      local.get $3
-      f64.const 2.439044879627741e-05
-      f64.mul
-      f64.const -0.001388676377460993
-      f64.add
-      f64.mul
-      f64.add
-      f32.demote_f64
-     else
-      local.get $0
-      f64.promote_f32
-      f64.const -4.71238898038469
-      f64.add
-      local.tee $3
-      local.get $3
-      f64.mul
-      local.tee $3
-      local.get $3
-      f64.mul
-      local.set $4
-      local.get $3
-      f64.const -0.499999997251031
-      f64.mul
-      f64.const 1
-      f64.add
-      local.get $4
-      f64.const 0.04166662332373906
-      f64.mul
-      f64.add
-      local.get $4
-      local.get $3
-      f64.mul
-      local.get $3
-      f64.const 2.439044879627741e-05
-      f64.mul
-      f64.const -0.001388676377460993
-      f64.add
-      f64.mul
-      f64.add
-      f32.demote_f64
-      f32.neg
-     end
-     br $__inlined_func$~lib/math/NativeMathf.sin$39
-    end
-    local.get $0
-    f64.promote_f32
-    f64.const 6.283185307179586
-    f64.add
-    local.get $0
-    f64.promote_f32
-    f64.const -6.283185307179586
-    f64.add
-    local.get $8
-    select
-    local.tee $4
-    local.get $4
-    f64.mul
-    local.tee $3
-    local.get $4
-    f64.mul
-    local.set $6
-    local.get $4
-    local.get $6
-    local.get $3
-    f64.const 0.008333329385889463
-    f64.mul
-    f64.const -0.16666666641626524
-    f64.add
-    f64.mul
-    f64.add
-    local.get $6
-    local.get $3
-    local.get $3
-    f64.mul
-    f64.mul
-    local.get $3
-    f64.const 2.718311493989822e-06
-    f64.mul
-    f64.const -1.9839334836096632e-04
-    f64.add
-    f64.mul
-    f64.add
-    f32.demote_f64
-    br $__inlined_func$~lib/math/NativeMathf.sin$39
-   end
-   local.get $0
-   local.get $0
-   f32.sub
-   local.get $5
-   i32.const 2139095040
-   i32.ge_u
-   br_if $__inlined_func$~lib/math/NativeMathf.sin$39
-   drop
-   block $__inlined_func$~lib/math/rempio2f$8 (result i32)
-    local.get $5
-    i32.const 1305022427
-    i32.lt_u
-    if
-     local.get $0
-     f64.promote_f32
-     local.get $0
-     f64.promote_f32
-     f64.const 0.6366197723675814
-     f64.mul
-     f64.nearest
-     local.tee $3
-     f64.const 1.5707963109016418
-     f64.mul
-     f64.sub
-     local.get $3
-     f64.const 1.5893254773528196e-08
-     f64.mul
-     f64.sub
-     global.set $~lib/math/rempio2f_y
-     local.get $3
-     i32.trunc_f64_s
-     br $__inlined_func$~lib/math/rempio2f$8
-    end
-    local.get $5
-    i32.const 23
-    i32.shr_u
-    i32.const 152
-    i32.sub
-    local.tee $10
-    i32.const 63
+    i32.reinterpret_f32
+    local.tee $8
+    i32.const 2147483647
     i32.and
-    i64.extend_i32_s
-    local.set $7
-    f64.const 8.515303950216386e-20
-    local.get $0
-    f64.promote_f32
-    f64.copysign
-    local.get $5
-    i32.const 8388607
-    i32.and
-    i32.const 8388608
-    i32.or
-    i64.extend_i32_s
-    local.tee $11
-    local.get $10
-    i32.const 6
-    i32.shr_s
-    i32.const 3
-    i32.shl
-    i32.const 4608
-    i32.add
     local.tee $5
-    i64.load
-    local.get $7
-    i64.shl
+    i32.const 1061752794
+    i32.le_u
+    if
+     local.get $0
+     local.get $5
+     i32.const 964689920
+     i32.lt_u
+     br_if $__inlined_func$~lib/math/NativeMathf.sin$29
+     drop
+     local.get $0
+     f64.promote_f32
+     local.tee $4
+     local.get $4
+     f64.mul
+     local.tee $3
+     local.get $4
+     f64.mul
+     local.set $6
+     local.get $4
+     local.get $6
+     local.get $3
+     f64.const 0.008333329385889463
+     f64.mul
+     f64.const -0.16666666641626524
+     f64.add
+     f64.mul
+     f64.add
+     local.get $6
+     local.get $3
+     local.get $3
+     f64.mul
+     f64.mul
+     local.get $3
+     f64.const 2.718311493989822e-06
+     f64.mul
+     f64.const -1.9839334836096632e-04
+     f64.add
+     f64.mul
+     f64.add
+     f32.demote_f64
+     br $__inlined_func$~lib/math/NativeMathf.sin$29
+    end
+    local.get $8
+    i32.const 31
+    i32.shr_u
+    local.set $8
     local.get $5
-    i64.load offset=8
-    local.tee $9
-    i64.const 64
-    local.get $7
-    i64.sub
-    i64.shr_u
-    i64.or
-    i64.mul
-    local.get $7
-    i64.const 32
-    i64.gt_u
-    if (result i64)
-     local.get $9
+    i32.const 1081824209
+    i32.le_u
+    if
+     local.get $5
+     i32.const 1075235811
+     i32.le_u
+     if
+      local.get $8
+      if (result f32)
+       local.get $0
+       f64.promote_f32
+       f64.const 1.5707963267948966
+       f64.add
+       local.tee $3
+       local.get $3
+       f64.mul
+       local.tee $3
+       local.get $3
+       f64.mul
+       local.set $4
+       local.get $3
+       f64.const -0.499999997251031
+       f64.mul
+       f64.const 1
+       f64.add
+       local.get $4
+       f64.const 0.04166662332373906
+       f64.mul
+       f64.add
+       local.get $4
+       local.get $3
+       f64.mul
+       local.get $3
+       f64.const 2.439044879627741e-05
+       f64.mul
+       f64.const -0.001388676377460993
+       f64.add
+       f64.mul
+       f64.add
+       f32.demote_f64
+       f32.neg
+      else
+       local.get $0
+       f64.promote_f32
+       f64.const -1.5707963267948966
+       f64.add
+       local.tee $3
+       local.get $3
+       f64.mul
+       local.tee $3
+       local.get $3
+       f64.mul
+       local.set $4
+       local.get $3
+       f64.const -0.499999997251031
+       f64.mul
+       f64.const 1
+       f64.add
+       local.get $4
+       f64.const 0.04166662332373906
+       f64.mul
+       f64.add
+       local.get $4
+       local.get $3
+       f64.mul
+       local.get $3
+       f64.const 2.439044879627741e-05
+       f64.mul
+       f64.const -0.001388676377460993
+       f64.add
+       f64.mul
+       f64.add
+       f32.demote_f64
+      end
+      br $__inlined_func$~lib/math/NativeMathf.sin$29
+     end
+     local.get $0
+     f64.promote_f32
+     f64.const 3.141592653589793
+     f64.add
+     local.get $0
+     f64.promote_f32
+     f64.const -3.141592653589793
+     f64.add
+     local.get $8
+     select
+     f64.neg
+     local.tee $4
+     local.get $4
+     f64.mul
+     local.tee $3
+     local.get $4
+     f64.mul
+     local.set $6
+     local.get $4
+     local.get $6
+     local.get $3
+     f64.const 0.008333329385889463
+     f64.mul
+     f64.const -0.16666666641626524
+     f64.add
+     f64.mul
+     f64.add
+     local.get $6
+     local.get $3
+     local.get $3
+     f64.mul
+     f64.mul
+     local.get $3
+     f64.const 2.718311493989822e-06
+     f64.mul
+     f64.const -1.9839334836096632e-04
+     f64.add
+     f64.mul
+     f64.add
+     f32.demote_f64
+     br $__inlined_func$~lib/math/NativeMathf.sin$29
+    end
+    local.get $5
+    i32.const 1088565717
+    i32.le_u
+    if
+     local.get $5
+     i32.const 1085271519
+     i32.le_u
+     if
+      local.get $8
+      if (result f32)
+       local.get $0
+       f64.promote_f32
+       f64.const 4.71238898038469
+       f64.add
+       local.tee $3
+       local.get $3
+       f64.mul
+       local.tee $3
+       local.get $3
+       f64.mul
+       local.set $4
+       local.get $3
+       f64.const -0.499999997251031
+       f64.mul
+       f64.const 1
+       f64.add
+       local.get $4
+       f64.const 0.04166662332373906
+       f64.mul
+       f64.add
+       local.get $4
+       local.get $3
+       f64.mul
+       local.get $3
+       f64.const 2.439044879627741e-05
+       f64.mul
+       f64.const -0.001388676377460993
+       f64.add
+       f64.mul
+       f64.add
+       f32.demote_f64
+      else
+       local.get $0
+       f64.promote_f32
+       f64.const -4.71238898038469
+       f64.add
+       local.tee $3
+       local.get $3
+       f64.mul
+       local.tee $3
+       local.get $3
+       f64.mul
+       local.set $4
+       local.get $3
+       f64.const -0.499999997251031
+       f64.mul
+       f64.const 1
+       f64.add
+       local.get $4
+       f64.const 0.04166662332373906
+       f64.mul
+       f64.add
+       local.get $4
+       local.get $3
+       f64.mul
+       local.get $3
+       f64.const 2.439044879627741e-05
+       f64.mul
+       f64.const -0.001388676377460993
+       f64.add
+       f64.mul
+       f64.add
+       f32.demote_f64
+       f32.neg
+      end
+      br $__inlined_func$~lib/math/NativeMathf.sin$29
+     end
+     local.get $0
+     f64.promote_f32
+     f64.const 6.283185307179586
+     f64.add
+     local.get $0
+     f64.promote_f32
+     f64.const -6.283185307179586
+     f64.add
+     local.get $8
+     select
+     local.tee $4
+     local.get $4
+     f64.mul
+     local.tee $3
+     local.get $4
+     f64.mul
+     local.set $6
+     local.get $4
+     local.get $6
+     local.get $3
+     f64.const 0.008333329385889463
+     f64.mul
+     f64.const -0.16666666641626524
+     f64.add
+     f64.mul
+     f64.add
+     local.get $6
+     local.get $3
+     local.get $3
+     f64.mul
+     f64.mul
+     local.get $3
+     f64.const 2.718311493989822e-06
+     f64.mul
+     f64.const -1.9839334836096632e-04
+     f64.add
+     f64.mul
+     f64.add
+     f32.demote_f64
+     br $__inlined_func$~lib/math/NativeMathf.sin$29
+    end
+    local.get $0
+    local.get $0
+    f32.sub
+    local.get $5
+    i32.const 2139095040
+    i32.ge_u
+    br_if $__inlined_func$~lib/math/NativeMathf.sin$29
+    drop
+    block $__inlined_func$~lib/math/rempio2f$8 (result i32)
+     local.get $5
+     i32.const 1305022427
+     i32.lt_u
+     if
+      local.get $0
+      f64.promote_f32
+      local.get $0
+      f64.promote_f32
+      f64.const 0.6366197723675814
+      f64.mul
+      f64.nearest
+      local.tee $3
+      f64.const 1.5707963109016418
+      f64.mul
+      f64.sub
+      local.get $3
+      f64.const 1.5893254773528196e-08
+      f64.mul
+      f64.sub
+      global.set $~lib/math/rempio2f_y
+      local.get $3
+      i32.trunc_f64_s
+      br $__inlined_func$~lib/math/rempio2f$8
+     end
+     local.get $5
+     i32.const 23
+     i32.shr_u
+     i32.const 152
+     i32.sub
+     local.tee $10
+     i32.const 63
+     i32.and
+     i64.extend_i32_s
+     local.set $7
+     f64.const 8.515303950216386e-20
+     local.get $0
+     f64.promote_f32
+     f64.copysign
+     local.get $5
+     i32.const 8388607
+     i32.and
+     i32.const 8388608
+     i32.or
+     i64.extend_i32_s
+     local.tee $11
+     local.get $10
+     i32.const 6
+     i32.shr_s
+     i32.const 3
+     i32.shl
+     i32.const 4608
+     i32.add
+     local.tee $5
+     i64.load
      local.get $7
-     i64.const 32
-     i64.sub
      i64.shl
      local.get $5
-     i64.load offset=16
-     i64.const 96
+     i64.load offset=8
+     local.tee $9
+     i64.const 64
      local.get $7
      i64.sub
      i64.shr_u
      i64.or
-    else
-     local.get $9
-     i64.const 32
+     i64.mul
      local.get $7
-     i64.sub
+     i64.const 32
+     i64.gt_u
+     if (result i64)
+      local.get $9
+      local.get $7
+      i64.const 32
+      i64.sub
+      i64.shl
+      local.get $5
+      i64.load offset=16
+      i64.const 96
+      local.get $7
+      i64.sub
+      i64.shr_u
+      i64.or
+     else
+      local.get $9
+      i64.const 32
+      local.get $7
+      i64.sub
+      i64.shr_u
+     end
+     local.get $11
+     i64.mul
+     i64.const 32
      i64.shr_u
+     i64.add
+     local.tee $7
+     i64.const 2
+     i64.shl
+     local.tee $9
+     f64.convert_i64_s
+     f64.mul
+     global.set $~lib/math/rempio2f_y
+     i32.const 0
+     local.get $7
+     i64.const 62
+     i64.shr_u
+     local.get $9
+     i64.const 63
+     i64.shr_u
+     i64.add
+     i32.wrap_i64
+     local.tee $5
+     i32.sub
+     local.get $5
+     local.get $8
+     select
     end
-    local.get $11
-    i64.mul
-    i64.const 32
-    i64.shr_u
-    i64.add
-    local.tee $7
-    i64.const 2
-    i64.shl
-    local.tee $9
-    f64.convert_i64_s
-    f64.mul
-    global.set $~lib/math/rempio2f_y
-    i32.const 0
-    local.get $7
-    i64.const 62
-    i64.shr_u
-    local.get $9
-    i64.const 63
-    i64.shr_u
-    i64.add
-    i32.wrap_i64
-    local.tee $5
-    i32.sub
+    local.set $5
+    global.get $~lib/math/rempio2f_y
+    local.set $3
     local.get $5
-    local.get $8
+    i32.const 1
+    i32.and
+    if (result f32)
+     local.get $3
+     local.get $3
+     f64.mul
+     local.tee $3
+     local.get $3
+     f64.mul
+     local.set $4
+     local.get $3
+     f64.const -0.499999997251031
+     f64.mul
+     f64.const 1
+     f64.add
+     local.get $4
+     f64.const 0.04166662332373906
+     f64.mul
+     f64.add
+     local.get $4
+     local.get $3
+     f64.mul
+     local.get $3
+     f64.const 2.439044879627741e-05
+     f64.mul
+     f64.const -0.001388676377460993
+     f64.add
+     f64.mul
+     f64.add
+     f32.demote_f64
+    else
+     local.get $3
+     local.get $3
+     local.get $3
+     f64.mul
+     local.tee $4
+     local.get $3
+     f64.mul
+     local.tee $3
+     local.get $4
+     f64.const 0.008333329385889463
+     f64.mul
+     f64.const -0.16666666641626524
+     f64.add
+     f64.mul
+     f64.add
+     local.get $3
+     local.get $4
+     local.get $4
+     f64.mul
+     f64.mul
+     local.get $4
+     f64.const 2.718311493989822e-06
+     f64.mul
+     f64.const -1.9839334836096632e-04
+     f64.add
+     f64.mul
+     f64.add
+     f32.demote_f64
+    end
+    local.tee $0
+    f32.neg
+    local.get $0
+    local.get $5
+    i32.const 2
+    i32.and
     select
    end
-   local.set $5
-   global.get $~lib/math/rempio2f_y
-   local.set $3
-   local.get $5
-   i32.const 1
-   i32.and
-   if (result f32)
-    local.get $3
-    local.get $3
-    f64.mul
-    local.tee $3
-    local.get $3
-    f64.mul
-    local.set $4
-    local.get $3
-    f64.const -0.499999997251031
-    f64.mul
-    f64.const 1
-    f64.add
-    local.get $4
-    f64.const 0.04166662332373906
-    f64.mul
-    f64.add
-    local.get $4
-    local.get $3
-    f64.mul
-    local.get $3
-    f64.const 2.439044879627741e-05
-    f64.mul
-    f64.const -0.001388676377460993
-    f64.add
-    f64.mul
-    f64.add
-    f32.demote_f64
-   else
-    local.get $3
-    local.get $3
-    local.get $3
-    f64.mul
-    local.tee $4
-    local.get $3
-    f64.mul
-    local.tee $3
-    local.get $4
-    f64.const 0.008333329385889463
-    f64.mul
-    f64.const -0.16666666641626524
-    f64.add
-    f64.mul
-    f64.add
-    local.get $3
-    local.get $4
-    local.get $4
-    f64.mul
-    f64.mul
-    local.get $4
-    f64.const 2.718311493989822e-06
-    f64.mul
-    f64.const -1.9839334836096632e-04
-    f64.add
-    f64.mul
-    f64.add
-    f32.demote_f64
-   end
    local.tee $0
-   f32.neg
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$74
+   drop
    local.get $0
-   local.get $5
-   i32.const 2
-   i32.and
-   select
+   local.get $0
+   f32.ne
+   local.get $1
+   local.get $1
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$74
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$74
+   drop
+   i32.const 1
   end
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f32>
  )
  (func $std/math/test_sinh (param $0 f64) (param $1 f64) (param $2 f64) (result i32)
   (local $3 f64)
   (local $4 f64)
   (local $5 i32)
   (local $6 i64)
-  block $__inlined_func$~lib/math/NativeMath.sinh$40 (result f64)
-   local.get $0
-   i64.reinterpret_f64
-   i64.const 9223372036854775807
-   i64.and
-   local.tee $6
-   f64.reinterpret_i64
-   local.set $3
-   f64.const 0.5
-   local.get $0
-   f64.copysign
-   local.set $4
-   local.get $6
-   i64.const 32
-   i64.shr_u
-   i32.wrap_i64
-   local.tee $5
-   i32.const 1082535490
-   i32.lt_u
-   if
-    local.get $3
-    call $~lib/math/NativeMath.expm1
+  block $__inlined_func$std/math/check<f64>$75 (result i32)
+   i32.const 1
+   local.get $1
+   block $__inlined_func$~lib/math/NativeMath.sinh$30 (result f64)
+    local.get $0
+    i64.reinterpret_f64
+    i64.const 9223372036854775807
+    i64.and
+    local.tee $6
+    f64.reinterpret_i64
     local.set $3
-    local.get $5
-    i32.const 1072693248
+    f64.const 0.5
+    local.get $0
+    f64.copysign
+    local.set $4
+    local.get $6
+    i64.const 32
+    i64.shr_u
+    i32.wrap_i64
+    local.tee $5
+    i32.const 1082535490
     i32.lt_u
     if
-     local.get $0
+     local.get $3
+     call $~lib/math/NativeMath.expm1
+     local.set $3
      local.get $5
-     i32.const 1045430272
+     i32.const 1072693248
      i32.lt_u
-     br_if $__inlined_func$~lib/math/NativeMath.sinh$40
-     drop
+     if
+      local.get $0
+      local.get $5
+      i32.const 1045430272
+      i32.lt_u
+      br_if $__inlined_func$~lib/math/NativeMath.sinh$30
+      drop
+      local.get $4
+      local.get $3
+      local.get $3
+      f64.add
+      local.get $3
+      local.get $3
+      f64.mul
+      local.get $3
+      f64.const 1
+      f64.add
+      f64.div
+      f64.sub
+      f64.mul
+      br $__inlined_func$~lib/math/NativeMath.sinh$30
+     end
      local.get $4
      local.get $3
      local.get $3
-     f64.add
-     local.get $3
-     local.get $3
-     f64.mul
      local.get $3
      f64.const 1
      f64.add
      f64.div
-     f64.sub
+     f64.add
      f64.mul
-     br $__inlined_func$~lib/math/NativeMath.sinh$40
+     br $__inlined_func$~lib/math/NativeMath.sinh$30
     end
+    local.get $3
+    f64.const -1416.0996898839683
+    f64.add
+    call $~lib/math/NativeMath.exp
     local.get $4
-    local.get $3
-    local.get $3
-    local.get $3
-    f64.const 1
+    local.get $4
     f64.add
-    f64.div
-    f64.add
+    f64.const 2247116418577894884661631e283
     f64.mul
-    br $__inlined_func$~lib/math/NativeMath.sinh$40
+    f64.mul
+    f64.const 2247116418577894884661631e283
+    f64.mul
    end
-   local.get $3
-   f64.const -1416.0996898839683
-   f64.add
-   call $~lib/math/NativeMath.exp
-   local.get $4
-   local.get $4
-   f64.add
-   f64.const 2247116418577894884661631e283
-   f64.mul
-   f64.mul
-   f64.const 2247116418577894884661631e283
-   f64.mul
+   local.tee $0
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$75
+   drop
+   local.get $0
+   local.get $0
+   f64.ne
+   local.get $1
+   local.get $1
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$75
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$75
+   drop
+   i32.const 1
   end
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f64>
  )
  (func $std/math/test_sinhf (param $0 f32) (param $1 f32) (param $2 f32) (result i32)
   (local $3 f32)
   (local $4 f32)
   (local $5 i32)
-  block $__inlined_func$~lib/math/NativeMathf.sinh$41 (result f32)
-   local.get $0
-   i32.reinterpret_f32
-   i32.const 2147483647
-   i32.and
-   local.tee $5
-   f32.reinterpret_i32
-   local.set $3
-   f32.const 0.5
-   local.get $0
-   f32.copysign
-   local.set $4
-   local.get $5
-   i32.const 1118925335
-   i32.lt_u
-   if
-    local.get $3
-    call $~lib/math/NativeMathf.expm1
+  block $__inlined_func$std/math/check<f32>$76 (result i32)
+   i32.const 1
+   local.get $1
+   block $__inlined_func$~lib/math/NativeMathf.sinh$31 (result f32)
+    local.get $0
+    i32.reinterpret_f32
+    i32.const 2147483647
+    i32.and
+    local.tee $5
+    f32.reinterpret_i32
     local.set $3
+    f32.const 0.5
+    local.get $0
+    f32.copysign
+    local.set $4
     local.get $5
-    i32.const 1065353216
+    i32.const 1118925335
     i32.lt_u
     if
-     local.get $0
+     local.get $3
+     call $~lib/math/NativeMathf.expm1
+     local.set $3
      local.get $5
-     i32.const 964689920
+     i32.const 1065353216
      i32.lt_u
-     br_if $__inlined_func$~lib/math/NativeMathf.sinh$41
-     drop
+     if
+      local.get $0
+      local.get $5
+      i32.const 964689920
+      i32.lt_u
+      br_if $__inlined_func$~lib/math/NativeMathf.sinh$31
+      drop
+      local.get $4
+      local.get $3
+      local.get $3
+      f32.add
+      local.get $3
+      local.get $3
+      f32.mul
+      local.get $3
+      f32.const 1
+      f32.add
+      f32.div
+      f32.sub
+      f32.mul
+      br $__inlined_func$~lib/math/NativeMathf.sinh$31
+     end
      local.get $4
      local.get $3
      local.get $3
-     f32.add
-     local.get $3
-     local.get $3
-     f32.mul
      local.get $3
      f32.const 1
      f32.add
      f32.div
-     f32.sub
+     f32.add
      f32.mul
-     br $__inlined_func$~lib/math/NativeMathf.sinh$41
+     br $__inlined_func$~lib/math/NativeMathf.sinh$31
     end
+    local.get $3
+    f32.const -162.88958740234375
+    f32.add
+    call $~lib/math/NativeMathf.exp
     local.get $4
-    local.get $3
-    local.get $3
-    local.get $3
-    f32.const 1
+    local.get $4
     f32.add
-    f32.div
-    f32.add
+    f32.const 1661534994731144841129758e11
     f32.mul
-    br $__inlined_func$~lib/math/NativeMathf.sinh$41
+    f32.mul
+    f32.const 1661534994731144841129758e11
+    f32.mul
    end
-   local.get $3
-   f32.const -162.88958740234375
-   f32.add
-   call $~lib/math/NativeMathf.exp
-   local.get $4
-   local.get $4
-   f32.add
-   f32.const 1661534994731144841129758e11
-   f32.mul
-   f32.mul
-   f32.const 1661534994731144841129758e11
-   f32.mul
+   local.tee $0
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$76
+   drop
+   local.get $0
+   local.get $0
+   f32.ne
+   local.get $1
+   local.get $1
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$76
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$76
+   drop
+   i32.const 1
   end
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f32>
+ )
+ (func $std/math/test_sqrt (param $0 f64) (param $1 f64) (param $2 f64) (result i32)
+  block $__inlined_func$std/math/check<f64>$77 (result i32)
+   i32.const 1
+   local.get $1
+   local.get $0
+   f64.sqrt
+   local.tee $0
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$77
+   drop
+   local.get $0
+   local.get $0
+   f64.ne
+   local.get $1
+   local.get $1
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$77
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$77
+   drop
+   i32.const 1
+  end
+ )
+ (func $std/math/test_sqrtf (param $0 f32) (param $1 f32) (param $2 f32) (result i32)
+  block $__inlined_func$std/math/check<f32>$78 (result i32)
+   i32.const 1
+   local.get $1
+   local.get $0
+   f32.sqrt
+   local.tee $0
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$78
+   drop
+   local.get $0
+   local.get $0
+   f32.ne
+   local.get $1
+   local.get $1
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$78
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$78
+   drop
+   i32.const 1
+  end
  )
  (func $~lib/math/tan_kern (param $0 f64) (param $1 f64) (param $2 i32) (result f64)
   (local $3 f64)
@@ -10465,11 +12103,35 @@
   return_call $~lib/math/tan_kern
  )
  (func $std/math/test_tan (param $0 f64) (param $1 f64) (param $2 f64) (result i32)
-  local.get $0
-  call $~lib/math/NativeMath.tan
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f64>
+  block $__inlined_func$std/math/check<f64>$79 (result i32)
+   i32.const 1
+   local.get $1
+   local.get $0
+   call $~lib/math/NativeMath.tan
+   local.tee $0
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$79
+   drop
+   local.get $0
+   local.get $0
+   f64.ne
+   local.get $1
+   local.get $1
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$79
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$79
+   drop
+   i32.const 1
+  end
  )
  (func $std/math/test_tanf (param $0 f32) (param $1 f32) (param $2 f32) (result i32)
   (local $3 f64)
@@ -10481,24 +12143,417 @@
   (local $9 i64)
   (local $10 i32)
   (local $11 i64)
-  block $__inlined_func$~lib/math/NativeMathf.tan$42 (result f32)
-   local.get $0
-   i32.reinterpret_f32
-   local.tee $8
-   i32.const 2147483647
-   i32.and
-   local.tee $6
-   i32.const 1061752794
-   i32.le_u
-   if
+  block $__inlined_func$std/math/check<f32>$80 (result i32)
+   i32.const 1
+   local.get $1
+   block $__inlined_func$~lib/math/NativeMathf.tan$32 (result f32)
     local.get $0
+    i32.reinterpret_f32
+    local.tee $8
+    i32.const 2147483647
+    i32.and
+    local.tee $6
+    i32.const 1061752794
+    i32.le_u
+    if
+     local.get $0
+     local.get $6
+     i32.const 964689920
+     i32.lt_u
+     br_if $__inlined_func$~lib/math/NativeMathf.tan$32
+     drop
+     local.get $0
+     f64.promote_f32
+     local.tee $4
+     local.get $4
+     f64.mul
+     local.tee $3
+     local.get $3
+     f64.mul
+     local.set $5
+     local.get $4
+     local.get $3
+     local.get $4
+     f64.mul
+     local.tee $4
+     local.get $3
+     f64.const 0.13339200271297674
+     f64.mul
+     f64.const 0.3333313950307914
+     f64.add
+     f64.mul
+     f64.add
+     local.get $4
+     local.get $5
+     f64.mul
+     local.get $3
+     f64.const 0.024528318116654728
+     f64.mul
+     f64.const 0.05338123784456704
+     f64.add
+     local.get $5
+     local.get $3
+     f64.const 0.009465647849436732
+     f64.mul
+     f64.const 0.002974357433599673
+     f64.add
+     f64.mul
+     f64.add
+     f64.mul
+     f64.add
+     f32.demote_f64
+     br $__inlined_func$~lib/math/NativeMathf.tan$32
+    end
+    local.get $8
+    i32.const 31
+    i32.shr_u
+    local.set $8
     local.get $6
-    i32.const 964689920
-    i32.lt_u
-    br_if $__inlined_func$~lib/math/NativeMathf.tan$42
-    drop
+    i32.const 1081824209
+    i32.le_u
+    if
+     local.get $6
+     i32.const 1075235811
+     i32.le_u
+     if (result f32)
+      local.get $0
+      f64.promote_f32
+      f64.const 1.5707963267948966
+      f64.add
+      local.get $0
+      f64.promote_f32
+      f64.const -1.5707963267948966
+      f64.add
+      local.get $8
+      select
+      local.tee $4
+      local.get $4
+      f64.mul
+      local.tee $3
+      local.get $3
+      f64.mul
+      local.set $5
+      f64.const -1
+      local.get $4
+      local.get $3
+      local.get $4
+      f64.mul
+      local.tee $4
+      local.get $3
+      f64.const 0.13339200271297674
+      f64.mul
+      f64.const 0.3333313950307914
+      f64.add
+      f64.mul
+      f64.add
+      local.get $4
+      local.get $5
+      f64.mul
+      local.get $3
+      f64.const 0.024528318116654728
+      f64.mul
+      f64.const 0.05338123784456704
+      f64.add
+      local.get $5
+      local.get $3
+      f64.const 0.009465647849436732
+      f64.mul
+      f64.const 0.002974357433599673
+      f64.add
+      f64.mul
+      f64.add
+      f64.mul
+      f64.add
+      f64.div
+      f32.demote_f64
+     else
+      local.get $0
+      f64.promote_f32
+      f64.const 3.141592653589793
+      f64.add
+      local.get $0
+      f64.promote_f32
+      f64.const -3.141592653589793
+      f64.add
+      local.get $8
+      select
+      local.tee $4
+      local.get $4
+      f64.mul
+      local.tee $3
+      local.get $3
+      f64.mul
+      local.set $5
+      local.get $4
+      local.get $3
+      local.get $4
+      f64.mul
+      local.tee $4
+      local.get $3
+      f64.const 0.13339200271297674
+      f64.mul
+      f64.const 0.3333313950307914
+      f64.add
+      f64.mul
+      f64.add
+      local.get $4
+      local.get $5
+      f64.mul
+      local.get $3
+      f64.const 0.024528318116654728
+      f64.mul
+      f64.const 0.05338123784456704
+      f64.add
+      local.get $5
+      local.get $3
+      f64.const 0.009465647849436732
+      f64.mul
+      f64.const 0.002974357433599673
+      f64.add
+      f64.mul
+      f64.add
+      f64.mul
+      f64.add
+      f32.demote_f64
+     end
+     br $__inlined_func$~lib/math/NativeMathf.tan$32
+    end
+    local.get $6
+    i32.const 1088565717
+    i32.le_u
+    if
+     local.get $6
+     i32.const 1085271519
+     i32.le_u
+     if (result f32)
+      local.get $0
+      f64.promote_f32
+      f64.const 4.71238898038469
+      f64.add
+      local.get $0
+      f64.promote_f32
+      f64.const -4.71238898038469
+      f64.add
+      local.get $8
+      select
+      local.tee $4
+      local.get $4
+      f64.mul
+      local.tee $3
+      local.get $3
+      f64.mul
+      local.set $5
+      f64.const -1
+      local.get $4
+      local.get $3
+      local.get $4
+      f64.mul
+      local.tee $4
+      local.get $3
+      f64.const 0.13339200271297674
+      f64.mul
+      f64.const 0.3333313950307914
+      f64.add
+      f64.mul
+      f64.add
+      local.get $4
+      local.get $5
+      f64.mul
+      local.get $3
+      f64.const 0.024528318116654728
+      f64.mul
+      f64.const 0.05338123784456704
+      f64.add
+      local.get $5
+      local.get $3
+      f64.const 0.009465647849436732
+      f64.mul
+      f64.const 0.002974357433599673
+      f64.add
+      f64.mul
+      f64.add
+      f64.mul
+      f64.add
+      f64.div
+      f32.demote_f64
+     else
+      local.get $0
+      f64.promote_f32
+      f64.const 6.283185307179586
+      f64.add
+      local.get $0
+      f64.promote_f32
+      f64.const -6.283185307179586
+      f64.add
+      local.get $8
+      select
+      local.tee $4
+      local.get $4
+      f64.mul
+      local.tee $3
+      local.get $3
+      f64.mul
+      local.set $5
+      local.get $4
+      local.get $3
+      local.get $4
+      f64.mul
+      local.tee $4
+      local.get $3
+      f64.const 0.13339200271297674
+      f64.mul
+      f64.const 0.3333313950307914
+      f64.add
+      f64.mul
+      f64.add
+      local.get $4
+      local.get $5
+      f64.mul
+      local.get $3
+      f64.const 0.024528318116654728
+      f64.mul
+      f64.const 0.05338123784456704
+      f64.add
+      local.get $5
+      local.get $3
+      f64.const 0.009465647849436732
+      f64.mul
+      f64.const 0.002974357433599673
+      f64.add
+      f64.mul
+      f64.add
+      f64.mul
+      f64.add
+      f32.demote_f64
+     end
+     br $__inlined_func$~lib/math/NativeMathf.tan$32
+    end
     local.get $0
-    f64.promote_f32
+    local.get $0
+    f32.sub
+    local.get $6
+    i32.const 2139095040
+    i32.ge_u
+    br_if $__inlined_func$~lib/math/NativeMathf.tan$32
+    drop
+    block $__inlined_func$~lib/math/rempio2f$6 (result i32)
+     local.get $6
+     i32.const 1305022427
+     i32.lt_u
+     if
+      local.get $0
+      f64.promote_f32
+      local.get $0
+      f64.promote_f32
+      f64.const 0.6366197723675814
+      f64.mul
+      f64.nearest
+      local.tee $3
+      f64.const 1.5707963109016418
+      f64.mul
+      f64.sub
+      local.get $3
+      f64.const 1.5893254773528196e-08
+      f64.mul
+      f64.sub
+      global.set $~lib/math/rempio2f_y
+      local.get $3
+      i32.trunc_f64_s
+      br $__inlined_func$~lib/math/rempio2f$6
+     end
+     local.get $6
+     i32.const 23
+     i32.shr_u
+     i32.const 152
+     i32.sub
+     local.tee $10
+     i32.const 63
+     i32.and
+     i64.extend_i32_s
+     local.set $7
+     f64.const 8.515303950216386e-20
+     local.get $0
+     f64.promote_f32
+     f64.copysign
+     local.get $6
+     i32.const 8388607
+     i32.and
+     i32.const 8388608
+     i32.or
+     i64.extend_i32_s
+     local.tee $11
+     local.get $10
+     i32.const 6
+     i32.shr_s
+     i32.const 3
+     i32.shl
+     i32.const 4608
+     i32.add
+     local.tee $6
+     i64.load
+     local.get $7
+     i64.shl
+     local.get $6
+     i64.load offset=8
+     local.tee $9
+     i64.const 64
+     local.get $7
+     i64.sub
+     i64.shr_u
+     i64.or
+     i64.mul
+     local.get $7
+     i64.const 32
+     i64.gt_u
+     if (result i64)
+      local.get $9
+      local.get $7
+      i64.const 32
+      i64.sub
+      i64.shl
+      local.get $6
+      i64.load offset=16
+      i64.const 96
+      local.get $7
+      i64.sub
+      i64.shr_u
+      i64.or
+     else
+      local.get $9
+      i64.const 32
+      local.get $7
+      i64.sub
+      i64.shr_u
+     end
+     local.get $11
+     i64.mul
+     i64.const 32
+     i64.shr_u
+     i64.add
+     local.tee $7
+     i64.const 2
+     i64.shl
+     local.tee $9
+     f64.convert_i64_s
+     f64.mul
+     global.set $~lib/math/rempio2f_y
+     i32.const 0
+     local.get $7
+     i64.const 62
+     i64.shr_u
+     local.get $9
+     i64.const 63
+     i64.shr_u
+     i64.add
+     i32.wrap_i64
+     local.tee $6
+     i32.sub
+     local.get $6
+     local.get $8
+     select
+    end
+    local.set $6
+    global.get $~lib/math/rempio2f_y
     local.tee $4
     local.get $4
     f64.mul
@@ -10506,6 +12561,7 @@
     local.get $3
     f64.mul
     local.set $5
+    f64.const -1
     local.get $4
     local.get $3
     local.get $4
@@ -10536,564 +12592,304 @@
     f64.add
     f64.mul
     f64.add
-    f32.demote_f64
-    br $__inlined_func$~lib/math/NativeMathf.tan$42
-   end
-   local.get $8
-   i32.const 31
-   i32.shr_u
-   local.set $8
-   local.get $6
-   i32.const 1081824209
-   i32.le_u
-   if
+    local.tee $3
+    f64.div
+    local.get $3
     local.get $6
-    i32.const 1075235811
-    i32.le_u
-    if (result f32)
-     local.get $0
-     f64.promote_f32
-     f64.const 1.5707963267948966
-     f64.add
-     local.get $0
-     f64.promote_f32
-     f64.const -1.5707963267948966
-     f64.add
-     local.get $8
-     select
-     local.tee $4
-     local.get $4
-     f64.mul
-     local.tee $3
-     local.get $3
-     f64.mul
-     local.set $5
-     f64.const -1
-     local.get $4
-     local.get $3
-     local.get $4
-     f64.mul
-     local.tee $4
-     local.get $3
-     f64.const 0.13339200271297674
-     f64.mul
-     f64.const 0.3333313950307914
-     f64.add
-     f64.mul
-     f64.add
-     local.get $4
-     local.get $5
-     f64.mul
-     local.get $3
-     f64.const 0.024528318116654728
-     f64.mul
-     f64.const 0.05338123784456704
-     f64.add
-     local.get $5
-     local.get $3
-     f64.const 0.009465647849436732
-     f64.mul
-     f64.const 0.002974357433599673
-     f64.add
-     f64.mul
-     f64.add
-     f64.mul
-     f64.add
-     f64.div
-     f32.demote_f64
-    else
-     local.get $0
-     f64.promote_f32
-     f64.const 3.141592653589793
-     f64.add
-     local.get $0
-     f64.promote_f32
-     f64.const -3.141592653589793
-     f64.add
-     local.get $8
-     select
-     local.tee $4
-     local.get $4
-     f64.mul
-     local.tee $3
-     local.get $3
-     f64.mul
-     local.set $5
-     local.get $4
-     local.get $3
-     local.get $4
-     f64.mul
-     local.tee $4
-     local.get $3
-     f64.const 0.13339200271297674
-     f64.mul
-     f64.const 0.3333313950307914
-     f64.add
-     f64.mul
-     f64.add
-     local.get $4
-     local.get $5
-     f64.mul
-     local.get $3
-     f64.const 0.024528318116654728
-     f64.mul
-     f64.const 0.05338123784456704
-     f64.add
-     local.get $5
-     local.get $3
-     f64.const 0.009465647849436732
-     f64.mul
-     f64.const 0.002974357433599673
-     f64.add
-     f64.mul
-     f64.add
-     f64.mul
-     f64.add
-     f32.demote_f64
-    end
-    br $__inlined_func$~lib/math/NativeMathf.tan$42
-   end
-   local.get $6
-   i32.const 1088565717
-   i32.le_u
-   if
-    local.get $6
-    i32.const 1085271519
-    i32.le_u
-    if (result f32)
-     local.get $0
-     f64.promote_f32
-     f64.const 4.71238898038469
-     f64.add
-     local.get $0
-     f64.promote_f32
-     f64.const -4.71238898038469
-     f64.add
-     local.get $8
-     select
-     local.tee $4
-     local.get $4
-     f64.mul
-     local.tee $3
-     local.get $3
-     f64.mul
-     local.set $5
-     f64.const -1
-     local.get $4
-     local.get $3
-     local.get $4
-     f64.mul
-     local.tee $4
-     local.get $3
-     f64.const 0.13339200271297674
-     f64.mul
-     f64.const 0.3333313950307914
-     f64.add
-     f64.mul
-     f64.add
-     local.get $4
-     local.get $5
-     f64.mul
-     local.get $3
-     f64.const 0.024528318116654728
-     f64.mul
-     f64.const 0.05338123784456704
-     f64.add
-     local.get $5
-     local.get $3
-     f64.const 0.009465647849436732
-     f64.mul
-     f64.const 0.002974357433599673
-     f64.add
-     f64.mul
-     f64.add
-     f64.mul
-     f64.add
-     f64.div
-     f32.demote_f64
-    else
-     local.get $0
-     f64.promote_f32
-     f64.const 6.283185307179586
-     f64.add
-     local.get $0
-     f64.promote_f32
-     f64.const -6.283185307179586
-     f64.add
-     local.get $8
-     select
-     local.tee $4
-     local.get $4
-     f64.mul
-     local.tee $3
-     local.get $3
-     f64.mul
-     local.set $5
-     local.get $4
-     local.get $3
-     local.get $4
-     f64.mul
-     local.tee $4
-     local.get $3
-     f64.const 0.13339200271297674
-     f64.mul
-     f64.const 0.3333313950307914
-     f64.add
-     f64.mul
-     f64.add
-     local.get $4
-     local.get $5
-     f64.mul
-     local.get $3
-     f64.const 0.024528318116654728
-     f64.mul
-     f64.const 0.05338123784456704
-     f64.add
-     local.get $5
-     local.get $3
-     f64.const 0.009465647849436732
-     f64.mul
-     f64.const 0.002974357433599673
-     f64.add
-     f64.mul
-     f64.add
-     f64.mul
-     f64.add
-     f32.demote_f64
-    end
-    br $__inlined_func$~lib/math/NativeMathf.tan$42
-   end
-   local.get $0
-   local.get $0
-   f32.sub
-   local.get $6
-   i32.const 2139095040
-   i32.ge_u
-   br_if $__inlined_func$~lib/math/NativeMathf.tan$42
-   drop
-   block $__inlined_func$~lib/math/rempio2f$6 (result i32)
-    local.get $6
-    i32.const 1305022427
-    i32.lt_u
-    if
-     local.get $0
-     f64.promote_f32
-     local.get $0
-     f64.promote_f32
-     f64.const 0.6366197723675814
-     f64.mul
-     f64.nearest
-     local.tee $3
-     f64.const 1.5707963109016418
-     f64.mul
-     f64.sub
-     local.get $3
-     f64.const 1.5893254773528196e-08
-     f64.mul
-     f64.sub
-     global.set $~lib/math/rempio2f_y
-     local.get $3
-     i32.trunc_f64_s
-     br $__inlined_func$~lib/math/rempio2f$6
-    end
-    local.get $6
-    i32.const 23
-    i32.shr_u
-    i32.const 152
-    i32.sub
-    local.tee $10
-    i32.const 63
+    i32.const 1
     i32.and
-    i64.extend_i32_s
-    local.set $7
-    f64.const 8.515303950216386e-20
-    local.get $0
-    f64.promote_f32
-    f64.copysign
-    local.get $6
-    i32.const 8388607
-    i32.and
-    i32.const 8388608
-    i32.or
-    i64.extend_i32_s
-    local.tee $11
-    local.get $10
-    i32.const 6
-    i32.shr_s
-    i32.const 3
-    i32.shl
-    i32.const 4608
-    i32.add
-    local.tee $6
-    i64.load
-    local.get $7
-    i64.shl
-    local.get $6
-    i64.load offset=8
-    local.tee $9
-    i64.const 64
-    local.get $7
-    i64.sub
-    i64.shr_u
-    i64.or
-    i64.mul
-    local.get $7
-    i64.const 32
-    i64.gt_u
-    if (result i64)
-     local.get $9
-     local.get $7
-     i64.const 32
-     i64.sub
-     i64.shl
-     local.get $6
-     i64.load offset=16
-     i64.const 96
-     local.get $7
-     i64.sub
-     i64.shr_u
-     i64.or
-    else
-     local.get $9
-     i64.const 32
-     local.get $7
-     i64.sub
-     i64.shr_u
-    end
-    local.get $11
-    i64.mul
-    i64.const 32
-    i64.shr_u
-    i64.add
-    local.tee $7
-    i64.const 2
-    i64.shl
-    local.tee $9
-    f64.convert_i64_s
-    f64.mul
-    global.set $~lib/math/rempio2f_y
-    i32.const 0
-    local.get $7
-    i64.const 62
-    i64.shr_u
-    local.get $9
-    i64.const 63
-    i64.shr_u
-    i64.add
-    i32.wrap_i64
-    local.tee $6
-    i32.sub
-    local.get $6
-    local.get $8
     select
+    f32.demote_f64
    end
-   local.set $6
-   global.get $~lib/math/rempio2f_y
-   local.tee $4
-   local.get $4
-   f64.mul
-   local.tee $3
-   local.get $3
-   f64.mul
-   local.set $5
-   f64.const -1
-   local.get $4
-   local.get $3
-   local.get $4
-   f64.mul
-   local.tee $4
-   local.get $3
-   f64.const 0.13339200271297674
-   f64.mul
-   f64.const 0.3333313950307914
-   f64.add
-   f64.mul
-   f64.add
-   local.get $4
-   local.get $5
-   f64.mul
-   local.get $3
-   f64.const 0.024528318116654728
-   f64.mul
-   f64.const 0.05338123784456704
-   f64.add
-   local.get $5
-   local.get $3
-   f64.const 0.009465647849436732
-   f64.mul
-   f64.const 0.002974357433599673
-   f64.add
-   f64.mul
-   f64.add
-   f64.mul
-   f64.add
-   local.tee $3
-   f64.div
-   local.get $3
-   local.get $6
+   local.tee $0
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$80
+   drop
+   local.get $0
+   local.get $0
+   f32.ne
+   local.get $1
+   local.get $1
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$80
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$80
+   drop
    i32.const 1
-   i32.and
-   select
-   f32.demote_f64
   end
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f32>
  )
  (func $std/math/test_tanh (param $0 f64) (param $1 f64) (param $2 f64) (result i32)
   (local $3 f64)
   (local $4 i32)
   (local $5 i64)
-  local.get $0
-  i64.reinterpret_f64
-  i64.const 9223372036854775807
-  i64.and
-  local.tee $5
-  f64.reinterpret_i64
-  local.set $3
-  local.get $5
-  i64.const 32
-  i64.shr_u
-  i32.wrap_i64
-  local.tee $4
-  i32.const 1071748074
-  i32.gt_u
-  if (result f64)
-   local.get $4
-   i32.const 1077149696
+  block $__inlined_func$std/math/check<f64>$81 (result i32)
+   local.get $0
+   i64.reinterpret_f64
+   i64.const 9223372036854775807
+   i64.and
+   local.tee $5
+   f64.reinterpret_i64
+   local.set $3
+   i32.const 1
+   local.get $1
+   local.get $5
+   i64.const 32
+   i64.shr_u
+   i32.wrap_i64
+   local.tee $4
+   i32.const 1071748074
    i32.gt_u
    if (result f64)
-    f64.const 1
-    f64.const 0
-    local.get $3
-    f64.div
-    f64.sub
-   else
-    f64.const 1
-    f64.const 2
-    local.get $3
-    local.get $3
-    f64.add
-    call $~lib/math/NativeMath.expm1
-    f64.const 2
-    f64.add
-    f64.div
-    f64.sub
-   end
-  else
-   local.get $4
-   i32.const 1070618798
-   i32.gt_u
-   if (result f64)
-    local.get $3
-    local.get $3
-    f64.add
-    call $~lib/math/NativeMath.expm1
-    local.tee $3
-    local.get $3
-    f64.const 2
-    f64.add
-    f64.div
+    local.get $4
+    i32.const 1077149696
+    i32.gt_u
+    if (result f64)
+     f64.const 1
+     f64.const 0
+     local.get $3
+     f64.div
+     f64.sub
+    else
+     f64.const 1
+     f64.const 2
+     local.get $3
+     local.get $3
+     f64.add
+     call $~lib/math/NativeMath.expm1
+     f64.const 2
+     f64.add
+     f64.div
+     f64.sub
+    end
    else
     local.get $4
-    i32.const 1048576
-    i32.ge_u
+    i32.const 1070618798
+    i32.gt_u
     if (result f64)
      local.get $3
-     f64.const -2
-     f64.mul
+     local.get $3
+     f64.add
      call $~lib/math/NativeMath.expm1
      local.tee $3
-     f64.neg
      local.get $3
      f64.const 2
      f64.add
      f64.div
     else
-     local.get $3
+     local.get $4
+     i32.const 1048576
+     i32.ge_u
+     if (result f64)
+      local.get $3
+      f64.const -2
+      f64.mul
+      call $~lib/math/NativeMath.expm1
+      local.tee $3
+      f64.neg
+      local.get $3
+      f64.const 2
+      f64.add
+      f64.div
+     else
+      local.get $3
+     end
     end
    end
+   local.get $0
+   f64.copysign
+   local.tee $0
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$81
+   drop
+   local.get $0
+   local.get $0
+   f64.ne
+   local.get $1
+   local.get $1
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$81
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$81
+   drop
+   i32.const 1
   end
-  local.get $0
-  f64.copysign
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f64>
  )
  (func $std/math/test_tanhf (param $0 f32) (param $1 f32) (param $2 f32) (result i32)
   (local $3 f32)
   (local $4 i32)
-  local.get $0
-  i32.reinterpret_f32
-  i32.const 2147483647
-  i32.and
-  local.tee $4
-  f32.reinterpret_i32
-  local.set $3
-  local.get $4
-  i32.const 1057791828
-  i32.gt_u
-  if (result f32)
+  block $__inlined_func$std/math/check<f32>$82 (result i32)
+   local.get $0
+   i32.reinterpret_f32
+   i32.const 2147483647
+   i32.and
+   local.tee $4
+   f32.reinterpret_i32
+   local.set $3
+   i32.const 1
+   local.get $1
    local.get $4
-   i32.const 1092616192
+   i32.const 1057791828
    i32.gt_u
    if (result f32)
-    f32.const 0
-    local.get $3
-    f32.div
-    f32.const 1
-    f32.add
-   else
-    f32.const 1
-    f32.const 2
-    local.get $3
-    local.get $3
-    f32.add
-    call $~lib/math/NativeMathf.expm1
-    f32.const 2
-    f32.add
-    f32.div
-    f32.sub
-   end
-  else
-   local.get $4
-   i32.const 1048757624
-   i32.gt_u
-   if (result f32)
-    local.get $3
-    local.get $3
-    f32.add
-    call $~lib/math/NativeMathf.expm1
-    local.tee $3
-    local.get $3
-    f32.const 2
-    f32.add
-    f32.div
+    local.get $4
+    i32.const 1092616192
+    i32.gt_u
+    if (result f32)
+     f32.const 0
+     local.get $3
+     f32.div
+     f32.const 1
+     f32.add
+    else
+     f32.const 1
+     f32.const 2
+     local.get $3
+     local.get $3
+     f32.add
+     call $~lib/math/NativeMathf.expm1
+     f32.const 2
+     f32.add
+     f32.div
+     f32.sub
+    end
    else
     local.get $4
-    i32.const 8388608
-    i32.ge_u
+    i32.const 1048757624
+    i32.gt_u
     if (result f32)
      local.get $3
-     f32.const -2
-     f32.mul
+     local.get $3
+     f32.add
      call $~lib/math/NativeMathf.expm1
      local.tee $3
-     f32.neg
      local.get $3
      f32.const 2
      f32.add
      f32.div
     else
-     local.get $3
+     local.get $4
+     i32.const 8388608
+     i32.ge_u
+     if (result f32)
+      local.get $3
+      f32.const -2
+      f32.mul
+      call $~lib/math/NativeMathf.expm1
+      local.tee $3
+      f32.neg
+      local.get $3
+      f32.const 2
+      f32.add
+      f32.div
+     else
+      local.get $3
+     end
     end
    end
+   local.get $0
+   f32.copysign
+   local.tee $0
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$82
+   drop
+   local.get $0
+   local.get $0
+   f32.ne
+   local.get $1
+   local.get $1
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$82
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   local.get $2
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$82
+   drop
+   i32.const 1
   end
-  local.get $0
-  f32.copysign
-  local.get $1
-  local.get $2
-  return_call $std/math/check<f32>
+ )
+ (func $std/math/test_trunc (param $0 f64) (param $1 f64) (result i32)
+  block $__inlined_func$std/math/check<f64>$83 (result i32)
+   i32.const 1
+   local.get $1
+   local.get $0
+   f64.trunc
+   local.tee $0
+   f64.eq
+   br_if $__inlined_func$std/math/check<f64>$83
+   drop
+   local.get $0
+   local.get $0
+   f64.ne
+   local.get $1
+   local.get $1
+   f64.ne
+   br_if $__inlined_func$std/math/check<f64>$83
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   f64.const 0
+   call $std/math/ulperr
+   f64.abs
+   f64.const 1.5
+   f64.ge
+   br_if $__inlined_func$std/math/check<f64>$83
+   drop
+   i32.const 1
+  end
+ )
+ (func $std/math/test_truncf (param $0 f32) (param $1 f32) (result i32)
+  block $__inlined_func$std/math/check<f32>$84 (result i32)
+   i32.const 1
+   local.get $1
+   local.get $0
+   f32.trunc
+   local.tee $0
+   f32.eq
+   br_if $__inlined_func$std/math/check<f32>$84
+   drop
+   local.get $0
+   local.get $0
+   f32.ne
+   local.get $1
+   local.get $1
+   f32.ne
+   br_if $__inlined_func$std/math/check<f32>$84
+   drop
+   i32.const 0
+   local.get $0
+   local.get $1
+   f32.const 0
+   call $std/math/ulperrf
+   f32.abs
+   f32.const 1.5
+   f32.ge
+   br_if $__inlined_func$std/math/check<f32>$84
+   drop
+   i32.const 1
+  end
  )
  (func $std/math/test_sincos (param $0 i64)
   (local $1 f64)
@@ -11816,7 +13612,6 @@
   (local $6 f32)
   f64.const 2.718281828459045
   global.get $std/math/JSMath.E
-  f64.const 0
   call $std/math/check<f64>
   i32.eqz
   if
@@ -11829,7 +13624,6 @@
   end
   f64.const 0.6931471805599453
   global.get $std/math/JSMath.LN2
-  f64.const 0
   call $std/math/check<f64>
   i32.eqz
   if
@@ -11842,7 +13636,6 @@
   end
   f64.const 2.302585092994046
   global.get $std/math/JSMath.LN10
-  f64.const 0
   call $std/math/check<f64>
   i32.eqz
   if
@@ -11855,7 +13648,6 @@
   end
   f64.const 1.4426950408889634
   global.get $std/math/JSMath.LOG2E
-  f64.const 0
   call $std/math/check<f64>
   i32.eqz
   if
@@ -11868,7 +13660,6 @@
   end
   f64.const 3.141592653589793
   global.get $std/math/JSMath.PI
-  f64.const 0
   call $std/math/check<f64>
   i32.eqz
   if
@@ -11881,7 +13672,6 @@
   end
   f64.const 0.7071067811865476
   global.get $std/math/JSMath.SQRT1_2
-  f64.const 0
   call $std/math/check<f64>
   i32.eqz
   if
@@ -11894,7 +13684,6 @@
   end
   f64.const 1.4142135623730951
   global.get $std/math/JSMath.SQRT2
-  f64.const 0
   call $std/math/check<f64>
   i32.eqz
   if
@@ -11908,7 +13697,6 @@
   f32.const 2.7182817459106445
   global.get $std/math/JSMath.E
   f32.demote_f64
-  f32.const 0
   call $std/math/check<f32>
   i32.eqz
   if
@@ -11922,7 +13710,6 @@
   f32.const 0.6931471824645996
   global.get $std/math/JSMath.LN2
   f32.demote_f64
-  f32.const 0
   call $std/math/check<f32>
   i32.eqz
   if
@@ -11936,7 +13723,6 @@
   f32.const 2.3025851249694824
   global.get $std/math/JSMath.LN10
   f32.demote_f64
-  f32.const 0
   call $std/math/check<f32>
   i32.eqz
   if
@@ -11950,7 +13736,6 @@
   f32.const 1.4426950216293335
   global.get $std/math/JSMath.LOG2E
   f32.demote_f64
-  f32.const 0
   call $std/math/check<f32>
   i32.eqz
   if
@@ -11964,7 +13749,6 @@
   f32.const 3.1415927410125732
   global.get $std/math/JSMath.PI
   f32.demote_f64
-  f32.const 0
   call $std/math/check<f32>
   i32.eqz
   if
@@ -11978,7 +13762,6 @@
   f32.const 0.7071067690849304
   global.get $std/math/JSMath.SQRT1_2
   f32.demote_f64
-  f32.const 0
   call $std/math/check<f32>
   i32.eqz
   if
@@ -11992,7 +13775,6 @@
   f32.const 1.4142135381698608
   global.get $std/math/JSMath.SQRT2
   f32.demote_f64
-  f32.const 0
   call $std/math/check<f32>
   i32.eqz
   if
@@ -12757,10 +14539,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -8.06684839057968
   f64.const 8.06684839057968
-  f64.const 8.06684839057968
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_abs
   i32.eqz
   if
    i32.const 0
@@ -12772,8 +14553,7 @@
   end
   f64.const 4.345239849338305
   f64.const 4.345239849338305
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_abs
   i32.eqz
   if
    i32.const 0
@@ -12783,10 +14563,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -8.38143342755525
   f64.const 8.38143342755525
-  f64.const 8.38143342755525
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_abs
   i32.eqz
   if
    i32.const 0
@@ -12796,10 +14575,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -6.531673581913484
   f64.const 6.531673581913484
-  f64.const 6.531673581913484
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_abs
   i32.eqz
   if
    i32.const 0
@@ -12811,8 +14589,7 @@
   end
   f64.const 9.267056966972586
   f64.const 9.267056966972586
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_abs
   i32.eqz
   if
    i32.const 0
@@ -12824,8 +14601,7 @@
   end
   f64.const 0.6619858980995045
   f64.const 0.6619858980995045
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_abs
   i32.eqz
   if
    i32.const 0
@@ -12835,10 +14611,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -0.4066039223853553
   f64.const 0.4066039223853553
-  f64.const 0.4066039223853553
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_abs
   i32.eqz
   if
    i32.const 0
@@ -12850,8 +14625,7 @@
   end
   f64.const 0.5617597462207241
   f64.const 0.5617597462207241
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_abs
   i32.eqz
   if
    i32.const 0
@@ -12863,8 +14637,7 @@
   end
   f64.const 0.7741522965913037
   f64.const 0.7741522965913037
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_abs
   i32.eqz
   if
    i32.const 0
@@ -12874,10 +14647,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -0.6787637026394024
   f64.const 0.6787637026394024
-  f64.const 0.6787637026394024
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_abs
   i32.eqz
   if
    i32.const 0
@@ -12889,8 +14661,7 @@
   end
   f64.const 0
   f64.const 0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_abs
   i32.eqz
   if
    i32.const 0
@@ -12900,10 +14671,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -0
   f64.const 0
-  f64.const 0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_abs
   i32.eqz
   if
    i32.const 0
@@ -12915,8 +14685,7 @@
   end
   f64.const 1
   f64.const 1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_abs
   i32.eqz
   if
    i32.const 0
@@ -12926,10 +14695,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -1
   f64.const 1
-  f64.const 1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_abs
   i32.eqz
   if
    i32.const 0
@@ -12941,8 +14709,7 @@
   end
   f64.const inf
   f64.const inf
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_abs
   i32.eqz
   if
    i32.const 0
@@ -12952,10 +14719,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -inf
   f64.const inf
-  f64.const inf
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_abs
   i32.eqz
   if
    i32.const 0
@@ -12967,8 +14733,7 @@
   end
   f64.const nan:0x8000000000000
   f64.const nan:0x8000000000000
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_abs
   i32.eqz
   if
    i32.const 0
@@ -12978,10 +14743,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -8.066848754882812
   f32.const 8.066848754882812
-  f32.const 8.066848754882812
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_absf
   i32.eqz
   if
    i32.const 0
@@ -12993,8 +14757,7 @@
   end
   f32.const 4.345239639282227
   f32.const 4.345239639282227
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_absf
   i32.eqz
   if
    i32.const 0
@@ -13004,10 +14767,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -8.381433486938477
   f32.const 8.381433486938477
-  f32.const 8.381433486938477
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_absf
   i32.eqz
   if
    i32.const 0
@@ -13017,10 +14779,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -6.531673431396484
   f32.const 6.531673431396484
-  f32.const 6.531673431396484
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_absf
   i32.eqz
   if
    i32.const 0
@@ -13032,8 +14793,7 @@
   end
   f32.const 9.267057418823242
   f32.const 9.267057418823242
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_absf
   i32.eqz
   if
    i32.const 0
@@ -13045,8 +14805,7 @@
   end
   f32.const 0.6619858741760254
   f32.const 0.6619858741760254
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_absf
   i32.eqz
   if
    i32.const 0
@@ -13056,10 +14815,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -0.40660393238067627
   f32.const 0.40660393238067627
-  f32.const 0.40660393238067627
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_absf
   i32.eqz
   if
    i32.const 0
@@ -13071,8 +14829,7 @@
   end
   f32.const 0.5617597699165344
   f32.const 0.5617597699165344
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_absf
   i32.eqz
   if
    i32.const 0
@@ -13084,8 +14841,7 @@
   end
   f32.const 0.7741522789001465
   f32.const 0.7741522789001465
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_absf
   i32.eqz
   if
    i32.const 0
@@ -13095,10 +14851,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -0.6787636876106262
   f32.const 0.6787636876106262
-  f32.const 0.6787636876106262
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_absf
   i32.eqz
   if
    i32.const 0
@@ -13110,8 +14865,7 @@
   end
   f32.const 0
   f32.const 0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_absf
   i32.eqz
   if
    i32.const 0
@@ -13121,10 +14875,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -0
   f32.const 0
-  f32.const 0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_absf
   i32.eqz
   if
    i32.const 0
@@ -13136,8 +14889,7 @@
   end
   f32.const 1
   f32.const 1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_absf
   i32.eqz
   if
    i32.const 0
@@ -13147,10 +14899,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -1
   f32.const 1
-  f32.const 1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_absf
   i32.eqz
   if
    i32.const 0
@@ -13162,8 +14913,7 @@
   end
   f32.const inf
   f32.const inf
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_absf
   i32.eqz
   if
    i32.const 0
@@ -13173,10 +14923,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -inf
   f32.const inf
-  f32.const inf
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_absf
   i32.eqz
   if
    i32.const 0
@@ -13188,8 +14937,7 @@
   end
   f32.const nan:0x400000
   f32.const nan:0x400000
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_absf
   i32.eqz
   if
    i32.const 0
@@ -17840,10 +19588,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -8.06684839057968
   f64.const -8
-  f64.const -8
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -17853,10 +19600,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 4.345239849338305
   f64.const 5
-  f64.const 5
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -17866,10 +19612,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -8.38143342755525
   f64.const -8
-  f64.const -8
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -17879,10 +19624,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -6.531673581913484
   f64.const -6
-  f64.const -6
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -17892,10 +19636,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 9.267056966972586
   f64.const 10
-  f64.const 10
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -17905,10 +19648,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 0.6619858980995045
   f64.const 1
-  f64.const 1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -17918,10 +19660,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -0.4066039223853553
   f64.const -0
-  f64.const -0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -17931,10 +19672,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 0.5617597462207241
   f64.const 1
-  f64.const 1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -17944,10 +19684,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 0.7741522965913037
   f64.const 1
-  f64.const 1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -17957,10 +19696,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -0.6787637026394024
   f64.const -0
-  f64.const -0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -17972,8 +19710,7 @@
   end
   f64.const nan:0x8000000000000
   f64.const nan:0x8000000000000
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -17985,8 +19722,7 @@
   end
   f64.const inf
   f64.const inf
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -17998,8 +19734,7 @@
   end
   f64.const -inf
   f64.const -inf
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18011,8 +19746,7 @@
   end
   f64.const 0
   f64.const 0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18024,8 +19758,7 @@
   end
   f64.const -0
   f64.const -0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18037,8 +19770,7 @@
   end
   f64.const 1
   f64.const 1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18050,8 +19782,7 @@
   end
   f64.const -1
   f64.const -1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18061,10 +19792,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 0.5
   f64.const 1
-  f64.const 1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18074,10 +19804,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -0.5
   f64.const -0
-  f64.const -0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18087,10 +19816,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 1.0000152587890625
   f64.const 2
-  f64.const 2
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18100,10 +19828,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -1.0000152587890625
   f64.const -1
-  f64.const -1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18113,10 +19840,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 0.9999923706054688
   f64.const 1
-  f64.const 1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18126,10 +19852,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -0.9999923706054688
   f64.const -0
-  f64.const -0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18139,10 +19864,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 7.888609052210118e-31
   f64.const 1
-  f64.const 1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18152,10 +19876,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -7.888609052210118e-31
   f64.const -0
-  f64.const -0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18167,8 +19890,7 @@
   end
   f64.const nan:0x8000000000000
   f64.const nan:0x8000000000000
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18180,8 +19902,7 @@
   end
   f64.const inf
   f64.const inf
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18193,8 +19914,7 @@
   end
   f64.const -inf
   f64.const -inf
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18206,8 +19926,7 @@
   end
   f64.const 0
   f64.const 0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18219,8 +19938,7 @@
   end
   f64.const -0
   f64.const -0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18232,8 +19950,7 @@
   end
   f64.const 1
   f64.const 1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18245,8 +19962,7 @@
   end
   f64.const -1
   f64.const -1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18256,10 +19972,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 0.5
   f64.const 1
-  f64.const 1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18269,10 +19984,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -0.5
   f64.const -0
-  f64.const -0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18282,10 +19996,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 1.0000152587890625
   f64.const 2
-  f64.const 2
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18295,10 +20008,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -1.0000152587890625
   f64.const -1
-  f64.const -1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18308,10 +20020,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 0.9999923706054688
   f64.const 1
-  f64.const 1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18321,10 +20032,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -0.9999923706054688
   f64.const -0
-  f64.const -0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18334,10 +20044,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 7.888609052210118e-31
   f64.const 1
-  f64.const 1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18347,10 +20056,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -7.888609052210118e-31
   f64.const -0
-  f64.const -0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18362,8 +20070,7 @@
   end
   f64.const nan:0x8000000000000
   f64.const nan:0x8000000000000
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18375,8 +20082,7 @@
   end
   f64.const inf
   f64.const inf
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18388,8 +20094,7 @@
   end
   f64.const -inf
   f64.const -inf
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18401,8 +20106,7 @@
   end
   f64.const 0
   f64.const 0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18414,8 +20118,7 @@
   end
   f64.const -0
   f64.const -0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18427,8 +20130,7 @@
   end
   f64.const 1
   f64.const 1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18440,8 +20142,7 @@
   end
   f64.const -1
   f64.const -1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18451,10 +20152,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 0.5
   f64.const 1
-  f64.const 1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18464,10 +20164,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -0.5
   f64.const -0
-  f64.const -0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18477,10 +20176,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 1.0000152587890625
   f64.const 2
-  f64.const 2
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18490,10 +20188,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -1.0000152587890625
   f64.const -1
-  f64.const -1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18503,10 +20200,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 0.9999923706054688
   f64.const 1
-  f64.const 1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18516,10 +20212,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -0.9999923706054688
   f64.const -0
-  f64.const -0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18529,10 +20224,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 7.888609052210118e-31
   f64.const 1
-  f64.const 1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18542,10 +20236,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -7.888609052210118e-31
   f64.const -0
-  f64.const -0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_ceil
   i32.eqz
   if
    i32.const 0
@@ -18555,10 +20248,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -8.066848754882812
   f32.const -8
-  f32.const -8
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18568,10 +20260,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 4.345239639282227
   f32.const 5
-  f32.const 5
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18581,10 +20272,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -8.381433486938477
   f32.const -8
-  f32.const -8
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18594,10 +20284,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -6.531673431396484
   f32.const -6
-  f32.const -6
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18607,10 +20296,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 9.267057418823242
   f32.const 10
-  f32.const 10
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18620,10 +20308,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 0.6619858741760254
   f32.const 1
-  f32.const 1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18633,10 +20320,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -0.40660393238067627
   f32.const -0
-  f32.const -0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18646,10 +20332,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 0.5617597699165344
   f32.const 1
-  f32.const 1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18659,10 +20344,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 0.7741522789001465
   f32.const 1
-  f32.const 1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18672,10 +20356,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -0.6787636876106262
   f32.const -0
-  f32.const -0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18687,8 +20370,7 @@
   end
   f32.const nan:0x400000
   f32.const nan:0x400000
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18700,8 +20382,7 @@
   end
   f32.const inf
   f32.const inf
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18713,8 +20394,7 @@
   end
   f32.const -inf
   f32.const -inf
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18726,8 +20406,7 @@
   end
   f32.const 0
   f32.const 0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18739,8 +20418,7 @@
   end
   f32.const -0
   f32.const -0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18752,8 +20430,7 @@
   end
   f32.const 1
   f32.const 1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18765,8 +20442,7 @@
   end
   f32.const -1
   f32.const -1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18776,10 +20452,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 0.5
   f32.const 1
-  f32.const 1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18789,10 +20464,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -0.5
   f32.const -0
-  f32.const -0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18802,10 +20476,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 1.0000152587890625
   f32.const 2
-  f32.const 2
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18815,10 +20488,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -1.0000152587890625
   f32.const -1
-  f32.const -1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18828,10 +20500,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 0.9999923706054688
   f32.const 1
-  f32.const 1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18841,10 +20512,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -0.9999923706054688
   f32.const -0
-  f32.const -0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18854,10 +20524,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 7.888609052210118e-31
   f32.const 1
-  f32.const 1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18867,10 +20536,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -7.888609052210118e-31
   f32.const -0
-  f32.const -0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18882,8 +20550,7 @@
   end
   f32.const nan:0x400000
   f32.const nan:0x400000
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18895,8 +20562,7 @@
   end
   f32.const inf
   f32.const inf
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18908,8 +20574,7 @@
   end
   f32.const -inf
   f32.const -inf
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18921,8 +20586,7 @@
   end
   f32.const 0
   f32.const 0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18934,8 +20598,7 @@
   end
   f32.const -0
   f32.const -0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18947,8 +20610,7 @@
   end
   f32.const 1
   f32.const 1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18960,8 +20622,7 @@
   end
   f32.const -1
   f32.const -1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18971,10 +20632,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 0.5
   f32.const 1
-  f32.const 1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18984,10 +20644,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -0.5
   f32.const -0
-  f32.const -0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -18997,10 +20656,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 1.0000152587890625
   f32.const 2
-  f32.const 2
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -19010,10 +20668,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -1.0000152587890625
   f32.const -1
-  f32.const -1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -19023,10 +20680,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 0.9999923706054688
   f32.const 1
-  f32.const 1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -19036,10 +20692,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -0.9999923706054688
   f32.const -0
-  f32.const -0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -19049,10 +20704,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 7.888609052210118e-31
   f32.const 1
-  f32.const 1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -19062,10 +20716,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -7.888609052210118e-31
   f32.const -0
-  f32.const -0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -19077,8 +20730,7 @@
   end
   f32.const nan:0x400000
   f32.const nan:0x400000
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -19090,8 +20742,7 @@
   end
   f32.const inf
   f32.const inf
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -19103,8 +20754,7 @@
   end
   f32.const -inf
   f32.const -inf
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -19116,8 +20766,7 @@
   end
   f32.const 0
   f32.const 0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -19129,8 +20778,7 @@
   end
   f32.const -0
   f32.const -0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -19142,8 +20790,7 @@
   end
   f32.const 1
   f32.const 1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -19155,8 +20802,7 @@
   end
   f32.const -1
   f32.const -1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -19166,10 +20812,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 0.5
   f32.const 1
-  f32.const 1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -19179,10 +20824,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -0.5
   f32.const -0
-  f32.const -0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -19192,10 +20836,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 1.0000152587890625
   f32.const 2
-  f32.const 2
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -19205,10 +20848,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -1.0000152587890625
   f32.const -1
-  f32.const -1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -19218,10 +20860,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 0.9999923706054688
   f32.const 1
-  f32.const 1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -19231,10 +20872,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -0.9999923706054688
   f32.const -0
-  f32.const -0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -19244,10 +20884,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 7.888609052210118e-31
   f32.const 1
-  f32.const 1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -19257,10 +20896,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -7.888609052210118e-31
   f32.const -0
-  f32.const -0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_ceilf
   i32.eqz
   if
    i32.const 0
@@ -24348,10 +25986,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -8.06684839057968
   f64.const -9
-  f64.const -9
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_floor
   i32.eqz
   if
    i32.const 0
@@ -24361,10 +25998,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 4.345239849338305
   f64.const 4
-  f64.const 4
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_floor
   i32.eqz
   if
    i32.const 0
@@ -24374,10 +26010,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -8.38143342755525
   f64.const -9
-  f64.const -9
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_floor
   i32.eqz
   if
    i32.const 0
@@ -24387,10 +26022,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -6.531673581913484
   f64.const -7
-  f64.const -7
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_floor
   i32.eqz
   if
    i32.const 0
@@ -24400,10 +26034,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 9.267056966972586
   f64.const 9
-  f64.const 9
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_floor
   i32.eqz
   if
    i32.const 0
@@ -24413,10 +26046,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 0.6619858980995045
   f64.const 0
-  f64.const 0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_floor
   i32.eqz
   if
    i32.const 0
@@ -24426,10 +26058,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -0.4066039223853553
   f64.const -1
-  f64.const -1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_floor
   i32.eqz
   if
    i32.const 0
@@ -24439,10 +26070,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 0.5617597462207241
   f64.const 0
-  f64.const 0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_floor
   i32.eqz
   if
    i32.const 0
@@ -24452,10 +26082,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 0.7741522965913037
   f64.const 0
-  f64.const 0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_floor
   i32.eqz
   if
    i32.const 0
@@ -24465,10 +26094,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -0.6787637026394024
   f64.const -1
-  f64.const -1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_floor
   i32.eqz
   if
    i32.const 0
@@ -24480,8 +26108,7 @@
   end
   f64.const nan:0x8000000000000
   f64.const nan:0x8000000000000
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_floor
   i32.eqz
   if
    i32.const 0
@@ -24493,8 +26120,7 @@
   end
   f64.const inf
   f64.const inf
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_floor
   i32.eqz
   if
    i32.const 0
@@ -24506,8 +26132,7 @@
   end
   f64.const -inf
   f64.const -inf
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_floor
   i32.eqz
   if
    i32.const 0
@@ -24519,8 +26144,7 @@
   end
   f64.const 0
   f64.const 0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_floor
   i32.eqz
   if
    i32.const 0
@@ -24532,8 +26156,7 @@
   end
   f64.const -0
   f64.const -0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_floor
   i32.eqz
   if
    i32.const 0
@@ -24545,8 +26168,7 @@
   end
   f64.const 1
   f64.const 1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_floor
   i32.eqz
   if
    i32.const 0
@@ -24558,8 +26180,7 @@
   end
   f64.const -1
   f64.const -1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_floor
   i32.eqz
   if
    i32.const 0
@@ -24569,10 +26190,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 0.5
   f64.const 0
-  f64.const 0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_floor
   i32.eqz
   if
    i32.const 0
@@ -24582,10 +26202,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -0.5
   f64.const -1
-  f64.const -1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_floor
   i32.eqz
   if
    i32.const 0
@@ -24595,10 +26214,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 1.0000152587890625
   f64.const 1
-  f64.const 1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_floor
   i32.eqz
   if
    i32.const 0
@@ -24608,10 +26226,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -1.0000152587890625
   f64.const -2
-  f64.const -2
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_floor
   i32.eqz
   if
    i32.const 0
@@ -24621,10 +26238,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 0.9999923706054688
   f64.const 0
-  f64.const 0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_floor
   i32.eqz
   if
    i32.const 0
@@ -24634,10 +26250,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -0.9999923706054688
   f64.const -1
-  f64.const -1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_floor
   i32.eqz
   if
    i32.const 0
@@ -24647,10 +26262,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 7.888609052210118e-31
   f64.const 0
-  f64.const 0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_floor
   i32.eqz
   if
    i32.const 0
@@ -24660,10 +26274,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -7.888609052210118e-31
   f64.const -1
-  f64.const -1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_floor
   i32.eqz
   if
    i32.const 0
@@ -24673,10 +26286,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -8.066848754882812
   f32.const -9
-  f32.const -9
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_floorf
   i32.eqz
   if
    i32.const 0
@@ -24686,10 +26298,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 4.345239639282227
   f32.const 4
-  f32.const 4
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_floorf
   i32.eqz
   if
    i32.const 0
@@ -24699,10 +26310,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -8.381433486938477
   f32.const -9
-  f32.const -9
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_floorf
   i32.eqz
   if
    i32.const 0
@@ -24712,10 +26322,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -6.531673431396484
   f32.const -7
-  f32.const -7
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_floorf
   i32.eqz
   if
    i32.const 0
@@ -24725,10 +26334,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 9.267057418823242
   f32.const 9
-  f32.const 9
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_floorf
   i32.eqz
   if
    i32.const 0
@@ -24738,10 +26346,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 0.6619858741760254
   f32.const 0
-  f32.const 0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_floorf
   i32.eqz
   if
    i32.const 0
@@ -24751,10 +26358,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -0.40660393238067627
   f32.const -1
-  f32.const -1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_floorf
   i32.eqz
   if
    i32.const 0
@@ -24764,10 +26370,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 0.5617597699165344
   f32.const 0
-  f32.const 0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_floorf
   i32.eqz
   if
    i32.const 0
@@ -24777,10 +26382,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 0.7741522789001465
   f32.const 0
-  f32.const 0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_floorf
   i32.eqz
   if
    i32.const 0
@@ -24790,10 +26394,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -0.6787636876106262
   f32.const -1
-  f32.const -1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_floorf
   i32.eqz
   if
    i32.const 0
@@ -24805,8 +26408,7 @@
   end
   f32.const nan:0x400000
   f32.const nan:0x400000
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_floorf
   i32.eqz
   if
    i32.const 0
@@ -24818,8 +26420,7 @@
   end
   f32.const inf
   f32.const inf
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_floorf
   i32.eqz
   if
    i32.const 0
@@ -24831,8 +26432,7 @@
   end
   f32.const -inf
   f32.const -inf
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_floorf
   i32.eqz
   if
    i32.const 0
@@ -24844,8 +26444,7 @@
   end
   f32.const 0
   f32.const 0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_floorf
   i32.eqz
   if
    i32.const 0
@@ -24857,8 +26456,7 @@
   end
   f32.const -0
   f32.const -0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_floorf
   i32.eqz
   if
    i32.const 0
@@ -24870,8 +26468,7 @@
   end
   f32.const 1
   f32.const 1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_floorf
   i32.eqz
   if
    i32.const 0
@@ -24883,8 +26480,7 @@
   end
   f32.const -1
   f32.const -1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_floorf
   i32.eqz
   if
    i32.const 0
@@ -24894,10 +26490,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 0.5
   f32.const 0
-  f32.const 0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_floorf
   i32.eqz
   if
    i32.const 0
@@ -24907,10 +26502,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -0.5
   f32.const -1
-  f32.const -1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_floorf
   i32.eqz
   if
    i32.const 0
@@ -24920,10 +26514,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 1.0000152587890625
   f32.const 1
-  f32.const 1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_floorf
   i32.eqz
   if
    i32.const 0
@@ -24933,10 +26526,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -1.0000152587890625
   f32.const -2
-  f32.const -2
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_floorf
   i32.eqz
   if
    i32.const 0
@@ -24946,10 +26538,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 0.9999923706054688
   f32.const 0
-  f32.const 0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_floorf
   i32.eqz
   if
    i32.const 0
@@ -24959,10 +26550,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -0.9999923706054688
   f32.const -1
-  f32.const -1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_floorf
   i32.eqz
   if
    i32.const 0
@@ -24972,10 +26562,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 7.888609052210118e-31
   f32.const 0
-  f32.const 0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_floorf
   i32.eqz
   if
    i32.const 0
@@ -24985,10 +26574,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -7.888609052210118e-31
   f32.const -1
-  f32.const -1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_floorf
   i32.eqz
   if
    i32.const 0
@@ -27681,10 +29269,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -8.06684839057968
   f64.const 4.535662560676869
   f64.const 4.535662560676869
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -27695,9 +29283,9 @@
    unreachable
   end
   f64.const 4.345239849338305
+  f64.const -8.88799136300345
   f64.const 4.345239849338305
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -27707,10 +29295,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -8.38143342755525
   f64.const -2.763607337379588
   f64.const -2.763607337379588
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -27720,10 +29308,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -6.531673581913484
   f64.const 4.567535276842744
   f64.const 4.567535276842744
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -27734,9 +29322,9 @@
    unreachable
   end
   f64.const 9.267056966972586
+  f64.const 4.811392084359796
   f64.const 9.267056966972586
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -27746,10 +29334,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -6.450045556060236
   f64.const 0.6620717923376739
   f64.const 0.6620717923376739
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -27760,9 +29348,9 @@
    unreachable
   end
   f64.const 7.858890253041697
+  f64.const 0.05215452675006225
   f64.const 7.858890253041697
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -27772,10 +29360,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -0.792054511984896
   f64.const 7.67640268511754
   f64.const 7.67640268511754
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -27785,10 +29373,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 0.615702673197924
   f64.const 2.0119025790324803
   f64.const 2.0119025790324803
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -27798,10 +29386,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -0.5587586823609152
   f64.const 0.03223983060263804
   f64.const 0.03223983060263804
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -27811,10 +29399,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1
-  f64.const 1
   f64.const 0
-  call $std/math/check<f64>
+  f64.const 1
+  f64.const 1
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -27824,10 +29412,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -0
   f64.const 1
   f64.const 1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -27837,10 +29425,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 0.5
   f64.const 1
   f64.const 1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -27850,10 +29438,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -0.5
   f64.const 1
   f64.const 1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -27865,8 +29453,8 @@
   end
   f64.const 1
   f64.const 1
-  f64.const 0
-  call $std/math/check<f64>
+  f64.const 1
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -27876,10 +29464,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -1
   f64.const 1
   f64.const 1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -27890,9 +29478,9 @@
    unreachable
   end
   f64.const inf
+  f64.const 1
   f64.const inf
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -27902,10 +29490,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -inf
   f64.const 1
   f64.const 1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -27916,9 +29504,9 @@
    unreachable
   end
   f64.const nan:0x8000000000000
+  f64.const 1
   f64.const nan:0x8000000000000
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -27929,9 +29517,9 @@
    unreachable
   end
   f64.const 0
+  f64.const -1
   f64.const 0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -27942,9 +29530,9 @@
    unreachable
   end
   f64.const -0
+  f64.const -1
   f64.const -0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -27955,9 +29543,9 @@
    unreachable
   end
   f64.const 0.5
+  f64.const -1
   f64.const 0.5
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -27968,9 +29556,9 @@
    unreachable
   end
   f64.const -0.5
+  f64.const -1
   f64.const -0.5
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -27981,9 +29569,9 @@
    unreachable
   end
   f64.const 1
+  f64.const -1
   f64.const 1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -27995,8 +29583,8 @@
   end
   f64.const -1
   f64.const -1
-  f64.const 0
-  call $std/math/check<f64>
+  f64.const -1
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28007,9 +29595,9 @@
    unreachable
   end
   f64.const inf
+  f64.const -1
   f64.const inf
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28019,10 +29607,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -inf
   f64.const -1
   f64.const -1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28033,9 +29621,9 @@
    unreachable
   end
   f64.const nan:0x8000000000000
+  f64.const -1
   f64.const nan:0x8000000000000
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28048,7 +29636,7 @@
   f64.const 0
   f64.const 0
   f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28059,9 +29647,9 @@
    unreachable
   end
   f64.const 0
+  f64.const -0
   f64.const 0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28071,10 +29659,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const inf
-  f64.const inf
   f64.const 0
-  call $std/math/check<f64>
+  f64.const inf
+  f64.const inf
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28085,9 +29673,9 @@
    unreachable
   end
   f64.const 0
+  f64.const -inf
   f64.const 0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28097,10 +29685,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const nan:0x8000000000000
-  f64.const nan:0x8000000000000
   f64.const 0
-  call $std/math/check<f64>
+  f64.const nan:0x8000000000000
+  f64.const nan:0x8000000000000
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28110,10 +29698,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -0
   f64.const 0
   f64.const 0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28125,8 +29713,8 @@
   end
   f64.const -0
   f64.const -0
-  f64.const 0
-  call $std/math/check<f64>
+  f64.const -0
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28136,10 +29724,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -0
   f64.const inf
   f64.const inf
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28150,9 +29738,9 @@
    unreachable
   end
   f64.const -0
+  f64.const -inf
   f64.const -0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28162,10 +29750,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -0
   f64.const nan:0x8000000000000
   f64.const nan:0x8000000000000
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28176,9 +29764,9 @@
    unreachable
   end
   f64.const 1
-  f64.const 1
   f64.const 0
-  call $std/math/check<f64>
+  f64.const 1
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28188,10 +29776,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -1
   f64.const 0
   f64.const 0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28202,9 +29790,9 @@
    unreachable
   end
   f64.const inf
-  f64.const inf
   f64.const 0
-  call $std/math/check<f64>
+  f64.const inf
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28214,10 +29802,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -inf
   f64.const 0
   f64.const 0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28228,9 +29816,9 @@
    unreachable
   end
   f64.const nan:0x8000000000000
-  f64.const nan:0x8000000000000
   f64.const 0
-  call $std/math/check<f64>
+  f64.const nan:0x8000000000000
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28240,10 +29828,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -1
   f64.const -0
   f64.const -0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28254,9 +29842,9 @@
    unreachable
   end
   f64.const inf
+  f64.const -0
   f64.const inf
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28266,10 +29854,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -inf
   f64.const -0
   f64.const -0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28280,9 +29868,9 @@
    unreachable
   end
   f64.const nan:0x8000000000000
+  f64.const -0
   f64.const nan:0x8000000000000
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28293,9 +29881,9 @@
    unreachable
   end
   f64.const inf
+  f64.const 2
   f64.const inf
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28306,9 +29894,9 @@
    unreachable
   end
   f64.const inf
+  f64.const -0.5
   f64.const inf
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28318,10 +29906,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const inf
   f64.const nan:0x8000000000000
   f64.const nan:0x8000000000000
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28331,10 +29919,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -inf
   f64.const 2
   f64.const 2
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28344,10 +29932,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -inf
   f64.const -0.5
   f64.const -0.5
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28357,10 +29945,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -inf
   f64.const nan:0x8000000000000
   f64.const nan:0x8000000000000
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28372,8 +29960,8 @@
   end
   f64.const nan:0x8000000000000
   f64.const nan:0x8000000000000
-  f64.const 0
-  call $std/math/check<f64>
+  f64.const nan:0x8000000000000
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28383,10 +29971,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 1
   f64.const nan:0x8000000000000
   f64.const nan:0x8000000000000
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28396,10 +29984,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -1
   f64.const nan:0x8000000000000
   f64.const nan:0x8000000000000
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28409,10 +29997,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 1
   f64.const inf
   f64.const inf
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28422,10 +30010,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -1
   f64.const inf
   f64.const inf
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28437,8 +30025,8 @@
   end
   f64.const inf
   f64.const inf
-  f64.const 0
-  call $std/math/check<f64>
+  f64.const inf
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28448,10 +30036,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -inf
   f64.const inf
   f64.const inf
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28462,9 +30050,9 @@
    unreachable
   end
   f64.const 1
+  f64.const -inf
   f64.const 1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28475,9 +30063,9 @@
    unreachable
   end
   f64.const -1
+  f64.const -inf
   f64.const -1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28488,9 +30076,9 @@
    unreachable
   end
   f64.const inf
+  f64.const -inf
   f64.const inf
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28502,8 +30090,8 @@
   end
   f64.const -inf
   f64.const -inf
-  f64.const 0
-  call $std/math/check<f64>
+  f64.const -inf
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28514,9 +30102,9 @@
    unreachable
   end
   f64.const 1.75
+  f64.const 0.5
   f64.const 1.75
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28526,10 +30114,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -1.75
   f64.const 0.5
   f64.const 0.5
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28540,9 +30128,9 @@
    unreachable
   end
   f64.const 1.75
+  f64.const -0.5
   f64.const 1.75
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28552,10 +30140,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -1.75
   f64.const -0.5
   f64.const -0.5
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_max
   i32.eqz
   if
    i32.const 0
@@ -28565,10 +30153,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -8.066848754882812
   f32.const 4.535662651062012
   f32.const 4.535662651062012
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28579,9 +30167,9 @@
    unreachable
   end
   f32.const 4.345239639282227
+  f32.const -8.887990951538086
   f32.const 4.345239639282227
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28591,10 +30179,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -8.381433486938477
   f32.const -2.7636072635650635
   f32.const -2.7636072635650635
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28604,10 +30192,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -6.531673431396484
   f32.const 4.567535400390625
   f32.const 4.567535400390625
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28618,9 +30206,9 @@
    unreachable
   end
   f32.const 9.267057418823242
+  f32.const 4.811392307281494
   f32.const 9.267057418823242
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28630,10 +30218,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -6.450045585632324
   f32.const 0.6620717644691467
   f32.const 0.6620717644691467
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28644,9 +30232,9 @@
    unreachable
   end
   f32.const 7.858890056610107
+  f32.const 0.052154526114463806
   f32.const 7.858890056610107
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28656,10 +30244,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -0.7920545339584351
   f32.const 7.676402568817139
   f32.const 7.676402568817139
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28669,10 +30257,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 0.6157026886940002
   f32.const 2.0119025707244873
   f32.const 2.0119025707244873
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28682,10 +30270,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -0.5587586760520935
   f32.const 0.03223983198404312
   f32.const 0.03223983198404312
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28695,10 +30283,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const 1
-  f32.const 1
   f32.const 0
-  call $std/math/check<f32>
+  f32.const 1
+  f32.const 1
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28708,10 +30296,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -0
   f32.const 1
   f32.const 1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28721,10 +30309,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 0.5
   f32.const 1
   f32.const 1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28734,10 +30322,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -0.5
   f32.const 1
   f32.const 1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28749,8 +30337,8 @@
   end
   f32.const 1
   f32.const 1
-  f32.const 0
-  call $std/math/check<f32>
+  f32.const 1
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28760,10 +30348,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -1
   f32.const 1
   f32.const 1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28774,9 +30362,9 @@
    unreachable
   end
   f32.const inf
+  f32.const 1
   f32.const inf
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28786,10 +30374,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -inf
   f32.const 1
   f32.const 1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28800,9 +30388,9 @@
    unreachable
   end
   f32.const nan:0x400000
+  f32.const 1
   f32.const nan:0x400000
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28813,9 +30401,9 @@
    unreachable
   end
   f32.const 0
+  f32.const -1
   f32.const 0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28826,9 +30414,9 @@
    unreachable
   end
   f32.const -0
+  f32.const -1
   f32.const -0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28839,9 +30427,9 @@
    unreachable
   end
   f32.const 0.5
+  f32.const -1
   f32.const 0.5
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28852,9 +30440,9 @@
    unreachable
   end
   f32.const -0.5
+  f32.const -1
   f32.const -0.5
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28865,9 +30453,9 @@
    unreachable
   end
   f32.const 1
+  f32.const -1
   f32.const 1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28879,8 +30467,8 @@
   end
   f32.const -1
   f32.const -1
-  f32.const 0
-  call $std/math/check<f32>
+  f32.const -1
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28891,9 +30479,9 @@
    unreachable
   end
   f32.const inf
+  f32.const -1
   f32.const inf
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28903,10 +30491,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -inf
   f32.const -1
   f32.const -1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28917,9 +30505,9 @@
    unreachable
   end
   f32.const nan:0x400000
+  f32.const -1
   f32.const nan:0x400000
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28932,7 +30520,7 @@
   f32.const 0
   f32.const 0
   f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28943,9 +30531,9 @@
    unreachable
   end
   f32.const 0
+  f32.const -0
   f32.const 0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28955,10 +30543,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const inf
-  f32.const inf
   f32.const 0
-  call $std/math/check<f32>
+  f32.const inf
+  f32.const inf
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28969,9 +30557,9 @@
    unreachable
   end
   f32.const 0
+  f32.const -inf
   f32.const 0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28981,10 +30569,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const nan:0x400000
-  f32.const nan:0x400000
   f32.const 0
-  call $std/math/check<f32>
+  f32.const nan:0x400000
+  f32.const nan:0x400000
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -28994,10 +30582,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -0
   f32.const 0
   f32.const 0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29009,8 +30597,8 @@
   end
   f32.const -0
   f32.const -0
-  f32.const 0
-  call $std/math/check<f32>
+  f32.const -0
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29020,10 +30608,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -0
   f32.const inf
   f32.const inf
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29034,9 +30622,9 @@
    unreachable
   end
   f32.const -0
+  f32.const -inf
   f32.const -0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29046,10 +30634,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -0
   f32.const nan:0x400000
   f32.const nan:0x400000
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29060,9 +30648,9 @@
    unreachable
   end
   f32.const 1
-  f32.const 1
   f32.const 0
-  call $std/math/check<f32>
+  f32.const 1
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29072,10 +30660,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -1
   f32.const 0
   f32.const 0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29086,9 +30674,9 @@
    unreachable
   end
   f32.const inf
-  f32.const inf
   f32.const 0
-  call $std/math/check<f32>
+  f32.const inf
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29098,10 +30686,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -inf
   f32.const 0
   f32.const 0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29112,9 +30700,9 @@
    unreachable
   end
   f32.const nan:0x400000
-  f32.const nan:0x400000
   f32.const 0
-  call $std/math/check<f32>
+  f32.const nan:0x400000
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29124,10 +30712,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -1
   f32.const -0
   f32.const -0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29138,9 +30726,9 @@
    unreachable
   end
   f32.const inf
+  f32.const -0
   f32.const inf
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29150,10 +30738,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -inf
   f32.const -0
   f32.const -0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29164,9 +30752,9 @@
    unreachable
   end
   f32.const nan:0x400000
+  f32.const -0
   f32.const nan:0x400000
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29177,9 +30765,9 @@
    unreachable
   end
   f32.const inf
+  f32.const 2
   f32.const inf
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29190,9 +30778,9 @@
    unreachable
   end
   f32.const inf
+  f32.const -0.5
   f32.const inf
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29202,10 +30790,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const inf
   f32.const nan:0x400000
   f32.const nan:0x400000
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29215,10 +30803,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -inf
   f32.const 2
   f32.const 2
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29228,10 +30816,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -inf
   f32.const -0.5
   f32.const -0.5
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29241,10 +30829,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -inf
   f32.const nan:0x400000
   f32.const nan:0x400000
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29256,8 +30844,8 @@
   end
   f32.const nan:0x400000
   f32.const nan:0x400000
-  f32.const 0
-  call $std/math/check<f32>
+  f32.const nan:0x400000
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29267,10 +30855,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 1
   f32.const nan:0x400000
   f32.const nan:0x400000
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29280,10 +30868,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -1
   f32.const nan:0x400000
   f32.const nan:0x400000
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29293,10 +30881,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 1
   f32.const inf
   f32.const inf
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29306,10 +30894,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -1
   f32.const inf
   f32.const inf
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29321,8 +30909,8 @@
   end
   f32.const inf
   f32.const inf
-  f32.const 0
-  call $std/math/check<f32>
+  f32.const inf
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29332,10 +30920,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -inf
   f32.const inf
   f32.const inf
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29346,9 +30934,9 @@
    unreachable
   end
   f32.const 1
+  f32.const -inf
   f32.const 1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29359,9 +30947,9 @@
    unreachable
   end
   f32.const -1
+  f32.const -inf
   f32.const -1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29372,9 +30960,9 @@
    unreachable
   end
   f32.const inf
+  f32.const -inf
   f32.const inf
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29386,8 +30974,8 @@
   end
   f32.const -inf
   f32.const -inf
-  f32.const 0
-  call $std/math/check<f32>
+  f32.const -inf
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29398,9 +30986,9 @@
    unreachable
   end
   f32.const 1.75
+  f32.const 0.5
   f32.const 1.75
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29410,10 +30998,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -1.75
   f32.const 0.5
   f32.const 0.5
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29424,9 +31012,9 @@
    unreachable
   end
   f32.const 1.75
+  f32.const -0.5
   f32.const 1.75
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29436,10 +31024,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -1.75
   f32.const -0.5
   f32.const -0.5
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_maxf
   i32.eqz
   if
    i32.const 0
@@ -29450,9 +31038,9 @@
    unreachable
   end
   f64.const -8.06684839057968
+  f64.const 4.535662560676869
   f64.const -8.06684839057968
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29462,10 +31050,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 4.345239849338305
   f64.const -8.88799136300345
   f64.const -8.88799136300345
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29476,9 +31064,9 @@
    unreachable
   end
   f64.const -8.38143342755525
+  f64.const -2.763607337379588
   f64.const -8.38143342755525
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29489,9 +31077,9 @@
    unreachable
   end
   f64.const -6.531673581913484
+  f64.const 4.567535276842744
   f64.const -6.531673581913484
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29501,10 +31089,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 9.267056966972586
   f64.const 4.811392084359796
   f64.const 4.811392084359796
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29515,9 +31103,9 @@
    unreachable
   end
   f64.const -6.450045556060236
+  f64.const 0.6620717923376739
   f64.const -6.450045556060236
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29527,10 +31115,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 7.858890253041697
   f64.const 0.05215452675006225
   f64.const 0.05215452675006225
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29541,9 +31129,9 @@
    unreachable
   end
   f64.const -0.792054511984896
+  f64.const 7.67640268511754
   f64.const -0.792054511984896
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29554,9 +31142,9 @@
    unreachable
   end
   f64.const 0.615702673197924
+  f64.const 2.0119025790324803
   f64.const 0.615702673197924
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29567,9 +31155,9 @@
    unreachable
   end
   f64.const -0.5587586823609152
+  f64.const 0.03223983060263804
   f64.const -0.5587586823609152
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29580,9 +31168,9 @@
    unreachable
   end
   f64.const 0
+  f64.const 1
   f64.const 0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29593,9 +31181,9 @@
    unreachable
   end
   f64.const -0
+  f64.const 1
   f64.const -0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29606,9 +31194,9 @@
    unreachable
   end
   f64.const 0.5
+  f64.const 1
   f64.const 0.5
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29619,9 +31207,9 @@
    unreachable
   end
   f64.const -0.5
+  f64.const 1
   f64.const -0.5
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29633,8 +31221,8 @@
   end
   f64.const 1
   f64.const 1
-  f64.const 0
-  call $std/math/check<f64>
+  f64.const 1
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29645,9 +31233,9 @@
    unreachable
   end
   f64.const -1
+  f64.const 1
   f64.const -1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29657,10 +31245,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const inf
   f64.const 1
   f64.const 1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29671,9 +31259,9 @@
    unreachable
   end
   f64.const -inf
+  f64.const 1
   f64.const -inf
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29684,9 +31272,9 @@
    unreachable
   end
   f64.const nan:0x8000000000000
+  f64.const 1
   f64.const nan:0x8000000000000
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29696,10 +31284,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const -1
-  f64.const -1
   f64.const 0
-  call $std/math/check<f64>
+  f64.const -1
+  f64.const -1
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29709,10 +31297,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -0
   f64.const -1
   f64.const -1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29722,10 +31310,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 0.5
   f64.const -1
   f64.const -1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29735,10 +31323,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -0.5
   f64.const -1
   f64.const -1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29748,10 +31336,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 1
   f64.const -1
   f64.const -1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29763,8 +31351,8 @@
   end
   f64.const -1
   f64.const -1
-  f64.const 0
-  call $std/math/check<f64>
+  f64.const -1
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29774,10 +31362,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const inf
   f64.const -1
   f64.const -1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29788,9 +31376,9 @@
    unreachable
   end
   f64.const -inf
+  f64.const -1
   f64.const -inf
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29801,9 +31389,9 @@
    unreachable
   end
   f64.const nan:0x8000000000000
+  f64.const -1
   f64.const nan:0x8000000000000
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29816,7 +31404,7 @@
   f64.const 0
   f64.const 0
   f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29826,10 +31414,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const -0
-  f64.const -0
   f64.const 0
-  call $std/math/check<f64>
+  f64.const -0
+  f64.const -0
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29840,9 +31428,9 @@
    unreachable
   end
   f64.const 0
+  f64.const inf
   f64.const 0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29852,10 +31440,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const -inf
-  f64.const -inf
   f64.const 0
-  call $std/math/check<f64>
+  f64.const -inf
+  f64.const -inf
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29865,10 +31453,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const nan:0x8000000000000
-  f64.const nan:0x8000000000000
   f64.const 0
-  call $std/math/check<f64>
+  f64.const nan:0x8000000000000
+  f64.const nan:0x8000000000000
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29879,9 +31467,9 @@
    unreachable
   end
   f64.const -0
-  f64.const -0
   f64.const 0
-  call $std/math/check<f64>
+  f64.const -0
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29893,8 +31481,8 @@
   end
   f64.const -0
   f64.const -0
-  f64.const 0
-  call $std/math/check<f64>
+  f64.const -0
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29905,9 +31493,9 @@
    unreachable
   end
   f64.const -0
+  f64.const inf
   f64.const -0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29917,10 +31505,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -0
   f64.const -inf
   f64.const -inf
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29930,10 +31518,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -0
   f64.const nan:0x8000000000000
   f64.const nan:0x8000000000000
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29943,10 +31531,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 1
   f64.const 0
   f64.const 0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29957,9 +31545,9 @@
    unreachable
   end
   f64.const -1
-  f64.const -1
   f64.const 0
-  call $std/math/check<f64>
+  f64.const -1
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29969,10 +31557,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const inf
   f64.const 0
   f64.const 0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29983,9 +31571,9 @@
    unreachable
   end
   f64.const -inf
-  f64.const -inf
   f64.const 0
-  call $std/math/check<f64>
+  f64.const -inf
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -29996,9 +31584,9 @@
    unreachable
   end
   f64.const nan:0x8000000000000
-  f64.const nan:0x8000000000000
   f64.const 0
-  call $std/math/check<f64>
+  f64.const nan:0x8000000000000
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -30009,9 +31597,9 @@
    unreachable
   end
   f64.const -1
+  f64.const -0
   f64.const -1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -30021,10 +31609,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const inf
   f64.const -0
   f64.const -0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -30035,9 +31623,9 @@
    unreachable
   end
   f64.const -inf
+  f64.const -0
   f64.const -inf
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -30048,9 +31636,9 @@
    unreachable
   end
   f64.const nan:0x8000000000000
+  f64.const -0
   f64.const nan:0x8000000000000
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -30060,10 +31648,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const inf
   f64.const 2
   f64.const 2
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -30073,10 +31661,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const inf
   f64.const -0.5
   f64.const -0.5
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -30086,10 +31674,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const inf
   f64.const nan:0x8000000000000
   f64.const nan:0x8000000000000
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -30100,9 +31688,9 @@
    unreachable
   end
   f64.const -inf
+  f64.const 2
   f64.const -inf
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -30113,9 +31701,9 @@
    unreachable
   end
   f64.const -inf
+  f64.const -0.5
   f64.const -inf
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -30125,10 +31713,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -inf
   f64.const nan:0x8000000000000
   f64.const nan:0x8000000000000
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -30140,8 +31728,8 @@
   end
   f64.const nan:0x8000000000000
   f64.const nan:0x8000000000000
-  f64.const 0
-  call $std/math/check<f64>
+  f64.const nan:0x8000000000000
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -30151,10 +31739,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 1
   f64.const nan:0x8000000000000
   f64.const nan:0x8000000000000
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -30164,10 +31752,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -1
   f64.const nan:0x8000000000000
   f64.const nan:0x8000000000000
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -30178,9 +31766,9 @@
    unreachable
   end
   f64.const 1
+  f64.const inf
   f64.const 1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -30191,9 +31779,9 @@
    unreachable
   end
   f64.const -1
+  f64.const inf
   f64.const -1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -30205,8 +31793,8 @@
   end
   f64.const inf
   f64.const inf
-  f64.const 0
-  call $std/math/check<f64>
+  f64.const inf
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -30217,9 +31805,9 @@
    unreachable
   end
   f64.const -inf
+  f64.const inf
   f64.const -inf
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -30229,10 +31817,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 1
   f64.const -inf
   f64.const -inf
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -30242,10 +31830,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -1
   f64.const -inf
   f64.const -inf
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -30255,10 +31843,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const inf
   f64.const -inf
   f64.const -inf
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -30270,8 +31858,8 @@
   end
   f64.const -inf
   f64.const -inf
-  f64.const 0
-  call $std/math/check<f64>
+  f64.const -inf
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -30281,10 +31869,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 1.75
   f64.const 0.5
   f64.const 0.5
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -30295,9 +31883,9 @@
    unreachable
   end
   f64.const -1.75
+  f64.const 0.5
   f64.const -1.75
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -30307,10 +31895,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 1.75
   f64.const -0.5
   f64.const -0.5
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -30321,9 +31909,9 @@
    unreachable
   end
   f64.const -1.75
+  f64.const -0.5
   f64.const -1.75
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_min
   i32.eqz
   if
    i32.const 0
@@ -30334,9 +31922,9 @@
    unreachable
   end
   f32.const -8.066848754882812
+  f32.const 4.535662651062012
   f32.const -8.066848754882812
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30346,10 +31934,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 4.345239639282227
   f32.const -8.887990951538086
   f32.const -8.887990951538086
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30360,9 +31948,9 @@
    unreachable
   end
   f32.const -8.381433486938477
+  f32.const -2.7636072635650635
   f32.const -8.381433486938477
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30373,9 +31961,9 @@
    unreachable
   end
   f32.const -6.531673431396484
+  f32.const 4.567535400390625
   f32.const -6.531673431396484
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30385,10 +31973,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 9.267057418823242
   f32.const 4.811392307281494
   f32.const 4.811392307281494
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30399,9 +31987,9 @@
    unreachable
   end
   f32.const -6.450045585632324
+  f32.const 0.6620717644691467
   f32.const -6.450045585632324
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30411,10 +31999,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 7.858890056610107
   f32.const 0.052154526114463806
   f32.const 0.052154526114463806
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30425,9 +32013,9 @@
    unreachable
   end
   f32.const -0.7920545339584351
+  f32.const 7.676402568817139
   f32.const -0.7920545339584351
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30438,9 +32026,9 @@
    unreachable
   end
   f32.const 0.6157026886940002
+  f32.const 2.0119025707244873
   f32.const 0.6157026886940002
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30451,9 +32039,9 @@
    unreachable
   end
   f32.const -0.5587586760520935
+  f32.const 0.03223983198404312
   f32.const -0.5587586760520935
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30464,9 +32052,9 @@
    unreachable
   end
   f32.const 0
+  f32.const 1
   f32.const 0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30477,9 +32065,9 @@
    unreachable
   end
   f32.const -0
+  f32.const 1
   f32.const -0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30490,9 +32078,9 @@
    unreachable
   end
   f32.const 0.5
+  f32.const 1
   f32.const 0.5
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30503,9 +32091,9 @@
    unreachable
   end
   f32.const -0.5
+  f32.const 1
   f32.const -0.5
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30517,8 +32105,8 @@
   end
   f32.const 1
   f32.const 1
-  f32.const 0
-  call $std/math/check<f32>
+  f32.const 1
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30529,9 +32117,9 @@
    unreachable
   end
   f32.const -1
+  f32.const 1
   f32.const -1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30541,10 +32129,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const inf
   f32.const 1
   f32.const 1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30555,9 +32143,9 @@
    unreachable
   end
   f32.const -inf
+  f32.const 1
   f32.const -inf
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30568,9 +32156,9 @@
    unreachable
   end
   f32.const nan:0x400000
+  f32.const 1
   f32.const nan:0x400000
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30580,10 +32168,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const -1
-  f32.const -1
   f32.const 0
-  call $std/math/check<f32>
+  f32.const -1
+  f32.const -1
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30593,10 +32181,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -0
   f32.const -1
   f32.const -1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30606,10 +32194,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 0.5
   f32.const -1
   f32.const -1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30619,10 +32207,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -0.5
   f32.const -1
   f32.const -1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30632,10 +32220,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 1
   f32.const -1
   f32.const -1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30647,8 +32235,8 @@
   end
   f32.const -1
   f32.const -1
-  f32.const 0
-  call $std/math/check<f32>
+  f32.const -1
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30658,10 +32246,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const inf
   f32.const -1
   f32.const -1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30672,9 +32260,9 @@
    unreachable
   end
   f32.const -inf
+  f32.const -1
   f32.const -inf
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30685,9 +32273,9 @@
    unreachable
   end
   f32.const nan:0x400000
+  f32.const -1
   f32.const nan:0x400000
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30700,7 +32288,7 @@
   f32.const 0
   f32.const 0
   f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30710,10 +32298,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const -0
-  f32.const -0
   f32.const 0
-  call $std/math/check<f32>
+  f32.const -0
+  f32.const -0
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30724,9 +32312,9 @@
    unreachable
   end
   f32.const 0
+  f32.const inf
   f32.const 0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30736,10 +32324,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const -inf
-  f32.const -inf
   f32.const 0
-  call $std/math/check<f32>
+  f32.const -inf
+  f32.const -inf
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30749,10 +32337,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const nan:0x400000
-  f32.const nan:0x400000
   f32.const 0
-  call $std/math/check<f32>
+  f32.const nan:0x400000
+  f32.const nan:0x400000
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30763,9 +32351,9 @@
    unreachable
   end
   f32.const -0
-  f32.const -0
   f32.const 0
-  call $std/math/check<f32>
+  f32.const -0
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30777,8 +32365,8 @@
   end
   f32.const -0
   f32.const -0
-  f32.const 0
-  call $std/math/check<f32>
+  f32.const -0
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30789,9 +32377,9 @@
    unreachable
   end
   f32.const -0
+  f32.const inf
   f32.const -0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30801,10 +32389,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -0
   f32.const -inf
   f32.const -inf
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30814,10 +32402,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -0
   f32.const nan:0x400000
   f32.const nan:0x400000
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30827,10 +32415,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 1
   f32.const 0
   f32.const 0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30841,9 +32429,9 @@
    unreachable
   end
   f32.const -1
-  f32.const -1
   f32.const 0
-  call $std/math/check<f32>
+  f32.const -1
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30853,10 +32441,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const inf
   f32.const 0
   f32.const 0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30867,9 +32455,9 @@
    unreachable
   end
   f32.const -inf
-  f32.const -inf
   f32.const 0
-  call $std/math/check<f32>
+  f32.const -inf
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30880,9 +32468,9 @@
    unreachable
   end
   f32.const nan:0x400000
-  f32.const nan:0x400000
   f32.const 0
-  call $std/math/check<f32>
+  f32.const nan:0x400000
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30893,9 +32481,9 @@
    unreachable
   end
   f32.const -1
+  f32.const -0
   f32.const -1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30905,10 +32493,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const inf
   f32.const -0
   f32.const -0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30919,9 +32507,9 @@
    unreachable
   end
   f32.const -inf
+  f32.const -0
   f32.const -inf
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30932,9 +32520,9 @@
    unreachable
   end
   f32.const nan:0x400000
+  f32.const -0
   f32.const nan:0x400000
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30944,10 +32532,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const inf
   f32.const 2
   f32.const 2
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30957,10 +32545,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const inf
   f32.const -0.5
   f32.const -0.5
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30970,10 +32558,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const inf
   f32.const nan:0x400000
   f32.const nan:0x400000
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30984,9 +32572,9 @@
    unreachable
   end
   f32.const -inf
+  f32.const 2
   f32.const -inf
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -30997,9 +32585,9 @@
    unreachable
   end
   f32.const -inf
+  f32.const -0.5
   f32.const -inf
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -31009,10 +32597,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -inf
   f32.const nan:0x400000
   f32.const nan:0x400000
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -31024,8 +32612,8 @@
   end
   f32.const nan:0x400000
   f32.const nan:0x400000
-  f32.const 0
-  call $std/math/check<f32>
+  f32.const nan:0x400000
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -31035,10 +32623,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 1
   f32.const nan:0x400000
   f32.const nan:0x400000
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -31048,10 +32636,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -1
   f32.const nan:0x400000
   f32.const nan:0x400000
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -31062,9 +32650,9 @@
    unreachable
   end
   f32.const 1
+  f32.const inf
   f32.const 1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -31075,9 +32663,9 @@
    unreachable
   end
   f32.const -1
+  f32.const inf
   f32.const -1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -31089,8 +32677,8 @@
   end
   f32.const inf
   f32.const inf
-  f32.const 0
-  call $std/math/check<f32>
+  f32.const inf
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -31101,9 +32689,9 @@
    unreachable
   end
   f32.const -inf
+  f32.const inf
   f32.const -inf
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -31113,10 +32701,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 1
   f32.const -inf
   f32.const -inf
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -31126,10 +32714,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -1
   f32.const -inf
   f32.const -inf
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -31139,10 +32727,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const inf
   f32.const -inf
   f32.const -inf
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -31154,8 +32742,8 @@
   end
   f32.const -inf
   f32.const -inf
-  f32.const 0
-  call $std/math/check<f32>
+  f32.const -inf
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -31165,10 +32753,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 1.75
   f32.const 0.5
   f32.const 0.5
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -31179,9 +32767,9 @@
    unreachable
   end
   f32.const -1.75
+  f32.const 0.5
   f32.const -1.75
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -31191,10 +32779,10 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 1.75
   f32.const -0.5
   f32.const -0.5
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -31205,9 +32793,9 @@
    unreachable
   end
   f32.const -1.75
+  f32.const -0.5
   f32.const -1.75
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_minf
   i32.eqz
   if
    i32.const 0
@@ -44297,10 +45885,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const nan:0x8000000000000
+  f64.const -8.06684839057968
   f64.const nan:0x8000000000000
   f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44310,10 +45898,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 2.0845238903256313
+  f64.const 4.345239849338305
   f64.const 2.0845238903256313
   f64.const -0.07180261611938477
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44323,10 +45911,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const nan:0x8000000000000
+  f64.const -8.38143342755525
   f64.const nan:0x8000000000000
   f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44336,10 +45924,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const nan:0x8000000000000
+  f64.const -6.531673581913484
   f64.const nan:0x8000000000000
   f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44349,10 +45937,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 3.0441841217266385
+  f64.const 9.267056966972586
   f64.const 3.0441841217266385
   f64.const -0.01546262577176094
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44362,10 +45950,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 0.8136251582267503
+  f64.const 0.6619858980995045
   f64.const 0.8136251582267503
   f64.const -0.08618157356977463
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44375,10 +45963,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const nan:0x8000000000000
+  f64.const -0.4066039223853553
   f64.const nan:0x8000000000000
   f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44388,10 +45976,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 0.7495063350104014
+  f64.const 0.5617597462207241
   f64.const 0.7495063350104014
   f64.const -0.0981396734714508
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44401,10 +45989,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 0.879859248170583
+  f64.const 0.7741522965913037
   f64.const 0.879859248170583
   f64.const -0.37124353647232056
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44414,10 +46002,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const nan:0x8000000000000
+  f64.const -0.6787637026394024
   f64.const nan:0x8000000000000
   f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44430,7 +46018,7 @@
   f64.const nan:0x8000000000000
   f64.const nan:0x8000000000000
   f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44443,7 +46031,7 @@
   f64.const inf
   f64.const inf
   f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44453,10 +46041,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const nan:0x8000000000000
+  f64.const -inf
   f64.const nan:0x8000000000000
   f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44469,7 +46057,7 @@
   f64.const 0
   f64.const 0
   f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44482,7 +46070,7 @@
   f64.const -0
   f64.const -0
   f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44495,7 +46083,7 @@
   f64.const 1
   f64.const 1
   f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44505,10 +46093,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const nan:0x8000000000000
+  f64.const -1
   f64.const nan:0x8000000000000
   f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44518,10 +46106,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 2
+  f64.const 4
   f64.const 2
   f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44531,10 +46119,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 3.1434555694052576e-162
+  f64.const 1e-323
   f64.const 3.1434555694052576e-162
   f64.const 0.43537619709968567
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44544,10 +46132,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 3.849931087076416e-162
+  f64.const 1.5e-323
   f64.const 3.849931087076416e-162
   f64.const -0.45194002985954285
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44557,10 +46145,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 2.2227587494850775e-162
+  f64.const 5e-324
   f64.const 2.2227587494850775e-162
   f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44570,10 +46158,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const nan:0x8000000000000
+  f64.const -5e-324
   f64.const nan:0x8000000000000
   f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44586,7 +46174,7 @@
   f64.const 0.9999999999999999
   f64.const 0.9999999999999999
   f64.const -0.5
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44596,10 +46184,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1.414213562373095
+  f64.const 1.9999999999999998
   f64.const 1.414213562373095
   f64.const -0.21107041835784912
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44609,10 +46197,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1
+  f64.const 1.0000000000000002
   f64.const 1
   f64.const -0.5
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44622,10 +46210,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1.4142135623730951
+  f64.const 2.0000000000000004
   f64.const 1.4142135623730951
   f64.const -0.27173060178756714
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44635,10 +46223,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1
+  f64.const 1.0000000000000002
   f64.const 1
   f64.const -0.5
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44651,7 +46239,7 @@
   f64.const 0.9999999999999999
   f64.const 0.9999999999999999
   f64.const -0.5
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44661,10 +46249,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const nan:0x8000000000000
+  f64.const -1797693134862315708145274e284
   f64.const nan:0x8000000000000
   f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44674,10 +46262,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1340780792994259561100831e130
+  f64.const 1797693134862315708145274e284
   f64.const 1340780792994259561100831e130
   f64.const -0.5
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44687,10 +46275,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 134078079299425926338769e131
+  f64.const 179769313486231490980915e285
   f64.const 134078079299425926338769e131
   f64.const -0.5
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44700,10 +46288,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1340780792994258965674548e130
+  f64.const 1797693134862314111473026e284
   f64.const 1340780792994258965674548e130
   f64.const -0.5
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44713,10 +46301,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1340780792994258667961407e130
+  f64.const 1797693134862313313136902e284
   f64.const 1340780792994258667961407e130
   f64.const -0.5
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44726,10 +46314,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1340780792994258370248265e130
+  f64.const 1797693134862312514800778e284
   f64.const 1340780792994258370248265e130
   f64.const -0.5
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44739,10 +46327,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1340780792994258072535124e130
+  f64.const 1797693134862311716464655e284
   f64.const 1340780792994258072535124e130
   f64.const -0.5
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44752,10 +46340,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1340780792994257774821982e130
+  f64.const 1797693134862310918128531e284
   f64.const 1340780792994257774821982e130
   f64.const -0.5
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44765,10 +46353,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1340780792994257477108841e130
+  f64.const 1797693134862310119792407e284
   f64.const 1340780792994257477108841e130
   f64.const -0.5
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44778,10 +46366,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1340780792994257179395699e130
+  f64.const 1797693134862309321456283e284
   f64.const 1340780792994257179395699e130
   f64.const -0.5
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44791,10 +46379,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1340780792994256881682558e130
+  f64.const 1797693134862308523120159e284
   f64.const 1340780792994256881682558e130
   f64.const -0.5
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44804,10 +46392,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1340780792994256583969417e130
+  f64.const 1797693134862307724784036e284
   f64.const 1340780792994256583969417e130
   f64.const -0.5
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44817,10 +46405,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1.4916681462400417e-154
+  f64.const 2.225073858507203e-308
   f64.const 1.4916681462400417e-154
   f64.const -0.5
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44830,10 +46418,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1.4916681462400423e-154
+  f64.const 2.225073858507205e-308
   f64.const 1.4916681462400423e-154
   f64.const -0.5
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44843,10 +46431,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1.491668146240043e-154
+  f64.const 2.225073858507207e-308
   f64.const 1.491668146240043e-154
   f64.const -0.5
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44856,10 +46444,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1.4916681462400437e-154
+  f64.const 2.225073858507209e-308
   f64.const 1.4916681462400437e-154
   f64.const -0.5
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44869,10 +46457,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1.4916681462400443e-154
+  f64.const 2.225073858507211e-308
   f64.const 1.4916681462400443e-154
   f64.const -0.5
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44882,10 +46470,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1.491668146240045e-154
+  f64.const 2.2250738585072127e-308
   f64.const 1.491668146240045e-154
   f64.const -0.5
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44895,10 +46483,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1.4916681462400457e-154
+  f64.const 2.2250738585072147e-308
   f64.const 1.4916681462400457e-154
   f64.const -0.5
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44908,10 +46496,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1.4916681462400463e-154
+  f64.const 2.2250738585072167e-308
   f64.const 1.4916681462400463e-154
   f64.const -0.5
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44921,10 +46509,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1.491668146240047e-154
+  f64.const 2.2250738585072187e-308
   f64.const 1.491668146240047e-154
   f64.const -0.5
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44934,10 +46522,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1.4916681462400476e-154
+  f64.const 2.2250738585072207e-308
   f64.const 1.4916681462400476e-154
   f64.const -0.5
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44947,10 +46535,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1.4916681462400483e-154
+  f64.const 2.2250738585072226e-308
   f64.const 1.4916681462400483e-154
   f64.const -0.5
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44960,10 +46548,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1.491668146240049e-154
+  f64.const 2.2250738585072246e-308
   f64.const 1.491668146240049e-154
   f64.const -0.5
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44973,10 +46561,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1.4916681462400496e-154
+  f64.const 2.2250738585072266e-308
   f64.const 1.4916681462400496e-154
   f64.const -0.5
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44986,10 +46574,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1.4916681462400503e-154
+  f64.const 2.2250738585072286e-308
   f64.const 1.4916681462400503e-154
   f64.const -0.5
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -44999,10 +46587,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 9.609958580499006
+  f64.const 92.35130391890645
   f64.const 9.609958580499006
   f64.const 0.4998137056827545
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -45012,10 +46600,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 9.662295774757238
+  f64.const 93.3599596388916
   f64.const 9.662295774757238
   f64.const -0.49979978799819946
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -45025,10 +46613,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 9.76834153215689
+  f64.const 95.42049628886124
   f64.const 9.76834153215689
   f64.const -0.49997270107269287
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -45038,10 +46626,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 9.791790919890728
+  f64.const 95.87916941885449
   f64.const 9.791790919890728
   f64.const 0.4998766779899597
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -45051,10 +46639,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 9.841140266698785
+  f64.const 96.84804174884022
   f64.const 9.841140266698785
   f64.const 0.499801903963089
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -45064,10 +46652,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 9.87098731175517
+  f64.const 97.43639050883155
   f64.const 9.87098731175517
   f64.const 0.4997696280479431
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -45077,10 +46665,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 9.874693909120955
+  f64.const 97.50957979883047
   f64.const 9.874693909120955
   f64.const 0.49999818205833435
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -45090,10 +46678,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 9.88963947466368
+  f64.const 97.80496893882612
   f64.const 9.88963947466368
   f64.const -0.4999580681324005
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -45103,10 +46691,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 9.913383997849534
+  f64.const 98.2751822888192
   f64.const 9.913383997849534
   f64.const 0.49979931116104126
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -45116,10 +46704,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 9.973611966023219
+  f64.const 99.47293564880155
   f64.const 9.973611966023219
   f64.const -0.4999540448188782
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -45129,10 +46717,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 10.028483001370914
+  f64.const 100.57047130878539
   f64.const 10.028483001370914
   f64.const -0.49996453523635864
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -45142,10 +46730,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 10.030431002144665
+  f64.const 100.60954608878481
   f64.const 10.030431002144665
   f64.const 0.49975672364234924
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -45155,10 +46743,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 10.033897104255344
+  f64.const 100.67909109878379
   f64.const 10.033897104255344
   f64.const -0.4997771382331848
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -45168,10 +46756,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 10.055977374615422
+  f64.const 101.12268095877725
   f64.const 10.055977374615422
   f64.const 0.49988678097724915
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -45181,10 +46769,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 10.064927676281366
+  f64.const 101.3027691287746
   f64.const 10.064927676281366
   f64.const 0.4999105632305145
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -45194,10 +46782,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 4.9591563149945874e-154
+  f64.const 2.45932313565507e-307
   f64.const 4.9591563149945874e-154
   f64.const -0.4998999834060669
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -45207,10 +46795,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 7.490632353266584e-154
+  f64.const 5.610957305180409e-307
   f64.const 7.490632353266584e-154
   f64.const -0.4999343752861023
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -45220,10 +46808,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 7.62062254526548e-154
+  f64.const 5.8073887977408524e-307
   f64.const 7.62062254526548e-154
   f64.const -0.49989569187164307
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -45233,10 +46821,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 8.382205605013174e-154
+  f64.const 7.026137080471427e-307
   f64.const 8.382205605013174e-154
   f64.const 0.49980640411376953
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -45246,10 +46834,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 9.186238495268328e-154
+  f64.const 8.438697769194972e-307
   f64.const 9.186238495268328e-154
   f64.const -0.4999065697193146
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -45259,10 +46847,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1.0773946591586944e-153
+  f64.const 1.1607792515836795e-306
   f64.const 1.0773946591586944e-153
   f64.const -0.49997684359550476
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -45272,10 +46860,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1.1325817333606962e-153
+  f64.const 1.2827413827423193e-306
   f64.const 1.1325817333606962e-153
   f64.const -0.4999513030052185
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -45285,10 +46873,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1.3083044216117078e-153
+  f64.const 1.7116604596087457e-306
   f64.const 1.3083044216117078e-153
   f64.const -0.49986395239830017
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -45298,10 +46886,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1.4276460526639628e-153
+  f64.const 2.038173251686994e-306
   f64.const 1.4276460526639628e-153
   f64.const 0.4998403787612915
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -45311,10 +46899,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1.4736254818836879e-153
+  f64.const 2.171572060856931e-306
   f64.const 1.4736254818836879e-153
   f64.const 0.4999290406703949
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -45324,10 +46912,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1.5710314965589996e-153
+  f64.const 2.4681399631804094e-306
   f64.const 1.5710314965589996e-153
   f64.const 0.49989044666290283
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -45337,10 +46925,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1.5866799918131124e-153
+  f64.const 2.5175533964200588e-306
   f64.const 1.5866799918131124e-153
   f64.const -0.4997701048851013
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -45350,10 +46938,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1.6266992797941982e-153
+  f64.const 2.6461505468829625e-306
   f64.const 1.6266992797941982e-153
   f64.const 0.4998672902584076
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -45363,10 +46951,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 1.9536395872248397e-153
+  f64.const 3.8167076367720413e-306
   f64.const 1.9536395872248397e-153
   f64.const 0.49983471632003784
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -45376,10 +46964,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f64.const 2.1387664851161936e-153
+  f64.const 4.5743220778562766e-306
   f64.const 2.1387664851161936e-153
   f64.const 0.49985939264297485
-  call $std/math/check<f64>
+  call $std/math/test_sqrt
   i32.eqz
   if
    i32.const 0
@@ -45389,10 +46977,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const nan:0x400000
+  f32.const -8.066848754882812
   f32.const nan:0x400000
   f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_sqrtf
   i32.eqz
   if
    i32.const 0
@@ -45402,10 +46990,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const 2.084523916244507
+  f32.const 4.345239639282227
   f32.const 2.084523916244507
   f32.const 0.3200402557849884
-  call $std/math/check<f32>
+  call $std/math/test_sqrtf
   i32.eqz
   if
    i32.const 0
@@ -45415,10 +47003,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const nan:0x400000
+  f32.const -8.381433486938477
   f32.const nan:0x400000
   f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_sqrtf
   i32.eqz
   if
    i32.const 0
@@ -45428,10 +47016,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const nan:0x400000
+  f32.const -6.531673431396484
   f32.const nan:0x400000
   f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_sqrtf
   i32.eqz
   if
    i32.const 0
@@ -45441,10 +47029,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const 3.0441842079162598
+  f32.const 9.267057418823242
   f32.const 3.0441842079162598
   f32.const 0.05022354796528816
-  call $std/math/check<f32>
+  call $std/math/test_sqrtf
   i32.eqz
   if
    i32.const 0
@@ -45454,10 +47042,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const 0.813625156879425
+  f32.const 0.6619858741760254
   f32.const 0.813625156879425
   f32.const 0.2240506112575531
-  call $std/math/check<f32>
+  call $std/math/test_sqrtf
   i32.eqz
   if
    i32.const 0
@@ -45467,10 +47055,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const nan:0x400000
+  f32.const -0.40660393238067627
   f32.const nan:0x400000
   f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_sqrtf
   i32.eqz
   if
    i32.const 0
@@ -45480,10 +47068,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const 0.7495063543319702
+  f32.const 0.5617597699165344
   f32.const 0.7495063543319702
   f32.const 0.05895441770553589
-  call $std/math/check<f32>
+  call $std/math/test_sqrtf
   i32.eqz
   if
    i32.const 0
@@ -45493,10 +47081,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const 0.879859209060669
+  f32.const 0.7741522789001465
   f32.const 0.879859209060669
   f32.const -0.4874873757362366
-  call $std/math/check<f32>
+  call $std/math/test_sqrtf
   i32.eqz
   if
    i32.const 0
@@ -45506,10 +47094,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const nan:0x400000
+  f32.const -0.6787636876106262
   f32.const nan:0x400000
   f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_sqrtf
   i32.eqz
   if
    i32.const 0
@@ -45522,7 +47110,7 @@
   f32.const nan:0x400000
   f32.const nan:0x400000
   f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_sqrtf
   i32.eqz
   if
    i32.const 0
@@ -45535,7 +47123,7 @@
   f32.const inf
   f32.const inf
   f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_sqrtf
   i32.eqz
   if
    i32.const 0
@@ -45545,10 +47133,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const nan:0x400000
+  f32.const -inf
   f32.const nan:0x400000
   f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_sqrtf
   i32.eqz
   if
    i32.const 0
@@ -45561,7 +47149,7 @@
   f32.const 0
   f32.const 0
   f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_sqrtf
   i32.eqz
   if
    i32.const 0
@@ -45574,7 +47162,7 @@
   f32.const -0
   f32.const -0
   f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_sqrtf
   i32.eqz
   if
    i32.const 0
@@ -45587,7 +47175,7 @@
   f32.const 1
   f32.const 1
   f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_sqrtf
   i32.eqz
   if
    i32.const 0
@@ -45597,10 +47185,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const nan:0x400000
+  f32.const -1
   f32.const nan:0x400000
   f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_sqrtf
   i32.eqz
   if
    i32.const 0
@@ -45610,10 +47198,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const 2
+  f32.const 4
   f32.const 2
   f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_sqrtf
   i32.eqz
   if
    i32.const 0
@@ -45623,10 +47211,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const 5.293955920339377e-23
+  f32.const 2.802596928649634e-45
   f32.const 5.293955920339377e-23
   f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_sqrtf
   i32.eqz
   if
    i32.const 0
@@ -45636,10 +47224,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const 6.483745598763743e-23
+  f32.const 4.203895392974451e-45
   f32.const 6.483745598763743e-23
   f32.const 0.37388554215431213
-  call $std/math/check<f32>
+  call $std/math/test_sqrtf
   i32.eqz
   if
    i32.const 0
@@ -45649,10 +47237,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const 3.743392066509216e-23
+  f32.const 1.401298464324817e-45
   f32.const 3.743392066509216e-23
   f32.const -0.20303145051002502
-  call $std/math/check<f32>
+  call $std/math/test_sqrtf
   i32.eqz
   if
    i32.const 0
@@ -45662,10 +47250,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const nan:0x400000
+  f32.const -1.401298464324817e-45
   f32.const nan:0x400000
   f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_sqrtf
   i32.eqz
   if
    i32.const 0
@@ -45675,10 +47263,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const 18446742974197923840
+  f32.const 3402823466385288598117041e14
   f32.const 18446742974197923840
   f32.const -0.5
-  call $std/math/check<f32>
+  call $std/math/test_sqrtf
   i32.eqz
   if
    i32.const 0
@@ -45688,10 +47276,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const nan:0x400000
+  f32.const -3402823466385288598117041e14
   f32.const nan:0x400000
   f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_sqrtf
   i32.eqz
   if
    i32.const 0
@@ -45701,10 +47289,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const 0.9999999403953552
+  f32.const 0.9999998807907104
   f32.const 0.9999999403953552
   f32.const 2.980232594040899e-08
-  call $std/math/check<f32>
+  call $std/math/test_sqrtf
   i32.eqz
   if
    i32.const 0
@@ -45717,7 +47305,7 @@
   f32.const 0.9999999403953552
   f32.const 0.9999999403953552
   f32.const -0.5
-  call $std/math/check<f32>
+  call $std/math/test_sqrtf
   i32.eqz
   if
    i32.const 0
@@ -45727,10 +47315,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const 1.4142134189605713
+  f32.const 1.999999761581421
   f32.const 1.4142134189605713
   f32.const -0.4959246516227722
-  call $std/math/check<f32>
+  call $std/math/test_sqrtf
   i32.eqz
   if
    i32.const 0
@@ -45740,10 +47328,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const 1.4142135381698608
+  f32.const 1.9999998807907104
   f32.const 1.4142135381698608
   f32.const 0.15052194893360138
-  call $std/math/check<f32>
+  call $std/math/test_sqrtf
   i32.eqz
   if
    i32.const 0
@@ -45753,10 +47341,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const 1
+  f32.const 1.0000001192092896
   f32.const 1
   f32.const -0.5
-  call $std/math/check<f32>
+  call $std/math/test_sqrtf
   i32.eqz
   if
    i32.const 0
@@ -45766,10 +47354,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const 1.0000001192092896
+  f32.const 1.000000238418579
   f32.const 1.0000001192092896
   f32.const 5.960463766996327e-08
-  call $std/math/check<f32>
+  call $std/math/test_sqrtf
   i32.eqz
   if
    i32.const 0
@@ -45779,10 +47367,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const 1.4142136573791504
+  f32.const 2.000000238418579
   f32.const 1.4142136573791504
   f32.const 0.08986179530620575
-  call $std/math/check<f32>
+  call $std/math/test_sqrtf
   i32.eqz
   if
    i32.const 0
@@ -45792,10 +47380,10 @@
    call $~lib/builtins/abort
    unreachable
   end
-  f32.const 1.41421377658844
+  f32.const 2.000000476837158
   f32.const 1.41421377658844
   f32.const 0.3827550709247589
-  call $std/math/check<f32>
+  call $std/math/test_sqrtf
   i32.eqz
   if
    i32.const 0
@@ -47755,10 +49343,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -8.06684839057968
   f64.const -8
-  f64.const -8
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_trunc
   i32.eqz
   if
    i32.const 0
@@ -47768,10 +49355,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 4.345239849338305
   f64.const 4
-  f64.const 4
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_trunc
   i32.eqz
   if
    i32.const 0
@@ -47781,10 +49367,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -8.38143342755525
   f64.const -8
-  f64.const -8
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_trunc
   i32.eqz
   if
    i32.const 0
@@ -47794,10 +49379,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -6.531673581913484
   f64.const -6
-  f64.const -6
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_trunc
   i32.eqz
   if
    i32.const 0
@@ -47807,10 +49391,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 9.267056966972586
   f64.const 9
-  f64.const 9
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_trunc
   i32.eqz
   if
    i32.const 0
@@ -47820,10 +49403,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 0.6619858980995045
   f64.const 0
-  f64.const 0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_trunc
   i32.eqz
   if
    i32.const 0
@@ -47833,10 +49415,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -0.4066039223853553
   f64.const -0
-  f64.const -0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_trunc
   i32.eqz
   if
    i32.const 0
@@ -47846,10 +49427,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 0.5617597462207241
   f64.const 0
-  f64.const 0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_trunc
   i32.eqz
   if
    i32.const 0
@@ -47859,10 +49439,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 0.7741522965913037
   f64.const 0
-  f64.const 0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_trunc
   i32.eqz
   if
    i32.const 0
@@ -47872,10 +49451,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -0.6787637026394024
   f64.const -0
-  f64.const -0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_trunc
   i32.eqz
   if
    i32.const 0
@@ -47887,8 +49465,7 @@
   end
   f64.const nan:0x8000000000000
   f64.const nan:0x8000000000000
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_trunc
   i32.eqz
   if
    i32.const 0
@@ -47900,8 +49477,7 @@
   end
   f64.const inf
   f64.const inf
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_trunc
   i32.eqz
   if
    i32.const 0
@@ -47913,8 +49489,7 @@
   end
   f64.const -inf
   f64.const -inf
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_trunc
   i32.eqz
   if
    i32.const 0
@@ -47926,8 +49501,7 @@
   end
   f64.const 0
   f64.const 0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_trunc
   i32.eqz
   if
    i32.const 0
@@ -47939,8 +49513,7 @@
   end
   f64.const -0
   f64.const -0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_trunc
   i32.eqz
   if
    i32.const 0
@@ -47952,8 +49525,7 @@
   end
   f64.const 1
   f64.const 1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_trunc
   i32.eqz
   if
    i32.const 0
@@ -47965,8 +49537,7 @@
   end
   f64.const -1
   f64.const -1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_trunc
   i32.eqz
   if
    i32.const 0
@@ -47976,10 +49547,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 0.5
   f64.const 0
-  f64.const 0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_trunc
   i32.eqz
   if
    i32.const 0
@@ -47989,10 +49559,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -0.5
   f64.const -0
-  f64.const -0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_trunc
   i32.eqz
   if
    i32.const 0
@@ -48002,10 +49571,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 1.0000152587890625
   f64.const 1
-  f64.const 1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_trunc
   i32.eqz
   if
    i32.const 0
@@ -48015,10 +49583,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -1.0000152587890625
   f64.const -1
-  f64.const -1
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_trunc
   i32.eqz
   if
    i32.const 0
@@ -48028,10 +49595,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 0.9999923706054688
   f64.const 0
-  f64.const 0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_trunc
   i32.eqz
   if
    i32.const 0
@@ -48041,10 +49607,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -0.9999923706054688
   f64.const -0
-  f64.const -0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_trunc
   i32.eqz
   if
    i32.const 0
@@ -48054,10 +49619,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const 7.888609052210118e-31
   f64.const 0
-  f64.const 0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_trunc
   i32.eqz
   if
    i32.const 0
@@ -48067,10 +49631,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f64.const -7.888609052210118e-31
   f64.const -0
-  f64.const -0
-  f64.const 0
-  call $std/math/check<f64>
+  call $std/math/test_trunc
   i32.eqz
   if
    i32.const 0
@@ -48080,10 +49643,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -8.066848754882812
   f32.const -8
-  f32.const -8
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_truncf
   i32.eqz
   if
    i32.const 0
@@ -48093,10 +49655,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 4.345239639282227
   f32.const 4
-  f32.const 4
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_truncf
   i32.eqz
   if
    i32.const 0
@@ -48106,10 +49667,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -8.381433486938477
   f32.const -8
-  f32.const -8
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_truncf
   i32.eqz
   if
    i32.const 0
@@ -48119,10 +49679,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -6.531673431396484
   f32.const -6
-  f32.const -6
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_truncf
   i32.eqz
   if
    i32.const 0
@@ -48132,10 +49691,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 9.267057418823242
   f32.const 9
-  f32.const 9
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_truncf
   i32.eqz
   if
    i32.const 0
@@ -48145,10 +49703,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 0.6619858741760254
   f32.const 0
-  f32.const 0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_truncf
   i32.eqz
   if
    i32.const 0
@@ -48158,10 +49715,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -0.40660393238067627
   f32.const -0
-  f32.const -0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_truncf
   i32.eqz
   if
    i32.const 0
@@ -48171,10 +49727,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 0.5617597699165344
   f32.const 0
-  f32.const 0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_truncf
   i32.eqz
   if
    i32.const 0
@@ -48184,10 +49739,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 0.7741522789001465
   f32.const 0
-  f32.const 0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_truncf
   i32.eqz
   if
    i32.const 0
@@ -48197,10 +49751,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -0.6787636876106262
   f32.const -0
-  f32.const -0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_truncf
   i32.eqz
   if
    i32.const 0
@@ -48212,8 +49765,7 @@
   end
   f32.const nan:0x400000
   f32.const nan:0x400000
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_truncf
   i32.eqz
   if
    i32.const 0
@@ -48225,8 +49777,7 @@
   end
   f32.const inf
   f32.const inf
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_truncf
   i32.eqz
   if
    i32.const 0
@@ -48238,8 +49789,7 @@
   end
   f32.const -inf
   f32.const -inf
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_truncf
   i32.eqz
   if
    i32.const 0
@@ -48251,8 +49801,7 @@
   end
   f32.const 0
   f32.const 0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_truncf
   i32.eqz
   if
    i32.const 0
@@ -48264,8 +49813,7 @@
   end
   f32.const -0
   f32.const -0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_truncf
   i32.eqz
   if
    i32.const 0
@@ -48277,8 +49825,7 @@
   end
   f32.const 1
   f32.const 1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_truncf
   i32.eqz
   if
    i32.const 0
@@ -48290,8 +49837,7 @@
   end
   f32.const -1
   f32.const -1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_truncf
   i32.eqz
   if
    i32.const 0
@@ -48301,10 +49847,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 0.5
   f32.const 0
-  f32.const 0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_truncf
   i32.eqz
   if
    i32.const 0
@@ -48314,10 +49859,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -0.5
   f32.const -0
-  f32.const -0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_truncf
   i32.eqz
   if
    i32.const 0
@@ -48327,10 +49871,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 1.0000152587890625
   f32.const 1
-  f32.const 1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_truncf
   i32.eqz
   if
    i32.const 0
@@ -48340,10 +49883,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -1.0000152587890625
   f32.const -1
-  f32.const -1
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_truncf
   i32.eqz
   if
    i32.const 0
@@ -48353,10 +49895,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 0.9999923706054688
   f32.const 0
-  f32.const 0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_truncf
   i32.eqz
   if
    i32.const 0
@@ -48366,10 +49907,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -0.9999923706054688
   f32.const -0
-  f32.const -0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_truncf
   i32.eqz
   if
    i32.const 0
@@ -48379,10 +49919,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const 7.888609052210118e-31
   f32.const 0
-  f32.const 0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_truncf
   i32.eqz
   if
    i32.const 0
@@ -48392,10 +49931,9 @@
    call $~lib/builtins/abort
    unreachable
   end
+  f32.const -7.888609052210118e-31
   f32.const -0
-  f32.const -0
-  f32.const 0
-  call $std/math/check<f32>
+  call $std/math/test_truncf
   i32.eqz
   if
    i32.const 0

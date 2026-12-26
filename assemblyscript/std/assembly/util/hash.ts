@@ -115,3 +115,8 @@ function hashStr(key: string): u32 {
   h ^= h >> 16;
   return h;
 }
+
+export function BUCKET_HASH<T>(key: T): u32 {
+  if (isString<T>() && isDefined(__stringBucketHash)) return __stringBucketHash(changetype<usize>(key));
+  return HASH<T>(key);
+}
