@@ -8,8 +8,7 @@
  (type $6 (func (param i32 i32 i32 i32)))
  (type $7 (func (param i32 i32 i32) (result i32)))
  (type $8 (func (param i32 i32 i64) (result i32)))
- (type $9 (func (result i32)))
- (type $10 (func (param f64) (result i32)))
+ (type $9 (func (param f64) (result i32)))
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
  (import "as-builtin-fn" "~lib/rt/__localtostack" (func $~lib/rt/__localtostack (param i32) (result i32)))
  (import "as-builtin-fn" "~lib/rt/__tmptostack" (func $~lib/rt/__tmptostack (param i32) (result i32)))
@@ -17,7 +16,9 @@
  (global $~lib/rt/itcms/threshold (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/state (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/sweep (mut i32) (i32.const 0))
+ (global $~lib/rt/itcms/youngOnly (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/white (mut i32) (i32.const 0))
+ (global $~lib/rt/itcms/survivors (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/objects (mut i32) (i32.const 0))
  (global $~lib/rt/tlsf/ROOT (mut i32) (i32.const 0))
  (global $~lib/native/ASC_LOW_MEMORY_LIMIT i32 (i32.const 0))
@@ -26,6 +27,10 @@
  (global $~lib/rt/itcms/pending (mut i32) (i32.const 0))
  (global $~lib/shared/runtime/Runtime.Radical i32 (i32.const 1))
  (global $~lib/shared/runtime/Runtime.Incremental i32 (i32.const 2))
+ (global $~lib/rt/itcms/scheduleFullTrace (mut i32) (i32.const 0))
+ (global $~lib/rt/itcms/rememberedWrites (mut i32) (i32.const 0))
+ (global $~lib/rt/itcms/whiteChildWrites (mut i32) (i32.const 0))
+ (global $~lib/rt/itcms/youngCycles (mut i32) (i32.const 0))
  (global $~lib/rt/tlsf/reserve (mut i32) (i32.const 0))
  (global $instanceof/a (mut i32) (i32.const 0))
  (global $instanceof/b (mut i32) (i32.const 0))
@@ -1761,7 +1766,7 @@
    )
   )
  )
- (func $~lib/rt/itcms/step (result i32)
+ (func $~lib/rt/itcms/step (param $allowYoung i32) (result i32)
   (local $deadColor i32)
   (local $count i32)
   (local $addr i32)
@@ -1769,7 +1774,6 @@
   (local $link i32)
   (local $next i32)
   (local $rec i32)
-  (local $7 i32)
   (local $8 i32)
   (local $9 i32)
   (local $10 i32)
@@ -1777,6 +1781,7 @@
   (local $12 i32)
   (local $13 i32)
   (local $14 i32)
+  (local $15 i32)
   (if
    (i32.eq
     (global.get $~lib/rt/itcms/state)
@@ -1797,8 +1802,16 @@
      )
     )
     (local.set $deadColor
-     (i32.eqz
-      (global.get $~lib/rt/itcms/white)
+     (if (result i32)
+      (global.get $~lib/rt/itcms/youngOnly)
+      (then
+       (global.get $~lib/rt/itcms/white)
+      )
+      (else
+       (i32.eqz
+        (global.get $~lib/rt/itcms/white)
+       )
+      )
      )
     )
     (local.set $count
@@ -1818,7 +1831,15 @@
        )
       )
       (local.set $next
-       (global.get $~lib/rt/itcms/objects)
+       (if (result i32)
+        (global.get $~lib/rt/itcms/youngOnly)
+        (then
+         (global.get $~lib/rt/itcms/survivors)
+        )
+        (else
+         (global.get $~lib/rt/itcms/objects)
+        )
+       )
       )
       (if
        (i32.and
@@ -1895,8 +1916,18 @@
         )
        )
       )
-      (global.set $~lib/rt/itcms/objects
-       (local.get $addr)
+      (if
+       (global.get $~lib/rt/itcms/youngOnly)
+       (then
+        (global.set $~lib/rt/itcms/survivors
+         (local.get $addr)
+        )
+       )
+       (else
+        (global.set $~lib/rt/itcms/objects
+         (local.get $addr)
+        )
+       )
       )
      )
      (br_if $do-loop|0
@@ -1909,29 +1940,29 @@
          )
         )
         (select
-         (local.tee $9
+         (local.tee $10
           (i32.const 64)
          )
-         (local.tee $10
+         (local.tee $11
           (i32.div_u
            (i32.const 1024)
            (select
-            (local.tee $7
+            (local.tee $8
              (i32.const 1)
             )
-            (local.tee $8
+            (local.tee $9
              (i32.const 10)
             )
             (i32.gt_u
-             (local.get $7)
              (local.get $8)
+             (local.get $9)
             )
            )
           )
          )
          (i32.lt_u
-          (local.get $9)
           (local.get $10)
+          (local.get $11)
          )
         )
        )
@@ -1981,29 +2012,29 @@
           (i32.lt_u
            (global.get $~lib/rt/itcms/visitCount)
            (select
-            (local.tee $13
+            (local.tee $14
              (i32.const 128)
             )
-            (local.tee $14
+            (local.tee $15
              (i32.div_u
               (i32.const 1024)
               (select
-               (local.tee $11
-                (i32.const 1)
-               )
                (local.tee $12
                 (i32.const 1)
                )
+               (local.tee $13
+                (i32.const 1)
+               )
                (i32.gt_u
-                (local.get $11)
                 (local.get $12)
+                (local.get $13)
                )
               )
              )
             )
             (i32.lt_u
-             (local.get $13)
              (local.get $14)
+             (local.get $15)
             )
            )
           )
@@ -2038,15 +2069,104 @@
           )
          )
         )
+        (global.set $~lib/rt/itcms/scheduleFullTrace
+         (if (result i32)
+          (global.get $~lib/rt/itcms/youngOnly)
+          (then
+           (i32.gt_u
+            (global.get $~lib/rt/itcms/rememberedWrites)
+            (i32.shr_u
+             (global.get $~lib/rt/itcms/whiteChildWrites)
+             (i32.const 2)
+            )
+           )
+          )
+          (else
+           (i32.const 0)
+          )
+         )
+        )
+        (global.set $~lib/rt/itcms/whiteChildWrites
+         (i32.const 0)
+        )
+        (global.set $~lib/rt/itcms/rememberedWrites
+         (i32.const 0)
+        )
+        (global.set $~lib/rt/itcms/youngOnly
+         (if (result i32)
+          (if (result i32)
+           (if (result i32)
+            (if (result i32)
+             (local.get $allowYoung)
+             (then
+              (i32.eqz
+               (global.get $~lib/rt/itcms/scheduleFullTrace)
+              )
+             )
+             (else
+              (i32.const 0)
+             )
+            )
+            (then
+             (i32.lt_s
+              (global.get $~lib/rt/itcms/youngCycles)
+              (i32.const 3)
+             )
+            )
+            (else
+             (i32.const 0)
+            )
+           )
+           (then
+            (i32.eqz
+             (i32.const 0)
+            )
+           )
+           (else
+            (i32.const 0)
+           )
+          )
+          (then
+           (i32.eqz
+            (i32.const 0)
+           )
+          )
+          (else
+           (i32.const 0)
+          )
+         )
+        )
         (global.set $~lib/rt/itcms/sweep
          (global.get $~lib/rt/itcms/objects)
         )
-        (global.set $~lib/rt/itcms/objects
-         (i32.const 0)
-        )
-        (global.set $~lib/rt/itcms/white
-         (i32.eqz
-          (global.get $~lib/rt/itcms/white)
+        (if
+         (global.get $~lib/rt/itcms/youngOnly)
+         (then
+          (global.set $~lib/rt/itcms/youngCycles
+           (i32.add
+            (global.get $~lib/rt/itcms/youngCycles)
+            (i32.const 1)
+           )
+          )
+          (global.set $~lib/rt/itcms/objects
+           (i32.const 0)
+          )
+         )
+         (else
+          (global.set $~lib/rt/itcms/white
+           (i32.eqz
+            (global.get $~lib/rt/itcms/white)
+           )
+          )
+          (global.set $~lib/rt/itcms/youngCycles
+           (i32.const 0)
+          )
+          (global.set $~lib/rt/itcms/objects
+           (global.get $~lib/rt/itcms/survivors)
+          )
+          (global.set $~lib/rt/itcms/survivors
+           (i32.const 0)
+          )
          )
         )
         (global.set $~lib/rt/itcms/state
@@ -2083,7 +2203,9 @@
    (local.set $budget
     (i32.sub
      (local.get $budget)
-     (call $~lib/rt/itcms/step)
+     (call $~lib/rt/itcms/step
+      (i32.const 1)
+     )
     )
    )
    (if
@@ -2094,6 +2216,15 @@
     (then
      (drop
       (i32.const 0)
+     )
+     (if
+      (global.get $~lib/rt/itcms/scheduleFullTrace)
+      (then
+       (global.set $~lib/rt/itcms/threshold
+        (global.get $~lib/rt/itcms/total)
+       )
+       (return)
+      )
      )
      (drop
       (i32.eq
@@ -3042,7 +3173,7 @@
     (call $~lib/builtins/abort
      (i32.const 32)
      (i32.const 96)
-     (i32.const 220)
+     (i32.const 255)
      (i32.const 31)
     )
     (unreachable)

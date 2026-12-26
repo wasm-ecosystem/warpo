@@ -975,11 +975,11 @@
      end
      global.get $~lib/rt/itcms/objects
      global.set $~lib/rt/itcms/sweep
-     i32.const 0
-     global.set $~lib/rt/itcms/objects
      global.get $~lib/rt/itcms/white
      i32.eqz
      global.set $~lib/rt/itcms/white
+     i32.const 0
+     global.set $~lib/rt/itcms/objects
      i32.const 2
      global.set $~lib/rt/itcms/state
     end

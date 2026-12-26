@@ -57,3 +57,38 @@ describe("incremental GC", () => {
     stress();
   });
 });
+
+function exerciseOldParents(): void {
+  let root = new Item(-1);
+  let array = new Array<Item>();
+  let map = new Map<i32, Item>();
+  let pinnedPtr = __pin(changetype<usize>(new Item(-2)));
+  let checksum = 0;
+  for (let i = 0; i < 8192; ++i) {
+    let index = i & 31;
+    if (i >= 32) {
+      assert(array[index].value == i - 32);
+      assert(map.get(index).value == ~(i - 32));
+    }
+    if (i < 32) array.push(new Item(i));
+    else array[index] = new Item(i);
+    map.set(index, new Item(~i));
+    root.next = new Item(i + 1);
+    changetype<Item>(pinnedPtr).next = new Item(i + 2);
+    let scratch = new ArrayBuffer(1024);
+    checksum += load<u8>(changetype<usize>(scratch));
+    assert(root.next!.value == i + 1);
+    assert(changetype<Item>(pinnedPtr).next!.value == i + 2);
+  }
+  assert(checksum == 0);
+  __collect();
+  expect(root.next!.value).equal(8192);
+  expect(changetype<Item>(pinnedPtr).next!.value).equal(8193);
+  __unpin(pinnedPtr);
+}
+
+describe("incremental GC write barrier", () => {
+  test("retains new children of existing fields, arrays, maps and pins", () => {
+    exerciseOldParents();
+  });
+});

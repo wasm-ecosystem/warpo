@@ -12,11 +12,14 @@
  (global $~lib/rt/itcms/threshold (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/state (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/sweep (mut i32) (i32.const 0))
+ (global $~lib/rt/itcms/youngOnly (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/white (mut i32) (i32.const 0))
+ (global $~lib/rt/itcms/survivors (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/objects (mut i32) (i32.const 0))
  (global $~lib/rt/tlsf/ROOT (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/visitCount (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/pending (mut i32) (i32.const 0))
+ (global $~lib/rt/itcms/youngCycles (mut i32) (i32.const 0))
  (global $~lib/rt/tlsf/reserve (mut i32) (i32.const 0))
  (global $std/typedarray-set-overflow/target (mut i32) (i32.const 0))
  (global $std/typedarray-set-overflow/source (mut i32) (i32.const 0))
@@ -946,7 +949,7 @@
   if
    i32.const 144
    i32.const 208
-   i32.const 220
+   i32.const 255
    i32.const 31
    call $~lib/builtins/abort
    unreachable
@@ -976,10 +979,16 @@
         br $__inlined_func$~lib/rt/itcms/step$5
        end
        global.get $~lib/rt/itcms/white
+       global.get $~lib/rt/itcms/white
        i32.eqz
+       global.get $~lib/rt/itcms/youngOnly
+       select
        local.set $6
        loop $do-loop|00
+        global.get $~lib/rt/itcms/survivors
         global.get $~lib/rt/itcms/objects
+        global.get $~lib/rt/itcms/youngOnly
+        select
         local.set $5
         block $do-continue|0
          global.get $~lib/rt/itcms/sweep
@@ -1098,8 +1107,14 @@
           i32.or
           i32.store offset=8
          end
-         local.get $3
-         global.set $~lib/rt/itcms/objects
+         global.get $~lib/rt/itcms/youngOnly
+         if
+          local.get $3
+          global.set $~lib/rt/itcms/survivors
+         else
+          local.get $3
+          global.set $~lib/rt/itcms/objects
+         end
         end
         global.get $~lib/rt/itcms/sweep
         i32.const 0
@@ -1218,13 +1233,31 @@
            br $while-continue|2
           end
          end
+         global.get $~lib/rt/itcms/youngCycles
+         i32.const 3
+         i32.lt_s
+         global.set $~lib/rt/itcms/youngOnly
          global.get $~lib/rt/itcms/objects
          global.set $~lib/rt/itcms/sweep
-         i32.const 0
-         global.set $~lib/rt/itcms/objects
-         global.get $~lib/rt/itcms/white
-         i32.eqz
-         global.set $~lib/rt/itcms/white
+         global.get $~lib/rt/itcms/youngOnly
+         if
+          global.get $~lib/rt/itcms/youngCycles
+          i32.const 1
+          i32.add
+          global.set $~lib/rt/itcms/youngCycles
+          i32.const 0
+          global.set $~lib/rt/itcms/objects
+         else
+          global.get $~lib/rt/itcms/white
+          i32.eqz
+          global.set $~lib/rt/itcms/white
+          i32.const 0
+          global.set $~lib/rt/itcms/youngCycles
+          global.get $~lib/rt/itcms/survivors
+          global.set $~lib/rt/itcms/objects
+          i32.const 0
+          global.set $~lib/rt/itcms/survivors
+         end
          i32.const 2
          global.set $~lib/rt/itcms/state
         end

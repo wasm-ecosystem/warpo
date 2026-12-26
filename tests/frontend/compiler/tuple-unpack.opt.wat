@@ -8,16 +8,22 @@
  (type $6 (func (param i32 i32 i32)))
  (type $7 (func (result i32)))
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
- (global $~lib/rt/tlsf/ROOT (mut i32) (i32.const 0))
+ (global $~lib/rt/itcms/white (mut i32) (i32.const 0))
  (global $tuple-unpack/makePairCalls (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/total (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/threshold (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/state (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/sweep (mut i32) (i32.const 0))
- (global $~lib/rt/itcms/white (mut i32) (i32.const 0))
+ (global $~lib/rt/itcms/youngOnly (mut i32) (i32.const 0))
+ (global $~lib/rt/itcms/survivors (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/objects (mut i32) (i32.const 0))
+ (global $~lib/rt/tlsf/ROOT (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/visitCount (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/pending (mut i32) (i32.const 0))
+ (global $~lib/rt/itcms/scheduleFullTrace (mut i32) (i32.const 0))
+ (global $~lib/rt/itcms/rememberedWrites (mut i32) (i32.const 0))
+ (global $~lib/rt/itcms/whiteChildWrites (mut i32) (i32.const 0))
+ (global $~lib/rt/itcms/youngCycles (mut i32) (i32.const 0))
  (global $~lib/rt/tlsf/reserve (mut i32) (i32.const 0))
  (memory $0 1)
  (data $0 (i32.const 12) "<")
@@ -882,14 +888,20 @@
         br $__inlined_func$~lib/rt/itcms/step$8
        end
        global.get $~lib/rt/itcms/white
+       global.get $~lib/rt/itcms/white
        i32.eqz
-       local.set $4
+       global.get $~lib/rt/itcms/youngOnly
+       select
+       local.set $3
        loop $do-loop|00
+        global.get $~lib/rt/itcms/survivors
         global.get $~lib/rt/itcms/objects
+        global.get $~lib/rt/itcms/youngOnly
+        select
         local.set $1
         block $do-continue|0
          global.get $~lib/rt/itcms/sweep
-         local.tee $3
+         local.tee $4
          i32.load offset=8
          local.tee $0
          i32.const 1
@@ -916,26 +928,26 @@
           i32.const -4
           i32.and
           global.set $~lib/rt/itcms/sweep
-          local.get $4
           local.get $3
+          local.get $4
           i32.load offset=4
           i32.const 3
           i32.and
           i32.eq
           if
-           local.get $3
+           local.get $4
            i32.const 33208
            i32.lt_u
            if
-            local.get $3
+            local.get $4
             i32.const 0
             i32.store offset=4
-            local.get $3
+            local.get $4
             i32.const 0
             i32.store offset=8
            else
             global.get $~lib/rt/itcms/total
-            local.get $3
+            local.get $4
             i32.load
             i32.const -4
             i32.and
@@ -943,7 +955,7 @@
             i32.add
             i32.sub
             global.set $~lib/rt/itcms/total
-            local.get $3
+            local.get $4
             i32.const 4
             i32.add
             local.tee $1
@@ -960,7 +972,7 @@
              local.get $1
              i32.const 4
              i32.sub
-             local.set $3
+             local.set $4
              local.get $1
              i32.const 15
              i32.and
@@ -970,7 +982,7 @@
              if (result i32)
               i32.const 1
              else
-              local.get $3
+              local.get $4
               i32.load
               i32.const 1
               i32.and
@@ -983,20 +995,20 @@
               call $~lib/builtins/abort
               unreachable
              end
-             local.get $3
-             local.get $3
+             local.get $4
+             local.get $4
              i32.load
              i32.const 1
              i32.or
              i32.store
              local.get $0
-             local.get $3
+             local.get $4
              call $~lib/rt/tlsf/insertBlock
             end
            end
            br $do-continue|0
           end
-          local.get $3
+          local.get $4
           local.get $1
           local.get $0
           i32.const 2
@@ -1004,8 +1016,14 @@
           i32.or
           i32.store offset=8
          end
-         local.get $3
-         global.set $~lib/rt/itcms/objects
+         global.get $~lib/rt/itcms/youngOnly
+         if
+          local.get $4
+          global.set $~lib/rt/itcms/survivors
+         else
+          local.get $4
+          global.set $~lib/rt/itcms/objects
+         end
         end
         global.get $~lib/rt/itcms/sweep
         i32.const 0
@@ -1116,13 +1134,47 @@
            br $while-continue|2
           end
          end
+         global.get $~lib/rt/itcms/rememberedWrites
+         global.get $~lib/rt/itcms/whiteChildWrites
+         i32.const 2
+         i32.shr_u
+         i32.gt_u
+         i32.const 0
+         global.get $~lib/rt/itcms/youngOnly
+         select
+         global.set $~lib/rt/itcms/scheduleFullTrace
+         i32.const 0
+         global.set $~lib/rt/itcms/whiteChildWrites
+         i32.const 0
+         global.set $~lib/rt/itcms/rememberedWrites
+         global.get $~lib/rt/itcms/scheduleFullTrace
+         i32.eqz
+         global.get $~lib/rt/itcms/youngCycles
+         i32.const 3
+         i32.lt_s
+         i32.and
+         global.set $~lib/rt/itcms/youngOnly
          global.get $~lib/rt/itcms/objects
          global.set $~lib/rt/itcms/sweep
-         i32.const 0
-         global.set $~lib/rt/itcms/objects
-         global.get $~lib/rt/itcms/white
-         i32.eqz
-         global.set $~lib/rt/itcms/white
+         global.get $~lib/rt/itcms/youngOnly
+         if
+          global.get $~lib/rt/itcms/youngCycles
+          i32.const 1
+          i32.add
+          global.set $~lib/rt/itcms/youngCycles
+          i32.const 0
+          global.set $~lib/rt/itcms/objects
+         else
+          global.get $~lib/rt/itcms/white
+          i32.eqz
+          global.set $~lib/rt/itcms/white
+          i32.const 0
+          global.set $~lib/rt/itcms/youngCycles
+          global.get $~lib/rt/itcms/survivors
+          global.set $~lib/rt/itcms/objects
+          i32.const 0
+          global.set $~lib/rt/itcms/survivors
+         end
          i32.const 2
          global.set $~lib/rt/itcms/state
         end
@@ -1138,6 +1190,12 @@
      global.get $~lib/rt/itcms/state
      i32.eqz
      if
+      global.get $~lib/rt/itcms/scheduleFullTrace
+      if
+       global.get $~lib/rt/itcms/total
+       global.set $~lib/rt/itcms/threshold
+       br $__inlined_func$~lib/rt/itcms/interrupt$4
+      end
       global.get $~lib/rt/itcms/total
       i32.const 1
       i32.shl
@@ -1242,7 +1300,7 @@
       local.get $1
       i32.load offset=1568
       memory.size
-      local.tee $4
+      local.tee $3
       i32.const 16
       i32.shl
       i32.const 4
@@ -1256,10 +1314,10 @@
       i32.const 16
       i32.shr_u
       local.set $0
-      local.get $4
+      local.get $3
       local.get $0
       local.get $0
-      local.get $4
+      local.get $3
       i32.lt_s
       select
       memory.grow
@@ -1275,7 +1333,7 @@
        end
       end
       local.get $1
-      local.get $4
+      local.get $3
       i32.const 16
       i32.shl
       memory.size
@@ -1428,15 +1486,18 @@
   if
    i32.const 0
    i32.const 96
-   i32.const 255
+   i32.const 291
    i32.const 14
    call $~lib/builtins/abort
    unreachable
   end
   block $__inlined_func$~lib/rt/itcms/__link$6
+   global.get $~lib/rt/itcms/youngOnly
+   i32.eqz
    global.get $~lib/rt/itcms/state
    i32.const 1
    i32.ne
+   i32.and
    br_if $__inlined_func$~lib/rt/itcms/__link$6
    global.get $~lib/rt/itcms/white
    i32.const 320
@@ -1455,24 +1516,39 @@
     local.get $2
     i32.const 20
     i32.sub
-    local.set $4
+    local.set $3
     local.get $2
     i32.const 33208
     i32.le_u
     if (result i32)
-     local.get $4
+     local.get $3
      i32.load offset=8
     else
      i32.const 1
     end
     i32.eqz
     br_if $__inlined_func$~lib/rt/itcms/__link$6
-    global.get $~lib/rt/itcms/white
-    i32.eqz
-    local.get $4
+    local.get $3
     i32.load offset=4
     i32.const 3
     i32.and
+    local.set $3
+    global.get $~lib/rt/itcms/whiteChildWrites
+    i32.const 1
+    i32.add
+    global.set $~lib/rt/itcms/whiteChildWrites
+    local.get $3
+    global.get $~lib/rt/itcms/white
+    i32.ne
+    if
+     global.get $~lib/rt/itcms/rememberedWrites
+     i32.const 1
+     i32.add
+     global.set $~lib/rt/itcms/rememberedWrites
+    end
+    local.get $3
+    global.get $~lib/rt/itcms/white
+    i32.eqz
     i32.eq
     if
      i32.const 336
@@ -1485,7 +1561,7 @@
   local.set $6
   local.get $0
   i32.load
-  local.set $4
+  local.set $3
   global.get $tuple-unpack/makePairCalls
   i32.const 1
   i32.ne
@@ -1499,18 +1575,18 @@
   end
   block $__inlined_func$~lib/string/String.__eq$88 (result i32)
    i32.const 1
-   local.get $4
+   local.get $3
    i32.const 336
    i32.eq
    br_if $__inlined_func$~lib/string/String.__eq$88
    drop
    i32.const 0
-   local.get $4
+   local.get $3
    i32.eqz
    br_if $__inlined_func$~lib/string/String.__eq$88
    drop
    i32.const 0
-   local.get $4
+   local.get $3
    i32.const 20
    i32.sub
    i32.load offset=16
@@ -1524,7 +1600,7 @@
    block $__inlined_func$~lib/util/string/compareImpl$7 (result i32)
     i32.const 336
     local.set $5
-    local.get $4
+    local.get $3
     local.tee $2
     i32.const 7
     i32.and
@@ -1565,13 +1641,13 @@
      if
       local.get $2
       i32.load16_u
-      local.tee $3
+      local.tee $4
       local.get $5
       i32.load16_u
       local.tee $0
       i32.ne
       if
-       local.get $3
+       local.get $4
        local.get $0
        i32.sub
        br $__inlined_func$~lib/util/string/compareImpl$7
@@ -1602,7 +1678,7 @@
   end
   global.get $tuple-unpack/makePairCalls
   local.get $6
-  local.get $4
+  local.get $3
   i32.const 20
   i32.sub
   i32.load offset=16

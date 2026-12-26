@@ -43,10 +43,25 @@ import { E_ALLOCATION_TOO_LARGE, E_ALREADY_PINNED, E_NOT_PINNED } from "../util/
 // @ts-ignore: decorator
 @lazy let state = STATE_IDLE;
 
+// Retain marks for at most three young collections per full trace.
+// While marks persist, the write barrier covers idle time and sweep too.
+// @ts-ignore: decorator
+@lazy let youngOnly = false;
+// @ts-ignore: decorator
+@lazy let youngCycles: i32 = 0;
+// @ts-ignore: decorator
+@lazy let rememberedWrites: usize = 0;
+// @ts-ignore: decorator
+@lazy let whiteChildWrites: usize = 0;
+// @ts-ignore: decorator
+@lazy let scheduleFullTrace = false;
+
 // Sweep follows the allocation list. Marking only changes the gray stack,
 // so visiting a live object never has to unlink it from the heap.
 // @ts-ignore: decorator
 @lazy let objects: usize = 0;
+// @ts-ignore: decorator
+@lazy let survivors: usize = 0;
 // @ts-ignore: decorator
 @lazy let pins: usize = 0;
 // @ts-ignore: decorator
@@ -143,7 +158,7 @@ function visitStack(cookie: u32): void {
   __visit_members(changetype<usize>(obj) + TOTAL_OVERHEAD, VISIT_SCAN);
 }
 
-function step(): usize {
+function step(allowYoung: bool): usize {
   const MARKCOST = isDefined(ASC_GC_MARKCOST) ? ASC_GC_MARKCOST : 1;
   const SWEEPCOST = isDefined(ASC_GC_SWEEPCOST) ? ASC_GC_SWEEPCOST : 10;
   if (state == STATE_SWEEP) {
@@ -151,13 +166,13 @@ function step(): usize {
       state = STATE_IDLE;
       return 0;
     }
-    let deadColor = i32(!white);
+    let deadColor = youngOnly ? white : i32(!white);
     let count: usize = 0;
     do {
       let addr = sweep;
       let obj = changetype<Object>(addr);
       let link = obj.link;
-      let next = objects;
+      let next = youngOnly ? survivors : objects;
       if (link & PINNED) {
         let rec = changetype<Pin>(link & ~PINNED);
         sweep = rec.link & ~3;
@@ -170,7 +185,8 @@ function step(): usize {
         }
         obj.link = next | (link & STATIC);
       }
-      objects = addr;
+      if (youngOnly) survivors = addr;
+      else objects = addr;
     } while (++count < min<usize>(64, GRANULARITY / max<usize>(1, SWEEPCOST)) && sweep);
     return count * SWEEPCOST;
   }
@@ -187,10 +203,29 @@ function step(): usize {
     if (!pending) {
       visitStack(VISIT_SCAN);
       while (pending) drain();
+      // Retain the black objects separately while the next cycle traces
+      // only new allocations. Explicit collection and finalizers require
+      // a full trace. Avoid keeping an extra generation in low-memory mode.
+      // A high proportion of writes from marked parents suggests that
+      // long-lived containers are replacing their children. Trace the
+      // skipped generation before granting another allocation budget.
+      scheduleFullTrace = youngOnly && rememberedWrites > whiteChildWrites >> 2;
+      whiteChildWrites = 0;
+      rememberedWrites = 0;
+      youngOnly =
+        allowYoung && !scheduleFullTrace && youngCycles < 3 && !ASC_LOW_MEMORY_LIMIT && !isDefined(__finalize);
       // New allocations always bypass this sweep.
       sweep = objects;
-      objects = 0;
-      white = i32(!white);
+      if (youngOnly) {
+        ++youngCycles;
+        objects = 0;
+      } else {
+        // Rejoin all skipped generations for the next full trace.
+        white = i32(!white);
+        youngCycles = 0;
+        objects = survivors;
+        survivors = 0;
+      }
       state = STATE_SWEEP;
     }
   }
@@ -251,9 +286,10 @@ export function __renew(oldPtr: usize, size: usize): usize {
 // @ts-ignore: decorator
 @global @unsafe
 export function __link(parentPtr: usize, childPtr: usize, expectMultiple: bool): void {
+  // A black survivor can acquire young children between collections.
   if (!childPtr) return;
   if (DEBUG) assert(parentPtr);
-  if (state != STATE_MARK) return;
+  if (state != STATE_MARK && !youngOnly) return;
   let child = changetype<Object>(childPtr - TOTAL_OVERHEAD);
   if (child.color == white || (childPtr <= __heap_base && !child.link)) {
     let parent = changetype<Object>(parentPtr - TOTAL_OVERHEAD);
@@ -261,6 +297,8 @@ export function __link(parentPtr: usize, childPtr: usize, expectMultiple: bool):
     // visit initializes both links and queues its children.
     if (parentPtr <= __heap_base && !parent.link) return;
     let parentColor = parent.color;
+    ++whiteChildWrites;
+    if (parentColor != white) ++rememberedWrites;
     if (parentColor == i32(!white)) {
       // Maintain the invariant that no black object may point to a white object.
       if (expectMultiple) {
@@ -313,7 +351,7 @@ export function __pin(ptr: usize): usize {
   if (pins) changetype<Pin>(pins).prev = changetype<usize>(rec);
   pins = changetype<usize>(rec);
   obj.link = pins | PINNED;
-  if (state == STATE_MARK) __visit(ptr, VISIT_SCAN);
+  if (state == STATE_MARK || youngOnly) __visit(ptr, VISIT_SCAN);
   return ptr;
 }
 
@@ -339,7 +377,7 @@ export function __unpin(ptr: usize): void {
   if (rec.next) changetype<Pin>(rec.next).prev = rec.prev;
   obj.link = rec.link;
   __free(changetype<usize>(rec));
-  if (state == STATE_MARK) {
+  if (state == STATE_MARK || youngOnly) {
     if (obj.color != gray) obj.makeGray();
   } else {
     obj.nextWithColor = white;
@@ -350,9 +388,11 @@ export function __unpin(ptr: usize): void {
 @global @unsafe
 export function __collect(): void {
   if (TRACE) trace("GC (full) at", 1, total);
-  while (state != STATE_IDLE) step();
+  // Finish any partial trace, including its remembered edges, before
+  // tracing the whole heap from the current roots.
+  while (state != STATE_IDLE || youngOnly) step(false);
   do {
-    step();
+    step(false);
   } while (state != STATE_IDLE);
   threshold = <usize>((<u64>total * IDLEFACTOR) / 100) + GRANULARITY;
   if (TRACE) trace("GC (full) done at cur/max", 2, total, memory.size() << 16);
@@ -379,9 +419,13 @@ function interrupt(): void {
   if (TRACE) trace("GC (auto) at", 1, total);
   let budget: isize = (GRANULARITY * STEPFACTOR) / 100;
   do {
-    budget -= step();
+    budget -= step(true);
     if (state == STATE_IDLE) {
       if (TRACE) trace("└ GC (auto) done at cur/max", 2, total, memory.size() << 16);
+      if (scheduleFullTrace) {
+        threshold = total;
+        return;
+      }
       if (IDLEFACTOR % 100 == 0) {
         // optimization for the default GC parameters which idle factor is 200%
         threshold = total * (IDLEFACTOR / 100) + GRANULARITY;
