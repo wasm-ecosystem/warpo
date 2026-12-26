@@ -4,16 +4,15 @@
  (type $2 (func (param i32 i32)))
  (type $3 (func (param i32 i32) (result i32)))
  (type $4 (func (param i32 i32 i32 i32)))
- (type $5 (func (param i32 i32 i32)))
- (type $6 (func (param i32 i32 i64)))
+ (type $5 (func (param i32 i32 i64)))
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
- (global $~lib/rt/itcms/toSpace (mut i32) (i32.const 0))
+ (global $~lib/rt/itcms/iter (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/total (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/threshold (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/state (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/visitCount (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/pinSpace (mut i32) (i32.const 0))
- (global $~lib/rt/itcms/iter (mut i32) (i32.const 0))
+ (global $~lib/rt/itcms/toSpace (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/white (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/fromSpace (mut i32) (i32.const 0))
  (global $~lib/rt/tlsf/ROOT (mut i32) (i32.const 0))
@@ -46,205 +45,270 @@
  (func $~lib/rt/itcms/visitRoots
   (local $0 i32)
   (local $1 i32)
-  i32.const 64
-  call $~lib/rt/itcms/__visit
-  i32.const 144
-  call $~lib/rt/itcms/__visit
-  global.get $~lib/rt/itcms/pinSpace
-  local.tee $1
-  i32.load offset=4
-  i32.const -4
-  i32.and
-  local.set $0
-  loop $while-continue|0
-   local.get $0
-   local.get $1
-   i32.ne
-   if
-    local.get $0
-    i32.load offset=4
+  (local $2 i32)
+  block $folding-inner1
+   block $folding-inner0
+    global.get $~lib/rt/itcms/white
+    i32.const 48
+    i32.load
     i32.const 3
     i32.and
-    i32.const 3
-    i32.ne
+    i32.eq
     if
-     i32.const 0
-     i32.const 256
-     i32.const 159
-     i32.const 16
-     call $~lib/builtins/abort
-     unreachable
+     global.get $~lib/rt/itcms/iter
+     i32.const 44
+     i32.eq
+     if
+      i32.const 52
+      i32.load
+      local.tee $0
+      if (result i32)
+       local.get $0
+      else
+       br $folding-inner0
+      end
+      global.set $~lib/rt/itcms/iter
+     end
+     i32.const 44
+     call $~lib/rt/itcms/Object#unlink
+     global.get $~lib/rt/itcms/toSpace
+     local.set $0
+     global.get $~lib/rt/itcms/white
+     i32.eqz
+     i32.const 2
+     i32.const 56
+     i32.load
+     local.tee $1
+     i32.const 2
+     i32.le_u
+     if (result i32)
+      i32.const 1
+     else
+      local.get $1
+      i32.const 672
+      i32.load
+      i32.gt_u
+      br_if $folding-inner1
+      local.get $1
+      i32.const 2
+      i32.shl
+      i32.const 676
+      i32.add
+      i32.load
+      i32.const 32
+      i32.and
+     end
+     select
+     local.set $2
+     local.get $0
+     i32.load offset=8
+     local.set $1
+     i32.const 48
+     local.get $0
+     local.get $2
+     i32.or
+     i32.store
+     i32.const 52
+     local.get $1
+     i32.store
+     local.get $1
+     local.get $1
+     i32.load offset=4
+     i32.const 3
+     i32.and
+     i32.const 44
+     i32.or
+     i32.store offset=4
+     local.get $0
+     i32.const 44
+     i32.store offset=8
+     global.get $~lib/rt/itcms/visitCount
+     i32.const 1
+     i32.add
+     global.set $~lib/rt/itcms/visitCount
     end
-    local.get $0
-    i32.const 20
-    i32.add
-    call $~lib/rt/__visit_members
-    local.get $0
+    global.get $~lib/rt/itcms/white
+    i32.const 128
+    i32.load
+    i32.const 3
+    i32.and
+    i32.eq
+    if
+     global.get $~lib/rt/itcms/iter
+     i32.const 124
+     i32.eq
+     if
+      i32.const 132
+      i32.load
+      local.tee $0
+      if (result i32)
+       local.get $0
+      else
+       br $folding-inner0
+      end
+      global.set $~lib/rt/itcms/iter
+     end
+     i32.const 124
+     call $~lib/rt/itcms/Object#unlink
+     global.get $~lib/rt/itcms/toSpace
+     local.set $0
+     global.get $~lib/rt/itcms/white
+     i32.eqz
+     i32.const 2
+     i32.const 136
+     i32.load
+     local.tee $1
+     i32.const 2
+     i32.le_u
+     if (result i32)
+      i32.const 1
+     else
+      local.get $1
+      i32.const 672
+      i32.load
+      i32.gt_u
+      br_if $folding-inner1
+      local.get $1
+      i32.const 2
+      i32.shl
+      i32.const 676
+      i32.add
+      i32.load
+      i32.const 32
+      i32.and
+     end
+     select
+     local.set $2
+     local.get $0
+     i32.load offset=8
+     local.set $1
+     i32.const 128
+     local.get $0
+     local.get $2
+     i32.or
+     i32.store
+     i32.const 132
+     local.get $1
+     i32.store
+     local.get $1
+     local.get $1
+     i32.load offset=4
+     i32.const 3
+     i32.and
+     i32.const 124
+     i32.or
+     i32.store offset=4
+     local.get $0
+     i32.const 124
+     i32.store offset=8
+     global.get $~lib/rt/itcms/visitCount
+     i32.const 1
+     i32.add
+     global.set $~lib/rt/itcms/visitCount
+    end
+    global.get $~lib/rt/itcms/pinSpace
+    local.tee $1
     i32.load offset=4
     i32.const -4
     i32.and
     local.set $0
-    br $while-continue|0
+    loop $while-continue|0
+     local.get $0
+     local.get $1
+     i32.ne
+     if
+      local.get $0
+      i32.load offset=4
+      i32.const 3
+      i32.and
+      i32.const 3
+      i32.ne
+      if
+       i32.const 0
+       i32.const 256
+       i32.const 159
+       i32.const 16
+       call $~lib/builtins/abort
+       unreachable
+      end
+      local.get $0
+      i32.const 20
+      i32.add
+      call $~lib/rt/__visit_members
+      local.get $0
+      i32.load offset=4
+      i32.const -4
+      i32.and
+      local.set $0
+      br $while-continue|0
+     end
+    end
+    return
    end
+   i32.const 0
+   i32.const 256
+   i32.const 147
+   i32.const 30
+   call $~lib/builtins/abort
+   unreachable
   end
+  i32.const 384
+  i32.const 448
+  i32.const 22
+  i32.const 28
+  call $~lib/builtins/abort
+  unreachable
  )
- (func $~lib/rt/itcms/Object#linkTo (param $0 i32) (param $1 i32) (param $2 i32)
-  (local $3 i32)
-  local.get $1
+ (func $~lib/rt/itcms/Object#unlink (param $0 i32)
+  (local $1 i32)
+  local.get $0
+  i32.load offset=4
+  i32.const -4
+  i32.and
+  local.tee $1
+  i32.eqz
+  if
+   local.get $0
+   i32.load offset=8
+   i32.eqz
+   local.get $0
+   i32.const 33484
+   i32.lt_u
+   i32.and
+   i32.eqz
+   if
+    i32.const 0
+    i32.const 256
+    i32.const 127
+    i32.const 18
+    call $~lib/builtins/abort
+    unreachable
+   end
+   return
+  end
+  local.get $0
   i32.load offset=8
-  local.set $3
+  local.tee $0
+  i32.eqz
+  if
+   i32.const 0
+   i32.const 256
+   i32.const 131
+   i32.const 16
+   call $~lib/builtins/abort
+   unreachable
+  end
+  local.get $1
+  local.get $0
+  i32.store offset=8
   local.get $0
   local.get $1
-  local.get $2
-  i32.or
-  i32.store offset=4
   local.get $0
-  local.get $3
-  i32.store offset=8
-  local.get $3
-  local.get $0
-  local.get $3
   i32.load offset=4
   i32.const 3
   i32.and
   i32.or
   i32.store offset=4
-  local.get $1
-  local.get $0
-  i32.store offset=8
- )
- (func $~lib/rt/itcms/Object#makeGray (param $0 i32)
-  (local $1 i32)
-  (local $2 i32)
-  local.get $0
-  global.get $~lib/rt/itcms/iter
-  i32.eq
-  if
-   local.get $0
-   i32.load offset=8
-   local.tee $1
-   if (result i32)
-    local.get $1
-   else
-    i32.const 0
-    i32.const 256
-    i32.const 147
-    i32.const 30
-    call $~lib/builtins/abort
-    unreachable
-   end
-   global.set $~lib/rt/itcms/iter
-  end
-  block $__inlined_func$~lib/rt/itcms/Object#unlink$37
-   local.get $0
-   i32.load offset=4
-   i32.const -4
-   i32.and
-   local.tee $2
-   i32.eqz
-   if
-    local.get $0
-    i32.load offset=8
-    i32.eqz
-    local.get $0
-    i32.const 33484
-    i32.lt_u
-    i32.and
-    i32.eqz
-    if
-     i32.const 0
-     i32.const 256
-     i32.const 127
-     i32.const 18
-     call $~lib/builtins/abort
-     unreachable
-    end
-    br $__inlined_func$~lib/rt/itcms/Object#unlink$37
-   end
-   local.get $0
-   i32.load offset=8
-   local.tee $1
-   i32.eqz
-   if
-    i32.const 0
-    i32.const 256
-    i32.const 131
-    i32.const 16
-    call $~lib/builtins/abort
-    unreachable
-   end
-   local.get $2
-   local.get $1
-   i32.store offset=8
-   local.get $1
-   local.get $2
-   local.get $1
-   i32.load offset=4
-   i32.const 3
-   i32.and
-   i32.or
-   i32.store offset=4
-  end
-  local.get $0
-  global.get $~lib/rt/itcms/toSpace
-  local.get $0
-  i32.load offset=12
-  local.tee $0
-  i32.const 2
-  i32.le_u
-  if (result i32)
-   i32.const 1
-  else
-   local.get $0
-   i32.const 672
-   i32.load
-   i32.gt_u
-   if
-    i32.const 384
-    i32.const 448
-    i32.const 22
-    i32.const 28
-    call $~lib/builtins/abort
-    unreachable
-   end
-   local.get $0
-   i32.const 2
-   i32.shl
-   i32.const 676
-   i32.add
-   i32.load
-   i32.const 32
-   i32.and
-  end
-  if (result i32)
-   global.get $~lib/rt/itcms/white
-   i32.eqz
-  else
-   i32.const 2
-  end
-  return_call $~lib/rt/itcms/Object#linkTo
- )
- (func $~lib/rt/itcms/__visit (param $0 i32)
-  local.get $0
-  if
-   global.get $~lib/rt/itcms/white
-   local.get $0
-   i32.const 20
-   i32.sub
-   local.tee $0
-   i32.load offset=4
-   i32.const 3
-   i32.and
-   i32.eq
-   if
-    local.get $0
-    call $~lib/rt/itcms/Object#makeGray
-    global.get $~lib/rt/itcms/visitCount
-    i32.const 1
-    i32.add
-    global.set $~lib/rt/itcms/visitCount
-   end
-  end
  )
  (func $~lib/rt/tlsf/removeBlock (param $0 i32) (param $1 i32)
   (local $2 i32)
@@ -974,6 +1038,7 @@
   (local $4 i32)
   (local $5 i32)
   (local $6 i32)
+  (local $7 i32)
   local.get $0
   i32.const 1073741804
   i32.ge_u
@@ -989,12 +1054,12 @@
   global.get $~lib/rt/itcms/threshold
   i32.ge_u
   if
-   block $__inlined_func$~lib/rt/itcms/interrupt$26
+   block $__inlined_func$~lib/rt/itcms/interrupt$4
     i32.const 2048
     local.set $2
     loop $do-loop|0
      local.get $2
-     block $__inlined_func$~lib/rt/itcms/step$41 (result i32)
+     block $__inlined_func$~lib/rt/itcms/step$8 (result i32)
       block $break|0
        block $case2|0
         block $case1|0
@@ -1010,11 +1075,11 @@
          global.get $~lib/rt/itcms/toSpace
          global.set $~lib/rt/itcms/iter
          global.get $~lib/rt/itcms/visitCount
-         br $__inlined_func$~lib/rt/itcms/step$41
+         br $__inlined_func$~lib/rt/itcms/step$8
         end
         global.get $~lib/rt/itcms/white
         i32.eqz
-        local.set $3
+        local.set $4
         global.get $~lib/rt/itcms/iter
         i32.load offset=4
         i32.const -4
@@ -1027,7 +1092,7 @@
          if
           local.get $2
           global.set $~lib/rt/itcms/iter
-          local.get $3
+          local.get $4
           local.get $2
           i32.load offset=4
           i32.const 3
@@ -1039,7 +1104,7 @@
            i32.load offset=4
            i32.const -4
            i32.and
-           local.get $3
+           local.get $4
            i32.or
            i32.store offset=4
            i32.const 0
@@ -1049,7 +1114,7 @@
            i32.add
            call $~lib/rt/__visit_members
            global.get $~lib/rt/itcms/visitCount
-           br $__inlined_func$~lib/rt/itcms/step$41
+           br $__inlined_func$~lib/rt/itcms/step$8
           end
           local.get $2
           i32.load offset=4
@@ -1078,7 +1143,105 @@
           if
            local.get $2
            i32.load
-           call $~lib/rt/itcms/__visit
+           local.tee $3
+           if
+            global.get $~lib/rt/itcms/white
+            local.get $3
+            i32.const 20
+            i32.sub
+            local.tee $3
+            i32.load offset=4
+            i32.const 3
+            i32.and
+            i32.eq
+            if
+             local.get $3
+             global.get $~lib/rt/itcms/iter
+             i32.eq
+             if
+              local.get $3
+              i32.load offset=8
+              local.tee $5
+              if (result i32)
+               local.get $5
+              else
+               i32.const 0
+               i32.const 256
+               i32.const 147
+               i32.const 30
+               call $~lib/builtins/abort
+               unreachable
+              end
+              global.set $~lib/rt/itcms/iter
+             end
+             local.get $3
+             call $~lib/rt/itcms/Object#unlink
+             global.get $~lib/rt/itcms/toSpace
+             local.set $5
+             local.get $3
+             i32.load offset=12
+             local.tee $6
+             i32.const 2
+             i32.le_u
+             if (result i32)
+              i32.const 1
+             else
+              local.get $6
+              i32.const 672
+              i32.load
+              i32.gt_u
+              if
+               i32.const 384
+               i32.const 448
+               i32.const 22
+               i32.const 28
+               call $~lib/builtins/abort
+               unreachable
+              end
+              local.get $6
+              i32.const 2
+              i32.shl
+              i32.const 676
+              i32.add
+              i32.load
+              i32.const 32
+              i32.and
+             end
+             if (result i32)
+              global.get $~lib/rt/itcms/white
+              i32.eqz
+             else
+              i32.const 2
+             end
+             local.set $7
+             local.get $5
+             i32.load offset=8
+             local.set $6
+             local.get $3
+             local.get $5
+             local.get $7
+             i32.or
+             i32.store offset=4
+             local.get $3
+             local.get $6
+             i32.store offset=8
+             local.get $6
+             local.get $3
+             local.get $6
+             i32.load offset=4
+             i32.const 3
+             i32.and
+             i32.or
+             i32.store offset=4
+             local.get $5
+             local.get $3
+             i32.store offset=8
+             global.get $~lib/rt/itcms/visitCount
+             i32.const 1
+             i32.add
+             global.set $~lib/rt/itcms/visitCount
+            end
+           end
            local.get $2
            i32.const 4
            i32.add
@@ -1096,7 +1259,7 @@
           global.get $~lib/rt/itcms/toSpace
           i32.ne
           if
-           local.get $3
+           local.get $4
            local.get $2
            i32.load offset=4
            i32.const 3
@@ -1108,7 +1271,7 @@
             i32.load offset=4
             i32.const -4
             i32.and
-            local.get $3
+            local.get $4
             i32.or
             i32.store offset=4
             local.get $2
@@ -1130,7 +1293,7 @@
          global.set $~lib/rt/itcms/fromSpace
          local.get $2
          global.set $~lib/rt/itcms/toSpace
-         local.get $3
+         local.get $4
          global.set $~lib/rt/itcms/white
          local.get $2
          i32.load offset=4
@@ -1141,7 +1304,7 @@
          global.set $~lib/rt/itcms/state
         end
         global.get $~lib/rt/itcms/visitCount
-        br $__inlined_func$~lib/rt/itcms/step$41
+        br $__inlined_func$~lib/rt/itcms/step$8
        end
        global.get $~lib/rt/itcms/iter
        local.tee $2
@@ -1240,7 +1403,7 @@
          end
         end
         i32.const 10
-        br $__inlined_func$~lib/rt/itcms/step$41
+        br $__inlined_func$~lib/rt/itcms/step$8
        end
        global.get $~lib/rt/itcms/toSpace
        global.get $~lib/rt/itcms/toSpace
@@ -1264,7 +1427,7 @@
       i32.const 1024
       i32.add
       global.set $~lib/rt/itcms/threshold
-      br $__inlined_func$~lib/rt/itcms/interrupt$26
+      br $__inlined_func$~lib/rt/itcms/interrupt$4
      end
      local.get $2
      i32.const 0
@@ -1289,7 +1452,7 @@
    call $~lib/rt/tlsf/initialize
   end
   global.get $~lib/rt/tlsf/ROOT
-  local.tee $4
+  local.set $4
   local.get $0
   i32.const 16
   i32.add
@@ -1304,6 +1467,7 @@
    call $~lib/builtins/abort
    unreachable
   end
+  local.get $4
   i32.const 12
   local.get $2
   i32.const 19
@@ -1492,10 +1656,29 @@
   local.get $2
   local.get $0
   i32.store offset=16
-  local.get $2
   global.get $~lib/rt/itcms/fromSpace
+  local.tee $3
+  i32.load offset=8
+  local.set $1
+  local.get $2
   global.get $~lib/rt/itcms/white
-  call $~lib/rt/itcms/Object#linkTo
+  local.get $3
+  i32.or
+  i32.store offset=4
+  local.get $2
+  local.get $1
+  i32.store offset=8
+  local.get $1
+  local.get $2
+  local.get $1
+  i32.load offset=4
+  i32.const 3
+  i32.and
+  i32.or
+  i32.store offset=4
+  local.get $3
+  local.get $2
+  i32.store offset=8
   global.get $~lib/rt/itcms/total
   local.get $2
   i32.load
@@ -1516,7 +1699,204 @@
  )
  (func $~lib/rt/itcms/__link (param $0 i32) (param $1 i32)
   (local $2 i32)
+  (local $3 i32)
   local.get $0
+  if
+   block $folding-inner1
+    block $folding-inner0
+     global.get $~lib/rt/itcms/white
+     local.get $0
+     i32.const 20
+     i32.sub
+     local.tee $0
+     i32.load offset=4
+     i32.const 3
+     i32.and
+     i32.eq
+     if
+      i32.const 128
+      i32.load
+      i32.const 3
+      i32.and
+      local.tee $2
+      global.get $~lib/rt/itcms/white
+      i32.eqz
+      i32.eq
+      if
+       i32.const 124
+       local.get $0
+       local.get $1
+       select
+       local.tee $0
+       global.get $~lib/rt/itcms/iter
+       i32.eq
+       if
+        local.get $0
+        i32.load offset=8
+        local.tee $1
+        if (result i32)
+         local.get $1
+        else
+         br $folding-inner0
+        end
+        global.set $~lib/rt/itcms/iter
+       end
+       local.get $0
+       call $~lib/rt/itcms/Object#unlink
+       global.get $~lib/rt/itcms/toSpace
+       local.set $1
+       global.get $~lib/rt/itcms/white
+       i32.eqz
+       i32.const 2
+       local.get $0
+       i32.load offset=12
+       local.tee $2
+       i32.const 2
+       i32.le_u
+       if (result i32)
+        i32.const 1
+       else
+        local.get $2
+        i32.const 672
+        i32.load
+        i32.gt_u
+        br_if $folding-inner1
+        local.get $2
+        i32.const 2
+        i32.shl
+        i32.const 676
+        i32.add
+        i32.load
+        i32.const 32
+        i32.and
+       end
+       select
+       local.set $3
+       local.get $1
+       i32.load offset=8
+       local.set $2
+       local.get $0
+       local.get $1
+       local.get $3
+       i32.or
+       i32.store offset=4
+       local.get $0
+       local.get $2
+       i32.store offset=8
+       local.get $2
+       local.get $0
+       local.get $2
+       i32.load offset=4
+       i32.const 3
+       i32.and
+       i32.or
+       i32.store offset=4
+       local.get $1
+       local.get $0
+       i32.store offset=8
+      else
+       global.get $~lib/rt/itcms/state
+       i32.const 1
+       i32.eq
+       local.get $2
+       i32.const 3
+       i32.eq
+       i32.and
+       if
+        local.get $0
+        global.get $~lib/rt/itcms/iter
+        i32.eq
+        if
+         local.get $0
+         i32.load offset=8
+         local.tee $1
+         if (result i32)
+          local.get $1
+         else
+          br $folding-inner0
+         end
+         global.set $~lib/rt/itcms/iter
+        end
+        local.get $0
+        call $~lib/rt/itcms/Object#unlink
+        global.get $~lib/rt/itcms/toSpace
+        local.set $1
+        global.get $~lib/rt/itcms/white
+        i32.eqz
+        i32.const 2
+        local.get $0
+        i32.load offset=12
+        local.tee $2
+        i32.const 2
+        i32.le_u
+        if (result i32)
+         i32.const 1
+        else
+         local.get $2
+         i32.const 672
+         i32.load
+         i32.gt_u
+         br_if $folding-inner1
+         local.get $2
+         i32.const 2
+         i32.shl
+         i32.const 676
+         i32.add
+         i32.load
+         i32.const 32
+         i32.and
+        end
+        select
+        local.set $3
+        local.get $1
+        i32.load offset=8
+        local.set $2
+        local.get $0
+        local.get $1
+        local.get $3
+        i32.or
+        i32.store offset=4
+        local.get $0
+        local.get $2
+        i32.store offset=8
+        local.get $2
+        local.get $0
+        local.get $2
+        i32.load offset=4
+        i32.const 3
+        i32.and
+        i32.or
+        i32.store offset=4
+        local.get $1
+        local.get $0
+        i32.store offset=8
+       end
+      end
+     end
+     return
+    end
+    i32.const 0
+    i32.const 256
+    i32.const 147
+    i32.const 30
+    call $~lib/builtins/abort
+    unreachable
+   end
+   i32.const 384
+   i32.const 448
+   i32.const 22
+   i32.const 28
+   call $~lib/builtins/abort
+   unreachable
+  end
+ )
+ (func $extends-baseaggregate/A1~visit (param $0 i32)
+  (local $1 i32)
+  (local $2 i32)
+  (local $3 i32)
+  local.get $0
+  i32.load offset=16
+  local.tee $0
   if
    global.get $~lib/rt/itcms/white
    local.get $0
@@ -1528,33 +1908,91 @@
    i32.and
    i32.eq
    if
-    i32.const 128
-    i32.load
-    i32.const 3
-    i32.and
-    local.tee $2
-    global.get $~lib/rt/itcms/white
-    i32.eqz
+    local.get $0
+    global.get $~lib/rt/itcms/iter
     i32.eq
     if
-     i32.const 124
      local.get $0
-     local.get $1
-     select
-     return_call $~lib/rt/itcms/Object#makeGray
-    else
-     global.get $~lib/rt/itcms/state
-     i32.const 1
-     i32.eq
-     local.get $2
-     i32.const 3
-     i32.eq
-     i32.and
-     if
-      local.get $0
-      return_call $~lib/rt/itcms/Object#makeGray
+     i32.load offset=8
+     local.tee $2
+     if (result i32)
+      local.get $2
+     else
+      i32.const 0
+      i32.const 256
+      i32.const 147
+      i32.const 30
+      call $~lib/builtins/abort
+      unreachable
      end
+     global.set $~lib/rt/itcms/iter
     end
+    local.get $0
+    call $~lib/rt/itcms/Object#unlink
+    global.get $~lib/rt/itcms/toSpace
+    local.set $2
+    local.get $0
+    i32.load offset=12
+    local.tee $1
+    i32.const 2
+    i32.le_u
+    if (result i32)
+     i32.const 1
+    else
+     local.get $1
+     i32.const 672
+     i32.load
+     i32.gt_u
+     if
+      i32.const 384
+      i32.const 448
+      i32.const 22
+      i32.const 28
+      call $~lib/builtins/abort
+      unreachable
+     end
+     local.get $1
+     i32.const 2
+     i32.shl
+     i32.const 676
+     i32.add
+     i32.load
+     i32.const 32
+     i32.and
+    end
+    if (result i32)
+     global.get $~lib/rt/itcms/white
+     i32.eqz
+    else
+     i32.const 2
+    end
+    local.set $3
+    local.get $2
+    i32.load offset=8
+    local.set $1
+    local.get $0
+    local.get $2
+    local.get $3
+    i32.or
+    i32.store offset=4
+    local.get $0
+    local.get $1
+    i32.store offset=8
+    local.get $1
+    local.get $0
+    local.get $1
+    i32.load offset=4
+    i32.const 3
+    i32.and
+    i32.or
+    i32.store offset=4
+    local.get $2
+    local.get $0
+    i32.store offset=8
+    global.get $~lib/rt/itcms/visitCount
+    i32.const 1
+    i32.add
+    global.set $~lib/rt/itcms/visitCount
    end
   end
  )
@@ -1562,39 +2000,226 @@
   (local $1 i32)
   (local $2 i32)
   (local $3 i32)
+  (local $4 i32)
+  (local $5 i32)
+  (local $6 i32)
   local.get $0
   i32.load offset=4
-  local.tee $1
+  local.tee $2
   local.get $0
   i32.load offset=12
   i32.const 2
   i32.shl
   i32.add
-  local.set $2
-  loop $while-continue|0
-   local.get $1
-   local.get $2
-   i32.lt_u
-   if
-    local.get $1
-    i32.load
-    local.tee $3
-    if
-     local.get $3
-     call $~lib/rt/itcms/__visit
+  local.set $5
+  block $folding-inner1
+   block $folding-inner0
+    loop $while-continue|0
+     local.get $2
+     local.get $5
+     i32.lt_u
+     if
+      local.get $2
+      i32.load
+      local.tee $1
+      if
+       global.get $~lib/rt/itcms/white
+       local.get $1
+       i32.const 20
+       i32.sub
+       local.tee $1
+       i32.load offset=4
+       i32.const 3
+       i32.and
+       i32.eq
+       if
+        local.get $1
+        global.get $~lib/rt/itcms/iter
+        i32.eq
+        if
+         local.get $1
+         i32.load offset=8
+         local.tee $3
+         if (result i32)
+          local.get $3
+         else
+          br $folding-inner0
+         end
+         global.set $~lib/rt/itcms/iter
+        end
+        local.get $1
+        call $~lib/rt/itcms/Object#unlink
+        global.get $~lib/rt/itcms/toSpace
+        local.set $3
+        global.get $~lib/rt/itcms/white
+        i32.eqz
+        i32.const 2
+        local.get $1
+        i32.load offset=12
+        local.tee $4
+        i32.const 2
+        i32.le_u
+        if (result i32)
+         i32.const 1
+        else
+         local.get $4
+         i32.const 672
+         i32.load
+         i32.gt_u
+         br_if $folding-inner1
+         local.get $4
+         i32.const 2
+         i32.shl
+         i32.const 676
+         i32.add
+         i32.load
+         i32.const 32
+         i32.and
+        end
+        select
+        local.set $6
+        local.get $3
+        i32.load offset=8
+        local.set $4
+        local.get $1
+        local.get $3
+        local.get $6
+        i32.or
+        i32.store offset=4
+        local.get $1
+        local.get $4
+        i32.store offset=8
+        local.get $4
+        local.get $1
+        local.get $4
+        i32.load offset=4
+        i32.const 3
+        i32.and
+        i32.or
+        i32.store offset=4
+        local.get $3
+        local.get $1
+        i32.store offset=8
+        global.get $~lib/rt/itcms/visitCount
+        i32.const 1
+        i32.add
+        global.set $~lib/rt/itcms/visitCount
+       end
+      end
+      local.get $2
+      i32.const 4
+      i32.add
+      local.set $2
+      br $while-continue|0
+     end
     end
-    local.get $1
-    i32.const 4
-    i32.add
-    local.set $1
-    br $while-continue|0
+    local.get $0
+    i32.load
+    local.tee $0
+    if
+     global.get $~lib/rt/itcms/white
+     local.get $0
+     i32.const 20
+     i32.sub
+     local.tee $0
+     i32.load offset=4
+     i32.const 3
+     i32.and
+     i32.eq
+     if
+      local.get $0
+      global.get $~lib/rt/itcms/iter
+      i32.eq
+      if
+       local.get $0
+       i32.load offset=8
+       local.tee $1
+       if (result i32)
+        local.get $1
+       else
+        br $folding-inner0
+       end
+       global.set $~lib/rt/itcms/iter
+      end
+      local.get $0
+      call $~lib/rt/itcms/Object#unlink
+      global.get $~lib/rt/itcms/toSpace
+      local.set $1
+      global.get $~lib/rt/itcms/white
+      i32.eqz
+      i32.const 2
+      local.get $0
+      i32.load offset=12
+      local.tee $2
+      i32.const 2
+      i32.le_u
+      if (result i32)
+       i32.const 1
+      else
+       local.get $2
+       i32.const 672
+       i32.load
+       i32.gt_u
+       br_if $folding-inner1
+       local.get $2
+       i32.const 2
+       i32.shl
+       i32.const 676
+       i32.add
+       i32.load
+       i32.const 32
+       i32.and
+      end
+      select
+      local.set $3
+      local.get $1
+      i32.load offset=8
+      local.set $2
+      local.get $0
+      local.get $1
+      local.get $3
+      i32.or
+      i32.store offset=4
+      local.get $0
+      local.get $2
+      i32.store offset=8
+      local.get $2
+      local.get $0
+      local.get $2
+      i32.load offset=4
+      i32.const 3
+      i32.and
+      i32.or
+      i32.store offset=4
+      local.get $1
+      local.get $0
+      i32.store offset=8
+      global.get $~lib/rt/itcms/visitCount
+      i32.const 1
+      i32.add
+      global.set $~lib/rt/itcms/visitCount
+     end
+    end
+    return
    end
+   i32.const 0
+   i32.const 256
+   i32.const 147
+   i32.const 30
+   call $~lib/builtins/abort
+   unreachable
   end
-  local.get $0
-  i32.load
-  return_call $~lib/rt/itcms/__visit
+  i32.const 384
+  i32.const 448
+  i32.const 22
+  i32.const 28
+  call $~lib/builtins/abort
+  unreachable
  )
  (func $~lib/rt/__visit_members (param $0 i32)
+  (local $1 i32)
+  (local $2 i32)
+  (local $3 i32)
   block $folding-inner0
    block $invalid
     block $~lib/array/Array<extends-baseaggregate/A2>
@@ -1609,8 +2234,7 @@
       return
      end
      local.get $0
-     i32.load offset=16
-     return_call $~lib/rt/itcms/__visit
+     return_call $extends-baseaggregate/A1~visit
     end
     local.get $0
     return_call $~lib/array/Array<extends-baseaggregate/B1>#__visit
@@ -1619,7 +2243,105 @@
   end
   local.get $0
   i32.load
-  return_call $~lib/rt/itcms/__visit
+  local.tee $0
+  if
+   global.get $~lib/rt/itcms/white
+   local.get $0
+   i32.const 20
+   i32.sub
+   local.tee $0
+   i32.load offset=4
+   i32.const 3
+   i32.and
+   i32.eq
+   if
+    local.get $0
+    global.get $~lib/rt/itcms/iter
+    i32.eq
+    if
+     local.get $0
+     i32.load offset=8
+     local.tee $2
+     if (result i32)
+      local.get $2
+     else
+      i32.const 0
+      i32.const 256
+      i32.const 147
+      i32.const 30
+      call $~lib/builtins/abort
+      unreachable
+     end
+     global.set $~lib/rt/itcms/iter
+    end
+    local.get $0
+    call $~lib/rt/itcms/Object#unlink
+    global.get $~lib/rt/itcms/toSpace
+    local.set $2
+    local.get $0
+    i32.load offset=12
+    local.tee $1
+    i32.const 2
+    i32.le_u
+    if (result i32)
+     i32.const 1
+    else
+     local.get $1
+     i32.const 672
+     i32.load
+     i32.gt_u
+     if
+      i32.const 384
+      i32.const 448
+      i32.const 22
+      i32.const 28
+      call $~lib/builtins/abort
+      unreachable
+     end
+     local.get $1
+     i32.const 2
+     i32.shl
+     i32.const 676
+     i32.add
+     i32.load
+     i32.const 32
+     i32.and
+    end
+    if (result i32)
+     global.get $~lib/rt/itcms/white
+     i32.eqz
+    else
+     i32.const 2
+    end
+    local.set $3
+    local.get $2
+    i32.load offset=8
+    local.set $1
+    local.get $0
+    local.get $2
+    local.get $3
+    i32.or
+    i32.store offset=4
+    local.get $0
+    local.get $1
+    i32.store offset=8
+    local.get $1
+    local.get $0
+    local.get $1
+    i32.load offset=4
+    i32.const 3
+    i32.and
+    i32.or
+    i32.store offset=4
+    local.get $2
+    local.get $0
+    i32.store offset=8
+    global.get $~lib/rt/itcms/visitCount
+    i32.const 1
+    i32.add
+    global.set $~lib/rt/itcms/visitCount
+   end
+  end
  )
  (func $~start
   (local $0 i32)
@@ -1709,7 +2431,7 @@
    i32.const 144
    i32.load
    local.tee $2
-   block $__inlined_func$~lib/rt/itcms/__renew$30 (result i32)
+   block $__inlined_func$~lib/rt/itcms/__renew$5 (result i32)
     i32.const 1073741820
     local.get $1
     i32.const 1
@@ -1749,7 +2471,7 @@
      local.get $0
      i32.store offset=16
      local.get $2
-     br $__inlined_func$~lib/rt/itcms/__renew$30
+     br $__inlined_func$~lib/rt/itcms/__renew$5
     end
     local.get $0
     local.get $1

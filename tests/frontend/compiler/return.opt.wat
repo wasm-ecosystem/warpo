@@ -10,7 +10,6 @@
  (export "testVoidReturn" (func $return/testVoidReturn))
  (export "testVoidReturnFunction" (func $return/testVoidReturnFunction))
  (export "memory" (memory $0))
- (start $~start)
  (func $return/nop
   nop
  )
@@ -27,10 +26,5 @@
  )
  (func $return/testVoidReturn (param $0 i32)
   nop
- )
- (func $~start
-  i32.const 1
-  i32.const 32
-  return_call $return/testVoidReturnFunction
  )
 )

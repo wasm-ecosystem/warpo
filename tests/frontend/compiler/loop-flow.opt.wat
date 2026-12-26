@@ -2,8 +2,7 @@
  (type $0 (func (result i32)))
  (type $1 (func (param i32) (result i32)))
  (type $2 (func (param i32 i32 i32 i32)))
- (type $3 (func))
- (type $4 (func (param i32 i32) (result i32)))
+ (type $3 (func (param i32 i32) (result i32)))
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
  (memory $0 1)
  (data $0 (i32.const 12) ",")
@@ -22,7 +21,6 @@
  (export "doThrow" (func $loop-flow/doThrow))
  (export "doAny" (func $loop-flow/doAny))
  (export "memory" (memory $0))
- (start $~start)
  (func $loop-flow/whileReturn (result i32)
   i32.const 1
  )
@@ -90,44 +88,6 @@
   i32.const 5
   call $~lib/builtins/abort
   unreachable
- )
- (func $~start
-  i32.const 1
-  call $loop-flow/whileAny
-  i32.const 1
-  i32.ne
-  if
-   i32.const 0
-   i32.const 32
-   i32.const 29
-   i32.const 1
-   call $~lib/builtins/abort
-   unreachable
-  end
-  i32.const 1
-  call $loop-flow/forAny
-  i32.const 1
-  i32.ne
-  if
-   i32.const 0
-   i32.const 32
-   i32.const 59
-   i32.const 1
-   call $~lib/builtins/abort
-   unreachable
-  end
-  i32.const 1
-  call $loop-flow/doAny
-  i32.const 1
-  i32.ne
-  if
-   i32.const 0
-   i32.const 32
-   i32.const 83
-   i32.const 1
-   call $~lib/builtins/abort
-   unreachable
-  end
  )
  (func $byn$mgfn-shared$loop-flow/forAny (param $0 i32) (param $1 i32) (result i32)
   loop $for-loop|0 (result i32)

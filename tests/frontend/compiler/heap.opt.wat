@@ -1,11 +1,10 @@
 (module
- (type $0 (func (param i32 i32) (result i32)))
- (type $1 (func (param i32 i32)))
- (type $2 (func))
+ (type $0 (func (param i32 i32)))
+ (type $1 (func))
+ (type $2 (func (param i32 i32) (result i32)))
  (type $3 (func (param i32 i32 i32 i32)))
  (type $4 (func (param i32 i32 i64)))
  (type $5 (func (param i32 i32 i32)))
- (type $6 (func (param i32) (result i32)))
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
  (global $~lib/rt/tlsf/ROOT (mut i32) (i32.const 0))
  (global $heap/ptr (mut i32) (i32.const 0))
@@ -945,68 +944,6 @@
   call $~lib/rt/tlsf/prepareBlock
   local.get $1
  )
- (func $~lib/rt/tlsf/checkUsedBlock (param $0 i32) (result i32)
-  (local $1 i32)
-  local.get $0
-  i32.const 4
-  i32.sub
-  local.set $1
-  local.get $0
-  i32.const 15
-  i32.and
-  i32.const 1
-  local.get $0
-  select
-  if (result i32)
-   i32.const 1
-  else
-   local.get $1
-   i32.load
-   i32.const 1
-   i32.and
-  end
-  if
-   i32.const 0
-   i32.const 32
-   i32.const 532
-   i32.const 3
-   call $~lib/builtins/abort
-   unreachable
-  end
-  local.get $1
- )
- (func $~lib/rt/tlsf/moveBlock (param $0 i32) (param $1 i32) (result i32)
-  (local $2 i32)
-  local.get $0
-  i32.const 32
-  call $~lib/rt/tlsf/allocateBlock
-  local.tee $2
-  i32.const 4
-  i32.add
-  local.get $1
-  i32.const 4
-  i32.add
-  local.get $1
-  i32.load
-  i32.const -4
-  i32.and
-  memory.copy
-  local.get $1
-  i32.const 32908
-  i32.ge_u
-  if
-   local.get $1
-   local.get $1
-   i32.load
-   i32.const 1
-   i32.or
-   i32.store
-   local.get $0
-   local.get $1
-   call $~lib/rt/tlsf/insertBlock
-  end
-  local.get $2
- )
  (func $~start
   (local $0 i32)
   (local $1 i32)
@@ -1025,113 +962,231 @@
   i32.const 4
   i32.add
   global.set $heap/ptr
-  global.get $heap/ptr
-  local.set $0
-  global.get $~lib/rt/tlsf/ROOT
-  i32.eqz
-  if
-   call $~lib/rt/tlsf/initialize
-  end
-  local.get $0
-  i32.const 32908
-  i32.lt_u
-  if (result i32)
-   global.get $~lib/rt/tlsf/ROOT
-   local.get $0
-   call $~lib/rt/tlsf/checkUsedBlock
-   call $~lib/rt/tlsf/moveBlock
-  else
-   block $__inlined_func$~lib/rt/tlsf/reallocateBlock$7 (result i32)
-    global.get $~lib/rt/tlsf/ROOT
+  block $folding-inner1
+   block $__inlined_func$~lib/memory/heap.realloc$3 (result i32)
+    global.get $heap/ptr
     local.set $1
+    global.get $~lib/rt/tlsf/ROOT
+    i32.eqz
+    if
+     call $~lib/rt/tlsf/initialize
+    end
     block $folding-inner0
-     local.get $0
-     call $~lib/rt/tlsf/checkUsedBlock
-     local.tee $0
-     i32.load
-     local.tee $3
-     i32.const -4
-     i32.and
-     local.tee $2
-     i32.const 44
-     i32.ge_u
-     br_if $folding-inner0
-     local.get $0
-     i32.const 4
-     i32.add
-     local.get $0
-     i32.load
-     i32.const -4
-     i32.and
-     i32.add
-     local.tee $4
-     i32.load
-     local.tee $5
-     i32.const 1
-     i32.and
-     if
-      local.get $2
+     local.get $1
+     i32.const 32908
+     i32.lt_u
+     if (result i32)
+      local.get $1
+      i32.const 4
+      i32.sub
+      local.set $0
+      local.get $1
+      i32.const 15
+      i32.and
+      i32.const 1
+      local.get $1
+      select
+      if (result i32)
+       i32.const 1
+      else
+       local.get $0
+       i32.load
+       i32.const 1
+       i32.and
+      end
+      br_if $folding-inner0
+      global.get $~lib/rt/tlsf/ROOT
+      local.tee $1
+      i32.const 32
+      call $~lib/rt/tlsf/allocateBlock
+      local.tee $2
       i32.const 4
       i32.add
-      local.get $5
+      local.get $0
+      i32.const 4
+      i32.add
+      local.get $0
+      i32.load
       i32.const -4
       i32.and
-      i32.add
-      local.tee $2
-      i32.const 44
+      memory.copy
+      local.get $0
+      i32.const 32908
       i32.ge_u
       if
-       local.get $1
-       local.get $4
-       call $~lib/rt/tlsf/removeBlock
        local.get $0
-       local.get $3
-       i32.const 3
-       i32.and
-       local.get $2
+       local.get $0
+       i32.load
+       i32.const 1
        i32.or
        i32.store
-       br $folding-inner0
+       local.get $1
+       local.get $0
+       call $~lib/rt/tlsf/insertBlock
+      end
+      local.get $2
+     else
+      local.get $1
+      i32.const 4
+      i32.sub
+      local.set $0
+      local.get $1
+      i32.const 15
+      i32.and
+      i32.const 1
+      local.get $1
+      select
+      if (result i32)
+       i32.const 1
+      else
+       local.get $0
+       i32.load
+       i32.const 1
+       i32.and
+      end
+      br_if $folding-inner0
+      block $__inlined_func$~lib/rt/tlsf/reallocateBlock$1 (result i32)
+       global.get $~lib/rt/tlsf/ROOT
+       local.set $1
+       block $folding-inner00
+        local.get $0
+        i32.load
+        local.tee $2
+        i32.const -4
+        i32.and
+        local.tee $3
+        i32.const 44
+        i32.ge_u
+        br_if $folding-inner00
+        local.get $0
+        i32.const 4
+        i32.add
+        local.get $0
+        i32.load
+        i32.const -4
+        i32.and
+        i32.add
+        local.tee $4
+        i32.load
+        local.tee $5
+        i32.const 1
+        i32.and
+        if
+         local.get $3
+         i32.const 4
+         i32.add
+         local.get $5
+         i32.const -4
+         i32.and
+         i32.add
+         local.tee $3
+         i32.const 44
+         i32.ge_u
+         if
+          local.get $1
+          local.get $4
+          call $~lib/rt/tlsf/removeBlock
+          local.get $0
+          local.get $2
+          i32.const 3
+          i32.and
+          local.get $3
+          i32.or
+          i32.store
+          br $folding-inner00
+         end
+        end
+        local.get $1
+        i32.const 32
+        call $~lib/rt/tlsf/allocateBlock
+        local.tee $2
+        i32.const 4
+        i32.add
+        local.get $0
+        i32.const 4
+        i32.add
+        local.get $0
+        i32.load
+        i32.const -4
+        i32.and
+        memory.copy
+        local.get $0
+        i32.const 32908
+        i32.ge_u
+        if
+         local.get $0
+         local.get $0
+         i32.load
+         i32.const 1
+         i32.or
+         i32.store
+         local.get $1
+         local.get $0
+         call $~lib/rt/tlsf/insertBlock
+        end
+        local.get $2
+        br $__inlined_func$~lib/rt/tlsf/reallocateBlock$1
+       end
+       local.get $1
+       local.get $0
+       i32.const 44
+       call $~lib/rt/tlsf/prepareBlock
+       local.get $0
       end
      end
-     local.get $1
-     local.get $0
-     call $~lib/rt/tlsf/moveBlock
-     br $__inlined_func$~lib/rt/tlsf/reallocateBlock$7
+     i32.const 4
+     i32.add
+     br $__inlined_func$~lib/memory/heap.realloc$3
+    end
+    br $folding-inner1
+   end
+   global.set $heap/ptr
+   global.get $heap/ptr
+   local.tee $1
+   i32.const 32908
+   i32.ge_u
+   if
+    global.get $~lib/rt/tlsf/ROOT
+    i32.eqz
+    if
+     call $~lib/rt/tlsf/initialize
     end
     local.get $1
+    i32.const 4
+    i32.sub
+    local.set $0
+    local.get $1
+    i32.const 15
+    i32.and
+    i32.const 1
+    local.get $1
+    select
+    if (result i32)
+     i32.const 1
+    else
+     local.get $0
+     i32.load
+     i32.const 1
+     i32.and
+    end
+    br_if $folding-inner1
     local.get $0
-    i32.const 44
-    call $~lib/rt/tlsf/prepareBlock
     local.get $0
+    i32.load
+    i32.const 1
+    i32.or
+    i32.store
+    global.get $~lib/rt/tlsf/ROOT
+    local.get $0
+    return_call $~lib/rt/tlsf/insertBlock
    end
+   return
   end
-  i32.const 4
-  i32.add
-  global.set $heap/ptr
-  global.get $heap/ptr
-  local.tee $0
-  i32.const 32908
-  i32.ge_u
-  if
-   global.get $~lib/rt/tlsf/ROOT
-   i32.eqz
-   if
-    call $~lib/rt/tlsf/initialize
-   end
-   global.get $~lib/rt/tlsf/ROOT
-   local.set $1
-   local.get $0
-   call $~lib/rt/tlsf/checkUsedBlock
-   local.tee $0
-   local.get $0
-   i32.load
-   i32.const 1
-   i32.or
-   i32.store
-   local.get $1
-   local.get $0
-   return_call $~lib/rt/tlsf/insertBlock
-  end
+  i32.const 0
+  i32.const 32
+  i32.const 532
+  i32.const 3
+  call $~lib/builtins/abort
+  unreachable
  )
 )

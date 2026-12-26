@@ -1,19 +1,15 @@
 (module
  (type $0 (func (param i32)))
- (type $1 (func))
+ (type $1 (func (param i32) (result i32)))
  (type $2 (func (param i32 i32)))
- (type $3 (func (param i32) (result i32)))
+ (type $3 (func))
  (type $4 (func (param i32 i32 i32 i32)))
- (type $5 (func (param i32 i32 i32)))
- (type $6 (func (param i32 i32 i64)))
- (type $7 (func (param i32 i32 i32) (result i32)))
- (type $8 (func (param i32 i32) (result i32)))
+ (type $5 (func (param i32 i32 i64)))
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
- (global $instanceof/z (mut i32) (i32.const 0))
+ (global $~lib/rt/itcms/visitCount (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/total (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/threshold (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/state (mut i32) (i32.const 0))
- (global $~lib/rt/itcms/visitCount (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/pinSpace (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/iter (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/toSpace (mut i32) (i32.const 0))
@@ -34,6 +30,7 @@
  (global $instanceof/w (mut i32) (i32.const 0))
  (global $instanceof/x (mut i32) (i32.const 0))
  (global $instanceof/y (mut i32) (i32.const 0))
+ (global $instanceof/z (mut i32) (i32.const 0))
  (memory $0 1)
  (data $0 (i32.const 12) "<")
  (data $0.1 (i32.const 24) "\02\00\00\00(\00\00\00A\00l\00l\00o\00c\00a\00t\00i\00o\00n\00 \00t\00o\00o\00 \00l\00a\00r\00g\00e\00\00\00\00\00<")
@@ -49,290 +46,142 @@
  (data $9 (i32.const 464) "\13\00\00\00 \00\00\00 \00\00\00 \00\00\00\00\00\00\00 \00\00\00 \00\00\00 \00\00\00 \00\00\00 \00\00\00 \00\00\00 \00\00\00 \00\00\00 \00\00\00 \00\00\00 \00\00\00 \00\00\00 \00\00\00 \00\00\00 ")
  (export "memory" (memory $0))
  (start $~start)
- (func $~lib/rt/itcms/visitRoots
-  (local $0 i32)
+ (func $~lib/rt/itcms/Object#unlink (param $0 i32)
   (local $1 i32)
-  global.get $instanceof/a
-  local.tee $0
-  if
-   local.get $0
-   call $~lib/rt/itcms/__visit
-  end
-  global.get $instanceof/b
-  local.tee $0
-  if
-   local.get $0
-   call $~lib/rt/itcms/__visit
-  end
-  global.get $instanceof/an
-  local.tee $0
-  if
-   local.get $0
-   call $~lib/rt/itcms/__visit
-  end
-  global.get $instanceof/child
-  local.tee $0
-  if
-   local.get $0
-   call $~lib/rt/itcms/__visit
-  end
-  global.get $instanceof/childAsParent
-  local.tee $0
-  if
-   local.get $0
-   call $~lib/rt/itcms/__visit
-  end
-  global.get $instanceof/animal
-  local.tee $0
-  if
-   local.get $0
-   call $~lib/rt/itcms/__visit
-  end
-  global.get $instanceof/cat
-  local.tee $0
-  if
-   local.get $0
-   call $~lib/rt/itcms/__visit
-  end
-  global.get $instanceof/blackcat
-  local.tee $0
-  if
-   local.get $0
-   call $~lib/rt/itcms/__visit
-  end
-  global.get $instanceof/nullableAnimal
-  local.tee $0
-  if
-   local.get $0
-   call $~lib/rt/itcms/__visit
-  end
-  global.get $instanceof/nullableCat
-  local.tee $0
-  if
-   local.get $0
-   call $~lib/rt/itcms/__visit
-  end
-  global.get $instanceof/nullableBlackcat
-  local.tee $0
-  if
-   local.get $0
-   call $~lib/rt/itcms/__visit
-  end
-  global.get $instanceof/w
-  local.tee $0
-  if
-   local.get $0
-   call $~lib/rt/itcms/__visit
-  end
-  global.get $instanceof/x
-  local.tee $0
-  if
-   local.get $0
-   call $~lib/rt/itcms/__visit
-  end
-  global.get $instanceof/y
-  local.tee $0
-  if
-   local.get $0
-   call $~lib/rt/itcms/__visit
-  end
-  global.get $instanceof/z
-  local.tee $0
-  if
-   local.get $0
-   call $~lib/rt/itcms/__visit
-  end
-  global.get $~lib/rt/itcms/pinSpace
-  local.tee $1
+  local.get $0
   i32.load offset=4
   i32.const -4
   i32.and
-  local.set $0
-  loop $while-continue|0
+  local.tee $1
+  i32.eqz
+  if
    local.get $0
-   local.get $1
-   i32.ne
+   i32.load offset=8
+   i32.eqz
+   local.get $0
+   i32.const 33312
+   i32.lt_u
+   i32.and
+   i32.eqz
    if
-    local.get $0
-    i32.load offset=4
-    i32.const 3
-    i32.and
-    i32.const 3
-    i32.ne
-    if
-     i32.const 0
-     i32.const 96
-     i32.const 159
-     i32.const 16
-     call $~lib/builtins/abort
-     unreachable
-    end
-    local.get $0
-    i32.const 20
-    i32.add
-    call $~lib/rt/__visit_members
-    local.get $0
-    i32.load offset=4
-    i32.const -4
-    i32.and
-    local.set $0
-    br $while-continue|0
+    i32.const 0
+    i32.const 96
+    i32.const 127
+    i32.const 18
+    call $~lib/builtins/abort
+    unreachable
    end
+   return
   end
- )
- (func $~lib/rt/itcms/Object#linkTo (param $0 i32) (param $1 i32) (param $2 i32)
-  (local $3 i32)
-  local.get $1
+  local.get $0
   i32.load offset=8
-  local.set $3
+  local.tee $0
+  i32.eqz
+  if
+   i32.const 0
+   i32.const 96
+   i32.const 131
+   i32.const 16
+   call $~lib/builtins/abort
+   unreachable
+  end
+  local.get $1
+  local.get $0
+  i32.store offset=8
   local.get $0
   local.get $1
-  local.get $2
-  i32.or
-  i32.store offset=4
   local.get $0
-  local.get $3
-  i32.store offset=8
-  local.get $3
-  local.get $0
-  local.get $3
   i32.load offset=4
   i32.const 3
   i32.and
   i32.or
   i32.store offset=4
-  local.get $1
-  local.get $0
-  i32.store offset=8
  )
- (func $~lib/rt/itcms/__visit (param $0 i32)
+ (func $~lib/rt/itcms/Object#makeGray (param $0 i32)
   (local $1 i32)
   (local $2 i32)
+  (local $3 i32)
   local.get $0
+  global.get $~lib/rt/itcms/iter
+  i32.eq
   if
-   global.get $~lib/rt/itcms/white
    local.get $0
-   i32.const 20
-   i32.sub
-   local.tee $0
-   i32.load offset=4
-   i32.const 3
-   i32.and
-   i32.eq
-   if
-    local.get $0
-    global.get $~lib/rt/itcms/iter
-    i32.eq
-    if
-     local.get $0
-     i32.load offset=8
-     local.tee $1
-     if (result i32)
-      local.get $1
-     else
-      i32.const 0
-      i32.const 96
-      i32.const 147
-      i32.const 30
-      call $~lib/builtins/abort
-      unreachable
-     end
-     global.set $~lib/rt/itcms/iter
-    end
-    block $__inlined_func$~lib/rt/itcms/Object#unlink$73
-     local.get $0
-     i32.load offset=4
-     i32.const -4
-     i32.and
-     local.tee $2
-     i32.eqz
-     if
-      local.get $0
-      i32.load offset=8
-      i32.eqz
-      local.get $0
-      i32.const 33312
-      i32.lt_u
-      i32.and
-      i32.eqz
-      if
-       i32.const 0
-       i32.const 96
-       i32.const 127
-       i32.const 18
-       call $~lib/builtins/abort
-       unreachable
-      end
-      br $__inlined_func$~lib/rt/itcms/Object#unlink$73
-     end
-     local.get $0
-     i32.load offset=8
-     local.tee $1
-     i32.eqz
-     if
-      i32.const 0
-      i32.const 96
-      i32.const 131
-      i32.const 16
-      call $~lib/builtins/abort
-      unreachable
-     end
-     local.get $2
-     local.get $1
-     i32.store offset=8
-     local.get $1
-     local.get $2
-     local.get $1
-     i32.load offset=4
-     i32.const 3
-     i32.and
-     i32.or
-     i32.store offset=4
-    end
-    local.get $0
-    global.get $~lib/rt/itcms/toSpace
-    local.get $0
-    i32.load offset=12
-    local.tee $0
-    i32.const 2
-    i32.le_u
-    if (result i32)
-     i32.const 1
-    else
-     local.get $0
-     i32.const 464
-     i32.load
-     i32.gt_u
-     if
-      i32.const 224
-      i32.const 288
-      i32.const 22
-      i32.const 28
-      call $~lib/builtins/abort
-      unreachable
-     end
-     local.get $0
-     i32.const 2
-     i32.shl
-     i32.const 468
-     i32.add
-     i32.load
-     i32.const 32
-     i32.and
-    end
-    if (result i32)
-     global.get $~lib/rt/itcms/white
-     i32.eqz
-    else
-     i32.const 2
-    end
-    call $~lib/rt/itcms/Object#linkTo
-    global.get $~lib/rt/itcms/visitCount
-    i32.const 1
-    i32.add
-    global.set $~lib/rt/itcms/visitCount
+   i32.load offset=8
+   local.tee $2
+   if (result i32)
+    local.get $2
+   else
+    i32.const 0
+    i32.const 96
+    i32.const 147
+    i32.const 30
+    call $~lib/builtins/abort
+    unreachable
    end
+   global.set $~lib/rt/itcms/iter
   end
+  local.get $0
+  call $~lib/rt/itcms/Object#unlink
+  global.get $~lib/rt/itcms/toSpace
+  local.set $2
+  local.get $0
+  i32.load offset=12
+  local.tee $1
+  i32.const 2
+  i32.le_u
+  if (result i32)
+   i32.const 1
+  else
+   local.get $1
+   i32.const 464
+   i32.load
+   i32.gt_u
+   if
+    i32.const 224
+    i32.const 288
+    i32.const 22
+    i32.const 28
+    call $~lib/builtins/abort
+    unreachable
+   end
+   local.get $1
+   i32.const 2
+   i32.shl
+   i32.const 468
+   i32.add
+   i32.load
+   i32.const 32
+   i32.and
+  end
+  if (result i32)
+   global.get $~lib/rt/itcms/white
+   i32.eqz
+  else
+   i32.const 2
+  end
+  local.set $3
+  local.get $2
+  i32.load offset=8
+  local.set $1
+  local.get $0
+  local.get $2
+  local.get $3
+  i32.or
+  i32.store offset=4
+  local.get $0
+  local.get $1
+  i32.store offset=8
+  local.get $1
+  local.get $0
+  local.get $1
+  i32.load offset=4
+  i32.const 3
+  i32.and
+  i32.or
+  i32.store offset=4
+  local.get $2
+  local.get $0
+  i32.store offset=8
  )
  (func $~lib/rt/tlsf/removeBlock (param $0 i32) (param $1 i32)
   (local $2 i32)
@@ -993,92 +842,75 @@
   global.get $~lib/rt/itcms/threshold
   i32.ge_u
   if
-   block $__inlined_func$~lib/rt/itcms/interrupt$26
+   block $__inlined_func$~lib/rt/itcms/interrupt$4
     i32.const 2048
     local.set $1
     loop $do-loop|0
      local.get $1
-     block $__inlined_func$~lib/rt/itcms/step$78 (result i32)
-      block $break|0
-       block $case2|0
-        block $case1|0
-         block $case0|0
-          global.get $~lib/rt/itcms/state
-          br_table $case0|0 $case1|0 $case2|0 $break|0
-         end
-         i32.const 1
-         global.set $~lib/rt/itcms/state
-         i32.const 0
-         global.set $~lib/rt/itcms/visitCount
-         call $~lib/rt/itcms/visitRoots
-         global.get $~lib/rt/itcms/toSpace
-         global.set $~lib/rt/itcms/iter
-         global.get $~lib/rt/itcms/visitCount
-         br $__inlined_func$~lib/rt/itcms/step$78
-        end
-        global.get $~lib/rt/itcms/white
-        i32.eqz
-        local.set $2
-        global.get $~lib/rt/itcms/iter
-        i32.load offset=4
-        i32.const -4
-        i32.and
-        local.set $1
-        loop $while-continue|1
-         local.get $1
-         global.get $~lib/rt/itcms/toSpace
-         i32.ne
-         if
-          local.get $1
-          global.set $~lib/rt/itcms/iter
-          local.get $2
-          local.get $1
-          i32.load offset=4
-          i32.const 3
-          i32.and
-          i32.ne
-          if
-           local.get $1
-           local.get $1
-           i32.load offset=4
-           i32.const -4
-           i32.and
-           local.get $2
-           i32.or
-           i32.store offset=4
-           i32.const 0
-           global.set $~lib/rt/itcms/visitCount
-           local.get $1
-           i32.const 20
-           i32.add
-           call $~lib/rt/__visit_members
-           global.get $~lib/rt/itcms/visitCount
-           br $__inlined_func$~lib/rt/itcms/step$78
+     block $__inlined_func$~lib/rt/itcms/step$55 (result i32)
+      block $folding-inner0
+       block $break|0
+        block $case2|0
+         block $case1|0
+          block $case0|0
+           global.get $~lib/rt/itcms/state
+           br_table $case0|0 $case1|0 $case2|0 $break|0
           end
-          local.get $1
+          i32.const 1
+          global.set $~lib/rt/itcms/state
+          i32.const 0
+          global.set $~lib/rt/itcms/visitCount
+          call $~lib/rt/__visit_globals
+          global.get $~lib/rt/itcms/pinSpace
+          local.tee $2
           i32.load offset=4
           i32.const -4
           i32.and
           local.set $1
-          br $while-continue|1
+          loop $while-continue|0
+           local.get $1
+           local.get $2
+           i32.ne
+           if
+            local.get $1
+            i32.load offset=4
+            i32.const 3
+            i32.and
+            i32.const 3
+            i32.ne
+            br_if $folding-inner0
+            local.get $1
+            i32.const 20
+            i32.add
+            call $~lib/rt/__visit_members
+            local.get $1
+            i32.load offset=4
+            i32.const -4
+            i32.and
+            local.set $1
+            br $while-continue|0
+           end
+          end
+          global.get $~lib/rt/itcms/toSpace
+          global.set $~lib/rt/itcms/iter
+          global.get $~lib/rt/itcms/visitCount
+          br $__inlined_func$~lib/rt/itcms/step$55
          end
-        end
-        i32.const 0
-        global.set $~lib/rt/itcms/visitCount
-        call $~lib/rt/itcms/visitRoots
-        global.get $~lib/rt/itcms/iter
-        i32.load offset=4
-        i32.const -4
-        i32.and
-        local.tee $1
-        global.get $~lib/rt/itcms/toSpace
-        i32.eq
-        if
-         loop $while-continue|2
+         global.get $~lib/rt/itcms/white
+         i32.eqz
+         local.set $2
+         global.get $~lib/rt/itcms/iter
+         i32.load offset=4
+         i32.const -4
+         i32.and
+         local.set $1
+         loop $while-continue|1
           local.get $1
           global.get $~lib/rt/itcms/toSpace
           i32.ne
           if
+           local.get $1
+           global.set $~lib/rt/itcms/iter
            local.get $2
            local.get $1
            i32.load offset=4
@@ -1094,147 +926,233 @@
             local.get $2
             i32.or
             i32.store offset=4
+            i32.const 0
+            global.set $~lib/rt/itcms/visitCount
             local.get $1
             i32.const 20
             i32.add
             call $~lib/rt/__visit_members
+            global.get $~lib/rt/itcms/visitCount
+            br $__inlined_func$~lib/rt/itcms/step$55
            end
            local.get $1
            i32.load offset=4
            i32.const -4
            i32.and
            local.set $1
-           br $while-continue|2
+           br $while-continue|1
           end
          end
-         global.get $~lib/rt/itcms/fromSpace
+         i32.const 0
+         global.set $~lib/rt/itcms/visitCount
+         call $~lib/rt/__visit_globals
+         global.get $~lib/rt/itcms/pinSpace
+         local.tee $3
+         i32.load offset=4
+         i32.const -4
+         i32.and
          local.set $1
+         loop $while-continue|00
+          local.get $1
+          local.get $3
+          i32.ne
+          if
+           local.get $1
+           i32.load offset=4
+           i32.const 3
+           i32.and
+           i32.const 3
+           i32.ne
+           br_if $folding-inner0
+           local.get $1
+           i32.const 20
+           i32.add
+           call $~lib/rt/__visit_members
+           local.get $1
+           i32.load offset=4
+           i32.const -4
+           i32.and
+           local.set $1
+           br $while-continue|00
+          end
+         end
+         global.get $~lib/rt/itcms/iter
+         i32.load offset=4
+         i32.const -4
+         i32.and
+         local.tee $1
          global.get $~lib/rt/itcms/toSpace
-         global.set $~lib/rt/itcms/fromSpace
-         local.get $1
-         global.set $~lib/rt/itcms/toSpace
-         local.get $2
-         global.set $~lib/rt/itcms/white
+         i32.eq
+         if
+          loop $while-continue|2
+           local.get $1
+           global.get $~lib/rt/itcms/toSpace
+           i32.ne
+           if
+            local.get $2
+            local.get $1
+            i32.load offset=4
+            i32.const 3
+            i32.and
+            i32.ne
+            if
+             local.get $1
+             local.get $1
+             i32.load offset=4
+             i32.const -4
+             i32.and
+             local.get $2
+             i32.or
+             i32.store offset=4
+             local.get $1
+             i32.const 20
+             i32.add
+             call $~lib/rt/__visit_members
+            end
+            local.get $1
+            i32.load offset=4
+            i32.const -4
+            i32.and
+            local.set $1
+            br $while-continue|2
+           end
+          end
+          global.get $~lib/rt/itcms/fromSpace
+          local.set $1
+          global.get $~lib/rt/itcms/toSpace
+          global.set $~lib/rt/itcms/fromSpace
+          local.get $1
+          global.set $~lib/rt/itcms/toSpace
+          local.get $2
+          global.set $~lib/rt/itcms/white
+          local.get $1
+          i32.load offset=4
+          i32.const -4
+          i32.and
+          global.set $~lib/rt/itcms/iter
+          i32.const 2
+          global.set $~lib/rt/itcms/state
+         end
+         global.get $~lib/rt/itcms/visitCount
+         br $__inlined_func$~lib/rt/itcms/step$55
+        end
+        global.get $~lib/rt/itcms/iter
+        local.tee $1
+        global.get $~lib/rt/itcms/toSpace
+        i32.ne
+        if
          local.get $1
          i32.load offset=4
          i32.const -4
          i32.and
          global.set $~lib/rt/itcms/iter
-         i32.const 2
-         global.set $~lib/rt/itcms/state
-        end
-        global.get $~lib/rt/itcms/visitCount
-        br $__inlined_func$~lib/rt/itcms/step$78
-       end
-       global.get $~lib/rt/itcms/iter
-       local.tee $1
-       global.get $~lib/rt/itcms/toSpace
-       i32.ne
-       if
-        local.get $1
-        i32.load offset=4
-        i32.const -4
-        i32.and
-        global.set $~lib/rt/itcms/iter
-        global.get $~lib/rt/itcms/white
-        i32.eqz
-        local.get $1
-        i32.load offset=4
-        i32.const 3
-        i32.and
-        i32.ne
-        if
-         i32.const 0
-         i32.const 96
-         i32.const 229
-         i32.const 20
-         call $~lib/builtins/abort
-         unreachable
-        end
-        local.get $1
-        i32.const 33312
-        i32.lt_u
-        if
+         global.get $~lib/rt/itcms/white
+         i32.eqz
          local.get $1
-         i32.const 0
-         i32.store offset=4
-         local.get $1
-         i32.const 0
-         i32.store offset=8
-        else
-         global.get $~lib/rt/itcms/total
-         local.get $1
-         i32.load
-         i32.const -4
+         i32.load offset=4
+         i32.const 3
          i32.and
-         i32.const 4
-         i32.add
-         i32.sub
-         global.set $~lib/rt/itcms/total
-         local.get $1
-         i32.const 4
-         i32.add
-         local.tee $2
-         i32.const 33312
-         i32.ge_u
+         i32.ne
          if
-          global.get $~lib/rt/tlsf/ROOT
-          i32.eqz
-          if
-           call $~lib/rt/tlsf/initialize
-          end
-          global.get $~lib/rt/tlsf/ROOT
-          local.set $3
-          local.get $2
-          i32.const 4
-          i32.sub
-          local.set $1
-          local.get $2
-          i32.const 15
+          i32.const 0
+          i32.const 96
+          i32.const 229
+          i32.const 20
+          call $~lib/builtins/abort
+          unreachable
+         end
+         local.get $1
+         i32.const 33312
+         i32.lt_u
+         if
+          local.get $1
+          i32.const 0
+          i32.store offset=4
+          local.get $1
+          i32.const 0
+          i32.store offset=8
+         else
+          global.get $~lib/rt/itcms/total
+          local.get $1
+          i32.load
+          i32.const -4
           i32.and
-          i32.const 1
-          local.get $2
-          select
-          if (result i32)
+          i32.const 4
+          i32.add
+          i32.sub
+          global.set $~lib/rt/itcms/total
+          local.get $1
+          i32.const 4
+          i32.add
+          local.tee $2
+          i32.const 33312
+          i32.ge_u
+          if
+           global.get $~lib/rt/tlsf/ROOT
+           i32.eqz
+           if
+            call $~lib/rt/tlsf/initialize
+           end
+           global.get $~lib/rt/tlsf/ROOT
+           local.set $3
+           local.get $2
+           i32.const 4
+           i32.sub
+           local.set $1
+           local.get $2
+           i32.const 15
+           i32.and
            i32.const 1
-          else
+           local.get $2
+           select
+           if (result i32)
+            i32.const 1
+           else
+            local.get $1
+            i32.load
+            i32.const 1
+            i32.and
+           end
+           if
+            i32.const 0
+            i32.const 368
+            i32.const 532
+            i32.const 3
+            call $~lib/builtins/abort
+            unreachable
+           end
+           local.get $1
            local.get $1
            i32.load
            i32.const 1
-           i32.and
+           i32.or
+           i32.store
+           local.get $3
+           local.get $1
+           call $~lib/rt/tlsf/insertBlock
           end
-          if
-           i32.const 0
-           i32.const 368
-           i32.const 532
-           i32.const 3
-           call $~lib/builtins/abort
-           unreachable
-          end
-          local.get $1
-          local.get $1
-          i32.load
-          i32.const 1
-          i32.or
-          i32.store
-          local.get $3
-          local.get $1
-          call $~lib/rt/tlsf/insertBlock
          end
+         i32.const 10
+         br $__inlined_func$~lib/rt/itcms/step$55
         end
-        i32.const 10
-        br $__inlined_func$~lib/rt/itcms/step$78
+        global.get $~lib/rt/itcms/toSpace
+        global.get $~lib/rt/itcms/toSpace
+        i32.store offset=4
+        global.get $~lib/rt/itcms/toSpace
+        global.get $~lib/rt/itcms/toSpace
+        i32.store offset=8
+        i32.const 0
+        global.set $~lib/rt/itcms/state
        end
-       global.get $~lib/rt/itcms/toSpace
-       global.get $~lib/rt/itcms/toSpace
-       i32.store offset=4
-       global.get $~lib/rt/itcms/toSpace
-       global.get $~lib/rt/itcms/toSpace
-       i32.store offset=8
        i32.const 0
-       global.set $~lib/rt/itcms/state
+       br $__inlined_func$~lib/rt/itcms/step$55
       end
       i32.const 0
+      i32.const 96
+      i32.const 159
+      i32.const 16
+      call $~lib/builtins/abort
+      unreachable
      end
      i32.sub
      local.set $1
@@ -1247,7 +1165,7 @@
       i32.const 1024
       i32.add
       global.set $~lib/rt/itcms/threshold
-      br $__inlined_func$~lib/rt/itcms/interrupt$26
+      br $__inlined_func$~lib/rt/itcms/interrupt$4
      end
      local.get $1
      i32.const 0
@@ -1410,10 +1328,29 @@
   local.get $1
   i32.const 0
   i32.store offset=16
-  local.get $1
   global.get $~lib/rt/itcms/fromSpace
+  local.tee $2
+  i32.load offset=8
+  local.set $0
+  local.get $1
   global.get $~lib/rt/itcms/white
-  call $~lib/rt/itcms/Object#linkTo
+  local.get $2
+  i32.or
+  i32.store offset=4
+  local.get $1
+  local.get $0
+  i32.store offset=8
+  local.get $0
+  local.get $1
+  local.get $0
+  i32.load offset=4
+  i32.const 3
+  i32.and
+  i32.or
+  i32.store offset=4
+  local.get $2
+  local.get $1
+  i32.store offset=8
   global.get $~lib/rt/itcms/total
   local.get $1
   i32.load
@@ -1467,28 +1404,16 @@
   local.get $0
   if (result i32)
    local.get $0
-   i32.const 18
+   i32.const 8
+   i32.sub
+   i32.load
+   local.tee $0
    i32.const 17
-   call $byn$mgfn-shared$~anyinstanceof|instanceof/Child
-  else
-   i32.const 0
-  end
-  i32.eqz
-  if
-   i32.const 0
-   i32.const 432
-   i32.const 12
-   i32.const 5
-   call $~lib/builtins/abort
-   unreachable
-  end
- )
- (func $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Z>" (param $0 i32)
-  local.get $0
-  if (result i32)
+   i32.eq
    local.get $0
    i32.const 18
-   call $byn$mgfn-shared$~instanceof|instanceof/B
+   i32.eq
+   i32.or
   else
    i32.const 0
   end
@@ -1506,9 +1431,16 @@
   local.get $0
   if (result i32)
    local.get $0
-   i32.const 18
+   i32.const 8
+   i32.sub
+   i32.load
+   local.tee $0
    i32.const 17
-   call $byn$mgfn-shared$~anyinstanceof|instanceof/Child
+   i32.eq
+   local.get $0
+   i32.const 18
+   i32.eq
+   i32.or
   else
    i32.const 0
   end
@@ -1525,8 +1457,11 @@
   local.get $0
   if (result i32)
    local.get $0
+   i32.const 8
+   i32.sub
+   i32.load
    i32.const 18
-   call $byn$mgfn-shared$~instanceof|instanceof/B
+   i32.eq
   else
    i32.const 0
   end
@@ -1539,7 +1474,360 @@
    unreachable
   end
  )
+ (func $~instanceof|instanceof/Cat (param $0 i32) (result i32)
+  local.get $0
+  i32.const 8
+  i32.sub
+  i32.load
+  local.tee $0
+  i32.const 13
+  i32.eq
+  local.get $0
+  i32.const 14
+  i32.eq
+  i32.or
+  i32.eqz
+  if
+   i32.const 0
+   return
+  end
+  i32.const 1
+ )
+ (func $~instanceof|instanceof/BlackCat (param $0 i32) (result i32)
+  local.get $0
+  i32.const 8
+  i32.sub
+  i32.load
+  i32.const 14
+  i32.ne
+  if
+   i32.const 0
+   return
+  end
+  i32.const 1
+ )
+ (func $~lib/rt/__visit_globals
+  (local $0 i32)
+  global.get $instanceof/a
+  local.tee $0
+  if
+   global.get $~lib/rt/itcms/white
+   local.get $0
+   i32.const 20
+   i32.sub
+   local.tee $0
+   i32.load offset=4
+   i32.const 3
+   i32.and
+   i32.eq
+   if
+    local.get $0
+    call $~lib/rt/itcms/Object#makeGray
+    global.get $~lib/rt/itcms/visitCount
+    i32.const 1
+    i32.add
+    global.set $~lib/rt/itcms/visitCount
+   end
+  end
+  global.get $instanceof/b
+  local.tee $0
+  if
+   global.get $~lib/rt/itcms/white
+   local.get $0
+   i32.const 20
+   i32.sub
+   local.tee $0
+   i32.load offset=4
+   i32.const 3
+   i32.and
+   i32.eq
+   if
+    local.get $0
+    call $~lib/rt/itcms/Object#makeGray
+    global.get $~lib/rt/itcms/visitCount
+    i32.const 1
+    i32.add
+    global.set $~lib/rt/itcms/visitCount
+   end
+  end
+  global.get $instanceof/an
+  local.tee $0
+  if
+   global.get $~lib/rt/itcms/white
+   local.get $0
+   i32.const 20
+   i32.sub
+   local.tee $0
+   i32.load offset=4
+   i32.const 3
+   i32.and
+   i32.eq
+   if
+    local.get $0
+    call $~lib/rt/itcms/Object#makeGray
+    global.get $~lib/rt/itcms/visitCount
+    i32.const 1
+    i32.add
+    global.set $~lib/rt/itcms/visitCount
+   end
+  end
+  global.get $instanceof/child
+  local.tee $0
+  if
+   global.get $~lib/rt/itcms/white
+   local.get $0
+   i32.const 20
+   i32.sub
+   local.tee $0
+   i32.load offset=4
+   i32.const 3
+   i32.and
+   i32.eq
+   if
+    local.get $0
+    call $~lib/rt/itcms/Object#makeGray
+    global.get $~lib/rt/itcms/visitCount
+    i32.const 1
+    i32.add
+    global.set $~lib/rt/itcms/visitCount
+   end
+  end
+  global.get $instanceof/childAsParent
+  local.tee $0
+  if
+   global.get $~lib/rt/itcms/white
+   local.get $0
+   i32.const 20
+   i32.sub
+   local.tee $0
+   i32.load offset=4
+   i32.const 3
+   i32.and
+   i32.eq
+   if
+    local.get $0
+    call $~lib/rt/itcms/Object#makeGray
+    global.get $~lib/rt/itcms/visitCount
+    i32.const 1
+    i32.add
+    global.set $~lib/rt/itcms/visitCount
+   end
+  end
+  global.get $instanceof/animal
+  local.tee $0
+  if
+   global.get $~lib/rt/itcms/white
+   local.get $0
+   i32.const 20
+   i32.sub
+   local.tee $0
+   i32.load offset=4
+   i32.const 3
+   i32.and
+   i32.eq
+   if
+    local.get $0
+    call $~lib/rt/itcms/Object#makeGray
+    global.get $~lib/rt/itcms/visitCount
+    i32.const 1
+    i32.add
+    global.set $~lib/rt/itcms/visitCount
+   end
+  end
+  global.get $instanceof/cat
+  local.tee $0
+  if
+   global.get $~lib/rt/itcms/white
+   local.get $0
+   i32.const 20
+   i32.sub
+   local.tee $0
+   i32.load offset=4
+   i32.const 3
+   i32.and
+   i32.eq
+   if
+    local.get $0
+    call $~lib/rt/itcms/Object#makeGray
+    global.get $~lib/rt/itcms/visitCount
+    i32.const 1
+    i32.add
+    global.set $~lib/rt/itcms/visitCount
+   end
+  end
+  global.get $instanceof/blackcat
+  local.tee $0
+  if
+   global.get $~lib/rt/itcms/white
+   local.get $0
+   i32.const 20
+   i32.sub
+   local.tee $0
+   i32.load offset=4
+   i32.const 3
+   i32.and
+   i32.eq
+   if
+    local.get $0
+    call $~lib/rt/itcms/Object#makeGray
+    global.get $~lib/rt/itcms/visitCount
+    i32.const 1
+    i32.add
+    global.set $~lib/rt/itcms/visitCount
+   end
+  end
+  global.get $instanceof/nullableAnimal
+  local.tee $0
+  if
+   global.get $~lib/rt/itcms/white
+   local.get $0
+   i32.const 20
+   i32.sub
+   local.tee $0
+   i32.load offset=4
+   i32.const 3
+   i32.and
+   i32.eq
+   if
+    local.get $0
+    call $~lib/rt/itcms/Object#makeGray
+    global.get $~lib/rt/itcms/visitCount
+    i32.const 1
+    i32.add
+    global.set $~lib/rt/itcms/visitCount
+   end
+  end
+  global.get $instanceof/nullableCat
+  local.tee $0
+  if
+   global.get $~lib/rt/itcms/white
+   local.get $0
+   i32.const 20
+   i32.sub
+   local.tee $0
+   i32.load offset=4
+   i32.const 3
+   i32.and
+   i32.eq
+   if
+    local.get $0
+    call $~lib/rt/itcms/Object#makeGray
+    global.get $~lib/rt/itcms/visitCount
+    i32.const 1
+    i32.add
+    global.set $~lib/rt/itcms/visitCount
+   end
+  end
+  global.get $instanceof/nullableBlackcat
+  local.tee $0
+  if
+   global.get $~lib/rt/itcms/white
+   local.get $0
+   i32.const 20
+   i32.sub
+   local.tee $0
+   i32.load offset=4
+   i32.const 3
+   i32.and
+   i32.eq
+   if
+    local.get $0
+    call $~lib/rt/itcms/Object#makeGray
+    global.get $~lib/rt/itcms/visitCount
+    i32.const 1
+    i32.add
+    global.set $~lib/rt/itcms/visitCount
+   end
+  end
+  global.get $instanceof/w
+  local.tee $0
+  if
+   global.get $~lib/rt/itcms/white
+   local.get $0
+   i32.const 20
+   i32.sub
+   local.tee $0
+   i32.load offset=4
+   i32.const 3
+   i32.and
+   i32.eq
+   if
+    local.get $0
+    call $~lib/rt/itcms/Object#makeGray
+    global.get $~lib/rt/itcms/visitCount
+    i32.const 1
+    i32.add
+    global.set $~lib/rt/itcms/visitCount
+   end
+  end
+  global.get $instanceof/x
+  local.tee $0
+  if
+   global.get $~lib/rt/itcms/white
+   local.get $0
+   i32.const 20
+   i32.sub
+   local.tee $0
+   i32.load offset=4
+   i32.const 3
+   i32.and
+   i32.eq
+   if
+    local.get $0
+    call $~lib/rt/itcms/Object#makeGray
+    global.get $~lib/rt/itcms/visitCount
+    i32.const 1
+    i32.add
+    global.set $~lib/rt/itcms/visitCount
+   end
+  end
+  global.get $instanceof/y
+  local.tee $0
+  if
+   global.get $~lib/rt/itcms/white
+   local.get $0
+   i32.const 20
+   i32.sub
+   local.tee $0
+   i32.load offset=4
+   i32.const 3
+   i32.and
+   i32.eq
+   if
+    local.get $0
+    call $~lib/rt/itcms/Object#makeGray
+    global.get $~lib/rt/itcms/visitCount
+    i32.const 1
+    i32.add
+    global.set $~lib/rt/itcms/visitCount
+   end
+  end
+  global.get $instanceof/z
+  local.tee $0
+  if
+   global.get $~lib/rt/itcms/white
+   local.get $0
+   i32.const 20
+   i32.sub
+   local.tee $0
+   i32.load offset=4
+   i32.const 3
+   i32.and
+   i32.eq
+   if
+    local.get $0
+    call $~lib/rt/itcms/Object#makeGray
+    global.get $~lib/rt/itcms/visitCount
+    i32.const 1
+    i32.add
+    global.set $~lib/rt/itcms/visitCount
+   end
+  end
+ )
  (func $~lib/rt/__visit_members (param $0 i32)
+  (local $1 i32)
+  (local $2 i32)
+  (local $3 i32)
   block $invalid
    block $instanceof/Z
     block $~lib/arraybuffer/ArrayBufferView
@@ -1551,7 +1839,106 @@
     end
     local.get $0
     i32.load
-    return_call $~lib/rt/itcms/__visit
+    local.tee $0
+    if
+     global.get $~lib/rt/itcms/white
+     local.get $0
+     i32.const 20
+     i32.sub
+     local.tee $0
+     i32.load offset=4
+     i32.const 3
+     i32.and
+     i32.eq
+     if
+      local.get $0
+      global.get $~lib/rt/itcms/iter
+      i32.eq
+      if
+       local.get $0
+       i32.load offset=8
+       local.tee $2
+       if (result i32)
+        local.get $2
+       else
+        i32.const 0
+        i32.const 96
+        i32.const 147
+        i32.const 30
+        call $~lib/builtins/abort
+        unreachable
+       end
+       global.set $~lib/rt/itcms/iter
+      end
+      local.get $0
+      call $~lib/rt/itcms/Object#unlink
+      global.get $~lib/rt/itcms/toSpace
+      local.set $2
+      local.get $0
+      i32.load offset=12
+      local.tee $1
+      i32.const 2
+      i32.le_u
+      if (result i32)
+       i32.const 1
+      else
+       local.get $1
+       i32.const 464
+       i32.load
+       i32.gt_u
+       if
+        i32.const 224
+        i32.const 288
+        i32.const 22
+        i32.const 28
+        call $~lib/builtins/abort
+        unreachable
+       end
+       local.get $1
+       i32.const 2
+       i32.shl
+       i32.const 468
+       i32.add
+       i32.load
+       i32.const 32
+       i32.and
+      end
+      if (result i32)
+       global.get $~lib/rt/itcms/white
+       i32.eqz
+      else
+       i32.const 2
+      end
+      local.set $3
+      local.get $2
+      i32.load offset=8
+      local.set $1
+      local.get $0
+      local.get $2
+      local.get $3
+      i32.or
+      i32.store offset=4
+      local.get $0
+      local.get $1
+      i32.store offset=8
+      local.get $1
+      local.get $0
+      local.get $1
+      i32.load offset=4
+      i32.const 3
+      i32.and
+      i32.or
+      i32.store offset=4
+      local.get $2
+      local.get $0
+      i32.store offset=8
+      global.get $~lib/rt/itcms/visitCount
+      i32.const 1
+      i32.add
+      global.set $~lib/rt/itcms/visitCount
+     end
+    end
+    return
    end
    return
   end
@@ -1607,8 +1994,11 @@
   local.tee $0
   if (result i32)
    local.get $0
+   i32.const 8
+   i32.sub
+   i32.load
    i32.const 5
-   call $byn$mgfn-shared$~instanceof|instanceof/B
+   i32.eq
   else
    i32.const 0
   end
@@ -1641,8 +2031,11 @@
   local.tee $0
   if (result i32)
    local.get $0
+   i32.const 8
+   i32.sub
+   i32.load
    i32.const 9
-   call $byn$mgfn-shared$~instanceof|instanceof/B
+   i32.eq
   else
    i32.const 0
   end
@@ -1659,9 +2052,16 @@
   local.tee $0
   if (result i32)
    local.get $0
-   i32.const 9
+   i32.const 8
+   i32.sub
+   i32.load
+   local.tee $0
    i32.const 7
-   call $byn$mgfn-shared$~anyinstanceof|instanceof/Child
+   i32.eq
+   local.get $0
+   i32.const 9
+   i32.eq
+   i32.or
   else
    i32.const 0
   end
@@ -1687,9 +2087,7 @@
   local.tee $0
   if (result i32)
    local.get $0
-   i32.const 14
-   i32.const 13
-   call $byn$mgfn-shared$~anyinstanceof|instanceof/Child
+   call $~instanceof|instanceof/Cat
   else
    i32.const 0
   end
@@ -1705,8 +2103,7 @@
   local.tee $0
   if (result i32)
    local.get $0
-   i32.const 14
-   call $byn$mgfn-shared$~instanceof|instanceof/B
+   call $~instanceof|instanceof/BlackCat
   else
    i32.const 0
   end
@@ -1722,9 +2119,7 @@
   local.tee $0
   if (result i32)
    local.get $0
-   i32.const 14
-   i32.const 13
-   call $byn$mgfn-shared$~anyinstanceof|instanceof/Child
+   call $~instanceof|instanceof/Cat
   else
    i32.const 0
   end
@@ -1741,8 +2136,7 @@
   local.tee $0
   if (result i32)
    local.get $0
-   i32.const 14
-   call $byn$mgfn-shared$~instanceof|instanceof/B
+   call $~instanceof|instanceof/BlackCat
   else
    i32.const 0
   end
@@ -1758,9 +2152,7 @@
   local.tee $0
   if (result i32)
    local.get $0
-   i32.const 14
-   i32.const 13
-   call $byn$mgfn-shared$~anyinstanceof|instanceof/Child
+   call $~instanceof|instanceof/Cat
   else
    i32.const 0
   end
@@ -1777,8 +2169,7 @@
   local.tee $0
   if (result i32)
    local.get $0
-   i32.const 14
-   call $byn$mgfn-shared$~instanceof|instanceof/B
+   call $~instanceof|instanceof/BlackCat
   else
    i32.const 0
   end
@@ -1814,9 +2205,7 @@
   local.tee $0
   if (result i32)
    local.get $0
-   i32.const 14
-   i32.const 13
-   call $byn$mgfn-shared$~anyinstanceof|instanceof/Child
+   call $~instanceof|instanceof/Cat
   else
    i32.const 0
   end
@@ -1832,8 +2221,7 @@
   local.tee $0
   if (result i32)
    local.get $0
-   i32.const 14
-   call $byn$mgfn-shared$~instanceof|instanceof/B
+   call $~instanceof|instanceof/BlackCat
   else
    i32.const 0
   end
@@ -1859,9 +2247,7 @@
   local.tee $0
   if (result i32)
    local.get $0
-   i32.const 14
-   i32.const 13
-   call $byn$mgfn-shared$~anyinstanceof|instanceof/Child
+   call $~instanceof|instanceof/Cat
   else
    i32.const 0
   end
@@ -1878,8 +2264,7 @@
   local.tee $0
   if (result i32)
    local.get $0
-   i32.const 14
-   call $byn$mgfn-shared$~instanceof|instanceof/B
+   call $~instanceof|instanceof/BlackCat
   else
    i32.const 0
   end
@@ -1905,9 +2290,7 @@
   local.tee $0
   if (result i32)
    local.get $0
-   i32.const 14
-   i32.const 13
-   call $byn$mgfn-shared$~anyinstanceof|instanceof/Child
+   call $~instanceof|instanceof/Cat
   else
    i32.const 0
   end
@@ -1924,8 +2307,7 @@
   local.tee $0
   if (result i32)
    local.get $0
-   i32.const 14
-   call $byn$mgfn-shared$~instanceof|instanceof/B
+   call $~instanceof|instanceof/BlackCat
   else
    i32.const 0
   end
@@ -1951,13 +2333,144 @@
   call $~lib/rt/itcms/__new
   global.set $instanceof/z
   global.get $instanceof/w
-  local.tee $0
+  i32.const 15
+  call $"byn$mgfn-shared$instanceof/assertDynamicTrue<~lib/object/Object,instanceof/W>"
+  global.get $instanceof/x
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/X>"
+  global.get $instanceof/y
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/X>"
+  global.get $instanceof/z
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/X>"
+  global.get $instanceof/y
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
+  global.get $instanceof/z
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
+  global.get $instanceof/z
+  i32.const 18
+  call $"byn$mgfn-shared$instanceof/assertDynamicTrue<~lib/object/Object,instanceof/W>"
+  global.get $instanceof/x
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/X>"
+  global.get $instanceof/x
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/X>"
+  global.get $instanceof/y
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/X>"
+  global.get $instanceof/y
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/X>"
+  global.get $instanceof/y
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
+  global.get $instanceof/y
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
+  global.get $instanceof/z
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/X>"
+  global.get $instanceof/z
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/X>"
+  global.get $instanceof/z
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
+  global.get $instanceof/z
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
+  global.get $instanceof/x
+  call $"instanceof/assertDynamicFalse<instanceof/X,instanceof/Y>"
+  global.get $instanceof/x
+  call $"instanceof/assertDynamicFalse<instanceof/X,instanceof/Z>"
+  global.get $instanceof/y
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
+  global.get $instanceof/y
+  call $"instanceof/assertDynamicFalse<instanceof/X,instanceof/Z>"
+  global.get $instanceof/z
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
+  global.get $instanceof/z
+  i32.const 18
+  call $"byn$mgfn-shared$instanceof/assertDynamicTrue<~lib/object/Object,instanceof/W>"
+  global.get $instanceof/y
+  call $"instanceof/assertDynamicFalse<instanceof/X,instanceof/Z>"
+  global.get $instanceof/z
+  i32.const 18
+  call $"byn$mgfn-shared$instanceof/assertDynamicTrue<~lib/object/Object,instanceof/W>"
+  global.get $instanceof/x
+  call $"instanceof/assertDynamicFalse<instanceof/X,instanceof/Y>"
+  global.get $instanceof/x
+  call $"instanceof/assertDynamicFalse<instanceof/X,instanceof/Y>"
+  global.get $instanceof/x
+  call $"instanceof/assertDynamicFalse<instanceof/X,instanceof/Y>"
+  global.get $instanceof/x
+  call $"instanceof/assertDynamicFalse<instanceof/X,instanceof/Y>"
+  global.get $instanceof/y
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
+  global.get $instanceof/y
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
+  global.get $instanceof/y
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
+  global.get $instanceof/y
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
+  global.get $instanceof/z
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
+  global.get $instanceof/z
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
+  global.get $instanceof/z
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
+  global.get $instanceof/z
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
+  global.get $instanceof/x
+  call $"instanceof/assertDynamicFalse<instanceof/X,instanceof/Y>"
+  global.get $instanceof/x
+  call $"instanceof/assertDynamicFalse<instanceof/X,instanceof/Y>"
+  global.get $instanceof/y
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
+  global.get $instanceof/y
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
+  global.get $instanceof/z
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
+  global.get $instanceof/z
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
+  global.get $instanceof/x
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/X>"
+  global.get $instanceof/x
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/X>"
+  global.get $instanceof/y
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/X>"
+  global.get $instanceof/y
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/X>"
+  global.get $instanceof/z
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/X>"
+  global.get $instanceof/z
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/X>"
+  global.get $instanceof/y
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
+  global.get $instanceof/y
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
+  global.get $instanceof/y
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
+  global.get $instanceof/y
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
+  global.get $instanceof/z
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
+  global.get $instanceof/z
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
+  global.get $instanceof/z
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
+  global.get $instanceof/z
+  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
+  global.get $instanceof/z
+  i32.const 18
+  call $"byn$mgfn-shared$instanceof/assertDynamicTrue<~lib/object/Object,instanceof/W>"
+  global.get $instanceof/z
+  i32.const 18
+  call $"byn$mgfn-shared$instanceof/assertDynamicTrue<~lib/object/Object,instanceof/W>"
+  global.get $instanceof/z
+  i32.const 18
+  call $"byn$mgfn-shared$instanceof/assertDynamicTrue<~lib/object/Object,instanceof/W>"
+  global.get $instanceof/z
+  i32.const 18
+  return_call $"byn$mgfn-shared$instanceof/assertDynamicTrue<~lib/object/Object,instanceof/W>"
+ )
+ (func $"byn$mgfn-shared$instanceof/assertDynamicTrue<~lib/object/Object,instanceof/W>" (param $0 i32) (param $1 i32)
+  local.get $0
   if (result i32)
+   local.get $1
    local.get $0
    i32.const 8
    i32.sub
    i32.load
-   i32.const 15
    i32.eq
   else
    i32.const 0
@@ -1971,157 +2484,5 @@
    call $~lib/builtins/abort
    unreachable
   end
-  global.get $instanceof/x
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/X>"
-  global.get $instanceof/y
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/X>"
-  global.get $instanceof/z
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/X>"
-  global.get $instanceof/y
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
-  global.get $instanceof/z
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
-  global.get $instanceof/z
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Z>"
-  global.get $instanceof/x
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/X>"
-  global.get $instanceof/x
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/X>"
-  global.get $instanceof/y
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/X>"
-  global.get $instanceof/y
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/X>"
-  global.get $instanceof/y
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
-  global.get $instanceof/y
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
-  global.get $instanceof/z
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/X>"
-  global.get $instanceof/z
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/X>"
-  global.get $instanceof/z
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
-  global.get $instanceof/z
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
-  global.get $instanceof/x
-  call $"instanceof/assertDynamicFalse<instanceof/X,instanceof/Y>"
-  global.get $instanceof/x
-  call $"instanceof/assertDynamicFalse<instanceof/X,instanceof/Z>"
-  global.get $instanceof/y
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
-  global.get $instanceof/y
-  call $"instanceof/assertDynamicFalse<instanceof/X,instanceof/Z>"
-  global.get $instanceof/z
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
-  global.get $instanceof/z
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Z>"
-  global.get $instanceof/y
-  call $"instanceof/assertDynamicFalse<instanceof/X,instanceof/Z>"
-  global.get $instanceof/z
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Z>"
-  global.get $instanceof/x
-  call $"instanceof/assertDynamicFalse<instanceof/X,instanceof/Y>"
-  global.get $instanceof/x
-  call $"instanceof/assertDynamicFalse<instanceof/X,instanceof/Y>"
-  global.get $instanceof/x
-  call $"instanceof/assertDynamicFalse<instanceof/X,instanceof/Y>"
-  global.get $instanceof/x
-  call $"instanceof/assertDynamicFalse<instanceof/X,instanceof/Y>"
-  global.get $instanceof/y
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
-  global.get $instanceof/y
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
-  global.get $instanceof/y
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
-  global.get $instanceof/y
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
-  global.get $instanceof/z
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
-  global.get $instanceof/z
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
-  global.get $instanceof/z
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
-  global.get $instanceof/z
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
-  global.get $instanceof/x
-  call $"instanceof/assertDynamicFalse<instanceof/X,instanceof/Y>"
-  global.get $instanceof/x
-  call $"instanceof/assertDynamicFalse<instanceof/X,instanceof/Y>"
-  global.get $instanceof/y
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
-  global.get $instanceof/y
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
-  global.get $instanceof/z
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
-  global.get $instanceof/z
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
-  global.get $instanceof/x
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/X>"
-  global.get $instanceof/x
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/X>"
-  global.get $instanceof/y
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/X>"
-  global.get $instanceof/y
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/X>"
-  global.get $instanceof/z
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/X>"
-  global.get $instanceof/z
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/X>"
-  global.get $instanceof/y
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
-  global.get $instanceof/y
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
-  global.get $instanceof/y
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
-  global.get $instanceof/y
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
-  global.get $instanceof/z
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
-  global.get $instanceof/z
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
-  global.get $instanceof/z
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
-  global.get $instanceof/z
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Y>"
-  global.get $instanceof/z
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Z>"
-  global.get $instanceof/z
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Z>"
-  global.get $instanceof/z
-  call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Z>"
-  global.get $instanceof/z
-  return_call $"instanceof/assertDynamicTrue<~lib/object/Object,instanceof/Z>"
- )
- (func $byn$mgfn-shared$~anyinstanceof|instanceof/Child (param $0 i32) (param $1 i32) (param $2 i32) (result i32)
-  local.get $0
-  i32.const 8
-  i32.sub
-  i32.load
-  local.tee $0
-  local.get $2
-  i32.eq
-  local.get $0
-  local.get $1
-  i32.eq
-  i32.or
-  i32.eqz
-  if
-   i32.const 0
-   return
-  end
-  i32.const 1
- )
- (func $byn$mgfn-shared$~instanceof|instanceof/B (param $0 i32) (param $1 i32) (result i32)
-  local.get $0
-  i32.const 8
-  i32.sub
-  i32.load
-  local.get $1
-  i32.ne
-  if
-   i32.const 0
-   return
-  end
-  i32.const 1
  )
 )

@@ -82,6 +82,10 @@ static std::unique_ptr<wasm::PassRunner> createPassRunner(wasm::Module *const m,
   passRunner->options.optimizeLevel = static_cast<int32_t>(config.optimizeLevel);
   // Avoid Binaryen's unbounded default for single-caller inlining.
   passRunner->options.inlining.oneCallerInlineMaxSize = 20;
+  // Let the balanced and aggressive levels inline small accessors and
+  // forwarding helpers even when they have many callers.
+  if (config.inlineLevel >= 2)
+    passRunner->options.inlining.alwaysInlineMaxSize = 32;
   std::array constexpr inlineBudgets{0U, 400U, 800U, 1600U};
   passRunner->options.inlining.maxCombinedBinarySize = inlineBudgets.at(config.inlineLevel);
   return passRunner;

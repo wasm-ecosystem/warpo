@@ -3,8 +3,7 @@
  (type $1 (func (param i32 i32 i32 i32)))
  (type $2 (func (param i64 i64) (result i64)))
  (type $3 (func (param f64 f64) (result f64)))
- (type $4 (func (param i32 i32 i32) (result i32)))
- (type $5 (func))
+ (type $4 (func))
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
  (memory $0 1)
  (data $0 (i32.const 12) "\1c")
@@ -32,66 +31,18 @@
  (func $function-types/makeAdder<f64>~anonymous|0 (param $0 f64) (param $1 f64) (result f64)
   unreachable
  )
- (func $function-types/doAddWithFn<i32> (param $0 i32) (param $1 i32) (param $2 i32) (result i32)
-  local.get $0
-  local.get $1
-  local.get $2
-  i32.load
-  return_call_indirect (type $0)
- )
  (func $~start
   i32.const 2
   i32.const 3
   i32.const 32
-  call $function-types/doAddWithFn<i32>
+  i32.load
+  call_indirect (type $0)
   i32.const 5
   i32.ne
   if
    i32.const 0
    i32.const 64
    i32.const 23
-   i32.const 1
-   call $~lib/builtins/abort
-   unreachable
-  end
-  i32.const 4
-  i32.const 5
-  i32.const 192
-  call $function-types/doAddWithFn<i32>
-  i32.const 9
-  i32.ne
-  if
-   i32.const 0
-   i32.const 64
-   i32.const 35
-   i32.const 1
-   call $~lib/builtins/abort
-   unreachable
-  end
-  i32.const 1
-  i32.const 2
-  i32.const 32
-  call $function-types/doAddWithFn<i32>
-  i32.const 3
-  i32.ne
-  if
-   i32.const 0
-   i32.const 64
-   i32.const 41
-   i32.const 1
-   call $~lib/builtins/abort
-   unreachable
-  end
-  i32.const 1
-  i32.const 2
-  i32.const 32
-  call $function-types/doAddWithFn<i32>
-  i32.const 3
-  i32.ne
-  if
-   i32.const 0
-   i32.const 64
-   i32.const 42
    i32.const 1
    call $~lib/builtins/abort
    unreachable

@@ -1,16 +1,16 @@
 (module
- (type $0 (func (param i32 i32 i32 i32) (result i32)))
- (type $1 (func (param i32)))
- (type $2 (func (param i32 i32)))
- (type $3 (func))
- (type $4 (func (param i32 i32 i32 i32)))
- (type $5 (func (param i32) (result i32)))
- (type $6 (func (param i32 i32 i64)))
- (type $7 (func (param i32 i32) (result i32)))
+ (type $0 (func (param i32)))
+ (type $1 (func (param i32 i32)))
+ (type $2 (func))
+ (type $3 (func (param i32 i32 i32 i32) (result i32)))
+ (type $4 (func (param i32 i32 i32) (result i32)))
+ (type $5 (func (param i32 i32 i32 i32)))
+ (type $6 (func (param i32) (result i32)))
+ (type $7 (func (param i32 i32 i64)))
+ (type $8 (func (param i32 i32) (result i32)))
  (import "wasi_snapshot_preview1" "fd_write" (func $~lib/wasi_snapshot_preview1/bindings/wasi_snapshot_preview1/fd_write (param i32 i32 i32 i32) (result i32)))
  (import "wasi_snapshot_preview1" "proc_exit" (func $~lib/wasi_snapshot_preview1/bindings/wasi_snapshot_preview1/proc_exit (param i32)))
  (global $~lib/rt/tlsf/ROOT (mut i32) (i32.const 0))
- (global $~argumentsLength (mut i32) (i32.const 0))
  (memory $0 1)
  (data $0 (i32.const 12) "L")
  (data $0.1 (i32.const 24) "\02\00\00\00.\00\00\00w\00a\00s\00i\00_\00p\00r\00e\00v\00i\00e\00w\001\00.\00t\00s\00 \00l\00o\00a\00d\00e\00d")
@@ -133,60 +133,47 @@
  (data $85.1 (i32.const 3464) "\02\00\00\00\02\00\00\00\n")
  (export "memory" (memory $0))
  (start $~start)
- (func $~lib/string/String.UTF8.encodeUnsafe@varargs (param $0 i32) (param $1 i32) (param $2 i32) (param $3 i32) (result i32)
+ (func $~lib/string/String.UTF8.encodeUnsafe (param $0 i32) (param $1 i32) (param $2 i32) (result i32)
+  (local $3 i32)
   (local $4 i32)
   (local $5 i32)
-  (local $6 i32)
-  block $2of2
-   block $1of2
-    block $outOfRange
-     global.get $~argumentsLength
-     i32.const 3
-     i32.sub
-     br_table $1of2 $1of2 $2of2 $outOfRange
-    end
-    unreachable
-   end
-   i32.const 0
-   local.set $3
-  end
   local.get $0
   local.get $1
   i32.const 1
   i32.shl
   i32.add
-  local.set $5
+  local.set $4
   local.get $2
   local.set $1
   loop $while-continue|0
    local.get $0
-   local.get $5
+   local.get $4
    i32.lt_u
    if
     local.get $0
     i32.load16_u
-    local.tee $4
+    local.tee $3
     i32.const 128
     i32.lt_u
     if (result i32)
      local.get $1
-     local.get $4
+     local.get $3
      i32.store8
      local.get $1
      i32.const 1
      i32.add
     else
-     local.get $4
+     local.get $3
      i32.const 2048
      i32.lt_u
      if (result i32)
       local.get $1
-      local.get $4
+      local.get $3
       i32.const 6
       i32.shr_u
       i32.const 192
       i32.or
-      local.get $4
+      local.get $3
       i32.const 63
       i32.and
       i32.const 128
@@ -199,113 +186,94 @@
       i32.const 2
       i32.add
      else
+      local.get $3
+      i32.const 56320
+      i32.lt_u
+      local.get $0
+      i32.const 2
+      i32.add
       local.get $4
+      i32.lt_u
+      i32.and
+      local.get $3
       i32.const 63488
       i32.and
       i32.const 55296
       i32.eq
+      i32.and
       if
-       local.get $4
-       i32.const 56320
-       i32.lt_u
        local.get $0
-       i32.const 2
-       i32.add
-       local.get $5
-       i32.lt_u
+       i32.load16_u offset=2
+       local.tee $5
+       i32.const 64512
        i32.and
+       i32.const 56320
+       i32.eq
        if
-        local.get $0
-        i32.load16_u offset=2
-        local.tee $6
-        i32.const 64512
-        i32.and
-        i32.const 56320
-        i32.eq
-        if
-         local.get $1
-         local.get $4
-         i32.const 1023
-         i32.and
-         i32.const 10
-         i32.shl
-         i32.const 65536
-         i32.add
-         local.get $6
-         i32.const 1023
-         i32.and
-         i32.or
-         local.tee $4
-         i32.const 18
-         i32.shr_u
-         i32.const 240
-         i32.or
-         local.get $4
-         i32.const 63
-         i32.and
-         i32.const 128
-         i32.or
-         i32.const 24
-         i32.shl
-         local.get $4
-         i32.const 6
-         i32.shr_u
-         i32.const 63
-         i32.and
-         i32.const 128
-         i32.or
-         i32.const 16
-         i32.shl
-         i32.or
-         local.get $4
-         i32.const 12
-         i32.shr_u
-         i32.const 63
-         i32.and
-         i32.const 128
-         i32.or
-         i32.const 8
-         i32.shl
-         i32.or
-         i32.or
-         i32.store
-         local.get $1
-         i32.const 4
-         i32.add
-         local.set $1
-         local.get $0
-         i32.const 4
-         i32.add
-         local.set $0
-         br $while-continue|0
-        end
-       end
-       local.get $3
-       if (result i32)
+        local.get $1
         local.get $3
-        i32.const 2
-        i32.eq
-        if
-         i32.const 144
-         i32.const 208
-         i32.const 787
-         i32.const 49
-         call $~lib/wasi_snapshot_preview1/wasi_internal/wasi_abort
-         unreachable
-        end
-        i32.const 65533
-       else
-        local.get $4
+        i32.const 1023
+        i32.and
+        i32.const 10
+        i32.shl
+        i32.const 65536
+        i32.add
+        local.get $5
+        i32.const 1023
+        i32.and
+        i32.or
+        local.tee $3
+        i32.const 18
+        i32.shr_u
+        i32.const 240
+        i32.or
+        local.get $3
+        i32.const 63
+        i32.and
+        i32.const 128
+        i32.or
+        i32.const 24
+        i32.shl
+        local.get $3
+        i32.const 6
+        i32.shr_u
+        i32.const 63
+        i32.and
+        i32.const 128
+        i32.or
+        i32.const 16
+        i32.shl
+        i32.or
+        local.get $3
+        i32.const 12
+        i32.shr_u
+        i32.const 63
+        i32.and
+        i32.const 128
+        i32.or
+        i32.const 8
+        i32.shl
+        i32.or
+        i32.or
+        i32.store
+        local.get $1
+        i32.const 4
+        i32.add
+        local.set $1
+        local.get $0
+        i32.const 4
+        i32.add
+        local.set $0
+        br $while-continue|0
        end
-       local.set $4
       end
       local.get $1
-      local.get $4
+      local.get $3
       i32.const 12
       i32.shr_u
       i32.const 224
       i32.or
-      local.get $4
+      local.get $3
       i32.const 6
       i32.shr_u
       i32.const 63
@@ -317,7 +285,7 @@
       i32.or
       i32.store16
       local.get $1
-      local.get $4
+      local.get $3
       i32.const 63
       i32.and
       i32.const 128
@@ -360,10 +328,7 @@
    i32.const 1
    i32.shr_u
    i32.const 19
-   i32.const 3
-   global.set $~argumentsLength
-   i32.const 0
-   call $~lib/string/String.UTF8.encodeUnsafe@varargs
+   call $~lib/string/String.UTF8.encodeUnsafe
    i32.const 19
    i32.add
    local.set $4
@@ -385,10 +350,7 @@
    i32.const 1
    i32.shr_u
    local.get $4
-   i32.const 3
-   global.set $~argumentsLength
-   i32.const 0
-   call $~lib/string/String.UTF8.encodeUnsafe@varargs
+   call $~lib/string/String.UTF8.encodeUnsafe
    local.get $4
    i32.add
    local.set $4
@@ -1762,7 +1724,7 @@
    call $~lib/rt/tlsf/initialize
   end
   global.get $~lib/rt/tlsf/ROOT
-  local.tee $4
+  local.set $4
   local.get $3
   i32.const 1073741820
   i32.gt_u
@@ -1774,6 +1736,7 @@
    call $~lib/wasi_snapshot_preview1/wasi_internal/wasi_abort
    unreachable
   end
+  local.get $4
   i32.const 12
   local.get $3
   i32.const 19
@@ -1956,16 +1919,13 @@
    i32.and
    i32.store
   end
-  i32.const 3
-  global.set $~argumentsLength
   local.get $0
   local.get $6
   local.get $2
   i32.const 4
   i32.add
   local.tee $0
-  i32.const 0
-  call $~lib/string/String.UTF8.encodeUnsafe@varargs
+  call $~lib/string/String.UTF8.encodeUnsafe
   local.get $3
   i32.ne
   if
