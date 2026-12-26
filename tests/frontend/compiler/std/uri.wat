@@ -1,9 +1,9 @@
 (module
  (type $0 (func (param i32) (result i32)))
  (type $1 (func (param i32 i32)))
- (type $2 (func (param i32)))
- (type $3 (func (param i32 i32) (result i32)))
- (type $4 (func))
+ (type $2 (func (param i32 i32) (result i32)))
+ (type $3 (func))
+ (type $4 (func (param i32)))
  (type $5 (func (param i32 i32 i32)))
  (type $6 (func (param i32 i32 i32) (result i32)))
  (type $7 (func (param i32 i32 i32 i32)))
@@ -19,90 +19,87 @@
  (global $~lib/rt/itcms/total (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/threshold (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/state (mut i32) (i32.const 0))
- (global $~lib/rt/itcms/visitCount (mut i32) (i32.const 0))
- (global $~lib/rt/itcms/pinSpace (mut i32) (i32.const 0))
- (global $~lib/rt/itcms/iter (mut i32) (i32.const 0))
- (global $~lib/rt/itcms/toSpace (mut i32) (i32.const 0))
+ (global $~lib/rt/itcms/sweep (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/white (mut i32) (i32.const 0))
- (global $~lib/rt/itcms/fromSpace (mut i32) (i32.const 0))
+ (global $~lib/rt/itcms/objects (mut i32) (i32.const 0))
  (global $~lib/rt/tlsf/ROOT (mut i32) (i32.const 0))
  (global $~lib/native/ASC_LOW_MEMORY_LIMIT i32 (i32.const 0))
+ (global $~lib/rt/itcms/visitCount (mut i32) (i32.const 0))
+ (global $~lib/rt/itcms/pins (mut i32) (i32.const 0))
+ (global $~lib/rt/itcms/pending (mut i32) (i32.const 0))
  (global $~lib/rt/tlsf/reserve (mut i32) (i32.const 0))
  (global $~lib/native/ASC_SHRINK_LEVEL i32 (i32.const 0))
- (global $~lib/util/uri/URI_UNSAFE i32 (i32.const 2364))
- (global $~lib/util/uri/URI_RESERVED i32 (i32.const 2572))
- (global $~lib/rt/__rtti_base i32 (i32.const 3312))
- (global $~lib/memory/__data_end i32 (i32.const 3332))
- (global $~lib/memory/__stack_pointer (mut i32) (i32.const 36100))
- (global $~lib/memory/__heap_base i32 (i32.const 36100))
+ (global $~lib/util/uri/URI_UNSAFE i32 (i32.const 2268))
+ (global $~lib/util/uri/URI_RESERVED i32 (i32.const 2476))
+ (global $~lib/rt/__rtti_base i32 (i32.const 3216))
+ (global $~lib/memory/__data_end i32 (i32.const 3236))
+ (global $~lib/memory/__stack_pointer (mut i32) (i32.const 36004))
+ (global $~lib/memory/__heap_base i32 (i32.const 36004))
  (memory $0 1)
  (data $0 (i32.const 12) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
  (data $1 (i32.const 44) "\00\01\01\01\01\01\00\00\00\00\01\01\00\00\01\00\00\00\00\00\00\00\00\00\00\01\01\01\01\01\01\01\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\01\01\01\01\00\01\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\01\01\01\00")
  (data $2 (i32.const 140) "<\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00(\00\00\00A\00l\00l\00o\00c\00a\00t\00i\00o\00n\00 \00t\00o\00o\00 \00l\00a\00r\00g\00e\00\00\00\00\00")
  (data $3 (i32.const 204) "<\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00 \00\00\00~\00l\00i\00b\00/\00r\00t\00/\00i\00t\00c\00m\00s\00.\00t\00s\00\00\00\00\00\00\00\00\00\00\00\00\00")
- (data $4 (i32.const 272) "\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
- (data $5 (i32.const 304) "\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
- (data $6 (i32.const 332) "<\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00$\00\00\00I\00n\00d\00e\00x\00 \00o\00u\00t\00 \00o\00f\00 \00r\00a\00n\00g\00e\00\00\00\00\00\00\00\00\00")
- (data $7 (i32.const 396) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\14\00\00\00~\00l\00i\00b\00/\00r\00t\00.\00t\00s\00\00\00\00\00\00\00\00\00")
- (data $8 (i32.const 448) "\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
- (data $9 (i32.const 476) "<\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\1e\00\00\00~\00l\00i\00b\00/\00r\00t\00/\00t\00l\00s\00f\00.\00t\00s\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
- (data $10 (i32.const 540) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\1a\00\00\00U\00R\00I\00 \00m\00a\00l\00f\00o\00r\00m\00e\00d\00\00\00")
- (data $11 (i32.const 588) "<\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00 \00\00\00~\00l\00i\00b\00/\00u\00t\00i\00l\00/\00u\00r\00i\00.\00t\00s\00\00\00\00\00\00\00\00\00\00\00\00\00")
- (data $12 (i32.const 652) "0123456789ABCDEF")
- (data $13 (i32.const 668) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\14\00\00\00s\00t\00d\00/\00u\00r\00i\00.\00t\00s\00\00\00\00\00\00\00\00\00")
- (data $14 (i32.const 716) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\02\00\00\00a\00\00\00\00\00\00\00\00\00\00\00")
- (data $15 (i32.const 748) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\04\00\00\00a\001\00\00\00\00\00\00\00\00\00")
- (data $16 (i32.const 780) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\06\00\00\00a\00b\00_\00\00\00\00\00\00\00")
- (data $17 (i32.const 812) "\\\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00H\00\00\00A\00B\00C\00D\00X\00Y\00Z\00a\00f\00g\00k\00l\00m\00n\00w\00y\00z\000\001\002\003\004\005\006\007\008\009\00-\00_\00.\00!\00~\00*\00\'\00(\00)\00\00\00\00\00")
- (data $18 (i32.const 908) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\02\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
- (data $19 (i32.const 940) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\06\00\00\00%\000\000\00\00\00\00\00\00\00")
- (data $20 (i32.const 972) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\02\00\00\00+\00\00\00\00\00\00\00\00\00\00\00")
- (data $21 (i32.const 1004) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\06\00\00\00%\002\00B\00\00\00\00\00\00\00")
- (data $22 (i32.const 1036) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\06\00\00\00#\000\00=\00\00\00\00\00\00\00")
- (data $23 (i32.const 1068) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\0e\00\00\00%\002\003\000\00%\003\00D\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
- (data $24 (i32.const 1116) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\n\00\00\00 \001\002\003\00 \00\00\00")
- (data $25 (i32.const 1148) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\12\00\00\00%\002\000\001\002\003\00%\002\000\00\00\00\00\00\00\00\00\00\00\00")
- (data $26 (i32.const 1196) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\04\00\00\00?\00+\00\00\00\00\00\00\00\00\00")
- (data $27 (i32.const 1228) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\0c\00\00\00%\003\00F\00%\002\00B\00")
- (data $28 (i32.const 1260) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\n\00\00\00-\00?\001\00.\00-\00\00\00")
- (data $29 (i32.const 1292) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\0e\00\00\00-\00%\003\00F\001\00.\00-\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
- (data $30 (i32.const 1340) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\0c\00\00\00<\d8\ed\dd<\d8\fa\dd<\d8N\df")
- (data $31 (i32.const 1372) "\\\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00H\00\00\00%\00F\000\00%\009\00F\00%\008\007\00%\00A\00D\00%\00F\000\00%\009\00F\00%\008\007\00%\00B\00A\00%\00F\000\00%\009\00F\00%\008\00D\00%\008\00E\00\00\00\00\00")
- (data $32 (i32.const 1468) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\n\00\00\00H\c5U\b1X\d58\c1\94\c6\00\00")
- (data $33 (i32.const 1500) "l\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00Z\00\00\00%\00E\00C\00%\009\005\00%\008\008\00%\00E\00B\00%\008\005\00%\009\005\00%\00E\00D\00%\009\005\00%\009\008\00%\00E\00C\00%\008\004\00%\00B\008\00%\00E\00C\00%\009\00A\00%\009\004\00\00\00")
- (data $34 (i32.const 1612) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\06\00\00\00~\00\7f\00\80\00\00\00\00\00\00\00")
- (data $35 (i32.const 1644) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\14\00\00\00~\00%\007\00F\00%\00C\002\00%\008\000\00\00\00\00\00\00\00\00\00")
- (data $36 (i32.const 1692) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\04\00\00\00\00\d8\ff\df\00\00\00\00\00\00\00\00")
- (data $37 (i32.const 1724) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\18\00\00\00%\00F\000\00%\009\000\00%\008\00F\00%\00B\00F\00\00\00\00\00")
- (data $38 (i32.const 1772) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\n\00\00\00{\da\01\dc-\00P\da\02\dc\00\00")
- (data $39 (i32.const 1804) "L\00\00\00\00\00\00\00\00\00\00\00\02\00\00\002\00\00\00%\00F\002\00%\00A\00E\00%\00B\000\00%\008\001\00-\00%\00F\002\00%\00A\004\00%\008\000\00%\008\002\00\00\00\00\00\00\00\00\00\00\00")
- (data $40 (i32.const 1884) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\n\00\00\00\n\00\t\00\0b\00\0c\00\r\00\00\00")
- (data $41 (i32.const 1916) "<\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\1e\00\00\00%\000\00A\00%\000\009\00%\000\00B\00%\000\00C\00%\000\00D\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
- (data $42 (i32.const 1980) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\14\00\00\00;\00/\00?\00:\00@\00&\00=\00+\00$\00,\00\00\00\00\00\00\00\00\00")
- (data $43 (i32.const 2028) "L\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00<\00\00\00%\003\00B\00%\002\00F\00%\003\00F\00%\003\00A\00%\004\000\00%\002\006\00%\003\00D\00%\002\00B\00%\002\004\00%\002\00C\00")
- (data $44 (i32.const 2108) "l\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\\\00\00\00h\00t\00t\00p\00:\00/\00/\00e\00n\00.\00w\00i\00k\00i\00p\00e\00d\00i\00a\00.\00o\00r\00g\00/\00w\00i\00k\00i\00/\00U\00T\00F\00-\008\00#\00D\00e\00s\00c\00r\00i\00p\00t\00i\00o\00n\00")
- (data $45 (i32.const 2220) "\8c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00t\00\00\00h\00t\00t\00p\00%\003\00A\00%\002\00F\00%\002\00F\00e\00n\00.\00w\00i\00k\00i\00p\00e\00d\00i\00a\00.\00o\00r\00g\00%\002\00F\00w\00i\00k\00i\00%\002\00F\00U\00T\00F\00-\008\00%\002\003\00D\00e\00s\00c\00r\00i\00p\00t\00i\00o\00n\00\00\00\00\00\00\00\00\00")
- (data $46 (i32.const 2364) "\00\01\00\00\01\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\01\00\01\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\01\01\01\01\00\01\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\01\01\01\00")
- (data $47 (i32.const 2460) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\16\00\00\00;\00,\00/\00?\00:\00@\00&\00=\00+\00$\00#\00\00\00\00\00\00\00")
- (data $48 (i32.const 2508) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\02\00\00\00 \00\00\00\00\00\00\00\00\00\00\00")
- (data $49 (i32.const 2540) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\06\00\00\00%\002\000\00\00\00\00\00\00\00")
- (data $50 (i32.const 2572) "\01\01\00\01\00\00\00\00\01\01\00\00\01\00\00\00\00\00\00\00\00\00\00\01\01\00\01\00\01\01")
- (data $51 (i32.const 2604) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\06\00\00\00%\002\006\00\00\00\00\00\00\00")
- (data $52 (i32.const 2636) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\02\00\00\00&\00\00\00\00\00\00\00\00\00\00\00")
- (data $53 (i32.const 2668) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\06\00\00\00%\005\00E\00\00\00\00\00\00\00")
- (data $54 (i32.const 2700) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\02\00\00\00^\00\00\00\00\00\00\00\00\00\00\00")
- (data $55 (i32.const 2732) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\02\00\00\00\00\d8\00\00\00\00\00\00\00\00\00\00")
- (data $56 (i32.const 2764) "L\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00<\00\00\00%\003\00b\00%\002\00f\00%\003\00f\00%\003\00a\00%\004\000\00%\003\00d\00%\002\00b\00%\002\004\00%\002\00c\00%\002\003\00")
- (data $57 (i32.const 2844) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\14\00\00\00;\00/\00?\00:\00@\00=\00+\00$\00,\00#\00\00\00\00\00\00\00\00\00")
- (data $58 (i32.const 2892) "L\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00<\00\00\00%\003\00B\00%\002\00F\00%\003\00F\00%\003\00A\00%\004\000\00%\003\00D\00%\002\00B\00%\002\004\00%\002\00C\00%\002\003\00")
- (data $59 (i32.const 2972) "|\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00h\00\00\00h\00t\00t\00p\00:\00%\002\00F\00%\002\00F\00e\00n\00.\00w\00i\00k\00i\00p\00e\00d\00i\00a\00.\00o\00r\00g\00/\00w\00i\00k\00i\00/\00U\00T\00F\00-\008\00%\002\003\00D\00e\00s\00c\00r\00i\00p\00t\00i\00o\00n\00\00\00\00\00")
- (data $60 (i32.const 3100) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\0c\00\00\00%\00D\00F\00%\008\000\00")
- (data $61 (i32.const 3132) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\02\00\00\00\c0\07\00\00\00\00\00\00\00\00\00\00")
- (data $62 (i32.const 3164) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\0c\00\00\00%\00C\002\00%\00B\00F\00")
- (data $63 (i32.const 3196) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\02\00\00\00\bf\00\00\00\00\00\00\00\00\00\00\00")
- (data $64 (i32.const 3228) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\0e\00\00\00\f7\00\b8\00W\00\ef\00\0f\00\f4\00V\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
- (data $65 (i32.const 3276) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\06\00\00\00\f4\00\b8\00\ef\00\00\00\00\00\00\00")
- (data $66 (i32.const 3312) "\04\00\00\00 \00\00\00 \00\00\00 \00\00\00\00\00\00\00")
+ (data $4 (i32.const 268) "<\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\1e\00\00\00~\00l\00i\00b\00/\00r\00t\00/\00t\00l\00s\00f\00.\00t\00s\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
+ (data $5 (i32.const 332) "<\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00$\00\00\00I\00n\00d\00e\00x\00 \00o\00u\00t\00 \00o\00f\00 \00r\00a\00n\00g\00e\00\00\00\00\00\00\00\00\00")
+ (data $6 (i32.const 396) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\14\00\00\00~\00l\00i\00b\00/\00r\00t\00.\00t\00s\00\00\00\00\00\00\00\00\00")
+ (data $7 (i32.const 444) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\1a\00\00\00U\00R\00I\00 \00m\00a\00l\00f\00o\00r\00m\00e\00d\00\00\00")
+ (data $8 (i32.const 492) "<\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00 \00\00\00~\00l\00i\00b\00/\00u\00t\00i\00l\00/\00u\00r\00i\00.\00t\00s\00\00\00\00\00\00\00\00\00\00\00\00\00")
+ (data $9 (i32.const 556) "0123456789ABCDEF")
+ (data $10 (i32.const 572) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\14\00\00\00s\00t\00d\00/\00u\00r\00i\00.\00t\00s\00\00\00\00\00\00\00\00\00")
+ (data $11 (i32.const 620) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\02\00\00\00a\00\00\00\00\00\00\00\00\00\00\00")
+ (data $12 (i32.const 652) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\04\00\00\00a\001\00\00\00\00\00\00\00\00\00")
+ (data $13 (i32.const 684) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\06\00\00\00a\00b\00_\00\00\00\00\00\00\00")
+ (data $14 (i32.const 716) "\\\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00H\00\00\00A\00B\00C\00D\00X\00Y\00Z\00a\00f\00g\00k\00l\00m\00n\00w\00y\00z\000\001\002\003\004\005\006\007\008\009\00-\00_\00.\00!\00~\00*\00\'\00(\00)\00\00\00\00\00")
+ (data $15 (i32.const 812) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\02\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
+ (data $16 (i32.const 844) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\06\00\00\00%\000\000\00\00\00\00\00\00\00")
+ (data $17 (i32.const 876) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\02\00\00\00+\00\00\00\00\00\00\00\00\00\00\00")
+ (data $18 (i32.const 908) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\06\00\00\00%\002\00B\00\00\00\00\00\00\00")
+ (data $19 (i32.const 940) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\06\00\00\00#\000\00=\00\00\00\00\00\00\00")
+ (data $20 (i32.const 972) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\0e\00\00\00%\002\003\000\00%\003\00D\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
+ (data $21 (i32.const 1020) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\n\00\00\00 \001\002\003\00 \00\00\00")
+ (data $22 (i32.const 1052) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\12\00\00\00%\002\000\001\002\003\00%\002\000\00\00\00\00\00\00\00\00\00\00\00")
+ (data $23 (i32.const 1100) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\04\00\00\00?\00+\00\00\00\00\00\00\00\00\00")
+ (data $24 (i32.const 1132) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\0c\00\00\00%\003\00F\00%\002\00B\00")
+ (data $25 (i32.const 1164) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\n\00\00\00-\00?\001\00.\00-\00\00\00")
+ (data $26 (i32.const 1196) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\0e\00\00\00-\00%\003\00F\001\00.\00-\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
+ (data $27 (i32.const 1244) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\0c\00\00\00<\d8\ed\dd<\d8\fa\dd<\d8N\df")
+ (data $28 (i32.const 1276) "\\\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00H\00\00\00%\00F\000\00%\009\00F\00%\008\007\00%\00A\00D\00%\00F\000\00%\009\00F\00%\008\007\00%\00B\00A\00%\00F\000\00%\009\00F\00%\008\00D\00%\008\00E\00\00\00\00\00")
+ (data $29 (i32.const 1372) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\n\00\00\00H\c5U\b1X\d58\c1\94\c6\00\00")
+ (data $30 (i32.const 1404) "l\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00Z\00\00\00%\00E\00C\00%\009\005\00%\008\008\00%\00E\00B\00%\008\005\00%\009\005\00%\00E\00D\00%\009\005\00%\009\008\00%\00E\00C\00%\008\004\00%\00B\008\00%\00E\00C\00%\009\00A\00%\009\004\00\00\00")
+ (data $31 (i32.const 1516) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\06\00\00\00~\00\7f\00\80\00\00\00\00\00\00\00")
+ (data $32 (i32.const 1548) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\14\00\00\00~\00%\007\00F\00%\00C\002\00%\008\000\00\00\00\00\00\00\00\00\00")
+ (data $33 (i32.const 1596) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\04\00\00\00\00\d8\ff\df\00\00\00\00\00\00\00\00")
+ (data $34 (i32.const 1628) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\18\00\00\00%\00F\000\00%\009\000\00%\008\00F\00%\00B\00F\00\00\00\00\00")
+ (data $35 (i32.const 1676) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\n\00\00\00{\da\01\dc-\00P\da\02\dc\00\00")
+ (data $36 (i32.const 1708) "L\00\00\00\00\00\00\00\00\00\00\00\02\00\00\002\00\00\00%\00F\002\00%\00A\00E\00%\00B\000\00%\008\001\00-\00%\00F\002\00%\00A\004\00%\008\000\00%\008\002\00\00\00\00\00\00\00\00\00\00\00")
+ (data $37 (i32.const 1788) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\n\00\00\00\n\00\t\00\0b\00\0c\00\r\00\00\00")
+ (data $38 (i32.const 1820) "<\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\1e\00\00\00%\000\00A\00%\000\009\00%\000\00B\00%\000\00C\00%\000\00D\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
+ (data $39 (i32.const 1884) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\14\00\00\00;\00/\00?\00:\00@\00&\00=\00+\00$\00,\00\00\00\00\00\00\00\00\00")
+ (data $40 (i32.const 1932) "L\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00<\00\00\00%\003\00B\00%\002\00F\00%\003\00F\00%\003\00A\00%\004\000\00%\002\006\00%\003\00D\00%\002\00B\00%\002\004\00%\002\00C\00")
+ (data $41 (i32.const 2012) "l\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\\\00\00\00h\00t\00t\00p\00:\00/\00/\00e\00n\00.\00w\00i\00k\00i\00p\00e\00d\00i\00a\00.\00o\00r\00g\00/\00w\00i\00k\00i\00/\00U\00T\00F\00-\008\00#\00D\00e\00s\00c\00r\00i\00p\00t\00i\00o\00n\00")
+ (data $42 (i32.const 2124) "\8c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00t\00\00\00h\00t\00t\00p\00%\003\00A\00%\002\00F\00%\002\00F\00e\00n\00.\00w\00i\00k\00i\00p\00e\00d\00i\00a\00.\00o\00r\00g\00%\002\00F\00w\00i\00k\00i\00%\002\00F\00U\00T\00F\00-\008\00%\002\003\00D\00e\00s\00c\00r\00i\00p\00t\00i\00o\00n\00\00\00\00\00\00\00\00\00")
+ (data $43 (i32.const 2268) "\00\01\00\00\01\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\01\00\01\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\01\01\01\01\00\01\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\01\01\01\00")
+ (data $44 (i32.const 2364) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\16\00\00\00;\00,\00/\00?\00:\00@\00&\00=\00+\00$\00#\00\00\00\00\00\00\00")
+ (data $45 (i32.const 2412) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\02\00\00\00 \00\00\00\00\00\00\00\00\00\00\00")
+ (data $46 (i32.const 2444) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\06\00\00\00%\002\000\00\00\00\00\00\00\00")
+ (data $47 (i32.const 2476) "\01\01\00\01\00\00\00\00\01\01\00\00\01\00\00\00\00\00\00\00\00\00\00\01\01\00\01\00\01\01")
+ (data $48 (i32.const 2508) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\06\00\00\00%\002\006\00\00\00\00\00\00\00")
+ (data $49 (i32.const 2540) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\02\00\00\00&\00\00\00\00\00\00\00\00\00\00\00")
+ (data $50 (i32.const 2572) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\06\00\00\00%\005\00E\00\00\00\00\00\00\00")
+ (data $51 (i32.const 2604) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\02\00\00\00^\00\00\00\00\00\00\00\00\00\00\00")
+ (data $52 (i32.const 2636) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\02\00\00\00\00\d8\00\00\00\00\00\00\00\00\00\00")
+ (data $53 (i32.const 2668) "L\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00<\00\00\00%\003\00b\00%\002\00f\00%\003\00f\00%\003\00a\00%\004\000\00%\003\00d\00%\002\00b\00%\002\004\00%\002\00c\00%\002\003\00")
+ (data $54 (i32.const 2748) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\14\00\00\00;\00/\00?\00:\00@\00=\00+\00$\00,\00#\00\00\00\00\00\00\00\00\00")
+ (data $55 (i32.const 2796) "L\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00<\00\00\00%\003\00B\00%\002\00F\00%\003\00F\00%\003\00A\00%\004\000\00%\003\00D\00%\002\00B\00%\002\004\00%\002\00C\00%\002\003\00")
+ (data $56 (i32.const 2876) "|\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00h\00\00\00h\00t\00t\00p\00:\00%\002\00F\00%\002\00F\00e\00n\00.\00w\00i\00k\00i\00p\00e\00d\00i\00a\00.\00o\00r\00g\00/\00w\00i\00k\00i\00/\00U\00T\00F\00-\008\00%\002\003\00D\00e\00s\00c\00r\00i\00p\00t\00i\00o\00n\00\00\00\00\00")
+ (data $57 (i32.const 3004) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\0c\00\00\00%\00D\00F\00%\008\000\00")
+ (data $58 (i32.const 3036) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\02\00\00\00\c0\07\00\00\00\00\00\00\00\00\00\00")
+ (data $59 (i32.const 3068) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\0c\00\00\00%\00C\002\00%\00B\00F\00")
+ (data $60 (i32.const 3100) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\02\00\00\00\bf\00\00\00\00\00\00\00\00\00\00\00")
+ (data $61 (i32.const 3132) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\0e\00\00\00\f7\00\b8\00W\00\ef\00\0f\00\f4\00V\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
+ (data $62 (i32.const 3180) "\1c\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\06\00\00\00\f4\00\b8\00\ef\00\00\00\00\00\00\00")
+ (data $63 (i32.const 3216) "\04\00\00\00 \00\00\00 \00\00\00 \00\00\00\00\00\00\00")
  (table $0 1 1 funcref)
  (elem $0 (i32.const 1))
  (export "memory" (memory $0))
@@ -125,47 +122,25 @@
    )
   )
  )
- (func $~lib/rt/itcms/Object#set:nextWithColor (param $this i32) (param $nextWithColor i32)
+ (func $~lib/rt/itcms/Object#get:link (param $this i32) (result i32)
+  (i32.load offset=8
+   (local.get $this)
+  )
+ )
+ (func $~lib/rt/itcms/Pin#get:link (param $this i32) (result i32)
+  (i32.load offset=4
+   (local.get $this)
+  )
+ )
+ (func $~lib/rt/itcms/Pin#set:link (param $this i32) (param $link i32)
   (i32.store offset=4
    (local.get $this)
-   (local.get $nextWithColor)
-  )
- )
- (func $~lib/rt/itcms/Object#set:prev (param $this i32) (param $prev i32)
-  (i32.store offset=8
-   (local.get $this)
-   (local.get $prev)
-  )
- )
- (func $~lib/rt/itcms/initLazy (param $space i32) (result i32)
-  (call $~lib/rt/itcms/Object#set:nextWithColor
-   (local.get $space)
-   (local.get $space)
-  )
-  (call $~lib/rt/itcms/Object#set:prev
-   (local.get $space)
-   (local.get $space)
-  )
-  (return
-   (local.get $space)
+   (local.get $link)
   )
  )
  (func $~lib/rt/itcms/Object#get:nextWithColor (param $this i32) (result i32)
   (i32.load offset=4
    (local.get $this)
-  )
- )
- (func $~lib/rt/itcms/Object#get:next (param $this i32) (result i32)
-  (return
-   (i32.and
-    (call $~lib/rt/itcms/Object#get:nextWithColor
-     (local.get $this)
-    )
-    (i32.xor
-     (i32.const 3)
-     (i32.const -1)
-    )
-   )
   )
  )
  (func $~lib/rt/itcms/Object#get:color (param $this i32) (result i32)
@@ -178,408 +153,16 @@
    )
   )
  )
- (func $~lib/rt/itcms/visitRoots (param $cookie i32)
-  (local $pn i32)
-  (local $iter i32)
-  (call $~lib/rt/__visit_globals
-   (local.get $cookie)
-  )
-  (local.set $pn
-   (global.get $~lib/rt/itcms/pinSpace)
-  )
-  (local.set $iter
-   (call $~lib/rt/itcms/Object#get:next
-    (local.get $pn)
-   )
-  )
-  (block $while-break|0
-   (loop $while-continue|0
-    (if
-     (i32.ne
-      (local.get $iter)
-      (local.get $pn)
-     )
-     (then
-      (drop
-       (i32.const 1)
-      )
-      (if
-       (i32.eqz
-        (i32.eq
-         (call $~lib/rt/itcms/Object#get:color
-          (local.get $iter)
-         )
-         (i32.const 3)
-        )
-       )
-       (then
-        (call $~lib/builtins/abort
-         (i32.const 0)
-         (i32.const 224)
-         (i32.const 160)
-         (i32.const 16)
-        )
-        (unreachable)
-       )
-      )
-      (call $~lib/rt/__visit_members
-       (i32.add
-        (local.get $iter)
-        (i32.const 20)
-       )
-       (local.get $cookie)
-      )
-      (local.set $iter
-       (call $~lib/rt/itcms/Object#get:next
-        (local.get $iter)
-       )
-      )
-      (br $while-continue|0)
-     )
-    )
-   )
-  )
- )
- (func $~lib/rt/itcms/Object#set:color (param $this i32) (param $color i32)
-  (call $~lib/rt/itcms/Object#set:nextWithColor
+ (func $~lib/rt/itcms/Object#set:nextWithColor (param $this i32) (param $nextWithColor i32)
+  (i32.store offset=4
    (local.get $this)
-   (i32.or
-    (i32.and
-     (call $~lib/rt/itcms/Object#get:nextWithColor
-      (local.get $this)
-     )
-     (i32.xor
-      (i32.const 3)
-      (i32.const -1)
-     )
-    )
-    (local.get $color)
-   )
+   (local.get $nextWithColor)
   )
  )
- (func $~lib/rt/itcms/Object#get:prev (param $this i32) (result i32)
-  (i32.load offset=8
+ (func $~lib/rt/itcms/Object#set:link (param $this i32) (param $link i32)
+  (i32.store offset=8
    (local.get $this)
-  )
- )
- (func $~lib/rt/itcms/Object#set:next (param $this i32) (param $obj i32)
-  (call $~lib/rt/itcms/Object#set:nextWithColor
-   (local.get $this)
-   (i32.or
-    (local.get $obj)
-    (i32.and
-     (call $~lib/rt/itcms/Object#get:nextWithColor
-      (local.get $this)
-     )
-     (i32.const 3)
-    )
-   )
-  )
- )
- (func $~lib/rt/itcms/Object#unlink (param $this i32)
-  (local $next i32)
-  (local $prev i32)
-  (local.set $next
-   (call $~lib/rt/itcms/Object#get:next
-    (local.get $this)
-   )
-  )
-  (if
-   (i32.eq
-    (local.get $next)
-    (i32.const 0)
-   )
-   (then
-    (drop
-     (i32.const 1)
-    )
-    (if
-     (i32.eqz
-      (if (result i32)
-       (i32.eq
-        (call $~lib/rt/itcms/Object#get:prev
-         (local.get $this)
-        )
-        (i32.const 0)
-       )
-       (then
-        (i32.lt_u
-         (local.get $this)
-         (global.get $~lib/memory/__heap_base)
-        )
-       )
-       (else
-        (i32.const 0)
-       )
-      )
-     )
-     (then
-      (call $~lib/builtins/abort
-       (i32.const 0)
-       (i32.const 224)
-       (i32.const 128)
-       (i32.const 18)
-      )
-      (unreachable)
-     )
-    )
-    (return)
-   )
-  )
-  (local.set $prev
-   (call $~lib/rt/itcms/Object#get:prev
-    (local.get $this)
-   )
-  )
-  (drop
-   (i32.const 1)
-  )
-  (if
-   (i32.eqz
-    (local.get $prev)
-   )
-   (then
-    (call $~lib/builtins/abort
-     (i32.const 0)
-     (i32.const 224)
-     (i32.const 132)
-     (i32.const 16)
-    )
-    (unreachable)
-   )
-  )
-  (call $~lib/rt/itcms/Object#set:prev
-   (local.get $next)
-   (local.get $prev)
-  )
-  (call $~lib/rt/itcms/Object#set:next
-   (local.get $prev)
-   (local.get $next)
-  )
- )
- (func $~lib/rt/itcms/Object#get:rtId (param $this i32) (result i32)
-  (i32.load offset=12
-   (local.get $this)
-  )
- )
- (func $~lib/shared/typeinfo/Typeinfo#get:flags (param $this i32) (result i32)
-  (i32.load
-   (local.get $this)
-  )
- )
- (func $~lib/rt/__typeinfo (param $id i32) (result i32)
-  (local $ptr i32)
-  (local.set $ptr
-   (global.get $~lib/rt/__rtti_base)
-  )
-  (if
-   (i32.gt_u
-    (local.get $id)
-    (i32.load
-     (local.get $ptr)
-    )
-   )
-   (then
-    (call $~lib/builtins/abort
-     (i32.const 352)
-     (i32.const 416)
-     (i32.const 22)
-     (i32.const 28)
-    )
-    (unreachable)
-   )
-  )
-  (return
-   (call $~lib/shared/typeinfo/Typeinfo#get:flags
-    (i32.add
-     (i32.add
-      (local.get $ptr)
-      (i32.const 4)
-     )
-     (i32.mul
-      (local.get $id)
-      (i32.const 4)
-     )
-    )
-   )
-  )
- )
- (func $~lib/rt/itcms/Object#get:isPointerfree (param $this i32) (result i32)
-  (local $rtId i32)
-  (local.set $rtId
-   (call $~lib/rt/itcms/Object#get:rtId
-    (local.get $this)
-   )
-  )
-  (return
-   (if (result i32)
-    (i32.le_u
-     (local.get $rtId)
-     (i32.const 2)
-    )
-    (then
-     (i32.const 1)
-    )
-    (else
-     (i32.ne
-      (i32.and
-       (call $~lib/rt/__typeinfo
-        (local.get $rtId)
-       )
-       (i32.const 32)
-      )
-      (i32.const 0)
-     )
-    )
-   )
-  )
- )
- (func $~lib/rt/itcms/Object#linkTo (param $this i32) (param $list i32) (param $withColor i32)
-  (local $prev i32)
-  (local.set $prev
-   (call $~lib/rt/itcms/Object#get:prev
-    (local.get $list)
-   )
-  )
-  (call $~lib/rt/itcms/Object#set:nextWithColor
-   (local.get $this)
-   (i32.or
-    (local.get $list)
-    (local.get $withColor)
-   )
-  )
-  (call $~lib/rt/itcms/Object#set:prev
-   (local.get $this)
-   (local.get $prev)
-  )
-  (call $~lib/rt/itcms/Object#set:next
-   (local.get $prev)
-   (local.get $this)
-  )
-  (call $~lib/rt/itcms/Object#set:prev
-   (local.get $list)
-   (local.get $this)
-  )
- )
- (func $~lib/rt/itcms/Object#makeGray (param $this i32)
-  (local $1 i32)
-  (if
-   (i32.eq
-    (local.get $this)
-    (global.get $~lib/rt/itcms/iter)
-   )
-   (then
-    (global.set $~lib/rt/itcms/iter
-     (if (result i32)
-      (i32.eqz
-       (local.tee $1
-        (call $~lib/rt/itcms/Object#get:prev
-         (local.get $this)
-        )
-       )
-      )
-      (then
-       (call $~lib/builtins/abort
-        (i32.const 0)
-        (i32.const 224)
-        (i32.const 148)
-        (i32.const 30)
-       )
-       (unreachable)
-      )
-      (else
-       (local.get $1)
-      )
-     )
-    )
-   )
-  )
-  (call $~lib/rt/itcms/Object#unlink
-   (local.get $this)
-  )
-  (call $~lib/rt/itcms/Object#linkTo
-   (local.get $this)
-   (global.get $~lib/rt/itcms/toSpace)
-   (if (result i32)
-    (call $~lib/rt/itcms/Object#get:isPointerfree
-     (local.get $this)
-    )
-    (then
-     (i32.eqz
-      (global.get $~lib/rt/itcms/white)
-     )
-    )
-    (else
-     (i32.const 2)
-    )
-   )
-  )
- )
- (func $~lib/rt/itcms/__visit (param $ptr i32) (param $cookie i32)
-  (local $obj i32)
-  (if
-   (i32.eqz
-    (local.get $ptr)
-   )
-   (then
-    (return)
-   )
-  )
-  (local.set $obj
-   (i32.sub
-    (local.get $ptr)
-    (i32.const 20)
-   )
-  )
-  (if
-   (i32.eq
-    (call $~lib/rt/itcms/Object#get:color
-     (local.get $obj)
-    )
-    (global.get $~lib/rt/itcms/white)
-   )
-   (then
-    (call $~lib/rt/itcms/Object#makeGray
-     (local.get $obj)
-    )
-    (global.set $~lib/rt/itcms/visitCount
-     (i32.add
-      (global.get $~lib/rt/itcms/visitCount)
-      (i32.const 1)
-     )
-    )
-   )
-  )
- )
- (func $~lib/rt/itcms/visitStack (param $cookie i32)
-  (local $ptr i32)
-  (local.set $ptr
-   (global.get $~lib/memory/__stack_pointer)
-  )
-  (block $while-break|0
-   (loop $while-continue|0
-    (if
-     (i32.lt_u
-      (local.get $ptr)
-      (global.get $~lib/memory/__heap_base)
-     )
-     (then
-      (call $~lib/rt/itcms/__visit
-       (i32.load
-        (local.get $ptr)
-       )
-       (local.get $cookie)
-      )
-      (local.set $ptr
-       (i32.add
-        (local.get $ptr)
-        (i32.const 4)
-       )
-      )
-      (br $while-continue|0)
-     )
-    )
-   )
+   (local.get $link)
   )
  )
  (func $~lib/rt/common/BLOCK#get:mmInfo (param $this i32) (result i32)
@@ -765,7 +348,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 496)
+     (i32.const 288)
      (i32.const 245)
      (i32.const 14)
     )
@@ -794,7 +377,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 496)
+     (i32.const 288)
      (i32.const 247)
      (i32.const 14)
     )
@@ -890,7 +473,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 496)
+     (i32.const 288)
      (i32.const 261)
      (i32.const 14)
     )
@@ -1028,7 +611,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 496)
+     (i32.const 288)
      (i32.const 178)
      (i32.const 14)
     )
@@ -1053,7 +636,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 496)
+     (i32.const 288)
      (i32.const 180)
      (i32.const 14)
     )
@@ -1139,7 +722,7 @@
      (then
       (call $~lib/builtins/abort
        (i32.const 0)
-       (i32.const 496)
+       (i32.const 288)
        (i32.const 198)
        (i32.const 16)
       )
@@ -1202,7 +785,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 496)
+     (i32.const 288)
      (i32.const 210)
      (i32.const 14)
     )
@@ -1228,7 +811,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 496)
+     (i32.const 288)
      (i32.const 211)
      (i32.const 14)
     )
@@ -1331,7 +914,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 496)
+     (i32.const 288)
      (i32.const 228)
      (i32.const 14)
     )
@@ -1422,7 +1005,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 496)
+     (i32.const 288)
      (i32.const 357)
      (i32.const 14)
     )
@@ -1483,7 +1066,7 @@
      (then
       (call $~lib/builtins/abort
        (i32.const 0)
-       (i32.const 496)
+       (i32.const 288)
        (i32.const 365)
        (i32.const 16)
       )
@@ -1533,7 +1116,7 @@
      (then
       (call $~lib/builtins/abort
        (i32.const 0)
-       (i32.const 496)
+       (i32.const 288)
        (i32.const 378)
        (i32.const 5)
       )
@@ -1825,7 +1408,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 496)
+     (i32.const 288)
      (i32.const 575)
      (i32.const 3)
     )
@@ -1887,7 +1470,7 @@
      (local.get $obj)
      (i32.const 0)
     )
-    (call $~lib/rt/itcms/Object#set:prev
+    (call $~lib/rt/itcms/Object#set:link
      (local.get $obj)
      (i32.const 0)
     )
@@ -1916,278 +1499,612 @@
    )
   )
  )
- (func $~lib/rt/itcms/step (result i32)
+ (func $~lib/rt/itcms/Pin#get:ptr (param $this i32) (result i32)
+  (i32.load
+   (local.get $this)
+  )
+ )
+ (func $~lib/rt/itcms/Pin#get:next (param $this i32) (result i32)
+  (i32.load offset=8
+   (local.get $this)
+  )
+ )
+ (func $~lib/rt/itcms/visitRoots (param $cookie i32)
+  (local $p i32)
+  (local $rec i32)
   (local $obj i32)
-  (local $1 i32)
-  (local $black i32)
-  (local $from i32)
-  (block $break|0
-   (block $case2|0
-    (block $case1|0
-     (block $case0|0
-      (local.set $1
-       (global.get $~lib/rt/itcms/state)
-      )
-      (br_if $case0|0
-       (i32.eq
-        (local.get $1)
-        (i32.const 0)
-       )
-      )
-      (br_if $case1|0
-       (i32.eq
-        (local.get $1)
-        (i32.const 1)
-       )
-      )
-      (br_if $case2|0
-       (i32.eq
-        (local.get $1)
-        (i32.const 2)
-       )
-      )
-      (br $break|0)
-     )
-     (block
-      (global.set $~lib/rt/itcms/state
-       (i32.const 1)
-      )
-      (global.set $~lib/rt/itcms/visitCount
-       (i32.const 0)
-      )
-      (call $~lib/rt/itcms/visitRoots
-       (i32.const 0)
-      )
-      (global.set $~lib/rt/itcms/iter
-       (global.get $~lib/rt/itcms/toSpace)
-      )
-      (return
-       (i32.mul
-        (global.get $~lib/rt/itcms/visitCount)
-        (i32.const 1)
-       )
-      )
-     )
-    )
-    (block
-     (local.set $black
-      (i32.eqz
-       (global.get $~lib/rt/itcms/white)
-      )
-     )
-     (local.set $obj
-      (call $~lib/rt/itcms/Object#get:next
-       (global.get $~lib/rt/itcms/iter)
-      )
-     )
-     (block $while-break|1
-      (loop $while-continue|1
-       (if
-        (i32.ne
-         (local.get $obj)
-         (global.get $~lib/rt/itcms/toSpace)
-        )
-        (then
-         (global.set $~lib/rt/itcms/iter
-          (local.get $obj)
-         )
-         (if
-          (i32.ne
-           (call $~lib/rt/itcms/Object#get:color
-            (local.get $obj)
-           )
-           (local.get $black)
-          )
-          (then
-           (call $~lib/rt/itcms/Object#set:color
-            (local.get $obj)
-            (local.get $black)
-           )
-           (global.set $~lib/rt/itcms/visitCount
-            (i32.const 0)
-           )
-           (call $~lib/rt/__visit_members
-            (i32.add
-             (local.get $obj)
-             (i32.const 20)
-            )
-            (i32.const 0)
-           )
-           (return
-            (i32.mul
-             (global.get $~lib/rt/itcms/visitCount)
-             (i32.const 1)
-            )
-           )
-          )
-         )
-         (local.set $obj
-          (call $~lib/rt/itcms/Object#get:next
-           (local.get $obj)
-          )
-         )
-         (br $while-continue|1)
-        )
-       )
-      )
-     )
-     (global.set $~lib/rt/itcms/visitCount
-      (i32.const 0)
-     )
-     (call $~lib/rt/itcms/visitRoots
-      (i32.const 0)
-     )
-     (local.set $obj
-      (call $~lib/rt/itcms/Object#get:next
-       (global.get $~lib/rt/itcms/iter)
-      )
-     )
-     (if
-      (i32.eq
-       (local.get $obj)
-       (global.get $~lib/rt/itcms/toSpace)
-      )
-      (then
-       (call $~lib/rt/itcms/visitStack
-        (i32.const 0)
-       )
-       (local.set $obj
-        (call $~lib/rt/itcms/Object#get:next
-         (global.get $~lib/rt/itcms/iter)
-        )
-       )
-       (block $while-break|2
-        (loop $while-continue|2
-         (if
-          (i32.ne
-           (local.get $obj)
-           (global.get $~lib/rt/itcms/toSpace)
-          )
-          (then
-           (if
-            (i32.ne
-             (call $~lib/rt/itcms/Object#get:color
-              (local.get $obj)
-             )
-             (local.get $black)
-            )
-            (then
-             (call $~lib/rt/itcms/Object#set:color
-              (local.get $obj)
-              (local.get $black)
-             )
-             (call $~lib/rt/__visit_members
-              (i32.add
-               (local.get $obj)
-               (i32.const 20)
-              )
-              (i32.const 0)
-             )
-            )
-           )
-           (local.set $obj
-            (call $~lib/rt/itcms/Object#get:next
-             (local.get $obj)
-            )
-           )
-           (br $while-continue|2)
-          )
-         )
-        )
-       )
-       (local.set $from
-        (global.get $~lib/rt/itcms/fromSpace)
-       )
-       (global.set $~lib/rt/itcms/fromSpace
-        (global.get $~lib/rt/itcms/toSpace)
-       )
-       (global.set $~lib/rt/itcms/toSpace
-        (local.get $from)
-       )
-       (global.set $~lib/rt/itcms/white
-        (local.get $black)
-       )
-       (global.set $~lib/rt/itcms/iter
-        (call $~lib/rt/itcms/Object#get:next
-         (local.get $from)
-        )
-       )
-       (global.set $~lib/rt/itcms/state
-        (i32.const 2)
-       )
-      )
-     )
-     (return
-      (i32.mul
-       (global.get $~lib/rt/itcms/visitCount)
-       (i32.const 1)
-      )
-     )
-    )
-   )
-   (block
-    (local.set $obj
-     (global.get $~lib/rt/itcms/iter)
-    )
+  (call $~lib/rt/__visit_globals
+   (local.get $cookie)
+  )
+  (local.set $p
+   (global.get $~lib/rt/itcms/pins)
+  )
+  (block $while-break|0
+   (loop $while-continue|0
     (if
-     (i32.ne
-      (local.get $obj)
-      (global.get $~lib/rt/itcms/toSpace)
-     )
+     (local.get $p)
      (then
-      (global.set $~lib/rt/itcms/iter
-       (call $~lib/rt/itcms/Object#get:next
-        (local.get $obj)
-       )
+      (local.set $rec
+       (local.get $p)
       )
-      (drop
-       (i32.const 1)
+      (local.set $obj
+       (i32.sub
+        (call $~lib/rt/itcms/Pin#get:ptr
+         (local.get $rec)
+        )
+        (i32.const 20)
+       )
       )
       (if
-       (i32.eqz
-        (i32.eq
-         (call $~lib/rt/itcms/Object#get:color
-          (local.get $obj)
-         )
+       (i32.ne
+        (call $~lib/rt/itcms/Object#get:color
+         (local.get $obj)
+        )
+        (i32.const 2)
+       )
+       (then
+        (call $~lib/rt/itcms/Object#set:nextWithColor
+         (local.get $obj)
          (i32.eqz
           (global.get $~lib/rt/itcms/white)
          )
         )
        )
-       (then
-        (call $~lib/builtins/abort
-         (i32.const 0)
-         (i32.const 224)
-         (i32.const 230)
-         (i32.const 20)
-        )
-        (unreachable)
+      )
+      (call $~lib/rt/__visit_members
+       (call $~lib/rt/itcms/Pin#get:ptr
+        (local.get $rec)
+       )
+       (local.get $cookie)
+      )
+      (local.set $p
+       (call $~lib/rt/itcms/Pin#get:next
+        (local.get $rec)
        )
       )
-      (call $~lib/rt/itcms/free
-       (local.get $obj)
-      )
-      (return
-       (i32.const 10)
-      )
+      (br $while-continue|0)
      )
     )
-    (call $~lib/rt/itcms/Object#set:nextWithColor
-     (global.get $~lib/rt/itcms/toSpace)
-     (global.get $~lib/rt/itcms/toSpace)
+   )
+  )
+ )
+ (func $~lib/rt/itcms/drain
+  (local $obj i32)
+  (local.set $obj
+   (global.get $~lib/rt/itcms/pending)
+  )
+  (global.set $~lib/rt/itcms/pending
+   (i32.and
+    (call $~lib/rt/itcms/Object#get:nextWithColor
+     (local.get $obj)
     )
-    (call $~lib/rt/itcms/Object#set:prev
-     (global.get $~lib/rt/itcms/toSpace)
-     (global.get $~lib/rt/itcms/toSpace)
+    (i32.xor
+     (i32.const 3)
+     (i32.const -1)
     )
-    (global.set $~lib/rt/itcms/state
-     (i32.const 0)
+   )
+  )
+  (call $~lib/rt/itcms/Object#set:nextWithColor
+   (local.get $obj)
+   (i32.eqz
+    (global.get $~lib/rt/itcms/white)
+   )
+  )
+  (call $~lib/rt/__visit_members
+   (i32.add
+    (local.get $obj)
+    (i32.const 20)
+   )
+   (i32.const 0)
+  )
+ )
+ (func $~lib/rt/itcms/Object#get:rtId (param $this i32) (result i32)
+  (i32.load offset=12
+   (local.get $this)
+  )
+ )
+ (func $~lib/shared/typeinfo/Typeinfo#get:flags (param $this i32) (result i32)
+  (i32.load
+   (local.get $this)
+  )
+ )
+ (func $~lib/rt/__typeinfo (param $id i32) (result i32)
+  (local $ptr i32)
+  (local.set $ptr
+   (global.get $~lib/rt/__rtti_base)
+  )
+  (if
+   (i32.gt_u
+    (local.get $id)
+    (i32.load
+     (local.get $ptr)
     )
-    (br $break|0)
+   )
+   (then
+    (call $~lib/builtins/abort
+     (i32.const 352)
+     (i32.const 416)
+     (i32.const 22)
+     (i32.const 28)
+    )
+    (unreachable)
    )
   )
   (return
+   (call $~lib/shared/typeinfo/Typeinfo#get:flags
+    (i32.add
+     (i32.add
+      (local.get $ptr)
+      (i32.const 4)
+     )
+     (i32.mul
+      (local.get $id)
+      (i32.const 4)
+     )
+    )
+   )
+  )
+ )
+ (func $~lib/rt/itcms/Object#get:isPointerfree (param $this i32) (result i32)
+  (local $rtId i32)
+  (local.set $rtId
+   (call $~lib/rt/itcms/Object#get:rtId
+    (local.get $this)
+   )
+  )
+  (return
+   (if (result i32)
+    (i32.le_u
+     (local.get $rtId)
+     (i32.const 2)
+    )
+    (then
+     (i32.const 1)
+    )
+    (else
+     (i32.ne
+      (i32.and
+       (call $~lib/rt/__typeinfo
+        (local.get $rtId)
+       )
+       (i32.const 32)
+      )
+      (i32.const 0)
+     )
+    )
+   )
+  )
+ )
+ (func $~lib/rt/itcms/Object#makeGray (param $this i32)
+  (if
+   (call $~lib/rt/itcms/Object#get:isPointerfree
+    (local.get $this)
+   )
+   (then
+    (call $~lib/rt/itcms/Object#set:nextWithColor
+     (local.get $this)
+     (i32.eqz
+      (global.get $~lib/rt/itcms/white)
+     )
+    )
+   )
+   (else
+    (call $~lib/rt/itcms/Object#set:nextWithColor
+     (local.get $this)
+     (i32.or
+      (global.get $~lib/rt/itcms/pending)
+      (i32.const 2)
+     )
+    )
+    (global.set $~lib/rt/itcms/pending
+     (local.get $this)
+    )
+   )
+  )
+ )
+ (func $~lib/rt/itcms/__visit (param $ptr i32) (param $cookie i32)
+  (local $obj i32)
+  (if
+   (i32.eqz
+    (local.get $ptr)
+   )
+   (then
+    (return)
+   )
+  )
+  (local.set $obj
+   (i32.sub
+    (local.get $ptr)
+    (i32.const 20)
+   )
+  )
+  (if
+   (if (result i32)
+    (i32.le_u
+     (local.get $ptr)
+     (global.get $~lib/memory/__heap_base)
+    )
+    (then
+     (i32.eqz
+      (call $~lib/rt/itcms/Object#get:link
+       (local.get $obj)
+      )
+     )
+    )
+    (else
+     (i32.const 0)
+    )
+   )
+   (then
+    (call $~lib/rt/itcms/Object#set:nextWithColor
+     (local.get $obj)
+     (global.get $~lib/rt/itcms/white)
+    )
+    (call $~lib/rt/itcms/Object#set:link
+     (local.get $obj)
+     (i32.or
+      (global.get $~lib/rt/itcms/objects)
+      (i32.const 2)
+     )
+    )
+    (global.set $~lib/rt/itcms/objects
+     (local.get $obj)
+    )
+   )
+  )
+  (if
+   (i32.eq
+    (call $~lib/rt/itcms/Object#get:color
+     (local.get $obj)
+    )
+    (global.get $~lib/rt/itcms/white)
+   )
+   (then
+    (call $~lib/rt/itcms/Object#makeGray
+     (local.get $obj)
+    )
+    (global.set $~lib/rt/itcms/visitCount
+     (i32.add
+      (global.get $~lib/rt/itcms/visitCount)
+      (i32.const 1)
+     )
+    )
+   )
+  )
+ )
+ (func $~lib/rt/itcms/visitStack (param $cookie i32)
+  (local $ptr i32)
+  (local.set $ptr
+   (global.get $~lib/memory/__stack_pointer)
+  )
+  (block $while-break|0
+   (loop $while-continue|0
+    (if
+     (i32.lt_u
+      (local.get $ptr)
+      (global.get $~lib/memory/__heap_base)
+     )
+     (then
+      (call $~lib/rt/itcms/__visit
+       (i32.load
+        (local.get $ptr)
+       )
+       (local.get $cookie)
+      )
+      (local.set $ptr
+       (i32.add
+        (local.get $ptr)
+        (i32.const 4)
+       )
+      )
+      (br $while-continue|0)
+     )
+    )
+   )
+  )
+ )
+ (func $~lib/rt/itcms/step (result i32)
+  (local $deadColor i32)
+  (local $count i32)
+  (local $addr i32)
+  (local $obj i32)
+  (local $link i32)
+  (local $next i32)
+  (local $rec i32)
+  (local $7 i32)
+  (local $8 i32)
+  (local $9 i32)
+  (local $10 i32)
+  (local $11 i32)
+  (local $12 i32)
+  (local $13 i32)
+  (local $14 i32)
+  (if
+   (i32.eq
+    (global.get $~lib/rt/itcms/state)
+    (i32.const 2)
+   )
+   (then
+    (if
+     (i32.eqz
+      (global.get $~lib/rt/itcms/sweep)
+     )
+     (then
+      (global.set $~lib/rt/itcms/state
+       (i32.const 0)
+      )
+      (return
+       (i32.const 0)
+      )
+     )
+    )
+    (local.set $deadColor
+     (i32.eqz
+      (global.get $~lib/rt/itcms/white)
+     )
+    )
+    (local.set $count
+     (i32.const 0)
+    )
+    (loop $do-loop|0
+     (block $do-continue|0
+      (local.set $addr
+       (global.get $~lib/rt/itcms/sweep)
+      )
+      (local.set $obj
+       (local.get $addr)
+      )
+      (local.set $link
+       (call $~lib/rt/itcms/Object#get:link
+        (local.get $obj)
+       )
+      )
+      (local.set $next
+       (global.get $~lib/rt/itcms/objects)
+      )
+      (if
+       (i32.and
+        (local.get $link)
+        (i32.const 1)
+       )
+       (then
+        (local.set $rec
+         (i32.and
+          (local.get $link)
+          (i32.xor
+           (i32.const 1)
+           (i32.const -1)
+          )
+         )
+        )
+        (global.set $~lib/rt/itcms/sweep
+         (i32.and
+          (call $~lib/rt/itcms/Pin#get:link
+           (local.get $rec)
+          )
+          (i32.xor
+           (i32.const 3)
+           (i32.const -1)
+          )
+         )
+        )
+        (call $~lib/rt/itcms/Pin#set:link
+         (local.get $rec)
+         (i32.or
+          (local.get $next)
+          (i32.and
+           (call $~lib/rt/itcms/Pin#get:link
+            (local.get $rec)
+           )
+           (i32.const 2)
+          )
+         )
+        )
+       )
+       (else
+        (global.set $~lib/rt/itcms/sweep
+         (i32.and
+          (local.get $link)
+          (i32.xor
+           (i32.const 3)
+           (i32.const -1)
+          )
+         )
+        )
+        (if
+         (i32.eq
+          (call $~lib/rt/itcms/Object#get:color
+           (local.get $obj)
+          )
+          (local.get $deadColor)
+         )
+         (then
+          (call $~lib/rt/itcms/free
+           (local.get $obj)
+          )
+          (br $do-continue|0)
+         )
+        )
+        (call $~lib/rt/itcms/Object#set:link
+         (local.get $obj)
+         (i32.or
+          (local.get $next)
+          (i32.and
+           (local.get $link)
+           (i32.const 2)
+          )
+         )
+        )
+       )
+      )
+      (global.set $~lib/rt/itcms/objects
+       (local.get $addr)
+      )
+     )
+     (br_if $do-loop|0
+      (if (result i32)
+       (i32.lt_u
+        (local.tee $count
+         (i32.add
+          (local.get $count)
+          (i32.const 1)
+         )
+        )
+        (select
+         (local.tee $9
+          (i32.const 64)
+         )
+         (local.tee $10
+          (i32.div_u
+           (i32.const 1024)
+           (select
+            (local.tee $7
+             (i32.const 1)
+            )
+            (local.tee $8
+             (i32.const 10)
+            )
+            (i32.gt_u
+             (local.get $7)
+             (local.get $8)
+            )
+           )
+          )
+         )
+         (i32.lt_u
+          (local.get $9)
+          (local.get $10)
+         )
+        )
+       )
+       (then
+        (global.get $~lib/rt/itcms/sweep)
+       )
+       (else
+        (i32.const 0)
+       )
+      )
+     )
+    )
+    (return
+     (i32.mul
+      (local.get $count)
+      (i32.const 10)
+     )
+    )
+   )
+  )
+  (global.set $~lib/rt/itcms/visitCount
    (i32.const 0)
+  )
+  (if
+   (i32.eq
+    (global.get $~lib/rt/itcms/state)
+    (i32.const 0)
+   )
+   (then
+    (global.set $~lib/rt/itcms/state
+     (i32.const 1)
+    )
+    (call $~lib/rt/itcms/visitRoots
+     (i32.const 0)
+    )
+   )
+   (else
+    (if
+     (global.get $~lib/rt/itcms/pending)
+     (then
+      (loop $do-loop|1
+       (call $~lib/rt/itcms/drain)
+       (br_if $do-loop|1
+        (if (result i32)
+         (global.get $~lib/rt/itcms/pending)
+         (then
+          (i32.lt_u
+           (global.get $~lib/rt/itcms/visitCount)
+           (select
+            (local.tee $13
+             (i32.const 128)
+            )
+            (local.tee $14
+             (i32.div_u
+              (i32.const 1024)
+              (select
+               (local.tee $11
+                (i32.const 1)
+               )
+               (local.tee $12
+                (i32.const 1)
+               )
+               (i32.gt_u
+                (local.get $11)
+                (local.get $12)
+               )
+              )
+             )
+            )
+            (i32.lt_u
+             (local.get $13)
+             (local.get $14)
+            )
+           )
+          )
+         )
+         (else
+          (i32.const 0)
+         )
+        )
+       )
+      )
+     )
+     (else
+      (call $~lib/rt/itcms/visitRoots
+       (i32.const 0)
+      )
+      (if
+       (i32.eqz
+        (global.get $~lib/rt/itcms/pending)
+       )
+       (then
+        (call $~lib/rt/itcms/visitStack
+         (i32.const 0)
+        )
+        (block $while-break|2
+         (loop $while-continue|2
+          (if
+           (global.get $~lib/rt/itcms/pending)
+           (then
+            (call $~lib/rt/itcms/drain)
+            (br $while-continue|2)
+           )
+          )
+         )
+        )
+        (global.set $~lib/rt/itcms/sweep
+         (global.get $~lib/rt/itcms/objects)
+        )
+        (global.set $~lib/rt/itcms/objects
+         (i32.const 0)
+        )
+        (global.set $~lib/rt/itcms/white
+         (i32.eqz
+          (global.get $~lib/rt/itcms/white)
+         )
+        )
+        (global.set $~lib/rt/itcms/state
+         (i32.const 2)
+        )
+       )
+      )
+     )
+    )
+   )
+  )
+  (return
+   (i32.mul
+    (global.get $~lib/rt/itcms/visitCount)
+    (i32.const 1)
+   )
   )
  )
  (func $~lib/rt/itcms/interrupt
@@ -2310,7 +2227,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 160)
-     (i32.const 496)
+     (i32.const 288)
      (i32.const 435)
      (i32.const 29)
     )
@@ -2446,7 +2363,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 496)
+     (i32.const 288)
      (i32.const 309)
      (i32.const 14)
     )
@@ -2524,7 +2441,7 @@
        (then
         (call $~lib/builtins/abort
          (i32.const 0)
-         (i32.const 496)
+         (i32.const 288)
          (i32.const 322)
          (i32.const 18)
         )
@@ -2720,7 +2637,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 496)
+     (i32.const 288)
      (i32.const 336)
      (i32.const 14)
     )
@@ -2874,7 +2791,7 @@
      (then
       (call $~lib/builtins/abort
        (i32.const 0)
-       (i32.const 496)
+       (i32.const 288)
        (i32.const 515)
        (i32.const 16)
       )
@@ -2904,7 +2821,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 496)
+     (i32.const 288)
      (i32.const 517)
      (i32.const 14)
     )
@@ -3167,7 +3084,7 @@
     (call $~lib/builtins/abort
      (i32.const 160)
      (i32.const 224)
-     (i32.const 263)
+     (i32.const 220)
      (i32.const 31)
     )
     (unreachable)
@@ -3201,10 +3118,16 @@
    (local.get $obj)
    (local.get $size)
   )
-  (call $~lib/rt/itcms/Object#linkTo
+  (call $~lib/rt/itcms/Object#set:nextWithColor
    (local.get $obj)
-   (global.get $~lib/rt/itcms/fromSpace)
    (global.get $~lib/rt/itcms/white)
+  )
+  (call $~lib/rt/itcms/Object#set:link
+   (local.get $obj)
+   (global.get $~lib/rt/itcms/objects)
+  )
+  (global.set $~lib/rt/itcms/objects
+   (local.get $obj)
   )
   (global.set $~lib/rt/itcms/total
    (i32.add
@@ -3317,7 +3240,7 @@
    (i32.or
     (i32.load8_u
      (i32.add
-      (i32.const 652)
+      (i32.const 556)
       (i32.and
        (i32.shr_u
         (local.get $ch)
@@ -3330,7 +3253,7 @@
     (i32.shl
      (i32.load8_u
       (i32.add
-       (i32.const 652)
+       (i32.const 556)
        (i32.and
         (local.get $ch)
         (i32.const 15)
@@ -3538,8 +3461,8 @@
          )
          (then
           (call $~lib/builtins/abort
-           (i32.const 560)
-           (i32.const 608)
+           (i32.const 464)
+           (i32.const 512)
            (i32.const 73)
            (i32.const 9)
           )
@@ -3559,8 +3482,8 @@
            )
            (then
             (call $~lib/builtins/abort
-             (i32.const 560)
-             (i32.const 608)
+             (i32.const 464)
+             (i32.const 512)
              (i32.const 77)
              (i32.const 11)
             )
@@ -3601,8 +3524,8 @@
            )
            (then
             (call $~lib/builtins/abort
-             (i32.const 560)
-             (i32.const 608)
+             (i32.const 464)
+             (i32.const 512)
              (i32.const 81)
              (i32.const 11)
             )
@@ -4449,8 +4372,8 @@
        )
        (then
         (call $~lib/builtins/abort
-         (i32.const 560)
-         (i32.const 608)
+         (i32.const 464)
+         (i32.const 512)
          (i32.const 151)
          (i32.const 7)
         )
@@ -4601,8 +4524,8 @@
              )
              (then
               (call $~lib/builtins/abort
-               (i32.const 560)
-               (i32.const 608)
+               (i32.const 464)
+               (i32.const 512)
                (i32.const 171)
                (i32.const 11)
               )
@@ -4698,8 +4621,8 @@
          )
          (then
           (call $~lib/builtins/abort
-           (i32.const 560)
-           (i32.const 608)
+           (i32.const 464)
+           (i32.const 512)
            (i32.const 183)
            (i32.const 9)
           )
@@ -4791,7 +4714,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 608)
+     (i32.const 512)
      (i32.const 200)
      (i32.const 3)
     )
@@ -4849,35 +4772,8 @@
   (drop
    (i32.const 0)
   )
-  (if
-   (i32.gt_s
-    (global.get $~lib/rt/itcms/state)
-    (i32.const 0)
-   )
-   (then
-    (block $while-break|0
-     (loop $while-continue|0
-      (if
-       (i32.ne
-        (global.get $~lib/rt/itcms/state)
-        (i32.const 0)
-       )
-       (then
-        (drop
-         (call $~lib/rt/itcms/step)
-        )
-        (br $while-continue|0)
-       )
-      )
-     )
-    )
-   )
-  )
-  (drop
-   (call $~lib/rt/itcms/step)
-  )
-  (block $while-break|1
-   (loop $while-continue|1
+  (block $while-break|0
+   (loop $while-continue|0
     (if
      (i32.ne
       (global.get $~lib/rt/itcms/state)
@@ -4887,8 +4783,19 @@
       (drop
        (call $~lib/rt/itcms/step)
       )
-      (br $while-continue|1)
+      (br $while-continue|0)
      )
+    )
+   )
+  )
+  (loop $do-loop|1
+   (drop
+    (call $~lib/rt/itcms/step)
+   )
+   (br_if $do-loop|1
+    (i32.ne
+     (global.get $~lib/rt/itcms/state)
+     (i32.const 0)
     )
    )
   )
@@ -4927,21 +4834,6 @@
     (i32.const 1)
    )
   )
-  (global.set $~lib/rt/itcms/pinSpace
-   (call $~lib/rt/itcms/initLazy
-    (i32.const 272)
-   )
-  )
-  (global.set $~lib/rt/itcms/toSpace
-   (call $~lib/rt/itcms/initLazy
-    (i32.const 304)
-   )
-  )
-  (global.set $~lib/rt/itcms/fromSpace
-   (call $~lib/rt/itcms/initLazy
-    (i32.const 448)
-   )
-  )
   (if
    (i32.eqz
     (call $~lib/string/String.__eq
@@ -4956,8 +4848,71 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 3)
+     (i32.const 1)
+    )
+    (unreachable)
+   )
+  )
+  (if
+   (i32.eqz
+    (call $~lib/string/String.__eq
+     (call $~lib/rt/__tmptostack
+      (call $~lib/uri/encodeURIComponent
+       (i32.const 640)
+      )
+     )
+     (i32.const 640)
+    )
+   )
+   (then
+    (call $~lib/builtins/abort
+     (i32.const 0)
+     (i32.const 592)
+     (i32.const 4)
+     (i32.const 1)
+    )
+    (unreachable)
+   )
+  )
+  (if
+   (i32.eqz
+    (call $~lib/string/String.__eq
+     (call $~lib/rt/__tmptostack
+      (call $~lib/uri/encodeURIComponent
+       (i32.const 672)
+      )
+     )
+     (i32.const 672)
+    )
+   )
+   (then
+    (call $~lib/builtins/abort
+     (i32.const 0)
+     (i32.const 592)
+     (i32.const 5)
+     (i32.const 1)
+    )
+    (unreachable)
+   )
+  )
+  (if
+   (i32.eqz
+    (call $~lib/string/String.__eq
+     (call $~lib/rt/__tmptostack
+      (call $~lib/uri/encodeURIComponent
+       (i32.const 704)
+      )
+     )
+     (i32.const 704)
+    )
+   )
+   (then
+    (call $~lib/builtins/abort
+     (i32.const 0)
+     (i32.const 592)
+     (i32.const 6)
      (i32.const 1)
     )
     (unreachable)
@@ -4977,50 +4932,8 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
-     (i32.const 4)
-     (i32.const 1)
-    )
-    (unreachable)
-   )
-  )
-  (if
-   (i32.eqz
-    (call $~lib/string/String.__eq
-     (call $~lib/rt/__tmptostack
-      (call $~lib/uri/encodeURIComponent
-       (i32.const 768)
-      )
-     )
-     (i32.const 768)
-    )
-   )
-   (then
-    (call $~lib/builtins/abort
-     (i32.const 0)
-     (i32.const 688)
-     (i32.const 5)
-     (i32.const 1)
-    )
-    (unreachable)
-   )
-  )
-  (if
-   (i32.eqz
-    (call $~lib/string/String.__eq
-     (call $~lib/rt/__tmptostack
-      (call $~lib/uri/encodeURIComponent
-       (i32.const 800)
-      )
-     )
-     (i32.const 800)
-    )
-   )
-   (then
-    (call $~lib/builtins/abort
-     (i32.const 0)
-     (i32.const 688)
-     (i32.const 6)
+     (i32.const 592)
+     (i32.const 7)
      (i32.const 1)
     )
     (unreachable)
@@ -5034,34 +4947,13 @@
        (i32.const 832)
       )
      )
-     (i32.const 832)
+     (i32.const 864)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
-     (i32.const 7)
-     (i32.const 1)
-    )
-    (unreachable)
-   )
-  )
-  (if
-   (i32.eqz
-    (call $~lib/string/String.__eq
-     (call $~lib/rt/__tmptostack
-      (call $~lib/uri/encodeURIComponent
-       (i32.const 928)
-      )
-     )
-     (i32.const 960)
-    )
-   )
-   (then
-    (call $~lib/builtins/abort
-     (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 8)
      (i32.const 1)
     )
@@ -5073,16 +4965,16 @@
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
       (call $~lib/uri/encodeURIComponent
-       (i32.const 992)
+       (i32.const 896)
       )
      )
-     (i32.const 1024)
+     (i32.const 928)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 9)
      (i32.const 1)
     )
@@ -5094,16 +4986,16 @@
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
       (call $~lib/uri/encodeURIComponent
-       (i32.const 1056)
+       (i32.const 960)
       )
      )
-     (i32.const 1088)
+     (i32.const 992)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 10)
      (i32.const 1)
     )
@@ -5115,16 +5007,16 @@
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
       (call $~lib/uri/encodeURIComponent
-       (i32.const 1136)
+       (i32.const 1040)
       )
      )
-     (i32.const 1168)
+     (i32.const 1072)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 11)
      (i32.const 1)
     )
@@ -5136,16 +5028,16 @@
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
       (call $~lib/uri/encodeURIComponent
-       (i32.const 1216)
+       (i32.const 1120)
       )
      )
-     (i32.const 1248)
+     (i32.const 1152)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 12)
      (i32.const 1)
     )
@@ -5157,16 +5049,16 @@
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
       (call $~lib/uri/encodeURIComponent
-       (i32.const 1280)
+       (i32.const 1184)
       )
      )
-     (i32.const 1312)
+     (i32.const 1216)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 13)
      (i32.const 1)
     )
@@ -5178,16 +5070,16 @@
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
       (call $~lib/uri/encodeURIComponent
-       (i32.const 1360)
+       (i32.const 1264)
       )
      )
-     (i32.const 1392)
+     (i32.const 1296)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 14)
      (i32.const 1)
     )
@@ -5199,16 +5091,16 @@
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
       (call $~lib/uri/encodeURIComponent
-       (i32.const 1488)
+       (i32.const 1392)
       )
      )
-     (i32.const 1520)
+     (i32.const 1424)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 15)
      (i32.const 1)
     )
@@ -5220,16 +5112,16 @@
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
       (call $~lib/uri/encodeURIComponent
-       (i32.const 1632)
+       (i32.const 1536)
       )
      )
-     (i32.const 1664)
+     (i32.const 1568)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 16)
      (i32.const 1)
     )
@@ -5241,16 +5133,16 @@
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
       (call $~lib/uri/encodeURIComponent
-       (i32.const 1712)
+       (i32.const 1616)
       )
      )
-     (i32.const 1744)
+     (i32.const 1648)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 17)
      (i32.const 1)
     )
@@ -5262,17 +5154,38 @@
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
       (call $~lib/uri/encodeURIComponent
-       (i32.const 1792)
+       (i32.const 1696)
       )
      )
-     (i32.const 1824)
+     (i32.const 1728)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 18)
+     (i32.const 1)
+    )
+    (unreachable)
+   )
+  )
+  (if
+   (i32.eqz
+    (call $~lib/string/String.__eq
+     (call $~lib/rt/__tmptostack
+      (call $~lib/uri/encodeURIComponent
+       (i32.const 1808)
+      )
+     )
+     (i32.const 1840)
+    )
+   )
+   (then
+    (call $~lib/builtins/abort
+     (i32.const 0)
+     (i32.const 592)
+     (i32.const 20)
      (i32.const 1)
     )
     (unreachable)
@@ -5286,34 +5199,13 @@
        (i32.const 1904)
       )
      )
-     (i32.const 1936)
+     (i32.const 1952)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
-     (i32.const 20)
-     (i32.const 1)
-    )
-    (unreachable)
-   )
-  )
-  (if
-   (i32.eqz
-    (call $~lib/string/String.__eq
-     (call $~lib/rt/__tmptostack
-      (call $~lib/uri/encodeURIComponent
-       (i32.const 2000)
-      )
-     )
-     (i32.const 2048)
-    )
-   )
-   (then
-    (call $~lib/builtins/abort
-     (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 22)
      (i32.const 1)
     )
@@ -5325,16 +5217,16 @@
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
       (call $~lib/uri/encodeURIComponent
-       (i32.const 2128)
+       (i32.const 2032)
       )
      )
-     (i32.const 2240)
+     (i32.const 2144)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 24)
      (i32.const 1)
     )
@@ -5355,8 +5247,50 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 34)
+     (i32.const 1)
+    )
+    (unreachable)
+   )
+  )
+  (if
+   (i32.eqz
+    (call $~lib/string/String.__eq
+     (call $~lib/rt/__tmptostack
+      (call $~lib/uri/encodeURI
+       (i32.const 640)
+      )
+     )
+     (i32.const 640)
+    )
+   )
+   (then
+    (call $~lib/builtins/abort
+     (i32.const 0)
+     (i32.const 592)
+     (i32.const 35)
+     (i32.const 1)
+    )
+    (unreachable)
+   )
+  )
+  (if
+   (i32.eqz
+    (call $~lib/string/String.__eq
+     (call $~lib/rt/__tmptostack
+      (call $~lib/uri/encodeURI
+       (i32.const 2384)
+      )
+     )
+     (i32.const 2384)
+    )
+   )
+   (then
+    (call $~lib/builtins/abort
+     (i32.const 0)
+     (i32.const 592)
+     (i32.const 36)
      (i32.const 1)
     )
     (unreachable)
@@ -5376,49 +5310,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
-     (i32.const 35)
-     (i32.const 1)
-    )
-    (unreachable)
-   )
-  )
-  (if
-   (i32.eqz
-    (call $~lib/string/String.__eq
-     (call $~lib/rt/__tmptostack
-      (call $~lib/uri/encodeURI
-       (i32.const 2480)
-      )
-     )
-     (i32.const 2480)
-    )
-   )
-   (then
-    (call $~lib/builtins/abort
-     (i32.const 0)
-     (i32.const 688)
-     (i32.const 36)
-     (i32.const 1)
-    )
-    (unreachable)
-   )
-  )
-  (if
-   (i32.eqz
-    (call $~lib/string/String.__eq
-     (call $~lib/rt/__tmptostack
-      (call $~lib/uri/encodeURI
-       (i32.const 832)
-      )
-     )
-     (i32.const 832)
-    )
-   )
-   (then
-    (call $~lib/builtins/abort
-     (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 37)
      (i32.const 1)
     )
@@ -5430,16 +5322,16 @@
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
       (call $~lib/uri/encodeURI
-       (i32.const 2528)
+       (i32.const 2432)
       )
      )
-     (i32.const 2560)
+     (i32.const 2464)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 38)
      (i32.const 1)
     )
@@ -5451,16 +5343,16 @@
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
       (call $~lib/uri/encodeURI
-       (i32.const 1632)
+       (i32.const 1536)
       )
      )
-     (i32.const 1664)
+     (i32.const 1568)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 39)
      (i32.const 1)
     )
@@ -5472,16 +5364,16 @@
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
       (call $~lib/uri/encodeURI
-       (i32.const 1712)
+       (i32.const 1616)
       )
      )
-     (i32.const 1744)
+     (i32.const 1648)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 40)
      (i32.const 1)
     )
@@ -5493,16 +5385,16 @@
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
       (call $~lib/uri/encodeURI
-       (i32.const 1904)
+       (i32.const 1808)
       )
      )
-     (i32.const 1936)
+     (i32.const 1840)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 42)
      (i32.const 1)
     )
@@ -5514,16 +5406,16 @@
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
       (call $~lib/uri/encodeURI
-       (i32.const 2128)
+       (i32.const 2032)
       )
      )
-     (i32.const 2128)
+     (i32.const 2032)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 43)
      (i32.const 1)
     )
@@ -5544,7 +5436,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 50)
      (i32.const 1)
     )
@@ -5556,16 +5448,16 @@
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
       (call $~lib/uri/decodeURIComponent
-       (i32.const 736)
+       (i32.const 640)
       )
      )
-     (i32.const 736)
+     (i32.const 640)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 51)
      (i32.const 1)
     )
@@ -5577,7 +5469,49 @@
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
       (call $~lib/uri/decodeURIComponent
-       (i32.const 2624)
+       (i32.const 2528)
+      )
+     )
+     (i32.const 2560)
+    )
+   )
+   (then
+    (call $~lib/builtins/abort
+     (i32.const 0)
+     (i32.const 592)
+     (i32.const 52)
+     (i32.const 1)
+    )
+    (unreachable)
+   )
+  )
+  (if
+   (i32.eqz
+    (call $~lib/string/String.__eq
+     (call $~lib/rt/__tmptostack
+      (call $~lib/uri/decodeURIComponent
+       (i32.const 2592)
+      )
+     )
+     (i32.const 2624)
+    )
+   )
+   (then
+    (call $~lib/builtins/abort
+     (i32.const 0)
+     (i32.const 592)
+     (i32.const 53)
+     (i32.const 1)
+    )
+    (unreachable)
+   )
+  )
+  (if
+   (i32.eqz
+    (call $~lib/string/String.__eq
+     (call $~lib/rt/__tmptostack
+      (call $~lib/uri/decodeURIComponent
+       (i32.const 2656)
       )
      )
      (i32.const 2656)
@@ -5586,8 +5520,29 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
-     (i32.const 52)
+     (i32.const 592)
+     (i32.const 54)
+     (i32.const 1)
+    )
+    (unreachable)
+   )
+  )
+  (if
+   (i32.eqz
+    (call $~lib/string/String.__eq
+     (call $~lib/rt/__tmptostack
+      (call $~lib/uri/decodeURIComponent
+       (i32.const 1616)
+      )
+     )
+     (i32.const 1616)
+    )
+   )
+   (then
+    (call $~lib/builtins/abort
+     (i32.const 0)
+     (i32.const 592)
+     (i32.const 55)
      (i32.const 1)
     )
     (unreachable)
@@ -5601,76 +5556,13 @@
        (i32.const 2688)
       )
      )
-     (i32.const 2720)
+     (i32.const 2768)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
-     (i32.const 53)
-     (i32.const 1)
-    )
-    (unreachable)
-   )
-  )
-  (if
-   (i32.eqz
-    (call $~lib/string/String.__eq
-     (call $~lib/rt/__tmptostack
-      (call $~lib/uri/decodeURIComponent
-       (i32.const 2752)
-      )
-     )
-     (i32.const 2752)
-    )
-   )
-   (then
-    (call $~lib/builtins/abort
-     (i32.const 0)
-     (i32.const 688)
-     (i32.const 54)
-     (i32.const 1)
-    )
-    (unreachable)
-   )
-  )
-  (if
-   (i32.eqz
-    (call $~lib/string/String.__eq
-     (call $~lib/rt/__tmptostack
-      (call $~lib/uri/decodeURIComponent
-       (i32.const 1712)
-      )
-     )
-     (i32.const 1712)
-    )
-   )
-   (then
-    (call $~lib/builtins/abort
-     (i32.const 0)
-     (i32.const 688)
-     (i32.const 55)
-     (i32.const 1)
-    )
-    (unreachable)
-   )
-  )
-  (if
-   (i32.eqz
-    (call $~lib/string/String.__eq
-     (call $~lib/rt/__tmptostack
-      (call $~lib/uri/decodeURIComponent
-       (i32.const 2784)
-      )
-     )
-     (i32.const 2864)
-    )
-   )
-   (then
-    (call $~lib/builtins/abort
-     (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 56)
      (i32.const 1)
     )
@@ -5682,16 +5574,16 @@
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
       (call $~lib/uri/decodeURIComponent
-       (i32.const 2912)
+       (i32.const 2816)
       )
      )
-     (i32.const 2864)
+     (i32.const 2768)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 57)
      (i32.const 1)
     )
@@ -5703,16 +5595,16 @@
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
       (call $~lib/uri/decodeURIComponent
-       (i32.const 2992)
+       (i32.const 2896)
       )
      )
-     (i32.const 2128)
+     (i32.const 2032)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 58)
      (i32.const 1)
     )
@@ -5724,16 +5616,16 @@
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
       (call $~lib/uri/decodeURIComponent
-       (i32.const 1392)
+       (i32.const 1296)
       )
      )
-     (i32.const 1360)
+     (i32.const 1264)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 63)
      (i32.const 1)
     )
@@ -5754,7 +5646,7 @@
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 73)
      (i32.const 1)
     )
@@ -5766,16 +5658,16 @@
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
       (call $~lib/uri/decodeURI
-       (i32.const 736)
+       (i32.const 640)
       )
      )
-     (i32.const 736)
+     (i32.const 640)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 74)
      (i32.const 1)
     )
@@ -5787,16 +5679,16 @@
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
       (call $~lib/uri/decodeURI
-       (i32.const 2624)
+       (i32.const 2528)
       )
      )
-     (i32.const 2624)
+     (i32.const 2528)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 75)
      (i32.const 1)
     )
@@ -5808,16 +5700,16 @@
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
       (call $~lib/uri/decodeURI
-       (i32.const 3120)
+       (i32.const 3024)
       )
      )
-     (i32.const 3152)
+     (i32.const 3056)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 76)
      (i32.const 1)
     )
@@ -5829,16 +5721,16 @@
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
       (call $~lib/uri/decodeURI
-       (i32.const 3184)
+       (i32.const 3088)
       )
      )
-     (i32.const 3216)
+     (i32.const 3120)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 77)
      (i32.const 1)
     )
@@ -5850,16 +5742,16 @@
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
       (call $~lib/uri/decodeURI
-       (i32.const 2752)
+       (i32.const 2656)
       )
      )
-     (i32.const 2752)
+     (i32.const 2656)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 78)
      (i32.const 1)
     )
@@ -5871,16 +5763,16 @@
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
       (call $~lib/uri/decodeURI
-       (i32.const 1712)
+       (i32.const 1616)
       )
      )
-     (i32.const 1712)
+     (i32.const 1616)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 79)
      (i32.const 1)
     )
@@ -5892,16 +5784,16 @@
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
       (call $~lib/uri/decodeURI
-       (i32.const 2784)
+       (i32.const 2688)
       )
      )
-     (i32.const 2784)
+     (i32.const 2688)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 80)
      (i32.const 1)
     )
@@ -5913,16 +5805,16 @@
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
       (call $~lib/uri/decodeURI
-       (i32.const 1392)
+       (i32.const 1296)
       )
      )
-     (i32.const 1360)
+     (i32.const 1264)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 81)
      (i32.const 1)
     )
@@ -5934,16 +5826,16 @@
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
       (call $~lib/uri/decodeURI
-       (i32.const 3248)
+       (i32.const 3152)
       )
      )
-     (i32.const 3248)
+     (i32.const 3152)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 82)
      (i32.const 1)
     )
@@ -5955,16 +5847,16 @@
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
       (call $~lib/uri/decodeURI
-       (i32.const 3296)
+       (i32.const 3200)
       )
      )
-     (i32.const 3296)
+     (i32.const 3200)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 83)
      (i32.const 1)
     )
@@ -5976,16 +5868,16 @@
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
       (call $~lib/uri/decodeURI
-       (i32.const 2992)
+       (i32.const 2896)
       )
      )
-     (i32.const 2992)
+     (i32.const 2896)
     )
    )
    (then
     (call $~lib/builtins/abort
      (i32.const 0)
-     (i32.const 688)
+     (i32.const 592)
      (i32.const 84)
      (i32.const 1)
     )
