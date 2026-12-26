@@ -30,6 +30,8 @@ import {
   GlobalRef,
   Index,
   getExpressionId,
+  getCallTarget,
+  getCallOperandAt,
   getExpressionType,
   getConstValueI32,
   getConstValueI64,
@@ -6881,7 +6883,32 @@ export class Compiler extends DiagnosticEmitter {
       rightType = parameterTypes[1];
     }
     let rightExpr = this.compileExpression(right, rightType, Constraints.ConvImplicit);
+    if (
+      this.options.willOptimize &&
+      operatorInstance.internalName == BuiltinNames.String_concat &&
+      getExpressionId(leftExpr) == ExpressionId.Call &&
+      getCallTarget(leftExpr) == operatorInstance.internalName
+    ) {
+      // Move the last operand before the first allocation only if it
+      // cannot trap, mutate the inputs or observe the allocation.
+      let kind = getExpressionId(rightExpr);
+      if (kind == ExpressionId.LocalGet || kind == ExpressionId.Const) {
+        let method = this.program.stringInstance.getMethod("__concat3");
+        if (method) {
+          // makeCallDirect will root all three operands for the new call.
+          let first = this.unwrapTemporaryRoot(getCallOperandAt(leftExpr, 0));
+          let second = this.unwrapTemporaryRoot(getCallOperandAt(leftExpr, 1));
+          return this.makeCallDirect(method, [first, second, rightExpr], reportNode);
+        }
+      }
+    }
     return this.makeCallDirect(operatorInstance, [leftExpr, rightExpr], reportNode);
+  }
+
+  private unwrapTemporaryRoot(expr: ExpressionRef): ExpressionRef {
+    return getExpressionId(expr) == ExpressionId.Call && getCallTarget(expr) == BuiltinNames.tmpToStack
+      ? getCallOperandAt(expr, 0)
+      : expr;
   }
 
   private compileCommutativeBinaryOverload(
