@@ -5182,8 +5182,8 @@
   (local $4 i32)
   (local $5 i32)
   (local $6 i32)
-  (local $7 i64)
-  (local $8 i32)
+  (local $7 i32)
+  (local $8 i64)
   (local $9 i32)
   (local $10 i32)
   (local $11 i32)
@@ -5537,7 +5537,7 @@
        i32.sub
        i32.const 1
        i32.shr_u
-       local.tee $8
+       local.tee $7
        i32.const 1
        i32.shl
        local.set $6
@@ -5547,13 +5547,13 @@
        local.set $1
        i32.const 0
        local.set $0
-       local.get $8
+       local.get $7
        i32.const 1
        i32.shl
-       local.set $8
+       local.set $7
        loop $while-continue|0
         local.get $0
-        local.get $8
+        local.get $7
         i32.lt_u
         if
          local.get $0
@@ -5638,6 +5638,10 @@
    end
    local.set $0
   end
+  i32.const 24
+  i32.const 4
+  call $~lib/rt/itcms/__new
+  local.tee $1
   local.get $6
   i64.extend_i32_s
   local.get $9
@@ -5665,17 +5669,12 @@
   local.get $10
   i64.extend_i32_s
   i64.sub
-  local.set $7
-  i32.const 24
-  i32.const 4
-  call $~lib/rt/itcms/__new
-  local.tee $0
-  local.get $7
+  local.tee $8
   i64.store offset=16
-  local.get $7
+  local.get $8
   i64.const -8640000000000000
   i64.lt_s
-  local.get $7
+  local.get $8
   i64.const 8640000000000000
   i64.gt_s
   i32.or
@@ -5687,17 +5686,17 @@
    call $~lib/builtins/abort
    unreachable
   end
-  local.get $0
-  local.get $7
+  local.get $1
+  local.get $8
   call $~lib/date/dateFromEpoch
   i32.store
-  local.get $0
+  local.get $1
   global.get $~lib/date/_month
   i32.store offset=4
-  local.get $0
+  local.get $1
   global.get $~lib/date/_day
   i32.store offset=8
-  local.get $0
+  local.get $1
  )
  (func $~start
   (local $0 i32)

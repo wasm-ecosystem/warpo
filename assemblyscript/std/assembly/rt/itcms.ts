@@ -444,6 +444,7 @@ function interrupt(): void {
 // Strings never use the gray-stack link. The upper 30 bits suffice for
 // bucket indexing since every slot is at least four bytes. Preserve the
 // color and tolerate losing the cache whenever the collector marks a key.
+// ReuseGuardedCall relies on an immediate repeat leaving memory unchanged.
 // @ts-ignore: decorator
 @global @unsafe
 export function __stringBucketHash(ptr: usize): u32 {

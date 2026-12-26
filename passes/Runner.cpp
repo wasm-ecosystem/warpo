@@ -29,6 +29,7 @@
 #include "InsertTracePoint.hpp"
 #include "InstrSimplifier.hpp"
 #include "MergeDataSection.hpp"
+#include "ReuseGuardedCall.hpp"
 #include "Runner.hpp"
 #include "UnusedFieldStoreEliminating.hpp"
 #include "UnusedNewEliminating.hpp"
@@ -238,6 +239,9 @@ static void optimize(AsModule const &m, Config const &config) {
     // some new of unused objects can be eliminated again because above passes may provide new opportunities
     passRunner->addDefaultOptimizationPasses();
     passRunner->add(std::unique_ptr<wasm::Pass>{createUnusedNewEliminatingPass()});
+
+    passRunner->add("generate-global-effects");
+    passRunner->add(std::unique_ptr<wasm::Pass>{createReuseGuardedCallPass()});
 
     // Run the default Binaryen passes again at the end
     passRunner->addDefaultOptimizationPasses();

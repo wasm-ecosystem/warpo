@@ -23347,14 +23347,13 @@
   i32.store align=1
   i32.const 2
   global.set $~argumentsLength
+  global.get $~lib/memory/__stack_pointer
   local.get $5
   i32.const 0
   i32.const 3
   i32.const 0
   call $~lib/typedarray/Int32Array#copyWithin@varargs
-  local.set $5
-  global.get $~lib/memory/__stack_pointer
-  local.get $5
+  local.tee $5
   i32.store offset=4 align=1
   local.get $5
   i32.const 5

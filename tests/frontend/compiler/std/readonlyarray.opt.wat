@@ -3550,12 +3550,12 @@
     call $~lib/builtins/abort
     unreachable
    end
+   local.get $0
+   call $~lib/readonlyarray/ReadonlyArray<i32>#get:length@override
    local.get $4
    i32.const 8
    i32.add
    i32.load
-   local.get $0
-   call $~lib/readonlyarray/ReadonlyArray<i32>#get:length@override
    i32.ne
    if
     i32.const 0
