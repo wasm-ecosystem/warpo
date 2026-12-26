@@ -23,6 +23,7 @@
  (global $~lib/rt/itcms/white (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/fromSpace (mut i32) (i32.const 0))
  (global $~lib/rt/tlsf/ROOT (mut i32) (i32.const 0))
+ (global $~lib/rt/tlsf/reserve (mut i32) (i32.const 0))
  (global $~lib/util/number/_frc_plus (mut i64) (i64.const 0))
  (global $~lib/util/number/_frc_minus (mut i64) (i64.const 0))
  (global $~lib/util/number/_exp (mut i32) (i32.const 0))
@@ -381,7 +382,7 @@
      else
       i32.const 0
       i32.const 256
-      i32.const 147
+      i32.const 148
       i32.const 30
       call $~lib/builtins/abort
       unreachable
@@ -476,7 +477,7 @@
     if
      i32.const 0
      i32.const 256
-     i32.const 159
+     i32.const 160
      i32.const 16
      call $~lib/builtins/abort
      unreachable
@@ -514,7 +515,7 @@
    if
     i32.const 0
     i32.const 256
-    i32.const 127
+    i32.const 128
     i32.const 18
     call $~lib/builtins/abort
     unreachable
@@ -528,7 +529,7 @@
   if
    i32.const 0
    i32.const 256
-   i32.const 131
+   i32.const 132
    i32.const 16
    call $~lib/builtins/abort
    unreachable
@@ -1267,6 +1268,78 @@
    end
   end
  )
+ (func $~lib/rt/tlsf/prepareBlock (param $0 i32) (param $1 i32) (param $2 i32)
+  (local $3 i32)
+  (local $4 i32)
+  local.get $1
+  i32.load
+  local.set $3
+  local.get $2
+  i32.const 4
+  i32.add
+  i32.const 15
+  i32.and
+  if
+   i32.const 0
+   i32.const 528
+   i32.const 336
+   i32.const 14
+   call $~lib/builtins/abort
+   unreachable
+  end
+  local.get $3
+  i32.const -4
+  i32.and
+  local.get $2
+  i32.sub
+  local.tee $4
+  i32.const 16
+  i32.ge_u
+  if
+   local.get $1
+   local.get $2
+   local.get $3
+   i32.const 2
+   i32.and
+   i32.or
+   i32.store
+   local.get $1
+   i32.const 4
+   i32.add
+   local.get $2
+   i32.add
+   local.tee $1
+   local.get $4
+   i32.const 4
+   i32.sub
+   i32.const 1
+   i32.or
+   i32.store
+   local.get $0
+   local.get $1
+   return_call $~lib/rt/tlsf/insertBlock
+  else
+   local.get $1
+   local.get $3
+   i32.const -2
+   i32.and
+   i32.store
+   local.get $1
+   i32.const 4
+   i32.add
+   local.get $1
+   i32.load
+   i32.const -4
+   i32.and
+   i32.add
+   local.tee $0
+   local.get $0
+   i32.load
+   i32.const -3
+   i32.and
+   i32.store
+  end
+ )
  (func $~lib/rt/itcms/__new (param $0 i32) (param $1 i32) (result i32)
   (local $2 i32)
   (local $3 i32)
@@ -1280,7 +1353,7 @@
   if
    i32.const 192
    i32.const 256
-   i32.const 262
+   i32.const 263
    i32.const 31
    call $~lib/builtins/abort
    unreachable
@@ -1289,7 +1362,7 @@
   global.get $~lib/rt/itcms/threshold
   i32.ge_u
   if
-   block $__inlined_func$~lib/rt/itcms/interrupt$4
+   block $__inlined_func$~lib/rt/itcms/interrupt$3
     i32.const 2048
     local.set $2
     loop $do-loop|0
@@ -1402,7 +1475,7 @@
               else
                i32.const 0
                i32.const 256
-               i32.const 147
+               i32.const 148
                i32.const 30
                call $~lib/builtins/abort
                unreachable
@@ -1561,7 +1634,7 @@
         if
          i32.const 0
          i32.const 256
-         i32.const 229
+         i32.const 230
          i32.const 20
          call $~lib/builtins/abort
          unreachable
@@ -1621,7 +1694,7 @@
           if
            i32.const 0
            i32.const 528
-           i32.const 532
+           i32.const 575
            i32.const 3
            call $~lib/builtins/abort
            unreachable
@@ -1662,7 +1735,7 @@
       i32.const 1024
       i32.add
       global.set $~lib/rt/itcms/threshold
-      br $__inlined_func$~lib/rt/itcms/interrupt$4
+      br $__inlined_func$~lib/rt/itcms/interrupt$3
      end
      local.get $2
      i32.const 0
@@ -1681,209 +1754,291 @@
     global.set $~lib/rt/itcms/threshold
    end
   end
-  global.get $~lib/rt/tlsf/ROOT
-  i32.eqz
-  if
-   call $~lib/rt/tlsf/initialize
-  end
-  global.get $~lib/rt/tlsf/ROOT
-  local.set $4
-  local.get $0
-  i32.const 16
-  i32.add
-  local.tee $2
-  i32.const 1073741820
-  i32.gt_u
-  if
-   i32.const 192
-   i32.const 528
-   i32.const 435
-   i32.const 29
-   call $~lib/builtins/abort
-   unreachable
-  end
-  local.get $4
-  i32.const 12
-  local.get $2
-  i32.const 19
-  i32.add
-  i32.const -16
-  i32.and
-  i32.const 4
-  i32.sub
-  local.get $2
-  i32.const 12
-  i32.le_u
-  select
-  local.tee $3
-  call $~lib/rt/tlsf/searchBlock
-  local.tee $2
-  i32.eqz
-  if
-   i32.const 4
-   local.get $4
-   i32.load offset=1568
-   memory.size
-   local.tee $2
-   i32.const 16
-   i32.shl
-   i32.const 4
-   i32.sub
-   i32.ne
-   i32.shl
-   local.get $3
-   i32.const 1
-   i32.const 27
-   local.get $3
-   i32.clz
-   i32.sub
-   i32.shl
-   i32.add
-   i32.const 1
-   i32.sub
-   local.get $3
-   local.get $3
-   i32.const 536870910
-   i32.lt_u
-   select
-   local.get $3
-   local.get $3
-   i32.const 256
-   i32.ge_u
-   select
-   i32.add
-   i32.const 65535
-   i32.add
-   i32.const -65536
-   i32.and
-   i32.const 16
-   i32.shr_u
-   local.set $5
-   local.get $2
-   local.get $5
-   local.get $2
-   local.get $5
-   i32.gt_s
-   select
-   memory.grow
-   i32.const 0
-   i32.lt_s
-   if
+  block $__inlined_func$~lib/rt/tlsf/allocateManaged$4
+   block $folding-inner0
+    local.get $0
+    i32.const 16
+    i32.add
+    local.tee $5
+    i32.const 252
+    i32.gt_u
+    br_if $folding-inner0
+    i32.const 12
     local.get $5
+    i32.const 19
+    i32.add
+    i32.const -16
+    i32.and
+    i32.const 4
+    i32.sub
+    local.get $5
+    i32.const 12
+    i32.le_u
+    select
+    i32.const 4
+    i32.add
+    local.set $3
+    global.get $~lib/rt/tlsf/reserve
+    local.tee $2
+    if (result i32)
+     local.get $3
+     i32.const 12
+     i32.add
+     local.get $2
+     i32.load
+     i32.const -4
+     i32.and
+     i32.gt_u
+    else
+     i32.const 1
+    end
+    if
+     global.get $~lib/rt/tlsf/reserve
+     local.tee $2
+     if
+      i32.const 0
+      global.set $~lib/rt/tlsf/reserve
+      local.get $2
+      local.get $2
+      i32.load
+      i32.const 1
+      i32.or
+      i32.store
+      global.get $~lib/rt/tlsf/ROOT
+      local.get $2
+      call $~lib/rt/tlsf/insertBlock
+     end
+     global.get $~lib/rt/tlsf/ROOT
+     i32.eqz
+     if
+      call $~lib/rt/tlsf/initialize
+     end
+     global.get $~lib/rt/tlsf/ROOT
+     local.get $3
+     i32.const 4
+     i32.sub
+     local.tee $6
+     call $~lib/rt/tlsf/searchBlock
+     local.tee $2
+     i32.eqz
+     br_if $folding-inner0
+     global.get $~lib/rt/tlsf/ROOT
+     local.get $2
+     call $~lib/rt/tlsf/removeBlock
+     local.get $2
+     i32.load
+     i32.const -4
+     i32.and
+     local.tee $4
+     local.get $3
+     i32.const 12
+     i32.add
+     i32.lt_u
+     if
+      global.get $~lib/rt/tlsf/ROOT
+      local.get $2
+      local.get $6
+      call $~lib/rt/tlsf/prepareBlock
+      br $__inlined_func$~lib/rt/tlsf/allocateManaged$4
+     end
+     global.get $~lib/rt/tlsf/ROOT
+     local.get $2
+     i32.const 16380
+     local.get $4
+     local.get $4
+     i32.const 16380
+     i32.ge_u
+     select
+     call $~lib/rt/tlsf/prepareBlock
+    end
+    local.get $2
+    i32.load
+    local.set $4
+    local.get $2
+    local.get $3
+    i32.add
+    global.set $~lib/rt/tlsf/reserve
+    global.get $~lib/rt/tlsf/reserve
+    local.get $4
+    i32.const -4
+    i32.and
+    local.get $3
+    i32.sub
+    i32.store
+    local.get $2
+    local.get $3
+    i32.const 4
+    i32.sub
+    local.get $4
+    i32.const 2
+    i32.and
+    i32.or
+    i32.store
+    br $__inlined_func$~lib/rt/tlsf/allocateManaged$4
+   end
+   global.get $~lib/rt/tlsf/ROOT
+   i32.eqz
+   if
+    call $~lib/rt/tlsf/initialize
+   end
+   global.get $~lib/rt/tlsf/ROOT
+   local.set $4
+   local.get $5
+   i32.const 1073741820
+   i32.gt_u
+   if
+    i32.const 192
+    i32.const 528
+    i32.const 435
+    i32.const 29
+    call $~lib/builtins/abort
+    unreachable
+   end
+   local.get $4
+   i32.const 12
+   local.get $5
+   i32.const 19
+   i32.add
+   i32.const -16
+   i32.and
+   i32.const 4
+   i32.sub
+   local.get $5
+   i32.const 12
+   i32.le_u
+   select
+   local.tee $3
+   call $~lib/rt/tlsf/searchBlock
+   local.set $2
+   i32.const 0
+   global.get $~lib/rt/tlsf/reserve
+   local.get $2
+   select
+   if
+    global.get $~lib/rt/tlsf/reserve
+    local.tee $2
+    if
+     i32.const 0
+     global.set $~lib/rt/tlsf/reserve
+     local.get $2
+     local.get $2
+     i32.load
+     i32.const 1
+     i32.or
+     i32.store
+     global.get $~lib/rt/tlsf/ROOT
+     local.get $2
+     call $~lib/rt/tlsf/insertBlock
+    end
+    local.get $4
+    local.get $3
+    call $~lib/rt/tlsf/searchBlock
+    local.set $2
+   end
+   local.get $2
+   i32.eqz
+   if
+    i32.const 4
+    local.get $4
+    i32.load offset=1568
+    memory.size
+    local.tee $2
+    i32.const 16
+    i32.shl
+    i32.const 4
+    i32.sub
+    i32.ne
+    i32.shl
+    local.get $3
+    i32.const 1
+    i32.const 27
+    local.get $3
+    i32.clz
+    i32.sub
+    i32.shl
+    i32.add
+    i32.const 1
+    i32.sub
+    local.get $3
+    local.get $3
+    i32.const 536870910
+    i32.lt_u
+    select
+    local.get $3
+    local.get $3
+    i32.const 256
+    i32.ge_u
+    select
+    i32.add
+    i32.const 65535
+    i32.add
+    i32.const -65536
+    i32.and
+    i32.const 16
+    i32.shr_u
+    local.set $5
+    local.get $2
+    local.get $5
+    local.get $2
+    local.get $5
+    i32.gt_s
+    select
     memory.grow
     i32.const 0
     i32.lt_s
     if
+     local.get $5
+     memory.grow
+     i32.const 0
+     i32.lt_s
+     if
+      unreachable
+     end
+    end
+    local.get $4
+    local.get $2
+    i32.const 16
+    i32.shl
+    memory.size
+    i64.extend_i32_s
+    i64.const 16
+    i64.shl
+    call $~lib/rt/tlsf/addMemory
+    local.get $4
+    local.get $3
+    call $~lib/rt/tlsf/searchBlock
+    local.tee $2
+    i32.eqz
+    if
+     i32.const 0
+     i32.const 528
+     i32.const 515
+     i32.const 16
+     call $~lib/builtins/abort
      unreachable
     end
    end
-   local.get $4
-   local.get $2
-   i32.const 16
-   i32.shl
-   memory.size
-   i64.extend_i32_s
-   i64.const 16
-   i64.shl
-   call $~lib/rt/tlsf/addMemory
-   local.get $4
    local.get $3
-   call $~lib/rt/tlsf/searchBlock
-   local.tee $2
-   i32.eqz
-   if
-    i32.const 0
-    i32.const 528
-    i32.const 472
-    i32.const 16
-    call $~lib/builtins/abort
-    unreachable
-   end
-  end
-  local.get $3
-  local.get $2
-  i32.load
-  i32.const -4
-  i32.and
-  i32.gt_u
-  if
-   i32.const 0
-   i32.const 528
-   i32.const 474
-   i32.const 14
-   call $~lib/builtins/abort
-   unreachable
-  end
-  local.get $4
-  local.get $2
-  call $~lib/rt/tlsf/removeBlock
-  local.get $2
-  i32.load
-  local.set $5
-  local.get $3
-  i32.const 4
-  i32.add
-  i32.const 15
-  i32.and
-  if
-   i32.const 0
-   i32.const 528
-   i32.const 336
-   i32.const 14
-   call $~lib/builtins/abort
-   unreachable
-  end
-  local.get $5
-  i32.const -4
-  i32.and
-  local.get $3
-  i32.sub
-  local.tee $6
-  i32.const 16
-  i32.ge_u
-  if
-   local.get $2
-   local.get $3
-   local.get $5
-   i32.const 2
-   i32.and
-   i32.or
-   i32.store
-   local.get $2
-   i32.const 4
-   i32.add
-   local.get $3
-   i32.add
-   local.tee $3
-   local.get $6
-   i32.const 4
-   i32.sub
-   i32.const 1
-   i32.or
-   i32.store
-   local.get $4
-   local.get $3
-   call $~lib/rt/tlsf/insertBlock
-  else
-   local.get $2
-   local.get $5
-   i32.const -2
-   i32.and
-   i32.store
-   local.get $2
-   i32.const 4
-   i32.add
    local.get $2
    i32.load
    i32.const -4
    i32.and
-   i32.add
-   local.tee $3
+   i32.gt_u
+   if
+    i32.const 0
+    i32.const 528
+    i32.const 517
+    i32.const 14
+    call $~lib/builtins/abort
+    unreachable
+   end
+   local.get $4
+   local.get $2
+   call $~lib/rt/tlsf/removeBlock
+   local.get $4
+   local.get $2
    local.get $3
-   i32.load
-   i32.const -3
-   i32.and
-   i32.store
+   call $~lib/rt/tlsf/prepareBlock
   end
   local.get $2
   local.get $1
@@ -3188,10 +3343,10 @@
  )
  (func $templateliteral/tag~anonymous|0 (param $0 i32) (param $1 i32) (param $2 i32) (result i32)
   (local $3 i32)
-  block $__inlined_func$~lib/string/String.__eq$146 (result i32)
+  block $__inlined_func$~lib/string/String.__eq$151 (result i32)
    i32.const 1
    local.get $0
-   block $__inlined_func$~lib/readonlyarray/ReadonlyArray<~lib/string/String>#__get@override$145 (result i32)
+   block $__inlined_func$~lib/readonlyarray/ReadonlyArray<~lib/string/String>#__get@override$150 (result i32)
     block $case1
      local.get $2
      i32.const 8
@@ -3237,7 +3392,7 @@
       unreachable
      end
      local.get $1
-     br $__inlined_func$~lib/readonlyarray/ReadonlyArray<~lib/string/String>#__get@override$145
+     br $__inlined_func$~lib/readonlyarray/ReadonlyArray<~lib/string/String>#__get@override$150
     end
     local.get $2
     local.get $1
@@ -3245,7 +3400,7 @@
    end
    local.tee $1
    i32.eq
-   br_if $__inlined_func$~lib/string/String.__eq$146
+   br_if $__inlined_func$~lib/string/String.__eq$151
    drop
    i32.const 0
    local.get $0
@@ -3253,7 +3408,7 @@
    local.get $1
    i32.eqz
    i32.or
-   br_if $__inlined_func$~lib/string/String.__eq$146
+   br_if $__inlined_func$~lib/string/String.__eq$151
    drop
    i32.const 0
    local.get $1
@@ -3270,7 +3425,7 @@
    i32.const 1
    i32.shr_u
    i32.ne
-   br_if $__inlined_func$~lib/string/String.__eq$146
+   br_if $__inlined_func$~lib/string/String.__eq$151
    drop
    local.get $1
    local.get $0
@@ -3287,17 +3442,17 @@
    call $~lib/builtins/abort
    unreachable
   end
-  block $__inlined_func$~lib/string/String.__eq$147 (result i32)
+  block $__inlined_func$~lib/string/String.__eq$152 (result i32)
    i32.const 1
    local.get $0
    i32.const 64
    i32.eq
-   br_if $__inlined_func$~lib/string/String.__eq$147
+   br_if $__inlined_func$~lib/string/String.__eq$152
    drop
    i32.const 0
    local.get $0
    i32.eqz
-   br_if $__inlined_func$~lib/string/String.__eq$147
+   br_if $__inlined_func$~lib/string/String.__eq$152
    drop
    i32.const 0
    local.get $0
@@ -3309,7 +3464,7 @@
    local.tee $1
    i32.const 1
    i32.ne
-   br_if $__inlined_func$~lib/string/String.__eq$147
+   br_if $__inlined_func$~lib/string/String.__eq$152
    drop
    local.get $0
    i32.const 64
@@ -3351,7 +3506,7 @@
    local.get $3
    i32.lt_s
    if
-    block $__inlined_func$~lib/string/String.__eq$168 (result i32)
+    block $__inlined_func$~lib/string/String.__eq$173 (result i32)
      i32.const 1
      local.get $1
      local.get $4
@@ -3362,7 +3517,7 @@
      i32.load
      local.tee $0
      i32.eq
-     br_if $__inlined_func$~lib/string/String.__eq$168
+     br_if $__inlined_func$~lib/string/String.__eq$173
      drop
      i32.const 0
      local.get $1
@@ -3370,7 +3525,7 @@
      local.get $0
      i32.eqz
      i32.or
-     br_if $__inlined_func$~lib/string/String.__eq$168
+     br_if $__inlined_func$~lib/string/String.__eq$173
      drop
      i32.const 0
      local.get $0
@@ -3387,7 +3542,7 @@
      i32.const 1
      i32.shr_u
      i32.ne
-     br_if $__inlined_func$~lib/string/String.__eq$168
+     br_if $__inlined_func$~lib/string/String.__eq$173
      drop
      local.get $0
      local.get $1
@@ -3417,7 +3572,7 @@
    if
     i32.const 0
     i32.const 256
-    i32.const 296
+    i32.const 297
     i32.const 14
     call $~lib/builtins/abort
     unreachable
@@ -3600,7 +3755,7 @@
     end
     i32.const 0
     i32.const 256
-    i32.const 147
+    i32.const 148
     i32.const 30
     call $~lib/builtins/abort
     unreachable
@@ -3634,10 +3789,10 @@
   call $~lib/rt/itcms/__link
   i32.const 0
   global.set $~lib/rt/closure/env
-  block $__inlined_func$~lib/string/String.__eq$179 (result i32)
+  block $__inlined_func$~lib/string/String.__eq$184 (result i32)
    i32.const 1
    local.get $0
-   block $__inlined_func$~lib/readonlyarray/ReadonlyArray<~lib/string/String>#__get@override$178 (result i32)
+   block $__inlined_func$~lib/readonlyarray/ReadonlyArray<~lib/string/String>#__get@override$183 (result i32)
     block $case1
      local.get $2
      i32.const 8
@@ -3683,7 +3838,7 @@
       unreachable
      end
      local.get $2
-     br $__inlined_func$~lib/readonlyarray/ReadonlyArray<~lib/string/String>#__get@override$178
+     br $__inlined_func$~lib/readonlyarray/ReadonlyArray<~lib/string/String>#__get@override$183
     end
     local.get $2
     local.get $1
@@ -3691,7 +3846,7 @@
    end
    local.tee $2
    i32.eq
-   br_if $__inlined_func$~lib/string/String.__eq$179
+   br_if $__inlined_func$~lib/string/String.__eq$184
    drop
    i32.const 0
    local.get $0
@@ -3699,7 +3854,7 @@
    local.get $2
    i32.eqz
    i32.or
-   br_if $__inlined_func$~lib/string/String.__eq$179
+   br_if $__inlined_func$~lib/string/String.__eq$184
    drop
    i32.const 0
    local.get $2
@@ -3716,7 +3871,7 @@
    i32.const 1
    i32.shr_u
    i32.ne
-   br_if $__inlined_func$~lib/string/String.__eq$179
+   br_if $__inlined_func$~lib/string/String.__eq$184
    drop
    local.get $2
    local.get $0
@@ -3799,10 +3954,10 @@
  )
  (func $templateliteral/tag~anonymous|3 (param $0 i32) (param $1 i32) (param $2 i32) (result i32)
   (local $3 i32)
-  block $__inlined_func$~lib/string/String.__eq$196 (result i32)
+  block $__inlined_func$~lib/string/String.__eq$201 (result i32)
    i32.const 1
    local.get $0
-   block $__inlined_func$~lib/readonlyarray/ReadonlyArray<~lib/string/String>#__get@override$195 (result i32)
+   block $__inlined_func$~lib/readonlyarray/ReadonlyArray<~lib/string/String>#__get@override$200 (result i32)
     block $case1
      local.get $2
      i32.const 8
@@ -3848,7 +4003,7 @@
       unreachable
      end
      local.get $2
-     br $__inlined_func$~lib/readonlyarray/ReadonlyArray<~lib/string/String>#__get@override$195
+     br $__inlined_func$~lib/readonlyarray/ReadonlyArray<~lib/string/String>#__get@override$200
     end
     local.get $2
     local.get $1
@@ -3856,7 +4011,7 @@
    end
    local.tee $2
    i32.eq
-   br_if $__inlined_func$~lib/string/String.__eq$196
+   br_if $__inlined_func$~lib/string/String.__eq$201
    drop
    i32.const 0
    local.get $0
@@ -3864,7 +4019,7 @@
    local.get $2
    i32.eqz
    i32.or
-   br_if $__inlined_func$~lib/string/String.__eq$196
+   br_if $__inlined_func$~lib/string/String.__eq$201
    drop
    i32.const 0
    local.get $2
@@ -3881,7 +4036,7 @@
    i32.const 1
    i32.shr_u
    i32.ne
-   br_if $__inlined_func$~lib/string/String.__eq$196
+   br_if $__inlined_func$~lib/string/String.__eq$201
    drop
    local.get $2
    local.get $0
@@ -4319,7 +4474,7 @@
   i32.load offset=4
   local.tee $0
   i32.store align=1
-  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<~lib/string/String>#join@override$310 (result i32)
+  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<~lib/string/String>#join@override$315 (result i32)
    block $case1
     local.get $0
     i32.const 8
@@ -4341,7 +4496,7 @@
     i32.load offset=12
     i32.const 160
     call $~lib/util/string/joinStringArray
-    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<~lib/string/String>#join@override$310
+    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<~lib/string/String>#join@override$315
    end
    global.get $~lib/memory/__stack_pointer
    i32.const 4
@@ -4608,7 +4763,7 @@
      else
       i32.const 0
       i32.const 256
-      i32.const 147
+      i32.const 148
       i32.const 30
       call $~lib/builtins/abort
       unreachable
@@ -4869,7 +5024,7 @@
    end
    i32.const 0
    i32.const 256
-   i32.const 147
+   i32.const 148
    i32.const 30
    call $~lib/builtins/abort
    unreachable
@@ -4911,7 +5066,7 @@
      else
       i32.const 0
       i32.const 256
-      i32.const 147
+      i32.const 148
       i32.const 30
       call $~lib/builtins/abort
       unreachable
@@ -5341,7 +5496,7 @@
    end
    i32.const 0
    i32.const 256
-   i32.const 147
+   i32.const 148
    i32.const 30
    call $~lib/builtins/abort
    unreachable
@@ -5420,7 +5575,7 @@
    global.get $~lib/memory/__stack_pointer
    i32.const 64
    i32.store offset=4 align=1
-   block $__inlined_func$~lib/string/String.__eq$76 (result i32)
+   block $__inlined_func$~lib/string/String.__eq$81 (result i32)
     i32.const 4
     i32.const 2
     call $~lib/rt/itcms/__new
@@ -5438,12 +5593,12 @@
     local.get $0
     i32.const 592
     i32.eq
-    br_if $__inlined_func$~lib/string/String.__eq$76
+    br_if $__inlined_func$~lib/string/String.__eq$81
     drop
     i32.const 0
     local.get $0
     i32.eqz
-    br_if $__inlined_func$~lib/string/String.__eq$76
+    br_if $__inlined_func$~lib/string/String.__eq$81
     drop
     i32.const 0
     local.get $0
@@ -5455,7 +5610,7 @@
     local.tee $1
     i32.const 2
     i32.ne
-    br_if $__inlined_func$~lib/string/String.__eq$76
+    br_if $__inlined_func$~lib/string/String.__eq$81
     drop
     local.get $0
     i32.const 592
@@ -5510,17 +5665,17 @@
    i32.add
    i32.const 41
    i32.store16 align=1
-   block $__inlined_func$~lib/string/String.__eq$77 (result i32)
+   block $__inlined_func$~lib/string/String.__eq$82 (result i32)
     i32.const 1
     local.get $0
     i32.const 720
     i32.eq
-    br_if $__inlined_func$~lib/string/String.__eq$77
+    br_if $__inlined_func$~lib/string/String.__eq$82
     drop
     i32.const 0
     local.get $0
     i32.eqz
-    br_if $__inlined_func$~lib/string/String.__eq$77
+    br_if $__inlined_func$~lib/string/String.__eq$82
     drop
     i32.const 0
     local.get $0
@@ -5532,7 +5687,7 @@
     local.tee $1
     i32.const 10
     i32.ne
-    br_if $__inlined_func$~lib/string/String.__eq$77
+    br_if $__inlined_func$~lib/string/String.__eq$82
     drop
     local.get $0
     i32.const 720
@@ -5553,19 +5708,19 @@
    i32.const 8
    i32.add
    global.set $~lib/memory/__stack_pointer
-   block $__inlined_func$~lib/string/String.__eq$80 (result i32)
+   block $__inlined_func$~lib/string/String.__eq$85 (result i32)
     i32.const 1
     i32.const 1
     call $~lib/util/number/itoa32
     local.tee $0
     i32.const 2544
     i32.eq
-    br_if $__inlined_func$~lib/string/String.__eq$80
+    br_if $__inlined_func$~lib/string/String.__eq$85
     drop
     i32.const 0
     local.get $0
     i32.eqz
-    br_if $__inlined_func$~lib/string/String.__eq$80
+    br_if $__inlined_func$~lib/string/String.__eq$85
     drop
     i32.const 0
     local.get $0
@@ -5577,7 +5732,7 @@
     local.tee $1
     i32.const 1
     i32.ne
-    br_if $__inlined_func$~lib/string/String.__eq$80
+    br_if $__inlined_func$~lib/string/String.__eq$85
     drop
     local.get $0
     i32.const 2544
@@ -5613,9 +5768,9 @@
    global.get $~lib/memory/__stack_pointer
    local.get $0
    i32.store offset=4 align=1
-   block $__inlined_func$~lib/string/String.__eq$85 (result i32)
+   block $__inlined_func$~lib/string/String.__eq$90 (result i32)
     i32.const 1
-    block $__inlined_func$~lib/string/String#concat$84 (result i32)
+    block $__inlined_func$~lib/string/String#concat$89 (result i32)
      i32.const 2
      call $~lib/util/number/itoa32
      local.set $1
@@ -5640,7 +5795,7 @@
      i32.add
      local.tee $3
      i32.eqz
-     br_if $__inlined_func$~lib/string/String#concat$84
+     br_if $__inlined_func$~lib/string/String#concat$89
      drop
      local.get $3
      i32.const 2
@@ -5660,12 +5815,12 @@
     local.tee $0
     i32.const 2576
     i32.eq
-    br_if $__inlined_func$~lib/string/String.__eq$85
+    br_if $__inlined_func$~lib/string/String.__eq$90
     drop
     i32.const 0
     local.get $0
     i32.eqz
-    br_if $__inlined_func$~lib/string/String.__eq$85
+    br_if $__inlined_func$~lib/string/String.__eq$90
     drop
     i32.const 0
     local.get $0
@@ -5677,7 +5832,7 @@
     local.tee $1
     i32.const 2
     i32.ne
-    br_if $__inlined_func$~lib/string/String.__eq$85
+    br_if $__inlined_func$~lib/string/String.__eq$90
     drop
     local.get $0
     i32.const 2576
@@ -5750,17 +5905,17 @@
    i32.add
    i32.const 41
    i32.store16 align=1
-   block $__inlined_func$~lib/string/String.__eq$88 (result i32)
+   block $__inlined_func$~lib/string/String.__eq$93 (result i32)
     i32.const 1
     local.get $0
     i32.const 2608
     i32.eq
-    br_if $__inlined_func$~lib/string/String.__eq$88
+    br_if $__inlined_func$~lib/string/String.__eq$93
     drop
     i32.const 0
     local.get $0
     i32.eqz
-    br_if $__inlined_func$~lib/string/String.__eq$88
+    br_if $__inlined_func$~lib/string/String.__eq$93
     drop
     i32.const 0
     local.get $0
@@ -5772,7 +5927,7 @@
     local.tee $1
     i32.const 10
     i32.ne
-    br_if $__inlined_func$~lib/string/String.__eq$88
+    br_if $__inlined_func$~lib/string/String.__eq$93
     drop
     local.get $0
     i32.const 2608
@@ -5795,19 +5950,19 @@
     call $~lib/builtins/abort
     unreachable
    end
-   block $__inlined_func$~lib/string/String.__eq$91 (result i32)
+   block $__inlined_func$~lib/string/String.__eq$96 (result i32)
     i32.const 1
     f64.const 1
     call $~lib/util/number/dtoa<f64>
     local.tee $0
     i32.const 3792
     i32.eq
-    br_if $__inlined_func$~lib/string/String.__eq$91
+    br_if $__inlined_func$~lib/string/String.__eq$96
     drop
     i32.const 0
     local.get $0
     i32.eqz
-    br_if $__inlined_func$~lib/string/String.__eq$91
+    br_if $__inlined_func$~lib/string/String.__eq$96
     drop
     i32.const 0
     local.get $0
@@ -5819,7 +5974,7 @@
     local.tee $1
     i32.const 3
     i32.ne
-    br_if $__inlined_func$~lib/string/String.__eq$91
+    br_if $__inlined_func$~lib/string/String.__eq$96
     drop
     local.get $0
     i32.const 3792
@@ -5855,9 +6010,9 @@
    global.get $~lib/memory/__stack_pointer
    local.get $0
    i32.store offset=4 align=1
-   block $__inlined_func$~lib/string/String.__eq$96 (result i32)
+   block $__inlined_func$~lib/string/String.__eq$101 (result i32)
     i32.const 1
-    block $__inlined_func$~lib/string/String#concat$95 (result i32)
+    block $__inlined_func$~lib/string/String#concat$100 (result i32)
      f64.const 2
      call $~lib/util/number/dtoa<f64>
      local.set $1
@@ -5882,7 +6037,7 @@
      i32.add
      local.tee $3
      i32.eqz
-     br_if $__inlined_func$~lib/string/String#concat$95
+     br_if $__inlined_func$~lib/string/String#concat$100
      drop
      local.get $3
      i32.const 2
@@ -5902,12 +6057,12 @@
     local.tee $0
     i32.const 3824
     i32.eq
-    br_if $__inlined_func$~lib/string/String.__eq$96
+    br_if $__inlined_func$~lib/string/String.__eq$101
     drop
     i32.const 0
     local.get $0
     i32.eqz
-    br_if $__inlined_func$~lib/string/String.__eq$96
+    br_if $__inlined_func$~lib/string/String.__eq$101
     drop
     i32.const 0
     local.get $0
@@ -5919,7 +6074,7 @@
     local.tee $1
     i32.const 6
     i32.ne
-    br_if $__inlined_func$~lib/string/String.__eq$96
+    br_if $__inlined_func$~lib/string/String.__eq$101
     drop
     local.get $0
     i32.const 3824
@@ -5992,17 +6147,17 @@
    i32.add
    i32.const 41
    i32.store16 align=1
-   block $__inlined_func$~lib/string/String.__eq$99 (result i32)
+   block $__inlined_func$~lib/string/String.__eq$104 (result i32)
     i32.const 1
     local.get $0
     i32.const 3856
     i32.eq
-    br_if $__inlined_func$~lib/string/String.__eq$99
+    br_if $__inlined_func$~lib/string/String.__eq$104
     drop
     i32.const 0
     local.get $0
     i32.eqz
-    br_if $__inlined_func$~lib/string/String.__eq$99
+    br_if $__inlined_func$~lib/string/String.__eq$104
     drop
     i32.const 0
     local.get $0
@@ -6014,7 +6169,7 @@
     local.tee $1
     i32.const 14
     i32.ne
-    br_if $__inlined_func$~lib/string/String.__eq$99
+    br_if $__inlined_func$~lib/string/String.__eq$104
     drop
     local.get $0
     i32.const 3856
@@ -6053,19 +6208,19 @@
    global.get $~lib/memory/__stack_pointer
    i32.const 64
    i32.store align=1
-   block $__inlined_func$~lib/string/String.__eq$103 (result i32)
+   block $__inlined_func$~lib/string/String.__eq$108 (result i32)
     i32.const 1
     i32.const 2
     call $~lib/util/number/itoa32
     local.tee $0
     i32.const 3904
     i32.eq
-    br_if $__inlined_func$~lib/string/String.__eq$103
+    br_if $__inlined_func$~lib/string/String.__eq$108
     drop
     i32.const 0
     local.get $0
     i32.eqz
-    br_if $__inlined_func$~lib/string/String.__eq$103
+    br_if $__inlined_func$~lib/string/String.__eq$108
     drop
     i32.const 0
     local.get $0
@@ -6077,7 +6232,7 @@
     local.tee $1
     i32.const 1
     i32.ne
-    br_if $__inlined_func$~lib/string/String.__eq$103
+    br_if $__inlined_func$~lib/string/String.__eq$108
     drop
     local.get $0
     i32.const 3904
@@ -6100,7 +6255,7 @@
    global.get $~lib/memory/__stack_pointer
    local.get $0
    i32.store offset=4 align=1
-   block $__inlined_func$~lib/string/String.__eq$107 (result i32)
+   block $__inlined_func$~lib/string/String.__eq$112 (result i32)
     i32.const 1
     local.get $0
     i32.const 20
@@ -6133,12 +6288,12 @@
     local.tee $0
     i32.const 3968
     i32.eq
-    br_if $__inlined_func$~lib/string/String.__eq$107
+    br_if $__inlined_func$~lib/string/String.__eq$112
     drop
     i32.const 0
     local.get $0
     i32.eqz
-    br_if $__inlined_func$~lib/string/String.__eq$107
+    br_if $__inlined_func$~lib/string/String.__eq$112
     drop
     i32.const 0
     local.get $0
@@ -6150,7 +6305,7 @@
     local.tee $1
     i32.const 5
     i32.ne
-    br_if $__inlined_func$~lib/string/String.__eq$107
+    br_if $__inlined_func$~lib/string/String.__eq$112
     drop
     local.get $0
     i32.const 3968
@@ -6167,7 +6322,7 @@
     call $~lib/builtins/abort
     unreachable
    end
-   block $__inlined_func$~lib/string/String.__eq$109 (result i32)
+   block $__inlined_func$~lib/string/String.__eq$114 (result i32)
     i32.const 10
     i32.const 2
     call $~lib/rt/itcms/__new
@@ -6185,12 +6340,12 @@
     local.get $0
     i32.const 4000
     i32.eq
-    br_if $__inlined_func$~lib/string/String.__eq$109
+    br_if $__inlined_func$~lib/string/String.__eq$114
     drop
     i32.const 0
     local.get $0
     i32.eqz
-    br_if $__inlined_func$~lib/string/String.__eq$109
+    br_if $__inlined_func$~lib/string/String.__eq$114
     drop
     i32.const 0
     local.get $0
@@ -6202,7 +6357,7 @@
     local.tee $1
     i32.const 5
     i32.ne
-    br_if $__inlined_func$~lib/string/String.__eq$109
+    br_if $__inlined_func$~lib/string/String.__eq$114
     drop
     local.get $0
     i32.const 4000
@@ -6225,7 +6380,7 @@
    global.get $~lib/memory/__stack_pointer
    local.get $0
    i32.store offset=4 align=1
-   block $__inlined_func$~lib/string/String.__eq$112 (result i32)
+   block $__inlined_func$~lib/string/String.__eq$117 (result i32)
     i32.const 1
     local.get $0
     i32.const 20
@@ -6258,12 +6413,12 @@
     local.tee $0
     i32.const 4064
     i32.eq
-    br_if $__inlined_func$~lib/string/String.__eq$112
+    br_if $__inlined_func$~lib/string/String.__eq$117
     drop
     i32.const 0
     local.get $0
     i32.eqz
-    br_if $__inlined_func$~lib/string/String.__eq$112
+    br_if $__inlined_func$~lib/string/String.__eq$117
     drop
     i32.const 0
     local.get $0
@@ -6275,7 +6430,7 @@
     local.tee $1
     i32.const 5
     i32.ne
-    br_if $__inlined_func$~lib/string/String.__eq$112
+    br_if $__inlined_func$~lib/string/String.__eq$117
     drop
     local.get $0
     i32.const 4064
@@ -6292,7 +6447,7 @@
     call $~lib/builtins/abort
     unreachable
    end
-   block $__inlined_func$~lib/string/String.__eq$114 (result i32)
+   block $__inlined_func$~lib/string/String.__eq$119 (result i32)
     i32.const 10
     i32.const 2
     call $~lib/rt/itcms/__new
@@ -6310,12 +6465,12 @@
     local.get $0
     i32.const 4096
     i32.eq
-    br_if $__inlined_func$~lib/string/String.__eq$114
+    br_if $__inlined_func$~lib/string/String.__eq$119
     drop
     i32.const 0
     local.get $0
     i32.eqz
-    br_if $__inlined_func$~lib/string/String.__eq$114
+    br_if $__inlined_func$~lib/string/String.__eq$119
     drop
     i32.const 0
     local.get $0
@@ -6327,7 +6482,7 @@
     local.tee $1
     i32.const 5
     i32.ne
-    br_if $__inlined_func$~lib/string/String.__eq$114
+    br_if $__inlined_func$~lib/string/String.__eq$119
     drop
     local.get $0
     i32.const 4096
@@ -6350,7 +6505,7 @@
    global.get $~lib/memory/__stack_pointer
    local.get $0
    i32.store offset=4 align=1
-   block $__inlined_func$~lib/string/String.__eq$117 (result i32)
+   block $__inlined_func$~lib/string/String.__eq$122 (result i32)
     i32.const 1
     local.get $0
     i32.const 20
@@ -6383,12 +6538,12 @@
     local.tee $0
     i32.const 4128
     i32.eq
-    br_if $__inlined_func$~lib/string/String.__eq$117
+    br_if $__inlined_func$~lib/string/String.__eq$122
     drop
     i32.const 0
     local.get $0
     i32.eqz
-    br_if $__inlined_func$~lib/string/String.__eq$117
+    br_if $__inlined_func$~lib/string/String.__eq$122
     drop
     i32.const 0
     local.get $0
@@ -6400,7 +6555,7 @@
     local.tee $1
     i32.const 2
     i32.ne
-    br_if $__inlined_func$~lib/string/String.__eq$117
+    br_if $__inlined_func$~lib/string/String.__eq$122
     drop
     local.get $0
     i32.const 4128
@@ -6453,7 +6608,7 @@
    global.get $~lib/memory/__stack_pointer
    local.get $2
    i32.store align=1
-   block $__inlined_func$~lib/string/String.__eq$128 (result i32)
+   block $__inlined_func$~lib/string/String.__eq$133 (result i32)
     global.get $~lib/memory/__stack_pointer
     i32.const 4
     i32.sub
@@ -6486,12 +6641,12 @@
     local.get $1
     i32.const 4192
     i32.eq
-    br_if $__inlined_func$~lib/string/String.__eq$128
+    br_if $__inlined_func$~lib/string/String.__eq$133
     drop
     i32.const 0
     local.get $1
     i32.eqz
-    br_if $__inlined_func$~lib/string/String.__eq$128
+    br_if $__inlined_func$~lib/string/String.__eq$133
     drop
     i32.const 0
     local.get $1
@@ -6503,7 +6658,7 @@
     local.tee $3
     i32.const 5
     i32.ne
-    br_if $__inlined_func$~lib/string/String.__eq$128
+    br_if $__inlined_func$~lib/string/String.__eq$133
     drop
     local.get $1
     i32.const 4192
@@ -6551,9 +6706,9 @@
    global.get $~lib/memory/__stack_pointer
    local.get $1
    i32.store offset=8 align=1
-   block $__inlined_func$~lib/string/String.__eq$130 (result i32)
+   block $__inlined_func$~lib/string/String.__eq$135 (result i32)
     i32.const 1
-    block $__inlined_func$~lib/string/String#concat$129 (result i32)
+    block $__inlined_func$~lib/string/String#concat$134 (result i32)
      global.get $~lib/memory/__stack_pointer
      i32.const 4
      i32.sub
@@ -6603,7 +6758,7 @@
      i32.add
      local.tee $5
      i32.eqz
-     br_if $__inlined_func$~lib/string/String#concat$129
+     br_if $__inlined_func$~lib/string/String#concat$134
      drop
      local.get $5
      i32.const 2
@@ -6623,12 +6778,12 @@
     local.tee $1
     i32.const 4224
     i32.eq
-    br_if $__inlined_func$~lib/string/String.__eq$130
+    br_if $__inlined_func$~lib/string/String.__eq$135
     drop
     i32.const 0
     local.get $1
     i32.eqz
-    br_if $__inlined_func$~lib/string/String.__eq$130
+    br_if $__inlined_func$~lib/string/String.__eq$135
     drop
     i32.const 0
     local.get $1
@@ -6640,7 +6795,7 @@
     local.tee $3
     i32.const 10
     i32.ne
-    br_if $__inlined_func$~lib/string/String.__eq$130
+    br_if $__inlined_func$~lib/string/String.__eq$135
     drop
     local.get $1
     i32.const 4224
@@ -6763,17 +6918,17 @@
    i32.add
    i32.const 41
    i32.store16 align=1
-   block $__inlined_func$~lib/string/String.__eq$131 (result i32)
+   block $__inlined_func$~lib/string/String.__eq$136 (result i32)
     i32.const 1
     local.get $0
     i32.const 4272
     i32.eq
-    br_if $__inlined_func$~lib/string/String.__eq$131
+    br_if $__inlined_func$~lib/string/String.__eq$136
     drop
     i32.const 0
     local.get $0
     i32.eqz
-    br_if $__inlined_func$~lib/string/String.__eq$131
+    br_if $__inlined_func$~lib/string/String.__eq$136
     drop
     i32.const 0
     local.get $0
@@ -6785,7 +6940,7 @@
     local.tee $1
     i32.const 18
     i32.ne
-    br_if $__inlined_func$~lib/string/String.__eq$131
+    br_if $__inlined_func$~lib/string/String.__eq$136
     drop
     local.get $0
     i32.const 4272
@@ -6901,17 +7056,17 @@
    i32.const 4336
    i64.load align=1
    i64.store align=1
-   block $__inlined_func$~lib/string/String.__eq$135 (result i32)
+   block $__inlined_func$~lib/string/String.__eq$140 (result i32)
     i32.const 1
     local.get $0
     i32.const 4432
     i32.eq
-    br_if $__inlined_func$~lib/string/String.__eq$135
+    br_if $__inlined_func$~lib/string/String.__eq$140
     drop
     i32.const 0
     local.get $0
     i32.eqz
-    br_if $__inlined_func$~lib/string/String.__eq$135
+    br_if $__inlined_func$~lib/string/String.__eq$140
     drop
     i32.const 0
     local.get $0
@@ -6923,7 +7078,7 @@
     local.tee $1
     i32.const 17
     i32.ne
-    br_if $__inlined_func$~lib/string/String.__eq$135
+    br_if $__inlined_func$~lib/string/String.__eq$140
     drop
     local.get $0
     i32.const 4432
@@ -6962,7 +7117,7 @@
    global.get $~lib/memory/__stack_pointer
    i32.const 4656
    i32.store align=1
-   block $__inlined_func$~lib/string/String.__eq$303 (result i32)
+   block $__inlined_func$~lib/string/String.__eq$308 (result i32)
     global.get $~lib/memory/__stack_pointer
     i32.const 32
     i32.sub
@@ -7427,7 +7582,7 @@
       i32.ge_s
       if
        local.get $0
-       block $__inlined_func$~lib/string/String.__eq$174 (result i32)
+       block $__inlined_func$~lib/string/String.__eq$179 (result i32)
         i32.const 1
         local.get $3
         local.get $0
@@ -7438,12 +7593,12 @@
         local.tee $1
         i32.const 32
         i32.eq
-        br_if $__inlined_func$~lib/string/String.__eq$174
+        br_if $__inlined_func$~lib/string/String.__eq$179
         drop
         i32.const 0
         local.get $1
         i32.eqz
-        br_if $__inlined_func$~lib/string/String.__eq$174
+        br_if $__inlined_func$~lib/string/String.__eq$179
         drop
         i32.const 0
         local.get $1
@@ -7455,7 +7610,7 @@
         local.tee $4
         i32.const 1
         i32.ne
-        br_if $__inlined_func$~lib/string/String.__eq$174
+        br_if $__inlined_func$~lib/string/String.__eq$179
         drop
         local.get $1
         i32.const 32
@@ -8867,12 +9022,12 @@
     local.get $0
     i32.const 5424
     i32.eq
-    br_if $__inlined_func$~lib/string/String.__eq$303
+    br_if $__inlined_func$~lib/string/String.__eq$308
     drop
     i32.const 0
     local.get $0
     i32.eqz
-    br_if $__inlined_func$~lib/string/String.__eq$303
+    br_if $__inlined_func$~lib/string/String.__eq$308
     drop
     i32.const 0
     local.get $0
@@ -8884,7 +9039,7 @@
     local.tee $1
     i32.const 5
     i32.ne
-    br_if $__inlined_func$~lib/string/String.__eq$303
+    br_if $__inlined_func$~lib/string/String.__eq$308
     drop
     local.get $0
     i32.const 5424
@@ -8949,19 +9104,19 @@
    global.get $~lib/memory/__stack_pointer
    i32.const 6240
    i32.store align=1
-   block $__inlined_func$~lib/string/String.__eq$313 (result i32)
+   block $__inlined_func$~lib/string/String.__eq$318 (result i32)
     i32.const 1
     i32.const 6240
     call $templateliteral/raw
     local.tee $0
     i32.const 160
     i32.eq
-    br_if $__inlined_func$~lib/string/String.__eq$313
+    br_if $__inlined_func$~lib/string/String.__eq$318
     drop
     i32.const 0
     local.get $0
     i32.eqz
-    br_if $__inlined_func$~lib/string/String.__eq$313
+    br_if $__inlined_func$~lib/string/String.__eq$318
     drop
     i32.const 0
     local.get $0
@@ -8971,7 +9126,7 @@
     i32.const 1
     i32.shr_u
     local.tee $1
-    br_if $__inlined_func$~lib/string/String.__eq$313
+    br_if $__inlined_func$~lib/string/String.__eq$318
     drop
     local.get $0
     i32.const 160
@@ -8991,19 +9146,19 @@
    global.get $~lib/memory/__stack_pointer
    i32.const 6464
    i32.store align=1
-   block $__inlined_func$~lib/string/String.__eq$314 (result i32)
+   block $__inlined_func$~lib/string/String.__eq$319 (result i32)
     i32.const 1
     i32.const 6464
     call $templateliteral/raw
     local.tee $0
     i32.const 6272
     i32.eq
-    br_if $__inlined_func$~lib/string/String.__eq$314
+    br_if $__inlined_func$~lib/string/String.__eq$319
     drop
     i32.const 0
     local.get $0
     i32.eqz
-    br_if $__inlined_func$~lib/string/String.__eq$314
+    br_if $__inlined_func$~lib/string/String.__eq$319
     drop
     i32.const 0
     local.get $0
@@ -9015,7 +9170,7 @@
     local.tee $1
     i32.const 2
     i32.ne
-    br_if $__inlined_func$~lib/string/String.__eq$314
+    br_if $__inlined_func$~lib/string/String.__eq$319
     drop
     local.get $0
     i32.const 6272
@@ -9035,19 +9190,19 @@
    global.get $~lib/memory/__stack_pointer
    i32.const 6688
    i32.store align=1
-   block $__inlined_func$~lib/string/String.__eq$315 (result i32)
+   block $__inlined_func$~lib/string/String.__eq$320 (result i32)
     i32.const 1
     i32.const 6688
     call $templateliteral/raw
     local.tee $0
     i32.const 6496
     i32.eq
-    br_if $__inlined_func$~lib/string/String.__eq$315
+    br_if $__inlined_func$~lib/string/String.__eq$320
     drop
     i32.const 0
     local.get $0
     i32.eqz
-    br_if $__inlined_func$~lib/string/String.__eq$315
+    br_if $__inlined_func$~lib/string/String.__eq$320
     drop
     i32.const 0
     local.get $0
@@ -9059,7 +9214,7 @@
     local.tee $1
     i32.const 3
     i32.ne
-    br_if $__inlined_func$~lib/string/String.__eq$315
+    br_if $__inlined_func$~lib/string/String.__eq$320
     drop
     local.get $0
     i32.const 6496
@@ -9079,19 +9234,19 @@
    global.get $~lib/memory/__stack_pointer
    i32.const 6944
    i32.store align=1
-   block $__inlined_func$~lib/string/String.__eq$316 (result i32)
+   block $__inlined_func$~lib/string/String.__eq$321 (result i32)
     i32.const 1
     i32.const 6944
     call $templateliteral/raw
     local.tee $0
     i32.const 6752
     i32.eq
-    br_if $__inlined_func$~lib/string/String.__eq$316
+    br_if $__inlined_func$~lib/string/String.__eq$321
     drop
     i32.const 0
     local.get $0
     i32.eqz
-    br_if $__inlined_func$~lib/string/String.__eq$316
+    br_if $__inlined_func$~lib/string/String.__eq$321
     drop
     i32.const 0
     local.get $0
@@ -9103,7 +9258,7 @@
     local.tee $1
     i32.const 6
     i32.ne
-    br_if $__inlined_func$~lib/string/String.__eq$316
+    br_if $__inlined_func$~lib/string/String.__eq$321
     drop
     local.get $0
     i32.const 6752
@@ -9197,19 +9352,19 @@
    global.get $~lib/memory/__stack_pointer
    local.get $0
    i32.store align=1
-   block $__inlined_func$~lib/string/String.__eq$330 (result i32)
+   block $__inlined_func$~lib/string/String.__eq$335 (result i32)
     i32.const 1
     local.get $0
     call $templateliteral/RecursiveObject#toString
     local.tee $0
     i32.const 7008
     i32.eq
-    br_if $__inlined_func$~lib/string/String.__eq$330
+    br_if $__inlined_func$~lib/string/String.__eq$335
     drop
     i32.const 0
     local.get $0
     i32.eqz
-    br_if $__inlined_func$~lib/string/String.__eq$330
+    br_if $__inlined_func$~lib/string/String.__eq$335
     drop
     i32.const 0
     local.get $0
@@ -9221,7 +9376,7 @@
     local.tee $1
     i32.const 5
     i32.ne
-    br_if $__inlined_func$~lib/string/String.__eq$330
+    br_if $__inlined_func$~lib/string/String.__eq$335
     drop
     local.get $0
     i32.const 7008
@@ -9245,17 +9400,17 @@
   end
  )
  (func $byn$mgfn-shared$templateliteral/tag~anonymous|1 (param $0 i32) (param $1 i32) (param $2 i32) (param $3 i32) (param $4 i32) (result i32)
-  block $__inlined_func$~lib/string/String.__eq$157 (result i32)
+  block $__inlined_func$~lib/string/String.__eq$162 (result i32)
    i32.const 1
    local.get $0
    local.get $3
    i32.eq
-   br_if $__inlined_func$~lib/string/String.__eq$157
+   br_if $__inlined_func$~lib/string/String.__eq$162
    drop
    i32.const 0
    local.get $0
    i32.eqz
-   br_if $__inlined_func$~lib/string/String.__eq$157
+   br_if $__inlined_func$~lib/string/String.__eq$162
    drop
    i32.const 0
    local.get $0
@@ -9270,7 +9425,7 @@
    i32.const 1
    i32.shr_u
    i32.ne
-   br_if $__inlined_func$~lib/string/String.__eq$157
+   br_if $__inlined_func$~lib/string/String.__eq$162
    drop
    local.get $0
    local.get $3
