@@ -211,7 +211,11 @@ function updateLastGlobalInitialValue(globals: WasmGlobalEntry[], op: IOperatorI
  */
 export function extractWasmSections(wasmBinary: Uint8Array): WasmSections {
   const reader = new BinaryReader();
-  reader.setData(wasmBinary.buffer as ArrayBuffer, wasmBinary.byteOffset, wasmBinary.byteLength);
+  reader.setData(
+    wasmBinary.buffer as ArrayBuffer,
+    wasmBinary.byteOffset,
+    wasmBinary.byteOffset + wasmBinary.byteLength
+  );
 
   const customSections: CustomSection[] = [];
   const globals: WasmGlobalEntry[] = [];
