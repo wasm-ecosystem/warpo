@@ -44429,7 +44429,8 @@
                                                                                            i32.add
                                                                                            global.set $~lib/memory/__stack_pointer
                                                                                            i32.const 0
-                                                                                           call $~lib/arraybuffer/ArrayBuffer#constructor@new
+                                                                                           i32.const 1
+                                                                                           call $~lib/rt/itcms/__new
                                                                                            local.set $0
                                                                                            global.get $~lib/memory/__stack_pointer
                                                                                            local.get $0
@@ -44449,7 +44450,8 @@
                                                                                             unreachable
                                                                                            end
                                                                                            i32.const 2
-                                                                                           call $~lib/arraybuffer/ArrayBuffer#constructor@new
+                                                                                           i32.const 1
+                                                                                           call $~lib/rt/itcms/__new
                                                                                            local.set $0
                                                                                            global.get $~lib/memory/__stack_pointer
                                                                                            local.get $0
@@ -53763,49 +53765,6 @@
   i32.const 3
   call $~lib/builtins/abort
   unreachable
- )
- (func $~lib/arraybuffer/ArrayBuffer#constructor@new (param $0 i32) (result i32)
-  (local $1 i32)
-  global.get $~lib/memory/__stack_pointer
-  i32.const 4
-  i32.sub
-  global.set $~lib/memory/__stack_pointer
-  global.get $~lib/memory/__stack_pointer
-  i32.const 0
-  i32.store align=1
-  global.get $~lib/memory/__stack_pointer
-  i32.const 15280
-  i32.lt_s
-  if
-   unreachable
-  end
-  i32.const 0
-  i32.const 1
-  call $~lib/rt/itcms/__new
-  local.set $1
-  global.get $~lib/memory/__stack_pointer
-  local.get $1
-  i32.store align=1
-  local.get $0
-  i32.const 1073741820
-  i32.gt_u
-  if
-   i32.const 32
-   i32.const 80
-   i32.const 50
-   i32.const 43
-   call $~lib/builtins/abort
-   unreachable
-  end
-  local.get $0
-  i32.const 1
-  call $~lib/rt/itcms/__new
-  local.set $0
-  global.get $~lib/memory/__stack_pointer
-  i32.const 4
-  i32.add
-  global.set $~lib/memory/__stack_pointer
-  local.get $0
  )
  (func $~lib/rt/__decrease_sp (param $0 i32)
   global.get $~lib/memory/__stack_pointer

@@ -3,9 +3,11 @@
 
 #include <memory>
 #include <string_view>
+#include <unordered_set>
 #include <vector>
 
 #include "UnusedNewEliminating.hpp"
+#include "ir/local-utils.h"
 #include "pass.h"
 #include "wasm-builder.h"
 #include "wasm-traversal.h"
@@ -131,7 +133,21 @@ wasm::Call *getRemovableConstructorCall(wasm::Module &module, wasm::Expression *
 
 class AllocationCallRemover : public wasm::PostWalker<AllocationCallRemover> {
 public:
-  explicit AllocationCallRemover(wasm::Module &module) noexcept : module_{module} {}
+  AllocationCallRemover(wasm::Module &m, std::unordered_set<wasm::Name> const &unusedReceivers) noexcept
+      : module_{m}, unusedReceivers_{unusedReceivers} {}
+
+  void visitCall(wasm::Call *call) {
+    if (!isConstructorName(call->target) || call->operands.empty() || !unusedReceivers_.contains(call->target))
+      return;
+
+    // A constructor can return a different object without reading this. Keep
+    // the call and all other arguments, including any effects they have.
+    wasm::Expression *&receiver = call->operands[0];
+    if (getRemovableRuntimeNew(receiver) == nullptr)
+      return;
+    receiver = wasm::Builder{module_}.makeConst(wasm::Literal(int32_t{0}));
+    ++removedCallCount_;
+  }
 
   void visitDrop(wasm::Drop *drop) { removeConstructorCall(drop->value); }
 
@@ -166,19 +182,29 @@ private:
   }
 
   wasm::Module &module_;
+  std::unordered_set<wasm::Name> const &unusedReceivers_;
   size_t removedCallCount_{0};
 };
 
 class UnusedNewEliminating : public wasm::Pass {
 public:
   void run(wasm::Module *module) override {
+    std::unordered_set<wasm::Name> unusedReceivers;
+    for (auto const &function : module->functions) {
+      if (!isConstructorName(function->name) || !function->body || function->getParams().size() == 0 ||
+          function->getParams()[0] != wasm::Type::i32)
+        continue;
+      if (wasm::LocalGetCounter{function.get()}.num[0] == 0)
+        unusedReceivers.insert(function->name);
+    }
+
     while (true) {
       bool modified = false;
       for (std::unique_ptr<wasm::Function> const &function : module->functions) {
         if (function->imported() || function->body == nullptr)
           continue;
 
-        AllocationCallRemover remover{*module};
+        AllocationCallRemover remover{*module, unusedReceivers};
         remover.walkFunctionInModule(function.get(), module);
         if (remover.getRemovedCallCount() == 0)
           continue;
@@ -215,6 +241,36 @@ void runUnusedNewEliminating(wasm::Module &module) {
   runner.add(std::unique_ptr<wasm::Pass>{createUnusedNewEliminatingPass()});
   runner.add("vacuum");
   runner.run();
+}
+
+TEST(UnusedNewEliminatingTest, PreservesConstructorAndArgumentEffectsWhenReceiverIsUnused) {
+  auto m = loadWat(R"(
+    (module
+      (import "as-builtin-fn" "~lib/rt/__tmptostack"
+        (func $~lib/rt/__tmptostack (param i32) (result i32)))
+      (import "rt" "new" (func $~lib/rt/itcms/__new (param i32 i32) (result i32)))
+      (import "env" "arg" (func $arg (result i32)))
+      (func $Factory#constructor (param i32 i32) (result i32)
+        (call $~lib/rt/itcms/__new (local.get 1) (i32.const 1)))
+      (func $entry (result i32)
+        (call $Factory#constructor
+          (call $~lib/rt/__tmptostack
+            (call $~lib/rt/itcms/__new (i32.const 0) (i32.const 1)))
+          (call $arg)))
+      (func $dynamic (result i32)
+        (call $Factory#constructor
+          (call $~lib/rt/itcms/__new (call $arg) (i32.const 1))
+          (i32.const 8)))
+    )
+  )");
+  runUnusedNewEliminating(*m);
+
+  auto const *call = m->getFunction("entry")->body->cast<wasm::Call>();
+  EXPECT_EQ(call->target, wasm::Name("Factory#constructor"));
+  EXPECT_EQ(call->operands[0]->cast<wasm::Const>()->value.geti32(), 0);
+  EXPECT_EQ(call->operands[1]->cast<wasm::Call>()->target, wasm::Name("arg"));
+  auto const *dynamicCall = m->getFunction("dynamic")->body->cast<wasm::Call>();
+  EXPECT_EQ(dynamicCall->operands[0]->cast<wasm::Call>()->target, wasm::Name(ITCMS_NEW_FUNCTION));
 }
 
 TEST(UnusedNewEliminatingTest, RemovesUnusedAllocationAndConstructor) {
