@@ -972,7 +972,7 @@
   if
    i32.const 176
    i32.const 240
-   i32.const 255
+   i32.const 256
    i32.const 31
    call $~lib/builtins/abort
    unreachable
@@ -986,7 +986,7 @@
     local.set $2
     loop $do-loop|0
      local.get $2
-     block $__inlined_func$~lib/rt/itcms/step$11 (result i32)
+     block $__inlined_func$~lib/rt/itcms/step$12 (result i32)
       i32.const 0
       local.set $2
       global.get $~lib/rt/itcms/state
@@ -999,7 +999,7 @@
         i32.const 0
         global.set $~lib/rt/itcms/state
         i32.const 0
-        br $__inlined_func$~lib/rt/itcms/step$11
+        br $__inlined_func$~lib/rt/itcms/step$12
        end
        global.get $~lib/rt/itcms/white
        global.get $~lib/rt/itcms/white
@@ -1153,7 +1153,7 @@
        local.get $2
        i32.const 10
        i32.mul
-       br $__inlined_func$~lib/rt/itcms/step$11
+       br $__inlined_func$~lib/rt/itcms/step$12
       end
       i32.const 0
       global.set $~lib/rt/itcms/visitCount
@@ -1643,7 +1643,7 @@
    if
     i32.const 0
     i32.const 240
-    i32.const 291
+    i32.const 293
     i32.const 14
     call $~lib/builtins/abort
     unreachable
@@ -1770,7 +1770,7 @@
    end
   end
  )
- (func $~lib/util/hash/HASH<~lib/string/String> (param $0 i32) (result i32)
+ (func $~lib/rt/itcms/__stringBucketHash (param $0 i32) (result i32)
   (local $1 i32)
   (local $2 i32)
   (local $3 i32)
@@ -1778,6 +1778,37 @@
   (local $5 i32)
   (local $6 i32)
   (local $7 i32)
+  (local $8 i32)
+  (local $9 i32)
+  (local $10 i32)
+  local.get $0
+  i32.eqz
+  if
+   i32.const 0
+   return
+  end
+  local.get $0
+  i32.const 20
+  i32.sub
+  local.tee $6
+  i32.load offset=12
+  i32.const 2
+  i32.eq
+  local.set $7
+  local.get $6
+  i32.load offset=4
+  local.tee $8
+  i32.const 2
+  i32.shr_u
+  i32.const 0
+  local.get $7
+  select
+  if
+   local.get $8
+   i32.const 2
+   i32.shr_u
+   return
+  end
   local.get $0
   if (result i32)
    local.get $0
@@ -1802,10 +1833,10 @@
     i32.add
     i32.const 16
     i32.sub
-    local.set $7
+    local.set $10
     loop $while-continue|0
      local.get $1
-     local.get $7
+     local.get $10
      i32.le_u
      if
       local.get $2
@@ -1830,7 +1861,7 @@
       i32.const -1640531535
       i32.mul
       local.set $4
-      local.get $6
+      local.get $9
       local.get $1
       i32.load offset=8
       i32.const -2048144777
@@ -1840,7 +1871,7 @@
       i32.rotl
       i32.const -1640531535
       i32.mul
-      local.set $6
+      local.set $9
       local.get $5
       local.get $1
       i32.load offset=12
@@ -1867,7 +1898,7 @@
     i32.const 7
     i32.rotl
     i32.add
-    local.get $6
+    local.get $9
     i32.const 12
     i32.rotl
     i32.add
@@ -1960,6 +1991,20 @@
   else
    i32.const 0
   end
+  i32.const 1073741823
+  i32.and
+  local.set $0
+  local.get $7
+  if
+   local.get $6
+   local.get $0
+   i32.const 2
+   i32.shl
+   local.get $8
+   i32.or
+   i32.store offset=4
+  end
+  local.get $0
  )
  (func $~lib/util/string/compareImpl (param $0 i32) (param $1 i32) (param $2 i32) (result i32)
   (local $3 i32)
@@ -2061,19 +2106,19 @@
     if (result i32)
      i32.const 0
     else
-     block $__inlined_func$~lib/string/String.__eq$92 (result i32)
+     block $__inlined_func$~lib/string/String.__eq$95 (result i32)
       i32.const 1
       local.get $0
       i32.load
       local.tee $1
       i32.const 32
       i32.eq
-      br_if $__inlined_func$~lib/string/String.__eq$92
+      br_if $__inlined_func$~lib/string/String.__eq$95
       drop
       i32.const 0
       local.get $1
       i32.eqz
-      br_if $__inlined_func$~lib/string/String.__eq$92
+      br_if $__inlined_func$~lib/string/String.__eq$95
       drop
       i32.const 0
       local.get $1
@@ -2085,7 +2130,7 @@
       local.tee $3
       i32.const 2
       i32.ne
-      br_if $__inlined_func$~lib/string/String.__eq$92
+      br_if $__inlined_func$~lib/string/String.__eq$95
       drop
       local.get $1
       i32.const 32
@@ -2373,15 +2418,15 @@
   global.set $~lib/symbol/idToString
   block $folding-inner2
    block $folding-inner1
-    block $__inlined_func$~lib/symbol/Symbol.for$7 (result i32)
+    block $__inlined_func$~lib/symbol/Symbol.for$8 (result i32)
      global.get $~lib/symbol/stringToId
      i32.const 32
-     call $~lib/util/hash/HASH<~lib/string/String>
+     call $~lib/rt/itcms/__stringBucketHash
      call $"~lib/map/Map<~lib/string/String,usize>#find"
      if
       global.get $~lib/symbol/stringToId
       i32.const 32
-      call $~lib/util/hash/HASH<~lib/string/String>
+      call $~lib/rt/itcms/__stringBucketHash
       call $"~lib/map/Map<~lib/string/String,usize>#find"
       local.tee $0
       i32.eqz
@@ -2395,7 +2440,7 @@
       end
       local.get $0
       i32.load offset=4
-      br $__inlined_func$~lib/symbol/Symbol.for$7
+      br $__inlined_func$~lib/symbol/Symbol.for$8
      end
      global.get $~lib/symbol/Symbol.nextId
      local.tee $4
@@ -2410,7 +2455,7 @@
      global.get $~lib/symbol/stringToId
      local.tee $1
      i32.const 32
-     call $~lib/util/hash/HASH<~lib/string/String>
+     call $~lib/rt/itcms/__stringBucketHash
      local.tee $11
      call $"~lib/map/Map<~lib/string/String,usize>#find"
      local.tee $0
@@ -2425,7 +2470,7 @@
       i32.load offset=12
       i32.eq
       if
-       block $"__inlined_func$~lib/map/Map<~lib/string/String,usize>#rehash$4"
+       block $"__inlined_func$~lib/map/Map<~lib/string/String,usize>#rehash$5"
         local.get $1
         i32.load offset=20
         local.get $1
@@ -2589,7 +2634,7 @@
             local.get $0
             local.get $9
             local.get $3
-            call $~lib/util/hash/HASH<~lib/string/String>
+            call $~lib/rt/itcms/__stringBucketHash
             local.get $10
             i32.and
             i32.const 2
@@ -2671,7 +2716,7 @@
          i32.const 16
          i32.add
          global.set $~lib/memory/__stack_pointer
-         br $"__inlined_func$~lib/map/Map<~lib/string/String,usize>#rehash$4"
+         br $"__inlined_func$~lib/map/Map<~lib/string/String,usize>#rehash$5"
         end
         br $folding-inner2
        end
@@ -2724,7 +2769,7 @@
       local.get $0
       i32.store
      end
-     block $"__inlined_func$~lib/map/Map<usize,~lib/string/String>#find$5" (result i32)
+     block $"__inlined_func$~lib/map/Map<usize,~lib/string/String>#find$6" (result i32)
       global.get $~lib/symbol/idToString
       local.tee $1
       local.tee $0
@@ -2784,7 +2829,7 @@
          i32.load
          i32.eq
         end
-        br_if $"__inlined_func$~lib/map/Map<usize,~lib/string/String>#find$5"
+        br_if $"__inlined_func$~lib/map/Map<usize,~lib/string/String>#find$6"
         drop
         local.get $0
         i32.const -2
@@ -2811,7 +2856,7 @@
       i32.load offset=12
       i32.eq
       if
-       block $"__inlined_func$~lib/map/Map<usize,~lib/string/String>#rehash$6"
+       block $"__inlined_func$~lib/map/Map<usize,~lib/string/String>#rehash$7"
         local.get $1
         i32.load offset=20
         local.get $1
@@ -3085,7 +3130,7 @@
          i32.const 16
          i32.add
          global.set $~lib/memory/__stack_pointer
-         br $"__inlined_func$~lib/map/Map<usize,~lib/string/String>#rehash$6"
+         br $"__inlined_func$~lib/map/Map<usize,~lib/string/String>#rehash$7"
         end
         br $folding-inner2
        end

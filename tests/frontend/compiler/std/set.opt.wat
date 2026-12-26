@@ -1,23 +1,25 @@
 (module
  (type $0 (func (param i32 i32)))
- (type $1 (func (param i32 i32) (result i32)))
- (type $2 (func (param i32 i32 i32)))
- (type $3 (func (param i32 i32 i32) (result i32)))
- (type $4 (func (param i32 i64)))
- (type $5 (func))
- (type $6 (func (param i32 i32 i32 i32)))
- (type $7 (func (param i32 i32 i64)))
- (type $8 (func (param i32)))
- (type $9 (func (param i32 i64 i32) (result i32)))
- (type $10 (func (param i32 f32)))
- (type $11 (func (param i32 f64)))
- (type $12 (func (param i32) (result i32)))
- (type $13 (func (param i64) (result i32)))
- (type $14 (func (param i32 f32 i32) (result i32)))
- (type $15 (func (param i32 f32) (result i32)))
- (type $16 (func (param f64) (result i32)))
- (type $17 (func (param i32 f64 i32) (result i32)))
- (type $18 (func (param i32 i32 i32 i32) (result i32)))
+ (type $1 (func (param i32) (result i32)))
+ (type $2 (func (param i32 i32 i32) (result i32)))
+ (type $3 (func (param i32 i32) (result i32)))
+ (type $4 (func (param i32 i32 i32)))
+ (type $5 (func (param i32 i64)))
+ (type $6 (func))
+ (type $7 (func (param i32 i32 i32 i32)))
+ (type $8 (func (param i32 i32 i64)))
+ (type $9 (func (param i32)))
+ (type $10 (func (param i32 i64 i32) (result i32)))
+ (type $11 (func (param i32 i64) (result i32)))
+ (type $12 (func (param i32 f32)))
+ (type $13 (func (param i32 f64)))
+ (type $14 (func (param i64) (result i32)))
+ (type $15 (func (param f32) (result i32)))
+ (type $16 (func (param i32 f32 i32) (result i32)))
+ (type $17 (func (param f64) (result i32)))
+ (type $18 (func (param i32 f64 i32) (result i32)))
+ (type $19 (func (param i32 f64) (result i32)))
+ (type $20 (func (param i32 i32 i32 i32) (result i32)))
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
  (global $~lib/memory/__stack_pointer (mut i32) (i32.const 33396))
  (global $~lib/rt/itcms/total (mut i32) (i32.const 0))
@@ -1303,7 +1305,7 @@
   if
    i32.const 144
    i32.const 208
-   i32.const 255
+   i32.const 256
    i32.const 31
    call $~lib/builtins/abort
    unreachable
@@ -1695,7 +1697,7 @@
    if
     i32.const 0
     i32.const 208
-    i32.const 291
+    i32.const 293
     i32.const 14
     call $~lib/builtins/abort
     unreachable
@@ -1775,6 +1777,37 @@
    end
   end
  )
+ (func $~lib/util/hash/BUCKET_HASH<i8> (param $0 i32) (result i32)
+  local.get $0
+  i32.extend8_s
+  i32.const -1028477379
+  i32.mul
+  i32.const 374761394
+  i32.add
+  i32.const 17
+  i32.rotl
+  i32.const 668265263
+  i32.mul
+  local.tee $0
+  i32.const 15
+  i32.shr_u
+  local.get $0
+  i32.xor
+  i32.const -2048144777
+  i32.mul
+  local.tee $0
+  i32.const 13
+  i32.shr_u
+  local.get $0
+  i32.xor
+  i32.const -1028477379
+  i32.mul
+  local.tee $0
+  i32.const 16
+  i32.shr_u
+  local.get $0
+  i32.xor
+ )
  (func $~lib/set/Set<i8>#find (param $0 i32) (param $1 i32) (param $2 i32) (result i32)
   local.get $0
   i32.load
@@ -1817,42 +1850,6 @@
    end
   end
   i32.const 0
- )
- (func $~lib/set/Set<i8>#has (param $0 i32) (param $1 i32) (result i32)
-  local.get $0
-  local.get $1
-  local.get $1
-  i32.extend8_s
-  i32.const -1028477379
-  i32.mul
-  i32.const 374761394
-  i32.add
-  i32.const 17
-  i32.rotl
-  i32.const 668265263
-  i32.mul
-  local.tee $0
-  i32.const 15
-  i32.shr_u
-  local.get $0
-  i32.xor
-  i32.const -2048144777
-  i32.mul
-  local.tee $0
-  i32.const 13
-  i32.shr_u
-  local.get $0
-  i32.xor
-  i32.const -1028477379
-  i32.mul
-  local.tee $0
-  i32.const 16
-  i32.shr_u
-  local.get $0
-  i32.xor
-  call $~lib/set/Set<i8>#find
-  i32.const 0
-  i32.ne
  )
  (func $~lib/set/Set<i8>#rehash (param $0 i32) (param $1 i32)
   (local $2 i32)
@@ -2173,10 +2170,11 @@
  )
  (func $~lib/array/ensureCapacity (param $0 i32) (param $1 i32) (param $2 i32) (param $3 i32)
   (local $4 i32)
+  (local $5 i32)
   local.get $1
   local.get $0
   i32.load offset=8
-  local.tee $4
+  local.tee $5
   local.get $2
   i32.shr_u
   i32.gt_u
@@ -2205,31 +2203,31 @@
    local.set $1
    local.get $0
    i32.load
-   local.tee $2
+   local.tee $4
    block $__inlined_func$~lib/rt/itcms/__renew$6 (result i32)
     local.get $3
     if
      i32.const 1073741820
-     local.get $4
+     local.get $5
      i32.const 1
      i32.shl
-     local.tee $3
-     local.get $3
+     local.tee $2
+     local.get $2
      i32.const 1073741820
      i32.ge_u
      select
-     local.tee $3
+     local.tee $2
      local.get $1
      local.get $1
-     local.get $3
+     local.get $2
      i32.lt_u
      select
      local.set $1
     end
-    local.get $2
+    local.get $4
     i32.const 20
     i32.sub
-    local.tee $3
+    local.tee $2
     i32.load
     i32.const -4
     i32.and
@@ -2238,20 +2236,32 @@
     local.get $1
     i32.ge_u
     if
-     local.get $3
+     local.get $2
+     i32.load offset=12
+     i32.const 2
+     i32.eq
+     if
+      local.get $2
+      local.get $2
+      i32.load offset=4
+      i32.const 3
+      i32.and
+      i32.store offset=4
+     end
+     local.get $2
      local.get $1
      i32.store offset=16
-     local.get $2
+     local.get $4
      br $__inlined_func$~lib/rt/itcms/__renew$6
     end
     local.get $1
-    local.get $3
+    local.get $2
     i32.load offset=12
     call $~lib/rt/itcms/__new
-    local.tee $4
-    local.get $2
+    local.tee $3
+    local.get $4
     local.get $1
-    local.get $3
+    local.get $2
     i32.load offset=16
     local.tee $2
     local.get $1
@@ -2259,7 +2269,7 @@
     i32.lt_u
     select
     memory.copy
-    local.get $4
+    local.get $3
    end
    local.tee $2
    i32.ne
@@ -2400,42 +2410,11 @@
    end
   end
  )
- (func $~lib/set/Set<u8>#has (param $0 i32) (param $1 i32) (result i32)
+ (func $~lib/util/hash/BUCKET_HASH<u8> (param $0 i32) (result i32)
   local.get $0
-  local.get $1
-  local.get $1
-  i32.const 255
-  i32.and
-  i32.const -1028477379
-  i32.mul
   i32.const 374761394
-  i32.add
-  i32.const 17
-  i32.rotl
-  i32.const 668265263
-  i32.mul
-  local.tee $0
-  i32.const 15
-  i32.shr_u
-  local.get $0
-  i32.xor
-  i32.const -2048144777
-  i32.mul
-  local.tee $0
-  i32.const 13
-  i32.shr_u
-  local.get $0
-  i32.xor
-  i32.const -1028477379
-  i32.mul
-  local.tee $0
-  i32.const 16
-  i32.shr_u
-  local.get $0
-  i32.xor
-  call $~lib/set/Set<i8>#find
-  i32.const 0
-  i32.ne
+  i32.const 255
+  return_call $byn$mgfn-shared$~lib/util/hash/BUCKET_HASH<u8>
  )
  (func $~lib/set/Set<u8>#rehash (param $0 i32) (param $1 i32)
   (local $2 i32)
@@ -2800,6 +2779,37 @@
    end
   end
  )
+ (func $~lib/util/hash/BUCKET_HASH<i16> (param $0 i32) (result i32)
+  local.get $0
+  i32.extend16_s
+  i32.const -1028477379
+  i32.mul
+  i32.const 374761395
+  i32.add
+  i32.const 17
+  i32.rotl
+  i32.const 668265263
+  i32.mul
+  local.tee $0
+  i32.const 15
+  i32.shr_u
+  local.get $0
+  i32.xor
+  i32.const -2048144777
+  i32.mul
+  local.tee $0
+  i32.const 13
+  i32.shr_u
+  local.get $0
+  i32.xor
+  i32.const -1028477379
+  i32.mul
+  local.tee $0
+  i32.const 16
+  i32.shr_u
+  local.get $0
+  i32.xor
+ )
  (func $~lib/set/Set<i16>#find (param $0 i32) (param $1 i32) (param $2 i32) (result i32)
   local.get $0
   i32.load
@@ -2842,42 +2852,6 @@
    end
   end
   i32.const 0
- )
- (func $~lib/set/Set<i16>#has (param $0 i32) (param $1 i32) (result i32)
-  local.get $0
-  local.get $1
-  local.get $1
-  i32.extend16_s
-  i32.const -1028477379
-  i32.mul
-  i32.const 374761395
-  i32.add
-  i32.const 17
-  i32.rotl
-  i32.const 668265263
-  i32.mul
-  local.tee $0
-  i32.const 15
-  i32.shr_u
-  local.get $0
-  i32.xor
-  i32.const -2048144777
-  i32.mul
-  local.tee $0
-  i32.const 13
-  i32.shr_u
-  local.get $0
-  i32.xor
-  i32.const -1028477379
-  i32.mul
-  local.tee $0
-  i32.const 16
-  i32.shr_u
-  local.get $0
-  i32.xor
-  call $~lib/set/Set<i16>#find
-  i32.const 0
-  i32.ne
  )
  (func $~lib/set/Set<i16>#rehash (param $0 i32) (param $1 i32)
   (local $2 i32)
@@ -3279,42 +3253,11 @@
    end
   end
  )
- (func $~lib/set/Set<u16>#has (param $0 i32) (param $1 i32) (result i32)
+ (func $~lib/util/hash/BUCKET_HASH<u16> (param $0 i32) (result i32)
   local.get $0
-  local.get $1
-  local.get $1
-  i32.const 65535
-  i32.and
-  i32.const -1028477379
-  i32.mul
   i32.const 374761395
-  i32.add
-  i32.const 17
-  i32.rotl
-  i32.const 668265263
-  i32.mul
-  local.tee $0
-  i32.const 15
-  i32.shr_u
-  local.get $0
-  i32.xor
-  i32.const -2048144777
-  i32.mul
-  local.tee $0
-  i32.const 13
-  i32.shr_u
-  local.get $0
-  i32.xor
-  i32.const -1028477379
-  i32.mul
-  local.tee $0
-  i32.const 16
-  i32.shr_u
-  local.get $0
-  i32.xor
-  call $~lib/set/Set<i16>#find
-  i32.const 0
-  i32.ne
+  i32.const 65535
+  return_call $byn$mgfn-shared$~lib/util/hash/BUCKET_HASH<u8>
  )
  (func $~lib/set/Set<u16>#rehash (param $0 i32) (param $1 i32)
   (local $2 i32)
@@ -3679,6 +3622,36 @@
    end
   end
  )
+ (func $~lib/util/hash/BUCKET_HASH<i32> (param $0 i32) (result i32)
+  local.get $0
+  i32.const -1028477379
+  i32.mul
+  i32.const 374761397
+  i32.add
+  i32.const 17
+  i32.rotl
+  i32.const 668265263
+  i32.mul
+  local.tee $0
+  i32.const 15
+  i32.shr_u
+  local.get $0
+  i32.xor
+  i32.const -2048144777
+  i32.mul
+  local.tee $0
+  i32.const 13
+  i32.shr_u
+  local.get $0
+  i32.xor
+  i32.const -1028477379
+  i32.mul
+  local.tee $0
+  i32.const 16
+  i32.shr_u
+  local.get $0
+  i32.xor
+ )
  (func $~lib/set/Set<i32>#find (param $0 i32) (param $1 i32) (param $2 i32) (result i32)
   local.get $0
   i32.load
@@ -3719,41 +3692,6 @@
    end
   end
   i32.const 0
- )
- (func $~lib/set/Set<i32>#has (param $0 i32) (param $1 i32) (result i32)
-  local.get $0
-  local.get $1
-  local.get $1
-  i32.const -1028477379
-  i32.mul
-  i32.const 374761397
-  i32.add
-  i32.const 17
-  i32.rotl
-  i32.const 668265263
-  i32.mul
-  local.tee $0
-  i32.const 15
-  i32.shr_u
-  local.get $0
-  i32.xor
-  i32.const -2048144777
-  i32.mul
-  local.tee $0
-  i32.const 13
-  i32.shr_u
-  local.get $0
-  i32.xor
-  i32.const -1028477379
-  i32.mul
-  local.tee $0
-  i32.const 16
-  i32.shr_u
-  local.get $0
-  i32.xor
-  call $~lib/set/Set<i32>#find
-  i32.const 0
-  i32.ne
  )
  (func $~lib/set/Set<i32>#rehash (param $0 i32) (param $1 i32)
   (local $2 i32)
@@ -4193,41 +4131,6 @@
    end
   end
   i32.const 0
- )
- (func $~lib/set/Set<u32>#has (param $0 i32) (param $1 i32) (result i32)
-  local.get $0
-  local.get $1
-  local.get $1
-  i32.const -1028477379
-  i32.mul
-  i32.const 374761397
-  i32.add
-  i32.const 17
-  i32.rotl
-  i32.const 668265263
-  i32.mul
-  local.tee $0
-  i32.const 15
-  i32.shr_u
-  local.get $0
-  i32.xor
-  i32.const -2048144777
-  i32.mul
-  local.tee $0
-  i32.const 13
-  i32.shr_u
-  local.get $0
-  i32.xor
-  i32.const -1028477379
-  i32.mul
-  local.tee $0
-  i32.const 16
-  i32.shr_u
-  local.get $0
-  i32.xor
-  call $~lib/set/Set<u32>#find
-  i32.const 0
-  i32.ne
  )
  (func $~lib/set/Set<u32>#rehash (param $0 i32) (param $1 i32)
   (local $2 i32)
@@ -4672,6 +4575,15 @@
   end
   i32.const 0
  )
+ (func $~lib/set/Set<i64>#has (param $0 i32) (param $1 i64) (result i32)
+  local.get $0
+  local.get $1
+  local.get $1
+  call $~lib/util/hash/HASH<i64>
+  call $~lib/set/Set<i64>#find
+  i32.const 0
+  i32.ne
+ )
  (func $~lib/set/Set<i64>#rehash (param $0 i32) (param $1 i32)
   (local $2 i32)
   (local $3 i32)
@@ -5035,6 +4947,15 @@
   end
   i32.const 0
  )
+ (func $~lib/set/Set<u64>#has (param $0 i32) (param $1 i64) (result i32)
+  local.get $0
+  local.get $1
+  local.get $1
+  call $~lib/util/hash/HASH<i64>
+  call $~lib/set/Set<u64>#find
+  i32.const 0
+  i32.ne
+ )
  (func $~lib/set/Set<u64>#rehash (param $0 i32) (param $1 i32)
   (local $2 i32)
   (local $3 i32)
@@ -5318,6 +5239,38 @@
    end
   end
  )
+ (func $~lib/util/hash/BUCKET_HASH<f32> (param $0 f32) (result i32)
+  (local $1 i32)
+  local.get $0
+  i32.reinterpret_f32
+  i32.const -1028477379
+  i32.mul
+  i32.const 374761397
+  i32.add
+  i32.const 17
+  i32.rotl
+  i32.const 668265263
+  i32.mul
+  local.tee $1
+  i32.const 15
+  i32.shr_u
+  local.get $1
+  i32.xor
+  i32.const -2048144777
+  i32.mul
+  local.tee $1
+  i32.const 13
+  i32.shr_u
+  local.get $1
+  i32.xor
+  i32.const -1028477379
+  i32.mul
+  local.tee $1
+  i32.const 16
+  i32.shr_u
+  local.get $1
+  i32.xor
+ )
  (func $~lib/set/Set<f32>#find (param $0 i32) (param $1 f32) (param $2 i32) (result i32)
   local.get $0
   i32.load
@@ -5358,42 +5311,6 @@
    end
   end
   i32.const 0
- )
- (func $~lib/set/Set<f32>#has (param $0 i32) (param $1 f32) (result i32)
-  local.get $0
-  local.get $1
-  local.get $1
-  i32.reinterpret_f32
-  i32.const -1028477379
-  i32.mul
-  i32.const 374761397
-  i32.add
-  i32.const 17
-  i32.rotl
-  i32.const 668265263
-  i32.mul
-  local.tee $0
-  i32.const 15
-  i32.shr_u
-  local.get $0
-  i32.xor
-  i32.const -2048144777
-  i32.mul
-  local.tee $0
-  i32.const 13
-  i32.shr_u
-  local.get $0
-  i32.xor
-  i32.const -1028477379
-  i32.mul
-  local.tee $0
-  i32.const 16
-  i32.shr_u
-  local.get $0
-  i32.xor
-  call $~lib/set/Set<f32>#find
-  i32.const 0
-  i32.ne
  )
  (func $~lib/set/Set<f32>#rehash (param $0 i32) (param $1 i32)
   (local $2 i32)
@@ -5846,6 +5763,15 @@
   end
   i32.const 0
  )
+ (func $~lib/set/Set<f64>#has (param $0 i32) (param $1 f64) (result i32)
+  local.get $0
+  local.get $1
+  local.get $1
+  call $~lib/util/hash/HASH<f64>
+  call $~lib/set/Set<f64>#find
+  i32.const 0
+  i32.ne
+ )
  (func $~lib/set/Set<f64>#rehash (param $0 i32) (param $1 i32)
   (local $2 i32)
   (local $3 i32)
@@ -6142,9 +6068,9 @@
   (local $3 i32)
   (local $4 i64)
   (local $5 i32)
-  (local $6 f64)
-  (local $7 f32)
-  (local $8 i32)
+  (local $6 f32)
+  (local $7 i32)
+  (local $8 f64)
   (local $9 i32)
   (local $10 i32)
   (local $11 i32)
@@ -6212,14 +6138,18 @@
                      if
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<i8>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i8>
+                      call $~lib/set/Set<i8>#find
                       br_if $folding-inner0
                       local.get $1
                       local.get $0
                       call $~lib/set/Set<i8>#add
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<i8>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i8>
+                      call $~lib/set/Set<i8>#find
                       i32.eqz
                       br_if $folding-inner1
                       local.get $0
@@ -6243,7 +6173,9 @@
                      if
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<i8>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i8>
+                      call $~lib/set/Set<i8>#find
                       i32.eqz
                       br_if $folding-inner3
                       local.get $1
@@ -6251,7 +6183,9 @@
                       call $~lib/set/Set<i8>#add
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<i8>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i8>
+                      call $~lib/set/Set<i8>#find
                       i32.eqz
                       br_if $folding-inner4
                       local.get $0
@@ -6318,12 +6252,12 @@
                       i32.eqz
                       if
                        local.get $2
-                       local.tee $8
+                       local.tee $7
                        i32.const 1
                        i32.add
                        local.set $2
                        local.get $3
-                       local.get $8
+                       local.get $7
                        local.get $10
                        i32.load8_s
                        call $~lib/array/Array<i8>#__set
@@ -6388,7 +6322,10 @@
                       i32.load offset=4
                       i32.add
                       i32.load8_s
-                      call $~lib/set/Set<i8>#has
+                      local.tee $7
+                      local.get $7
+                      call $~lib/util/hash/BUCKET_HASH<i8>
+                      call $~lib/set/Set<i8>#find
                       i32.eqz
                       br_if $folding-inner7
                       local.get $0
@@ -6425,7 +6362,9 @@
                      if
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<i8>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i8>
+                      call $~lib/set/Set<i8>#find
                       i32.eqz
                       br_if $folding-inner9
                       local.get $1
@@ -6433,7 +6372,9 @@
                       call $~lib/set/Set<i8>#delete
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<i8>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i8>
+                      call $~lib/set/Set<i8>#find
                       br_if $folding-inner10
                       local.get $0
                       i32.const 1
@@ -6456,14 +6397,18 @@
                      if
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<i8>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i8>
+                      call $~lib/set/Set<i8>#find
                       br_if $folding-inner12
                       local.get $1
                       local.get $0
                       call $~lib/set/Set<i8>#add
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<i8>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i8>
+                      call $~lib/set/Set<i8>#find
                       i32.eqz
                       br_if $folding-inner13
                       local.get $1
@@ -6471,7 +6416,9 @@
                       call $~lib/set/Set<i8>#delete
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<i8>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i8>
+                      call $~lib/set/Set<i8>#find
                       br_if $folding-inner14
                       local.get $0
                       i32.const 1
@@ -6535,14 +6482,18 @@
                      if
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<u8>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<u8>
+                      call $~lib/set/Set<i8>#find
                       br_if $folding-inner0
                       local.get $1
                       local.get $0
                       call $~lib/set/Set<u8>#add
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<u8>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<u8>
+                      call $~lib/set/Set<i8>#find
                       i32.eqz
                       br_if $folding-inner1
                       local.get $0
@@ -6566,7 +6517,9 @@
                      if
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<u8>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<u8>
+                      call $~lib/set/Set<i8>#find
                       i32.eqz
                       br_if $folding-inner3
                       local.get $1
@@ -6574,7 +6527,9 @@
                       call $~lib/set/Set<u8>#add
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<u8>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<u8>
+                      call $~lib/set/Set<i8>#find
                       i32.eqz
                       br_if $folding-inner4
                       local.get $0
@@ -6643,12 +6598,12 @@
                       i32.eqz
                       if
                        local.get $2
-                       local.tee $8
+                       local.tee $7
                        i32.const 1
                        i32.add
                        local.set $2
                        local.get $3
-                       local.get $8
+                       local.get $7
                        local.get $10
                        i32.load8_u
                        call $~lib/array/Array<i8>#__set
@@ -6713,7 +6668,10 @@
                       i32.load offset=4
                       i32.add
                       i32.load8_u
-                      call $~lib/set/Set<u8>#has
+                      local.tee $7
+                      local.get $7
+                      call $~lib/util/hash/BUCKET_HASH<u8>
+                      call $~lib/set/Set<i8>#find
                       i32.eqz
                       br_if $folding-inner7
                       local.get $0
@@ -6750,7 +6708,9 @@
                      if
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<u8>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<u8>
+                      call $~lib/set/Set<i8>#find
                       i32.eqz
                       br_if $folding-inner9
                       local.get $1
@@ -6758,7 +6718,9 @@
                       call $~lib/set/Set<u8>#delete
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<u8>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<u8>
+                      call $~lib/set/Set<i8>#find
                       br_if $folding-inner10
                       local.get $0
                       i32.const 1
@@ -6781,14 +6743,18 @@
                      if
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<u8>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<u8>
+                      call $~lib/set/Set<i8>#find
                       br_if $folding-inner12
                       local.get $1
                       local.get $0
                       call $~lib/set/Set<u8>#add
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<u8>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<u8>
+                      call $~lib/set/Set<i8>#find
                       i32.eqz
                       br_if $folding-inner13
                       local.get $1
@@ -6796,7 +6762,9 @@
                       call $~lib/set/Set<u8>#delete
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<u8>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<u8>
+                      call $~lib/set/Set<i8>#find
                       br_if $folding-inner14
                       local.get $0
                       i32.const 1
@@ -6860,14 +6828,18 @@
                      if
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<i16>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i16>
+                      call $~lib/set/Set<i16>#find
                       br_if $folding-inner0
                       local.get $1
                       local.get $0
                       call $~lib/set/Set<i16>#add
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<i16>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i16>
+                      call $~lib/set/Set<i16>#find
                       i32.eqz
                       br_if $folding-inner1
                       local.get $0
@@ -6891,7 +6863,9 @@
                      if
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<i16>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i16>
+                      call $~lib/set/Set<i16>#find
                       i32.eqz
                       br_if $folding-inner3
                       local.get $1
@@ -6899,7 +6873,9 @@
                       call $~lib/set/Set<i16>#add
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<i16>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i16>
+                      call $~lib/set/Set<i16>#find
                       i32.eqz
                       br_if $folding-inner4
                       local.get $0
@@ -6970,12 +6946,12 @@
                       i32.eqz
                       if
                        local.get $2
-                       local.tee $8
+                       local.tee $7
                        i32.const 1
                        i32.add
                        local.set $2
                        local.get $3
-                       local.get $8
+                       local.get $7
                        local.get $10
                        i32.load16_s
                        call $~lib/array/Array<i16>#__set
@@ -7042,7 +7018,10 @@
                       i32.shl
                       i32.add
                       i32.load16_s
-                      call $~lib/set/Set<i16>#has
+                      local.tee $7
+                      local.get $7
+                      call $~lib/util/hash/BUCKET_HASH<i16>
+                      call $~lib/set/Set<i16>#find
                       i32.eqz
                       br_if $folding-inner7
                       local.get $0
@@ -7081,7 +7060,9 @@
                      if
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<i16>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i16>
+                      call $~lib/set/Set<i16>#find
                       i32.eqz
                       br_if $folding-inner9
                       local.get $1
@@ -7089,7 +7070,9 @@
                       call $~lib/set/Set<i16>#delete
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<i16>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i16>
+                      call $~lib/set/Set<i16>#find
                       br_if $folding-inner10
                       local.get $0
                       i32.const 1
@@ -7112,14 +7095,18 @@
                      if
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<i16>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i16>
+                      call $~lib/set/Set<i16>#find
                       br_if $folding-inner12
                       local.get $1
                       local.get $0
                       call $~lib/set/Set<i16>#add
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<i16>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i16>
+                      call $~lib/set/Set<i16>#find
                       i32.eqz
                       br_if $folding-inner13
                       local.get $1
@@ -7127,7 +7114,9 @@
                       call $~lib/set/Set<i16>#delete
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<i16>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i16>
+                      call $~lib/set/Set<i16>#find
                       br_if $folding-inner14
                       local.get $0
                       i32.const 1
@@ -7191,14 +7180,18 @@
                      if
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<u16>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<u16>
+                      call $~lib/set/Set<i16>#find
                       br_if $folding-inner0
                       local.get $1
                       local.get $0
                       call $~lib/set/Set<u16>#add
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<u16>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<u16>
+                      call $~lib/set/Set<i16>#find
                       i32.eqz
                       br_if $folding-inner1
                       local.get $0
@@ -7222,7 +7215,9 @@
                      if
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<u16>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<u16>
+                      call $~lib/set/Set<i16>#find
                       i32.eqz
                       br_if $folding-inner3
                       local.get $1
@@ -7230,7 +7225,9 @@
                       call $~lib/set/Set<u16>#add
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<u16>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<u16>
+                      call $~lib/set/Set<i16>#find
                       i32.eqz
                       br_if $folding-inner4
                       local.get $0
@@ -7301,12 +7298,12 @@
                       i32.eqz
                       if
                        local.get $2
-                       local.tee $8
+                       local.tee $7
                        i32.const 1
                        i32.add
                        local.set $2
                        local.get $3
-                       local.get $8
+                       local.get $7
                        local.get $10
                        i32.load16_u
                        call $~lib/array/Array<i16>#__set
@@ -7373,7 +7370,10 @@
                       i32.shl
                       i32.add
                       i32.load16_u
-                      call $~lib/set/Set<u16>#has
+                      local.tee $7
+                      local.get $7
+                      call $~lib/util/hash/BUCKET_HASH<u16>
+                      call $~lib/set/Set<i16>#find
                       i32.eqz
                       br_if $folding-inner7
                       local.get $0
@@ -7412,7 +7412,9 @@
                      if
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<u16>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<u16>
+                      call $~lib/set/Set<i16>#find
                       i32.eqz
                       br_if $folding-inner9
                       local.get $1
@@ -7420,7 +7422,9 @@
                       call $~lib/set/Set<u16>#delete
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<u16>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<u16>
+                      call $~lib/set/Set<i16>#find
                       br_if $folding-inner10
                       local.get $0
                       i32.const 1
@@ -7443,14 +7447,18 @@
                      if
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<u16>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<u16>
+                      call $~lib/set/Set<i16>#find
                       br_if $folding-inner12
                       local.get $1
                       local.get $0
                       call $~lib/set/Set<u16>#add
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<u16>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<u16>
+                      call $~lib/set/Set<i16>#find
                       i32.eqz
                       br_if $folding-inner13
                       local.get $1
@@ -7458,7 +7466,9 @@
                       call $~lib/set/Set<u16>#delete
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<u16>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<u16>
+                      call $~lib/set/Set<i16>#find
                       br_if $folding-inner14
                       local.get $0
                       i32.const 1
@@ -7522,14 +7532,18 @@
                      if
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<i32>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i32>
+                      call $~lib/set/Set<i32>#find
                       br_if $folding-inner0
                       local.get $1
                       local.get $0
                       call $~lib/set/Set<i32>#add
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<i32>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i32>
+                      call $~lib/set/Set<i32>#find
                       i32.eqz
                       br_if $folding-inner1
                       local.get $0
@@ -7553,7 +7567,9 @@
                      if
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<i32>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i32>
+                      call $~lib/set/Set<i32>#find
                       i32.eqz
                       br_if $folding-inner3
                       local.get $1
@@ -7561,7 +7577,9 @@
                       call $~lib/set/Set<i32>#add
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<i32>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i32>
+                      call $~lib/set/Set<i32>#find
                       i32.eqz
                       br_if $folding-inner4
                       local.get $0
@@ -7632,12 +7650,12 @@
                       i32.eqz
                       if
                        local.get $2
-                       local.tee $8
+                       local.tee $7
                        i32.const 1
                        i32.add
                        local.set $2
                        local.get $3
-                       local.get $8
+                       local.get $7
                        local.get $10
                        i32.load
                        call $~lib/array/Array<i32>#__set
@@ -7704,7 +7722,10 @@
                       i32.shl
                       i32.add
                       i32.load
-                      call $~lib/set/Set<i32>#has
+                      local.tee $7
+                      local.get $7
+                      call $~lib/util/hash/BUCKET_HASH<i32>
+                      call $~lib/set/Set<i32>#find
                       i32.eqz
                       br_if $folding-inner7
                       local.get $0
@@ -7743,7 +7764,9 @@
                      if
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<i32>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i32>
+                      call $~lib/set/Set<i32>#find
                       i32.eqz
                       br_if $folding-inner9
                       local.get $1
@@ -7751,7 +7774,9 @@
                       call $~lib/set/Set<i32>#delete
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<i32>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i32>
+                      call $~lib/set/Set<i32>#find
                       br_if $folding-inner10
                       local.get $0
                       i32.const 1
@@ -7774,14 +7799,18 @@
                      if
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<i32>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i32>
+                      call $~lib/set/Set<i32>#find
                       br_if $folding-inner12
                       local.get $1
                       local.get $0
                       call $~lib/set/Set<i32>#add
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<i32>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i32>
+                      call $~lib/set/Set<i32>#find
                       i32.eqz
                       br_if $folding-inner13
                       local.get $1
@@ -7789,7 +7818,9 @@
                       call $~lib/set/Set<i32>#delete
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<i32>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i32>
+                      call $~lib/set/Set<i32>#find
                       br_if $folding-inner14
                       local.get $0
                       i32.const 1
@@ -7853,14 +7884,18 @@
                      if
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<u32>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i32>
+                      call $~lib/set/Set<u32>#find
                       br_if $folding-inner0
                       local.get $1
                       local.get $0
                       call $~lib/set/Set<u32>#add
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<u32>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i32>
+                      call $~lib/set/Set<u32>#find
                       i32.eqz
                       br_if $folding-inner1
                       local.get $0
@@ -7884,7 +7919,9 @@
                      if
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<u32>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i32>
+                      call $~lib/set/Set<u32>#find
                       i32.eqz
                       br_if $folding-inner3
                       local.get $1
@@ -7892,7 +7929,9 @@
                       call $~lib/set/Set<u32>#add
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<u32>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i32>
+                      call $~lib/set/Set<u32>#find
                       i32.eqz
                       br_if $folding-inner4
                       local.get $0
@@ -7963,12 +8002,12 @@
                       i32.eqz
                       if
                        local.get $2
-                       local.tee $8
+                       local.tee $7
                        i32.const 1
                        i32.add
                        local.set $2
                        local.get $3
-                       local.get $8
+                       local.get $7
                        local.get $10
                        i32.load
                        call $~lib/array/Array<i32>#__set
@@ -8035,7 +8074,10 @@
                       i32.shl
                       i32.add
                       i32.load
-                      call $~lib/set/Set<u32>#has
+                      local.tee $7
+                      local.get $7
+                      call $~lib/util/hash/BUCKET_HASH<i32>
+                      call $~lib/set/Set<u32>#find
                       i32.eqz
                       br_if $folding-inner7
                       local.get $0
@@ -8074,7 +8116,9 @@
                      if
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<u32>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i32>
+                      call $~lib/set/Set<u32>#find
                       i32.eqz
                       br_if $folding-inner9
                       local.get $1
@@ -8082,7 +8126,9 @@
                       call $~lib/set/Set<u32>#delete
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<u32>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i32>
+                      call $~lib/set/Set<u32>#find
                       br_if $folding-inner10
                       local.get $0
                       i32.const 1
@@ -8105,14 +8151,18 @@
                      if
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<u32>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i32>
+                      call $~lib/set/Set<u32>#find
                       br_if $folding-inner12
                       local.get $1
                       local.get $0
                       call $~lib/set/Set<u32>#add
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<u32>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i32>
+                      call $~lib/set/Set<u32>#find
                       i32.eqz
                       br_if $folding-inner13
                       local.get $1
@@ -8120,7 +8170,9 @@
                       call $~lib/set/Set<u32>#delete
                       local.get $1
                       local.get $0
-                      call $~lib/set/Set<u32>#has
+                      local.get $0
+                      call $~lib/util/hash/BUCKET_HASH<i32>
+                      call $~lib/set/Set<u32>#find
                       br_if $folding-inner14
                       local.get $0
                       i32.const 1
@@ -8184,18 +8236,14 @@
                      if
                       local.get $1
                       local.get $4
-                      local.get $4
-                      call $~lib/util/hash/HASH<i64>
-                      call $~lib/set/Set<i64>#find
+                      call $~lib/set/Set<i64>#has
                       br_if $folding-inner0
                       local.get $1
                       local.get $4
                       call $~lib/set/Set<i64>#add
                       local.get $1
                       local.get $4
-                      local.get $4
-                      call $~lib/util/hash/HASH<i64>
-                      call $~lib/set/Set<i64>#find
+                      call $~lib/set/Set<i64>#has
                       i32.eqz
                       br_if $folding-inner1
                       local.get $4
@@ -8219,9 +8267,7 @@
                      if
                       local.get $1
                       local.get $4
-                      local.get $4
-                      call $~lib/util/hash/HASH<i64>
-                      call $~lib/set/Set<i64>#find
+                      call $~lib/set/Set<i64>#has
                       i32.eqz
                       br_if $folding-inner3
                       local.get $1
@@ -8229,9 +8275,7 @@
                       call $~lib/set/Set<i64>#add
                       local.get $1
                       local.get $4
-                      local.get $4
-                      call $~lib/util/hash/HASH<i64>
-                      call $~lib/set/Set<i64>#find
+                      call $~lib/set/Set<i64>#has
                       i32.eqz
                       br_if $folding-inner4
                       local.get $4
@@ -8302,12 +8346,12 @@
                       i32.eqz
                       if
                        local.get $2
-                       local.tee $8
+                       local.tee $7
                        i32.const 1
                        i32.add
                        local.set $2
                        local.get $3
-                       local.get $8
+                       local.get $7
                        local.get $11
                        i64.load
                        call $~lib/array/Array<i64>#__set
@@ -8372,10 +8416,7 @@
                       i32.shl
                       i32.add
                       i64.load
-                      local.tee $4
-                      local.get $4
-                      call $~lib/util/hash/HASH<i64>
-                      call $~lib/set/Set<i64>#find
+                      call $~lib/set/Set<i64>#has
                       i32.eqz
                       br_if $folding-inner7
                       local.get $0
@@ -8414,9 +8455,7 @@
                      if
                       local.get $1
                       local.get $4
-                      local.get $4
-                      call $~lib/util/hash/HASH<i64>
-                      call $~lib/set/Set<i64>#find
+                      call $~lib/set/Set<i64>#has
                       i32.eqz
                       br_if $folding-inner9
                       local.get $1
@@ -8424,9 +8463,7 @@
                       call $~lib/set/Set<i64>#delete
                       local.get $1
                       local.get $4
-                      local.get $4
-                      call $~lib/util/hash/HASH<i64>
-                      call $~lib/set/Set<i64>#find
+                      call $~lib/set/Set<i64>#has
                       br_if $folding-inner10
                       local.get $4
                       i64.const 1
@@ -8449,18 +8486,14 @@
                      if
                       local.get $1
                       local.get $4
-                      local.get $4
-                      call $~lib/util/hash/HASH<i64>
-                      call $~lib/set/Set<i64>#find
+                      call $~lib/set/Set<i64>#has
                       br_if $folding-inner12
                       local.get $1
                       local.get $4
                       call $~lib/set/Set<i64>#add
                       local.get $1
                       local.get $4
-                      local.get $4
-                      call $~lib/util/hash/HASH<i64>
-                      call $~lib/set/Set<i64>#find
+                      call $~lib/set/Set<i64>#has
                       i32.eqz
                       br_if $folding-inner13
                       local.get $1
@@ -8468,9 +8501,7 @@
                       call $~lib/set/Set<i64>#delete
                       local.get $1
                       local.get $4
-                      local.get $4
-                      call $~lib/util/hash/HASH<i64>
-                      call $~lib/set/Set<i64>#find
+                      call $~lib/set/Set<i64>#has
                       br_if $folding-inner14
                       local.get $4
                       i64.const 1
@@ -8536,18 +8567,14 @@
                      if
                       local.get $1
                       local.get $4
-                      local.get $4
-                      call $~lib/util/hash/HASH<i64>
-                      call $~lib/set/Set<u64>#find
+                      call $~lib/set/Set<u64>#has
                       br_if $folding-inner0
                       local.get $1
                       local.get $4
                       call $~lib/set/Set<u64>#add
                       local.get $1
                       local.get $4
-                      local.get $4
-                      call $~lib/util/hash/HASH<i64>
-                      call $~lib/set/Set<u64>#find
+                      call $~lib/set/Set<u64>#has
                       i32.eqz
                       br_if $folding-inner1
                       local.get $4
@@ -8571,9 +8598,7 @@
                      if
                       local.get $1
                       local.get $4
-                      local.get $4
-                      call $~lib/util/hash/HASH<i64>
-                      call $~lib/set/Set<u64>#find
+                      call $~lib/set/Set<u64>#has
                       i32.eqz
                       br_if $folding-inner3
                       local.get $1
@@ -8581,9 +8606,7 @@
                       call $~lib/set/Set<u64>#add
                       local.get $1
                       local.get $4
-                      local.get $4
-                      call $~lib/util/hash/HASH<i64>
-                      call $~lib/set/Set<u64>#find
+                      call $~lib/set/Set<u64>#has
                       i32.eqz
                       br_if $folding-inner4
                       local.get $4
@@ -8654,12 +8677,12 @@
                       i32.eqz
                       if
                        local.get $2
-                       local.tee $8
+                       local.tee $7
                        i32.const 1
                        i32.add
                        local.set $2
                        local.get $3
-                       local.get $8
+                       local.get $7
                        local.get $11
                        i64.load
                        call $~lib/array/Array<i64>#__set
@@ -8724,10 +8747,7 @@
                       i32.shl
                       i32.add
                       i64.load
-                      local.tee $4
-                      local.get $4
-                      call $~lib/util/hash/HASH<i64>
-                      call $~lib/set/Set<u64>#find
+                      call $~lib/set/Set<u64>#has
                       i32.eqz
                       br_if $folding-inner7
                       local.get $0
@@ -8766,9 +8786,7 @@
                      if
                       local.get $1
                       local.get $4
-                      local.get $4
-                      call $~lib/util/hash/HASH<i64>
-                      call $~lib/set/Set<u64>#find
+                      call $~lib/set/Set<u64>#has
                       i32.eqz
                       br_if $folding-inner9
                       local.get $1
@@ -8776,9 +8794,7 @@
                       call $~lib/set/Set<u64>#delete
                       local.get $1
                       local.get $4
-                      local.get $4
-                      call $~lib/util/hash/HASH<i64>
-                      call $~lib/set/Set<u64>#find
+                      call $~lib/set/Set<u64>#has
                       br_if $folding-inner10
                       local.get $4
                       i64.const 1
@@ -8801,18 +8817,14 @@
                      if
                       local.get $1
                       local.get $4
-                      local.get $4
-                      call $~lib/util/hash/HASH<i64>
-                      call $~lib/set/Set<u64>#find
+                      call $~lib/set/Set<u64>#has
                       br_if $folding-inner12
                       local.get $1
                       local.get $4
                       call $~lib/set/Set<u64>#add
                       local.get $1
                       local.get $4
-                      local.get $4
-                      call $~lib/util/hash/HASH<i64>
-                      call $~lib/set/Set<u64>#find
+                      call $~lib/set/Set<u64>#has
                       i32.eqz
                       br_if $folding-inner13
                       local.get $1
@@ -8820,9 +8832,7 @@
                       call $~lib/set/Set<u64>#delete
                       local.get $1
                       local.get $4
-                      local.get $4
-                      call $~lib/util/hash/HASH<i64>
-                      call $~lib/set/Set<u64>#find
+                      call $~lib/set/Set<u64>#has
                       br_if $folding-inner14
                       local.get $4
                       i64.const 1
@@ -8880,26 +8890,30 @@
                     local.get $1
                     i32.store offset=8 align=1
                     loop $for-loop|038
-                     local.get $7
+                     local.get $6
                      f32.const 100
                      f32.lt
                      if
                       local.get $1
-                      local.get $7
-                      call $~lib/set/Set<f32>#has
+                      local.get $6
+                      local.get $6
+                      call $~lib/util/hash/BUCKET_HASH<f32>
+                      call $~lib/set/Set<f32>#find
                       br_if $folding-inner0
                       local.get $1
-                      local.get $7
+                      local.get $6
                       call $~lib/set/Set<f32>#add
                       local.get $1
-                      local.get $7
-                      call $~lib/set/Set<f32>#has
+                      local.get $6
+                      local.get $6
+                      call $~lib/util/hash/BUCKET_HASH<f32>
+                      call $~lib/set/Set<f32>#find
                       i32.eqz
                       br_if $folding-inner1
-                      local.get $7
+                      local.get $6
                       f32.const 1
                       f32.add
-                      local.set $7
+                      local.set $6
                       br $for-loop|038
                      end
                     end
@@ -8909,29 +8923,33 @@
                     i32.ne
                     br_if $folding-inner2
                     f32.const 50
-                    local.set $7
+                    local.set $6
                     loop $for-loop|139
-                     local.get $7
+                     local.get $6
                      f32.const 100
                      f32.lt
                      if
                       local.get $1
-                      local.get $7
-                      call $~lib/set/Set<f32>#has
+                      local.get $6
+                      local.get $6
+                      call $~lib/util/hash/BUCKET_HASH<f32>
+                      call $~lib/set/Set<f32>#find
                       i32.eqz
                       br_if $folding-inner3
                       local.get $1
-                      local.get $7
+                      local.get $6
                       call $~lib/set/Set<f32>#add
                       local.get $1
-                      local.get $7
-                      call $~lib/set/Set<f32>#has
+                      local.get $6
+                      local.get $6
+                      call $~lib/util/hash/BUCKET_HASH<f32>
+                      call $~lib/set/Set<f32>#find
                       i32.eqz
                       br_if $folding-inner4
-                      local.get $7
+                      local.get $6
                       f32.const 1
                       f32.add
-                      local.set $7
+                      local.set $6
                       br $for-loop|139
                      end
                     end
@@ -8996,24 +9014,24 @@
                       i32.eqz
                       if
                        local.get $2
-                       local.tee $8
+                       local.tee $7
                        i32.const 1
                        i32.add
                        local.set $2
                        local.get $11
                        f32.load
-                       local.set $7
-                       local.get $8
+                       local.set $6
+                       local.get $7
                        local.get $3
                        i32.load offset=12
                        i32.ge_u
                        if
-                        local.get $8
+                        local.get $7
                         i32.const 0
                         i32.lt_s
                         br_if $folding-inner17
                         local.get $3
-                        local.get $8
+                        local.get $7
                         i32.const 1
                         i32.add
                         local.tee $11
@@ -9026,11 +9044,11 @@
                        end
                        local.get $3
                        i32.load offset=4
-                       local.get $8
+                       local.get $7
                        i32.const 2
                        i32.shl
                        i32.add
-                       local.get $7
+                       local.get $6
                        f32.store
                       end
                       local.get $5
@@ -9093,7 +9111,10 @@
                       i32.shl
                       i32.add
                       f32.load
-                      call $~lib/set/Set<f32>#has
+                      local.tee $6
+                      local.get $6
+                      call $~lib/util/hash/BUCKET_HASH<f32>
+                      call $~lib/set/Set<f32>#find
                       i32.eqz
                       br_if $folding-inner7
                       local.get $0
@@ -9124,28 +9145,32 @@
                     i32.ne
                     br_if $folding-inner8
                     f32.const 0
-                    local.set $7
+                    local.set $6
                     loop $for-loop|342
-                     local.get $7
+                     local.get $6
                      f32.const 50
                      f32.lt
                      if
                       local.get $1
-                      local.get $7
-                      call $~lib/set/Set<f32>#has
+                      local.get $6
+                      local.get $6
+                      call $~lib/util/hash/BUCKET_HASH<f32>
+                      call $~lib/set/Set<f32>#find
                       i32.eqz
                       br_if $folding-inner9
                       local.get $1
-                      local.get $7
+                      local.get $6
                       call $~lib/set/Set<f32>#delete
                       local.get $1
-                      local.get $7
-                      call $~lib/set/Set<f32>#has
+                      local.get $6
+                      local.get $6
+                      call $~lib/util/hash/BUCKET_HASH<f32>
+                      call $~lib/set/Set<f32>#find
                       br_if $folding-inner10
-                      local.get $7
+                      local.get $6
                       f32.const 1
                       f32.add
-                      local.set $7
+                      local.set $6
                       br $for-loop|342
                      end
                     end
@@ -9155,35 +9180,41 @@
                     i32.ne
                     br_if $folding-inner11
                     f32.const 0
-                    local.set $7
+                    local.set $6
                     loop $for-loop|443
-                     local.get $7
+                     local.get $6
                      f32.const 50
                      f32.lt
                      if
                       local.get $1
-                      local.get $7
-                      call $~lib/set/Set<f32>#has
+                      local.get $6
+                      local.get $6
+                      call $~lib/util/hash/BUCKET_HASH<f32>
+                      call $~lib/set/Set<f32>#find
                       br_if $folding-inner12
                       local.get $1
-                      local.get $7
+                      local.get $6
                       call $~lib/set/Set<f32>#add
                       local.get $1
-                      local.get $7
-                      call $~lib/set/Set<f32>#has
+                      local.get $6
+                      local.get $6
+                      call $~lib/util/hash/BUCKET_HASH<f32>
+                      call $~lib/set/Set<f32>#find
                       i32.eqz
                       br_if $folding-inner13
                       local.get $1
-                      local.get $7
+                      local.get $6
                       call $~lib/set/Set<f32>#delete
                       local.get $1
-                      local.get $7
-                      call $~lib/set/Set<f32>#has
+                      local.get $6
+                      local.get $6
+                      call $~lib/util/hash/BUCKET_HASH<f32>
+                      call $~lib/set/Set<f32>#find
                       br_if $folding-inner14
-                      local.get $7
+                      local.get $6
                       f32.const 1
                       f32.add
-                      local.set $7
+                      local.set $6
                       br $for-loop|443
                      end
                     end
@@ -9236,30 +9267,26 @@
                     local.get $1
                     i32.store offset=8 align=1
                     loop $for-loop|044
-                     local.get $6
+                     local.get $8
                      f64.const 100
                      f64.lt
                      if
                       local.get $1
-                      local.get $6
-                      local.get $6
-                      call $~lib/util/hash/HASH<f64>
-                      call $~lib/set/Set<f64>#find
+                      local.get $8
+                      call $~lib/set/Set<f64>#has
                       br_if $folding-inner0
                       local.get $1
-                      local.get $6
+                      local.get $8
                       call $~lib/set/Set<f64>#add
                       local.get $1
-                      local.get $6
-                      local.get $6
-                      call $~lib/util/hash/HASH<f64>
-                      call $~lib/set/Set<f64>#find
+                      local.get $8
+                      call $~lib/set/Set<f64>#has
                       i32.eqz
                       br_if $folding-inner1
-                      local.get $6
+                      local.get $8
                       f64.const 1
                       f64.add
-                      local.set $6
+                      local.set $8
                       br $for-loop|044
                      end
                     end
@@ -9269,33 +9296,29 @@
                     i32.ne
                     br_if $folding-inner2
                     f64.const 50
-                    local.set $6
+                    local.set $8
                     loop $for-loop|145
-                     local.get $6
+                     local.get $8
                      f64.const 100
                      f64.lt
                      if
                       local.get $1
-                      local.get $6
-                      local.get $6
-                      call $~lib/util/hash/HASH<f64>
-                      call $~lib/set/Set<f64>#find
+                      local.get $8
+                      call $~lib/set/Set<f64>#has
                       i32.eqz
                       br_if $folding-inner3
                       local.get $1
-                      local.get $6
+                      local.get $8
                       call $~lib/set/Set<f64>#add
                       local.get $1
-                      local.get $6
-                      local.get $6
-                      call $~lib/util/hash/HASH<f64>
-                      call $~lib/set/Set<f64>#find
+                      local.get $8
+                      call $~lib/set/Set<f64>#has
                       i32.eqz
                       br_if $folding-inner4
-                      local.get $6
+                      local.get $8
                       f64.const 1
                       f64.add
-                      local.set $6
+                      local.set $8
                       br $for-loop|145
                      end
                     end
@@ -9360,24 +9383,24 @@
                       i32.eqz
                       if
                        local.get $2
-                       local.tee $8
+                       local.tee $7
                        i32.const 1
                        i32.add
                        local.set $2
                        local.get $11
                        f64.load
-                       local.set $6
-                       local.get $8
+                       local.set $8
+                       local.get $7
                        local.get $3
                        i32.load offset=12
                        i32.ge_u
                        if
-                        local.get $8
+                        local.get $7
                         i32.const 0
                         i32.lt_s
                         br_if $folding-inner17
                         local.get $3
-                        local.get $8
+                        local.get $7
                         i32.const 1
                         i32.add
                         local.tee $11
@@ -9390,11 +9413,11 @@
                        end
                        local.get $3
                        i32.load offset=4
-                       local.get $8
+                       local.get $7
                        i32.const 3
                        i32.shl
                        i32.add
-                       local.get $6
+                       local.get $8
                        f64.store
                       end
                       local.get $5
@@ -9457,10 +9480,7 @@
                       i32.shl
                       i32.add
                       f64.load
-                      local.tee $6
-                      local.get $6
-                      call $~lib/util/hash/HASH<f64>
-                      call $~lib/set/Set<f64>#find
+                      call $~lib/set/Set<f64>#has
                       i32.eqz
                       br_if $folding-inner7
                       local.get $0
@@ -9491,32 +9511,28 @@
                     i32.ne
                     br_if $folding-inner8
                     f64.const 0
-                    local.set $6
+                    local.set $8
                     loop $for-loop|348
-                     local.get $6
+                     local.get $8
                      f64.const 50
                      f64.lt
                      if
                       local.get $1
-                      local.get $6
-                      local.get $6
-                      call $~lib/util/hash/HASH<f64>
-                      call $~lib/set/Set<f64>#find
+                      local.get $8
+                      call $~lib/set/Set<f64>#has
                       i32.eqz
                       br_if $folding-inner9
                       local.get $1
-                      local.get $6
+                      local.get $8
                       call $~lib/set/Set<f64>#delete
                       local.get $1
-                      local.get $6
-                      local.get $6
-                      call $~lib/util/hash/HASH<f64>
-                      call $~lib/set/Set<f64>#find
+                      local.get $8
+                      call $~lib/set/Set<f64>#has
                       br_if $folding-inner10
-                      local.get $6
+                      local.get $8
                       f64.const 1
                       f64.add
-                      local.set $6
+                      local.set $8
                       br $for-loop|348
                      end
                     end
@@ -9526,41 +9542,35 @@
                     i32.ne
                     br_if $folding-inner11
                     f64.const 0
-                    local.set $6
+                    local.set $8
                     loop $for-loop|449
-                     local.get $6
+                     local.get $8
                      f64.const 50
                      f64.lt
                      if
                       local.get $1
-                      local.get $6
-                      local.get $6
-                      call $~lib/util/hash/HASH<f64>
-                      call $~lib/set/Set<f64>#find
+                      local.get $8
+                      call $~lib/set/Set<f64>#has
                       br_if $folding-inner12
                       local.get $1
-                      local.get $6
+                      local.get $8
                       call $~lib/set/Set<f64>#add
                       local.get $1
-                      local.get $6
-                      local.get $6
-                      call $~lib/util/hash/HASH<f64>
-                      call $~lib/set/Set<f64>#find
+                      local.get $8
+                      call $~lib/set/Set<f64>#has
                       i32.eqz
                       br_if $folding-inner13
                       local.get $1
-                      local.get $6
+                      local.get $8
                       call $~lib/set/Set<f64>#delete
                       local.get $1
-                      local.get $6
-                      local.get $6
-                      call $~lib/util/hash/HASH<f64>
-                      call $~lib/set/Set<f64>#find
+                      local.get $8
+                      call $~lib/set/Set<f64>#has
                       br_if $folding-inner14
-                      local.get $6
+                      local.get $8
                       f64.const 1
                       f64.add
-                      local.set $6
+                      local.set $8
                       br $for-loop|449
                      end
                     end
@@ -9851,5 +9861,37 @@
   i32.const 4
   i32.store offset=12
   local.get $0
+ )
+ (func $byn$mgfn-shared$~lib/util/hash/BUCKET_HASH<u8> (param $0 i32) (param $1 i32) (param $2 i32) (result i32)
+  local.get $0
+  local.get $2
+  i32.and
+  i32.const -1028477379
+  i32.mul
+  local.get $1
+  i32.add
+  i32.const 17
+  i32.rotl
+  i32.const 668265263
+  i32.mul
+  local.tee $0
+  i32.const 15
+  i32.shr_u
+  local.get $0
+  i32.xor
+  i32.const -2048144777
+  i32.mul
+  local.tee $0
+  i32.const 13
+  i32.shr_u
+  local.get $0
+  i32.xor
+  i32.const -1028477379
+  i32.mul
+  local.tee $0
+  i32.const 16
+  i32.shr_u
+  local.get $0
+  i32.xor
  )
 )

@@ -1,3 +1,4 @@
+import { HASH } from "../util/hash";
 import { allocateManaged } from "./tlsf";
 import { BLOCK, BLOCK_OVERHEAD, OBJECT_OVERHEAD, OBJECT_MAXSIZE, TOTAL_OVERHEAD, DEBUG, TRACE, RTRACE } from "./common";
 import { TypeinfoFlags } from "../shared/typeinfo";
@@ -273,6 +274,7 @@ export function __renew(oldPtr: usize, size: usize): usize {
   let oldObj = changetype<Object>(oldPtr - TOTAL_OVERHEAD);
   // Update object size if its block is large enough
   if (size <= (oldObj.mmInfo & ~3) - OBJECT_OVERHEAD) {
+    if (oldObj.rtId == idof<string>()) oldObj.nextWithColor &= COLOR_MASK;
     oldObj.rtSize = <u32>size;
     return oldPtr;
   }
@@ -437,4 +439,20 @@ function interrupt(): void {
   } while (budget > 0);
   if (TRACE) trace("└ GC (auto) ongoing at", 1, total);
   threshold = total + GRANULARITY * usize(total - threshold < GRANULARITY);
+}
+
+// Strings never use the gray-stack link. The upper 30 bits suffice for
+// bucket indexing since every slot is at least four bytes. Preserve the
+// color and tolerate losing the cache whenever the collector marks a key.
+// @ts-ignore: decorator
+@global @unsafe
+export function __stringBucketHash(ptr: usize): u32 {
+  if (!ptr) return 0;
+  let obj = changetype<Object>(ptr - TOTAL_OVERHEAD);
+  let cacheable = obj.rtId == idof<string>();
+  let info = obj.nextWithColor;
+  if (cacheable && info >>> 2) return info >>> 2;
+  let hash = HASH<string>(changetype<string>(ptr)) & 0x3fffffff;
+  if (cacheable) obj.nextWithColor = (hash << 2) | info;
+  return hash;
 }

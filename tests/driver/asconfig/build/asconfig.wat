@@ -1260,7 +1260,7 @@
   if
    i32.const 1104
    i32.const 1168
-   i32.const 255
+   i32.const 256
    i32.const 31
    call $~lib/builtins/abort
    unreachable
@@ -1941,7 +1941,7 @@
   if
    i32.const 1408
    i32.const 1168
-   i32.const 340
+   i32.const 342
    i32.const 26
    call $~lib/builtins/abort
    unreachable
@@ -2299,7 +2299,7 @@
    if
     i32.const 1472
     i32.const 1168
-    i32.const 373
+    i32.const 375
     i32.const 25
     call $~lib/builtins/abort
     unreachable

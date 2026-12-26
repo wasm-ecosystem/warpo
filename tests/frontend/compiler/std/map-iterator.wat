@@ -3157,7 +3157,7 @@
     (call $~lib/builtins/abort
      (i32.const 144)
      (i32.const 208)
-     (i32.const 255)
+     (i32.const 256)
      (i32.const 31)
     )
     (unreachable)
@@ -3277,7 +3277,7 @@
     (call $~lib/builtins/abort
      (i32.const 0)
      (i32.const 208)
-     (i32.const 291)
+     (i32.const 293)
      (i32.const 14)
     )
     (unreachable)
@@ -3635,6 +3635,16 @@
       )
      )
     )
+   )
+  )
+ )
+ (func $~lib/util/hash/BUCKET_HASH<i32> (param $key i32) (result i32)
+  (drop
+   (i32.const 0)
+  )
+  (return
+   (call $~lib/util/hash/HASH<i32>
+    (local.get $key)
    )
   )
  )
@@ -4123,7 +4133,7 @@
         )
         (local.set $newBucketIndex
          (i32.and
-          (call $~lib/util/hash/HASH<i32>
+          (call $~lib/util/hash/BUCKET_HASH<i32>
            (local.get $oldEntryKey)
           )
           (local.get $newBucketsMask)
@@ -4277,7 +4287,7 @@
   (local $6 i32)
   (local $bucketPtrBase i32)
   (local.set $hashCode
-   (call $~lib/util/hash/HASH<i32>
+   (call $~lib/util/hash/BUCKET_HASH<i32>
     (local.get $key)
    )
   )
@@ -5398,7 +5408,7 @@
      (local.get $this)
     )
     (local.get $key)
-    (call $~lib/util/hash/HASH<i32>
+    (call $~lib/util/hash/BUCKET_HASH<i32>
      (local.get $key)
     )
    )
@@ -7540,6 +7550,25 @@
     )
    )
    (then
+    (if
+     (i32.eq
+      (call $~lib/rt/itcms/Object#get:rtId
+       (local.get $oldObj)
+      )
+      (i32.const 2)
+     )
+     (then
+      (call $~lib/rt/itcms/Object#set:nextWithColor
+       (local.get $oldObj)
+       (i32.and
+        (call $~lib/rt/itcms/Object#get:nextWithColor
+         (local.get $oldObj)
+        )
+        (i32.const 3)
+       )
+      )
+     )
+    )
     (call $~lib/rt/itcms/Object#set:rtSize
      (local.get $oldObj)
      (local.get $size)
@@ -7881,6 +7910,18 @@
       (local.get $key)
       (i32.const 4)
      )
+    )
+   )
+  )
+ )
+ (func $~lib/util/hash/BUCKET_HASH<std/map-iterator/MapIteratorBox> (param $key i32) (result i32)
+  (drop
+   (i32.const 0)
+  )
+  (return
+   (call $~lib/util/hash/HASH<std/map-iterator/MapIteratorBox>
+    (call $~lib/rt/__tmptostack
+     (local.get $key)
     )
    )
   )
@@ -8250,7 +8291,7 @@
         )
         (local.set $newBucketIndex
          (i32.and
-          (call $~lib/util/hash/HASH<std/map-iterator/MapIteratorBox>
+          (call $~lib/util/hash/BUCKET_HASH<std/map-iterator/MapIteratorBox>
            (call $~lib/rt/__tmptostack
             (local.get $oldEntryKey)
            )
@@ -8406,7 +8447,7 @@
   (local $6 i32)
   (local $bucketPtrBase i32)
   (local.set $hashCode
-   (call $~lib/util/hash/HASH<std/map-iterator/MapIteratorBox>
+   (call $~lib/util/hash/BUCKET_HASH<std/map-iterator/MapIteratorBox>
     (call $~lib/rt/__tmptostack
      (local.get $key)
     )
@@ -9091,7 +9132,7 @@
     (call $~lib/rt/__tmptostack
      (local.get $key)
     )
-    (call $~lib/util/hash/HASH<std/map-iterator/MapIteratorBox>
+    (call $~lib/util/hash/BUCKET_HASH<std/map-iterator/MapIteratorBox>
      (call $~lib/rt/__tmptostack
       (local.get $key)
      )

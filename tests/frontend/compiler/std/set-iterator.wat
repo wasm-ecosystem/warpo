@@ -3142,7 +3142,7 @@
     (call $~lib/builtins/abort
      (i32.const 144)
      (i32.const 208)
-     (i32.const 255)
+     (i32.const 256)
      (i32.const 31)
     )
     (unreachable)
@@ -3262,7 +3262,7 @@
     (call $~lib/builtins/abort
      (i32.const 0)
      (i32.const 208)
-     (i32.const 291)
+     (i32.const 293)
      (i32.const 14)
     )
     (unreachable)
@@ -3623,6 +3623,16 @@
    )
   )
  )
+ (func $~lib/util/hash/BUCKET_HASH<i32> (param $key i32) (result i32)
+  (drop
+   (i32.const 0)
+  )
+  (return
+   (call $~lib/util/hash/HASH<i32>
+    (local.get $key)
+   )
+  )
+ )
  (func $~lib/set/Set<i32>#get:buckets (param $this i32) (result i32)
   (i32.load
    (local.get $this)
@@ -3878,7 +3888,7 @@
         )
         (local.set $newBucketIndex
          (i32.and
-          (call $~lib/util/hash/HASH<i32>
+          (call $~lib/util/hash/BUCKET_HASH<i32>
            (local.get $oldEntryKey)
           )
           (local.get $newBucketsMask)
@@ -3973,7 +3983,7 @@
   (local $4 i32)
   (local $bucketPtrBase i32)
   (local.set $hashCode
-   (call $~lib/util/hash/HASH<i32>
+   (call $~lib/util/hash/BUCKET_HASH<i32>
     (local.get $key)
    )
   )
@@ -4533,7 +4543,7 @@
      (local.get $this)
     )
     (local.get $key)
-    (call $~lib/util/hash/HASH<i32>
+    (call $~lib/util/hash/BUCKET_HASH<i32>
      (local.get $key)
     )
    )

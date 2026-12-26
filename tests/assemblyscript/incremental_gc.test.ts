@@ -92,3 +92,31 @@ describe("incremental GC write barrier", () => {
     exerciseOldParents();
   });
 });
+
+describe("string keys across collections", () => {
+  test("finds equal strings after marking, pinning and rehashing", () => {
+    let map = new Map<string, i32>();
+    let set = new Set<string>();
+    let first = "key" + (0).toString();
+    map.set(first, 0);
+    set.add(first);
+    let pin = __pin(changetype<usize>(first));
+    for (let i = 1; i <= 512; ++i) {
+      let key = "key" + i.toString();
+      map.set(key, i);
+      set.add(key);
+      assert(map.has(key) && set.has(key));
+      if (i % 128 == 0) __collect();
+    }
+    __unpin(pin);
+    __collect();
+    expect(map.get("key0")).equal(0);
+    expect(set.has(first)).equal(true);
+    for (let i = 1; i <= 512; ++i) {
+      let key = "key" + i.toString();
+      assert(map.get(key) == i);
+      assert(set.delete(key));
+    }
+    expect(set.size).equal(1);
+  });
+});

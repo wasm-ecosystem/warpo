@@ -942,7 +942,7 @@
   if
    i32.const 192
    i32.const 256
-   i32.const 255
+   i32.const 256
    i32.const 31
    call $~lib/builtins/abort
    unreachable
@@ -1816,9 +1816,9 @@
   i32.const 20
   i32.const 7
   call $~lib/rt/itcms/__new
-  local.set $3
+  local.set $2
   global.get $~lib/memory/__stack_pointer
-  local.get $3
+  local.get $2
   i32.store align=1
   i32.const 156
   i32.load
@@ -1847,7 +1847,7 @@
    end
    i32.const 144
    i32.load
-   local.tee $2
+   local.tee $3
    block $__inlined_func$~lib/rt/itcms/__renew$6 (result i32)
     i32.const 1073741820
     local.get $1
@@ -1872,11 +1872,11 @@
     local.get $1
     i32.lt_u
     select
-    local.tee $0
-    local.get $2
+    local.tee $1
+    local.get $3
     i32.const 20
     i32.sub
-    local.tee $1
+    local.tee $0
     i32.load
     i32.const -4
     i32.and
@@ -1884,44 +1884,56 @@
     i32.sub
     i32.le_u
     if
-     local.get $1
      local.get $0
+     i32.load offset=12
+     i32.const 2
+     i32.eq
+     if
+      local.get $0
+      local.get $0
+      i32.load offset=4
+      i32.const 3
+      i32.and
+      i32.store offset=4
+     end
+     local.get $0
+     local.get $1
      i32.store offset=16
-     local.get $2
+     local.get $3
      br $__inlined_func$~lib/rt/itcms/__renew$6
     end
-    local.get $0
     local.get $1
+    local.get $0
     i32.load offset=12
     call $~lib/rt/itcms/__new
     local.tee $6
-    local.get $2
+    local.get $3
+    local.get $1
+    local.get $0
+    i32.load offset=16
+    local.tee $0
     local.get $0
     local.get $1
-    i32.load offset=16
-    local.tee $2
-    local.get $0
-    local.get $2
-    i32.lt_u
+    i32.gt_u
     select
     memory.copy
     local.get $6
    end
-   local.tee $2
+   local.tee $0
    i32.ne
    if
     i32.const 144
-    local.get $2
+    local.get $0
     i32.store
     i32.const 148
-    local.get $2
+    local.get $0
     i32.store
-    local.get $2
+    local.get $0
     i32.const 0
     call $~lib/rt/itcms/__link
    end
    i32.const 152
-   local.get $0
+   local.get $1
    i32.store
   end
   i32.const 148
@@ -1930,9 +1942,9 @@
   i32.const 2
   i32.shl
   i32.add
-  local.get $3
+  local.get $2
   i32.store
-  local.get $3
+  local.get $2
   i32.const 1
   call $~lib/rt/itcms/__link
   i32.const 156

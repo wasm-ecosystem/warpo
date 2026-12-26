@@ -3149,7 +3149,7 @@
     (call $~lib/builtins/abort
      (i32.const 176)
      (i32.const 240)
-     (i32.const 255)
+     (i32.const 256)
      (i32.const 31)
     )
     (unreachable)
@@ -3269,7 +3269,7 @@
     (call $~lib/builtins/abort
      (i32.const 0)
      (i32.const 240)
-     (i32.const 291)
+     (i32.const 293)
      (i32.const 14)
     )
     (unreachable)
@@ -3879,6 +3879,101 @@
    )
   )
  )
+ (func $~lib/rt/itcms/__stringBucketHash (param $ptr i32) (result i32)
+  (local $obj i32)
+  (local $cacheable i32)
+  (local $info i32)
+  (local $hash i32)
+  (if
+   (i32.eqz
+    (local.get $ptr)
+   )
+   (then
+    (return
+     (i32.const 0)
+    )
+   )
+  )
+  (local.set $obj
+   (i32.sub
+    (local.get $ptr)
+    (i32.const 20)
+   )
+  )
+  (local.set $cacheable
+   (i32.eq
+    (call $~lib/rt/itcms/Object#get:rtId
+     (local.get $obj)
+    )
+    (i32.const 2)
+   )
+  )
+  (local.set $info
+   (call $~lib/rt/itcms/Object#get:nextWithColor
+    (local.get $obj)
+   )
+  )
+  (if
+   (if (result i32)
+    (local.get $cacheable)
+    (then
+     (i32.shr_u
+      (local.get $info)
+      (i32.const 2)
+     )
+    )
+    (else
+     (i32.const 0)
+    )
+   )
+   (then
+    (return
+     (i32.shr_u
+      (local.get $info)
+      (i32.const 2)
+     )
+    )
+   )
+  )
+  (local.set $hash
+   (i32.and
+    (call $~lib/util/hash/HASH<~lib/string/String>
+     (call $~lib/rt/__tmptostack
+      (local.get $ptr)
+     )
+    )
+    (i32.const 1073741823)
+   )
+  )
+  (if
+   (local.get $cacheable)
+   (then
+    (call $~lib/rt/itcms/Object#set:nextWithColor
+     (local.get $obj)
+     (i32.or
+      (i32.shl
+       (local.get $hash)
+       (i32.const 2)
+      )
+      (local.get $info)
+     )
+    )
+   )
+  )
+  (return
+   (local.get $hash)
+  )
+ )
+ (func $~lib/util/hash/BUCKET_HASH<~lib/string/String> (param $key i32) (result i32)
+  (drop
+   (i32.const 1)
+  )
+  (return
+   (call $~lib/rt/itcms/__stringBucketHash
+    (local.get $key)
+   )
+  )
+ )
  (func $"~lib/map/Map<~lib/string/String,usize>#get:buckets" (param $this i32) (result i32)
   (i32.load
    (local.get $this)
@@ -4223,7 +4318,7 @@
      (call $~lib/rt/__tmptostack
       (local.get $key)
      )
-     (call $~lib/util/hash/HASH<~lib/string/String>
+     (call $~lib/util/hash/BUCKET_HASH<~lib/string/String>
       (call $~lib/rt/__tmptostack
        (local.get $key)
       )
@@ -4248,7 +4343,7 @@
     (call $~lib/rt/__tmptostack
      (local.get $key)
     )
-    (call $~lib/util/hash/HASH<~lib/string/String>
+    (call $~lib/util/hash/BUCKET_HASH<~lib/string/String>
      (call $~lib/rt/__tmptostack
       (local.get $key)
      )
@@ -4660,7 +4755,7 @@
         )
         (local.set $newBucketIndex
          (i32.and
-          (call $~lib/util/hash/HASH<~lib/string/String>
+          (call $~lib/util/hash/BUCKET_HASH<~lib/string/String>
            (call $~lib/rt/__tmptostack
             (local.get $oldEntryKey)
            )
@@ -4816,7 +4911,7 @@
   (local $6 i32)
   (local $bucketPtrBase i32)
   (local.set $hashCode
-   (call $~lib/util/hash/HASH<~lib/string/String>
+   (call $~lib/util/hash/BUCKET_HASH<~lib/string/String>
     (call $~lib/rt/__tmptostack
      (local.get $key)
     )
@@ -5231,6 +5326,16 @@
    )
   )
  )
+ (func $~lib/util/hash/BUCKET_HASH<usize> (param $key i32) (result i32)
+  (drop
+   (i32.const 0)
+  )
+  (return
+   (call $~lib/util/hash/HASH<usize>
+    (local.get $key)
+   )
+  )
+ )
  (func $"~lib/map/Map<usize,~lib/string/String>#get:buckets" (param $this i32) (result i32)
   (i32.load
    (local.get $this)
@@ -5592,7 +5697,7 @@
         )
         (local.set $newBucketIndex
          (i32.and
-          (call $~lib/util/hash/HASH<usize>
+          (call $~lib/util/hash/BUCKET_HASH<usize>
            (local.get $oldEntryKey)
           )
           (local.get $newBucketsMask)
@@ -5746,7 +5851,7 @@
   (local $6 i32)
   (local $bucketPtrBase i32)
   (local.set $hashCode
-   (call $~lib/util/hash/HASH<usize>
+   (call $~lib/util/hash/BUCKET_HASH<usize>
     (local.get $key)
    )
   )

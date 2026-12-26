@@ -144,15 +144,26 @@
    (local.get $this)
   )
  )
+ (func $~lib/rt/itcms/Object#get:rtId (param $this i32) (result i32)
+  (i32.load offset=12
+   (local.get $this)
+  )
+ )
+ (func $~lib/rt/itcms/Object#get:nextWithColor (param $this i32) (result i32)
+  (i32.load offset=4
+   (local.get $this)
+  )
+ )
+ (func $~lib/rt/itcms/Object#set:nextWithColor (param $this i32) (param $nextWithColor i32)
+  (i32.store offset=4
+   (local.get $this)
+   (local.get $nextWithColor)
+  )
+ )
  (func $~lib/rt/itcms/Object#set:rtSize (param $this i32) (param $rtSize i32)
   (i32.store offset=16
    (local.get $this)
    (local.get $rtSize)
-  )
- )
- (func $~lib/rt/itcms/Object#get:rtId (param $this i32) (result i32)
-  (i32.load offset=12
-   (local.get $this)
   )
  )
  (func $~lib/rt/itcms/Object#get:link (param $this i32) (result i32)
@@ -171,11 +182,6 @@
    (local.get $link)
   )
  )
- (func $~lib/rt/itcms/Object#get:nextWithColor (param $this i32) (result i32)
-  (i32.load offset=4
-   (local.get $this)
-  )
- )
  (func $~lib/rt/itcms/Object#get:color (param $this i32) (result i32)
   (return
    (i32.and
@@ -184,12 +190,6 @@
     )
     (i32.const 3)
    )
-  )
- )
- (func $~lib/rt/itcms/Object#set:nextWithColor (param $this i32) (param $nextWithColor i32)
-  (i32.store offset=4
-   (local.get $this)
-   (local.get $nextWithColor)
   )
  )
  (func $~lib/rt/itcms/Object#set:link (param $this i32) (param $link i32)
@@ -3227,7 +3227,7 @@
     (call $~lib/builtins/abort
      (i32.const 608)
      (i32.const 672)
-     (i32.const 255)
+     (i32.const 256)
      (i32.const 31)
     )
     (unreachable)
@@ -3328,6 +3328,25 @@
     )
    )
    (then
+    (if
+     (i32.eq
+      (call $~lib/rt/itcms/Object#get:rtId
+       (local.get $oldObj)
+      )
+      (i32.const 2)
+     )
+     (then
+      (call $~lib/rt/itcms/Object#set:nextWithColor
+       (local.get $oldObj)
+       (i32.and
+        (call $~lib/rt/itcms/Object#get:nextWithColor
+         (local.get $oldObj)
+        )
+        (i32.const 3)
+       )
+      )
+     )
+    )
     (call $~lib/rt/itcms/Object#set:rtSize
      (local.get $oldObj)
      (local.get $size)
@@ -3390,7 +3409,7 @@
     (call $~lib/builtins/abort
      (i32.const 0)
      (i32.const 672)
-     (i32.const 291)
+     (i32.const 293)
      (i32.const 14)
     )
     (unreachable)

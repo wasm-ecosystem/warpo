@@ -3137,7 +3137,7 @@
     (call $~lib/builtins/abort
      (i32.const 128)
      (i32.const 192)
-     (i32.const 255)
+     (i32.const 256)
      (i32.const 31)
     )
     (unreachable)
@@ -3228,7 +3228,7 @@
     (call $~lib/builtins/abort
      (i32.const 0)
      (i32.const 192)
-     (i32.const 291)
+     (i32.const 293)
      (i32.const 14)
     )
     (unreachable)
@@ -3559,6 +3559,25 @@
     )
    )
    (then
+    (if
+     (i32.eq
+      (call $~lib/rt/itcms/Object#get:rtId
+       (local.get $oldObj)
+      )
+      (i32.const 2)
+     )
+     (then
+      (call $~lib/rt/itcms/Object#set:nextWithColor
+       (local.get $oldObj)
+       (i32.and
+        (call $~lib/rt/itcms/Object#get:nextWithColor
+         (local.get $oldObj)
+        )
+        (i32.const 3)
+       )
+      )
+     )
+    )
     (call $~lib/rt/itcms/Object#set:rtSize
      (local.get $oldObj)
      (local.get $size)

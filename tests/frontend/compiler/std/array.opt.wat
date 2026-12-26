@@ -2065,7 +2065,7 @@
   if
    i32.const 128
    i32.const 192
-   i32.const 255
+   i32.const 256
    i32.const 31
    call $~lib/builtins/abort
    unreachable
@@ -2301,7 +2301,7 @@
    if
     i32.const 0
     i32.const 192
-    i32.const 291
+    i32.const 293
     i32.const 14
     call $~lib/builtins/abort
     unreachable
@@ -3188,13 +3188,13 @@
    end
    local.get $0
    i32.load
-   local.tee $2
+   local.tee $3
    block $__inlined_func$~lib/rt/itcms/__renew$4 (result i32)
     local.get $1
-    local.get $2
+    local.get $3
     i32.const 20
     i32.sub
-    local.tee $3
+    local.tee $2
     i32.load
     i32.const -4
     i32.and
@@ -3202,20 +3202,32 @@
     i32.sub
     i32.le_u
     if
-     local.get $3
+     local.get $2
+     i32.load offset=12
+     i32.const 2
+     i32.eq
+     if
+      local.get $2
+      local.get $2
+      i32.load offset=4
+      i32.const 3
+      i32.and
+      i32.store offset=4
+     end
+     local.get $2
      local.get $1
      i32.store offset=16
-     local.get $2
+     local.get $3
      br $__inlined_func$~lib/rt/itcms/__renew$4
     end
     local.get $1
-    local.get $3
+    local.get $2
     i32.load offset=12
     call $~lib/rt/itcms/__new
     local.tee $4
-    local.get $2
-    local.get $1
     local.get $3
+    local.get $1
+    local.get $2
     i32.load offset=16
     local.tee $2
     local.get $1
@@ -10205,7 +10217,7 @@
     local.get $7
     i32.gt_s
     if
-     block $__inlined_func$~lib/util/number/itoa_buffered<u32>$306 (result i32)
+     block $__inlined_func$~lib/util/number/itoa_buffered<u32>$309 (result i32)
       local.get $3
       local.get $1
       i32.const 1
@@ -10228,7 +10240,7 @@
        i32.or
        i32.store16
        i32.const 1
-       br $__inlined_func$~lib/util/number/itoa_buffered<u32>$306
+       br $__inlined_func$~lib/util/number/itoa_buffered<u32>$309
       end
       local.get $8
       local.get $4
@@ -10265,7 +10277,7 @@
      br $for-loop|0
     end
    end
-   block $__inlined_func$~lib/util/number/itoa_buffered<u32>$307 (result i32)
+   block $__inlined_func$~lib/util/number/itoa_buffered<u32>$310 (result i32)
     local.get $3
     local.get $1
     i32.const 1
@@ -10288,7 +10300,7 @@
      i32.or
      i32.store16
      i32.const 1
-     br $__inlined_func$~lib/util/number/itoa_buffered<u32>$307
+     br $__inlined_func$~lib/util/number/itoa_buffered<u32>$310
     end
     local.get $2
     local.get $0
@@ -12140,7 +12152,7 @@
     i32.lt_s
     if
      local.get $2
-     block $__inlined_func$~lib/util/number/itoa_buffered<u8>$379 (result i32)
+     block $__inlined_func$~lib/util/number/itoa_buffered<u8>$382 (result i32)
       local.get $2
       local.get $1
       i32.const 1
@@ -12161,7 +12173,7 @@
        i32.or
        i32.store16
        i32.const 1
-       br $__inlined_func$~lib/util/number/itoa_buffered<u8>$379
+       br $__inlined_func$~lib/util/number/itoa_buffered<u8>$382
       end
       local.get $6
       local.get $4
@@ -12191,7 +12203,7 @@
      br $for-loop|0
     end
    end
-   block $__inlined_func$~lib/util/number/itoa_buffered<u8>$380 (result i32)
+   block $__inlined_func$~lib/util/number/itoa_buffered<u8>$383 (result i32)
     local.get $2
     local.get $1
     i32.const 1
@@ -12212,7 +12224,7 @@
      i32.or
      i32.store16
      i32.const 1
-     br $__inlined_func$~lib/util/number/itoa_buffered<u8>$380
+     br $__inlined_func$~lib/util/number/itoa_buffered<u8>$383
     end
     local.get $3
     local.get $0
@@ -20360,7 +20372,7 @@
          i32.ge_u
          br_if $folding-inner025
          i32.const 0
-         block $__inlined_func$~lib/string/String.__eq$280 (result i32)
+         block $__inlined_func$~lib/string/String.__eq$283 (result i32)
           i32.const 1
           local.get $4
           i32.const 2
@@ -20383,7 +20395,7 @@
           i32.load
           local.tee $2
           i32.eq
-          br_if $__inlined_func$~lib/string/String.__eq$280
+          br_if $__inlined_func$~lib/string/String.__eq$283
           drop
           i32.const 0
           local.get $2
@@ -20391,7 +20403,7 @@
           local.get $3
           i32.eqz
           i32.or
-          br_if $__inlined_func$~lib/string/String.__eq$280
+          br_if $__inlined_func$~lib/string/String.__eq$283
           drop
           i32.const 0
           local.get $3
@@ -20408,7 +20420,7 @@
           i32.const 1
           i32.shr_u
           i32.ne
-          br_if $__inlined_func$~lib/string/String.__eq$280
+          br_if $__inlined_func$~lib/string/String.__eq$283
           drop
           local.get $3
           local.get $2
@@ -21360,7 +21372,7 @@
         i32.lt_s
         if
          local.get $5
-         block $__inlined_func$~lib/util/number/itoa_buffered<u16>$339 (result i32)
+         block $__inlined_func$~lib/util/number/itoa_buffered<u16>$342 (result i32)
           local.get $5
           local.get $7
           i32.const 1
@@ -21383,7 +21395,7 @@
            i32.or
            i32.store16
            i32.const 1
-           br $__inlined_func$~lib/util/number/itoa_buffered<u16>$339
+           br $__inlined_func$~lib/util/number/itoa_buffered<u16>$342
           end
           local.get $0
           local.get $2
@@ -21414,7 +21426,7 @@
         end
        end
        local.get $1
-       block $__inlined_func$~lib/util/number/itoa_buffered<u16>$340 (result i32)
+       block $__inlined_func$~lib/util/number/itoa_buffered<u16>$343 (result i32)
         local.get $5
         local.get $7
         i32.const 1
@@ -21437,7 +21449,7 @@
          i32.or
          i32.store16
          i32.const 1
-         br $__inlined_func$~lib/util/number/itoa_buffered<u16>$340
+         br $__inlined_func$~lib/util/number/itoa_buffered<u16>$343
         end
         local.get $0
         local.get $2

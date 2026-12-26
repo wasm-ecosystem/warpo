@@ -1255,7 +1255,7 @@
   if
    i32.const 144
    i32.const 208
-   i32.const 255
+   i32.const 256
    i32.const 31
    call $~lib/builtins/abort
    unreachable
@@ -1647,7 +1647,7 @@
    if
     i32.const 0
     i32.const 208
-    i32.const 291
+    i32.const 293
     i32.const 14
     call $~lib/builtins/abort
     unreachable
@@ -4462,11 +4462,11 @@
      local.get $4
      i32.lt_u
      select
-     local.tee $3
+     local.tee $4
      local.get $5
      i32.const 20
      i32.sub
-     local.tee $4
+     local.tee $3
      i32.load
      i32.const -4
      i32.and
@@ -4474,45 +4474,57 @@
      i32.sub
      i32.le_u
      if
-      local.get $4
       local.get $3
+      i32.load offset=12
+      i32.const 2
+      i32.eq
+      if
+       local.get $3
+       local.get $3
+       i32.load offset=4
+       i32.const 3
+       i32.and
+       i32.store offset=4
+      end
+      local.get $3
+      local.get $4
       i32.store offset=16
       local.get $5
       br $__inlined_func$~lib/rt/itcms/__renew$4
      end
-     local.get $3
      local.get $4
+     local.get $3
      i32.load offset=12
      call $~lib/rt/itcms/__new
      local.tee $7
      local.get $5
+     local.get $4
+     local.get $3
+     i32.load offset=16
+     local.tee $3
      local.get $3
      local.get $4
-     i32.load offset=16
-     local.tee $5
-     local.get $3
-     local.get $5
-     i32.lt_u
+     i32.gt_u
      select
      memory.copy
      local.get $7
     end
-    local.tee $5
+    local.tee $3
     i32.ne
     if
      local.get $0
-     local.get $5
+     local.get $3
      i32.store
      local.get $0
-     local.get $5
+     local.get $3
      i32.store offset=4
      local.get $0
-     local.get $5
+     local.get $3
      i32.const 0
      call $~lib/rt/itcms/__link
     end
     local.get $0
-    local.get $3
+    local.get $4
     i32.store offset=8
    end
    local.get $0

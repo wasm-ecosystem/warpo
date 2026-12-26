@@ -1018,7 +1018,7 @@
   if
    i32.const 128
    i32.const 192
-   i32.const 255
+   i32.const 256
    i32.const 31
    call $~lib/builtins/abort
    unreachable
@@ -1689,7 +1689,7 @@
    if
     i32.const 0
     i32.const 192
-    i32.const 291
+    i32.const 293
     i32.const 14
     call $~lib/builtins/abort
     unreachable
@@ -1866,11 +1866,11 @@
     local.get $2
     i32.lt_u
     select
-    local.tee $1
+    local.tee $2
     local.get $3
     i32.const 20
     i32.sub
-    local.tee $2
+    local.tee $1
     i32.load
     i32.const -4
     i32.and
@@ -1878,50 +1878,62 @@
     i32.sub
     i32.le_u
     if
-     local.get $2
      local.get $1
+     i32.load offset=12
+     i32.const 2
+     i32.eq
+     if
+      local.get $1
+      local.get $1
+      i32.load offset=4
+      i32.const 3
+      i32.and
+      i32.store offset=4
+     end
+     local.get $1
+     local.get $2
      i32.store offset=16
      local.get $3
      br $__inlined_func$~lib/rt/itcms/__renew$4
     end
-    local.get $1
     local.get $2
+    local.get $1
     i32.load offset=12
     call $~lib/rt/itcms/__new
     local.tee $4
     local.get $3
+    local.get $2
+    local.get $1
+    i32.load offset=16
+    local.tee $1
     local.get $1
     local.get $2
-    i32.load offset=16
-    local.tee $3
-    local.get $1
-    local.get $3
-    i32.lt_u
+    i32.gt_u
     select
     memory.copy
     local.get $4
    end
-   local.tee $3
+   local.tee $1
    i32.ne
    if
     local.get $0
-    local.get $3
+    local.get $1
     i32.store
     local.get $0
-    local.get $3
+    local.get $1
     i32.store offset=4
     local.get $0
-    local.get $3
+    local.get $1
     i32.const 0
     call $~lib/rt/itcms/__link
    end
    local.get $0
-   local.get $1
+   local.get $2
    i32.store offset=8
   end
  )
  (func $std/readonlyarray/checkReadonlyArray~anonymous|0 (param $0 i32) (param $1 i32) (param $2 i32) (result i32)
-  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#__get@override$94 (result i32)
+  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#__get@override$97 (result i32)
    local.get $2
    i32.const 8
    i32.sub
@@ -1948,7 +1960,7 @@
     i32.shl
     i32.add
     i32.load
-    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#__get@override$94
+    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#__get@override$97
    end
    unreachable
   end
@@ -1992,7 +2004,7 @@
   call $~lib/rt/itcms/__link
   i32.const 0
   global.set $~lib/rt/closure/env
-  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#__get@override$97 (result i32)
+  block $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#__get@override$100 (result i32)
    local.get $2
    i32.const 8
    i32.sub
@@ -2019,7 +2031,7 @@
     i32.shl
     i32.add
     i32.load
-    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#__get@override$97
+    br $__inlined_func$~lib/readonlyarray/ReadonlyArray<i32>#__get@override$100
    end
    unreachable
   end
@@ -4263,7 +4275,7 @@
    global.get $~lib/memory/__stack_pointer
    global.get $std/readonlyarray/nested
    i32.store align=1
-   block $__inlined_func$~lib/readonlyarray/ReadonlyArray<~lib/array/Array<i32>>#flat@override$113 (result i32)
+   block $__inlined_func$~lib/readonlyarray/ReadonlyArray<~lib/array/Array<i32>>#flat@override$116 (result i32)
     global.get $std/readonlyarray/nested
     local.tee $0
     i32.const 8
@@ -4397,7 +4409,7 @@
      i32.add
      global.set $~lib/memory/__stack_pointer
      local.get $2
-     br $__inlined_func$~lib/readonlyarray/ReadonlyArray<~lib/array/Array<i32>>#flat@override$113
+     br $__inlined_func$~lib/readonlyarray/ReadonlyArray<~lib/array/Array<i32>>#flat@override$116
     end
     unreachable
    end

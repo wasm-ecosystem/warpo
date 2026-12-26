@@ -1,8 +1,8 @@
 (module
- (type $0 (func (param i32 i32) (result i32)))
- (type $1 (func (param i32 i32 i32)))
+ (type $0 (func (param i32 i32 i32)))
+ (type $1 (func (param i32) (result i32)))
  (type $2 (func))
- (type $3 (func (param i32) (result i32)))
+ (type $3 (func (param i32 i32) (result i32)))
  (type $4 (func (param i32 i32 i32) (result i32)))
  (type $5 (func (param i32 i32)))
  (type $6 (func (param i32)))
@@ -973,7 +973,7 @@
   if
    i32.const 176
    i32.const 240
-   i32.const 255
+   i32.const 256
    i32.const 31
    call $~lib/builtins/abort
    unreachable
@@ -987,7 +987,7 @@
     local.set $2
     loop $do-loop|0
      local.get $2
-     block $__inlined_func$~lib/rt/itcms/step$21 (result i32)
+     block $__inlined_func$~lib/rt/itcms/step$22 (result i32)
       i32.const 0
       local.set $2
       global.get $~lib/rt/itcms/state
@@ -1000,7 +1000,7 @@
         i32.const 0
         global.set $~lib/rt/itcms/state
         i32.const 0
-        br $__inlined_func$~lib/rt/itcms/step$21
+        br $__inlined_func$~lib/rt/itcms/step$22
        end
        global.get $~lib/rt/itcms/white
        global.get $~lib/rt/itcms/white
@@ -1154,7 +1154,7 @@
        local.get $2
        i32.const 10
        i32.mul
-       br $__inlined_func$~lib/rt/itcms/step$21
+       br $__inlined_func$~lib/rt/itcms/step$22
       end
       i32.const 0
       global.set $~lib/rt/itcms/visitCount
@@ -1644,7 +1644,7 @@
    if
     i32.const 0
     i32.const 240
-    i32.const 291
+    i32.const 293
     i32.const 14
     call $~lib/builtins/abort
     unreachable
@@ -2242,7 +2242,7 @@
    i32.store
   end
  )
- (func $~lib/util/hash/HASH<~lib/string/String> (param $0 i32) (result i32)
+ (func $~lib/rt/itcms/__stringBucketHash (param $0 i32) (result i32)
   (local $1 i32)
   (local $2 i32)
   (local $3 i32)
@@ -2250,6 +2250,37 @@
   (local $5 i32)
   (local $6 i32)
   (local $7 i32)
+  (local $8 i32)
+  (local $9 i32)
+  (local $10 i32)
+  local.get $0
+  i32.eqz
+  if
+   i32.const 0
+   return
+  end
+  local.get $0
+  i32.const 20
+  i32.sub
+  local.tee $6
+  i32.load offset=12
+  i32.const 2
+  i32.eq
+  local.set $7
+  local.get $6
+  i32.load offset=4
+  local.tee $8
+  i32.const 2
+  i32.shr_u
+  i32.const 0
+  local.get $7
+  select
+  if
+   local.get $8
+   i32.const 2
+   i32.shr_u
+   return
+  end
   local.get $0
   if (result i32)
    local.get $0
@@ -2274,10 +2305,10 @@
     i32.add
     i32.const 16
     i32.sub
-    local.set $7
+    local.set $10
     loop $while-continue|0
      local.get $1
-     local.get $7
+     local.get $10
      i32.le_u
      if
       local.get $2
@@ -2302,7 +2333,7 @@
       i32.const -1640531535
       i32.mul
       local.set $4
-      local.get $6
+      local.get $9
       local.get $1
       i32.load offset=8
       i32.const -2048144777
@@ -2312,7 +2343,7 @@
       i32.rotl
       i32.const -1640531535
       i32.mul
-      local.set $6
+      local.set $9
       local.get $5
       local.get $1
       i32.load offset=12
@@ -2339,7 +2370,7 @@
     i32.const 7
     i32.rotl
     i32.add
-    local.get $6
+    local.get $9
     i32.const 12
     i32.rotl
     i32.add
@@ -2432,6 +2463,20 @@
   else
    i32.const 0
   end
+  i32.const 1073741823
+  i32.and
+  local.set $0
+  local.get $7
+  if
+   local.get $6
+   local.get $0
+   i32.const 2
+   i32.shl
+   local.get $8
+   i32.or
+   i32.store offset=4
+  end
+  local.get $0
  )
  (func $~lib/util/string/compareImpl (param $0 i32) (param $1 i32) (param $2 i32) (result i32)
   (local $3 i32)
@@ -2533,14 +2578,14 @@
     if (result i32)
      i32.const 0
     else
-     block $__inlined_func$~lib/string/String.__eq$143 (result i32)
+     block $__inlined_func$~lib/string/String.__eq$145 (result i32)
       i32.const 1
       local.get $1
       local.get $0
       i32.load
       local.tee $2
       i32.eq
-      br_if $__inlined_func$~lib/string/String.__eq$143
+      br_if $__inlined_func$~lib/string/String.__eq$145
       drop
       i32.const 0
       local.get $1
@@ -2548,7 +2593,7 @@
       local.get $2
       i32.eqz
       i32.or
-      br_if $__inlined_func$~lib/string/String.__eq$143
+      br_if $__inlined_func$~lib/string/String.__eq$145
       drop
       i32.const 0
       local.get $2
@@ -2565,7 +2610,7 @@
       i32.const 1
       i32.shr_u
       i32.ne
-      br_if $__inlined_func$~lib/string/String.__eq$143
+      br_if $__inlined_func$~lib/string/String.__eq$145
       drop
       local.get $2
       local.get $1
@@ -2604,7 +2649,7 @@
   local.get $0
   local.get $1
   local.get $1
-  call $~lib/util/hash/HASH<~lib/string/String>
+  call $~lib/rt/itcms/__stringBucketHash
   local.tee $11
   call $"~lib/map/Map<~lib/string/String,usize>#find"
   local.tee $3
@@ -2619,7 +2664,7 @@
    i32.load offset=12
    i32.eq
    if
-    block $"__inlined_func$~lib/map/Map<~lib/string/String,usize>#rehash$5"
+    block $"__inlined_func$~lib/map/Map<~lib/string/String,usize>#rehash$6"
      local.get $0
      i32.load offset=20
      local.get $0
@@ -2790,7 +2835,7 @@
          local.get $3
          local.get $9
          local.get $6
-         call $~lib/util/hash/HASH<~lib/string/String>
+         call $~lib/rt/itcms/__stringBucketHash
          local.get $10
          i32.and
          i32.const 2
@@ -2872,7 +2917,7 @@
       i32.const 16
       i32.add
       global.set $~lib/memory/__stack_pointer
-      br $"__inlined_func$~lib/map/Map<~lib/string/String,usize>#rehash$5"
+      br $"__inlined_func$~lib/map/Map<~lib/string/String,usize>#rehash$6"
      end
      i32.const 64
      i32.const 112
@@ -2936,13 +2981,13 @@
   global.get $~lib/symbol/stringToId
   i32.const 32
   i32.const 32
-  call $~lib/util/hash/HASH<~lib/string/String>
+  call $~lib/rt/itcms/__stringBucketHash
   call $"~lib/map/Map<~lib/string/String,usize>#find"
   if
    global.get $~lib/symbol/stringToId
    i32.const 32
    i32.const 32
-   call $~lib/util/hash/HASH<~lib/string/String>
+   call $~lib/rt/itcms/__stringBucketHash
    call $"~lib/map/Map<~lib/string/String,usize>#find"
    local.tee $0
    i32.eqz
@@ -2977,41 +3022,6 @@
   i32.const 32
   call $"~lib/map/Map<usize,~lib/string/String|null>#set"
   local.get $0
- )
- (func $"~lib/map/Map<usize,~lib/string/String>#has" (param $0 i32) (param $1 i32) (result i32)
-  local.get $0
-  local.get $1
-  local.get $1
-  i32.const -1028477379
-  i32.mul
-  i32.const 374761397
-  i32.add
-  i32.const 17
-  i32.rotl
-  i32.const 668265263
-  i32.mul
-  local.tee $0
-  i32.const 15
-  i32.shr_u
-  local.get $0
-  i32.xor
-  i32.const -2048144777
-  i32.mul
-  local.tee $0
-  i32.const 13
-  i32.shr_u
-  local.get $0
-  i32.xor
-  i32.const -1028477379
-  i32.mul
-  local.tee $0
-  i32.const 16
-  i32.shr_u
-  local.get $0
-  i32.xor
-  call $"~lib/map/Map<usize,~lib/string/String|null>#find"
-  i32.const 0
-  i32.ne
  )
  (func $"~lib/map/Map<usize,~lib/string/String>#get" (param $0 i32) (param $1 i32) (result i32)
   local.get $0
@@ -3058,13 +3068,82 @@
   local.get $0
   i32.load offset=4
  )
+ (func $~lib/symbol/Symbol.keyFor (param $0 i32) (result i32)
+  (local $1 i32)
+  global.get $~lib/symbol/idToString
+  local.get $0
+  local.get $0
+  i32.const -1028477379
+  i32.mul
+  i32.const 374761397
+  i32.add
+  i32.const 17
+  i32.rotl
+  i32.const 668265263
+  i32.mul
+  local.tee $1
+  i32.const 15
+  i32.shr_u
+  local.get $1
+  i32.xor
+  i32.const -2048144777
+  i32.mul
+  local.tee $1
+  i32.const 13
+  i32.shr_u
+  local.get $1
+  i32.xor
+  i32.const -1028477379
+  i32.mul
+  local.tee $1
+  i32.const 16
+  i32.shr_u
+  local.get $1
+  i32.xor
+  call $"~lib/map/Map<usize,~lib/string/String|null>#find"
+  if (result i32)
+   global.get $~lib/symbol/idToString
+   local.get $0
+   return_call $"~lib/map/Map<usize,~lib/string/String>#get"
+  else
+   i32.const 0
+  end
+ )
  (func $~lib/symbol/symbol#toString (param $0 i32) (result i32)
   (local $1 i32)
   (local $2 i32)
   (local $3 i32)
   global.get $~lib/symbol/idToString
   local.get $0
-  call $"~lib/map/Map<usize,~lib/string/String>#has"
+  local.get $0
+  i32.const -1028477379
+  i32.mul
+  i32.const 374761397
+  i32.add
+  i32.const 17
+  i32.rotl
+  i32.const 668265263
+  i32.mul
+  local.tee $1
+  i32.const 15
+  i32.shr_u
+  local.get $1
+  i32.xor
+  i32.const -2048144777
+  i32.mul
+  local.tee $1
+  i32.const 13
+  i32.shr_u
+  local.get $1
+  i32.xor
+  i32.const -1028477379
+  i32.mul
+  local.tee $1
+  i32.const 16
+  i32.shr_u
+  local.get $1
+  i32.xor
+  call $"~lib/map/Map<usize,~lib/string/String|null>#find"
   if (result i32)
    global.get $~lib/symbol/idToString
    local.get $0
@@ -3498,29 +3577,11 @@
     call $~lib/builtins/abort
     unreachable
    end
-   global.get $~lib/symbol/idToString
    global.get $std/symbol/sym1
-   local.tee $0
-   call $"~lib/map/Map<usize,~lib/string/String>#has"
-   if (result i32)
-    global.get $~lib/symbol/idToString
-    local.get $0
-    call $"~lib/map/Map<usize,~lib/string/String>#get"
-   else
-    i32.const 0
-   end
+   call $~lib/symbol/Symbol.keyFor
    global.set $std/symbol/key1
-   global.get $~lib/symbol/idToString
    global.get $std/symbol/sym2
-   local.tee $0
-   call $"~lib/map/Map<usize,~lib/string/String>#has"
-   if (result i32)
-    global.get $~lib/symbol/idToString
-    local.get $0
-    call $"~lib/map/Map<usize,~lib/string/String>#get"
-   else
-    i32.const 0
-   end
+   call $~lib/symbol/Symbol.keyFor
    global.set $std/symbol/key2
    global.get $std/symbol/key1
    if
@@ -3540,17 +3601,8 @@
     call $~lib/builtins/abort
     unreachable
    end
-   global.get $~lib/symbol/idToString
    global.get $std/symbol/sym3
-   local.tee $0
-   call $"~lib/map/Map<usize,~lib/string/String>#has"
-   if (result i32)
-    global.get $~lib/symbol/idToString
-    local.get $0
-    call $"~lib/map/Map<usize,~lib/string/String>#get"
-   else
-    i32.const 0
-   end
+   call $~lib/symbol/Symbol.keyFor
    local.tee $0
    if (result i32)
     local.get $0
@@ -3563,17 +3615,8 @@
     unreachable
    end
    global.set $std/symbol/key3
-   global.get $~lib/symbol/idToString
    global.get $std/symbol/sym4
-   local.tee $0
-   call $"~lib/map/Map<usize,~lib/string/String>#has"
-   if (result i32)
-    global.get $~lib/symbol/idToString
-    local.get $0
-    call $"~lib/map/Map<usize,~lib/string/String>#get"
-   else
-    i32.const 0
-   end
+   call $~lib/symbol/Symbol.keyFor
    local.tee $0
    if (result i32)
     local.get $0
@@ -3586,18 +3629,18 @@
     unreachable
    end
    global.set $std/symbol/key4
-   block $__inlined_func$~lib/string/String.__eq$206 (result i32)
+   block $__inlined_func$~lib/string/String.__eq$207 (result i32)
     i32.const 1
     global.get $std/symbol/key3
     local.tee $0
     i32.const 32
     i32.eq
-    br_if $__inlined_func$~lib/string/String.__eq$206
+    br_if $__inlined_func$~lib/string/String.__eq$207
     drop
     i32.const 0
     local.get $0
     i32.eqz
-    br_if $__inlined_func$~lib/string/String.__eq$206
+    br_if $__inlined_func$~lib/string/String.__eq$207
     drop
     i32.const 0
     local.get $0
@@ -3609,7 +3652,7 @@
     local.tee $1
     i32.const 3
     i32.ne
-    br_if $__inlined_func$~lib/string/String.__eq$206
+    br_if $__inlined_func$~lib/string/String.__eq$207
     drop
     local.get $0
     i32.const 32
@@ -3626,14 +3669,14 @@
     call $~lib/builtins/abort
     unreachable
    end
-   block $__inlined_func$~lib/string/String.__eq$207 (result i32)
+   block $__inlined_func$~lib/string/String.__eq$208 (result i32)
     i32.const 1
     global.get $std/symbol/key3
     local.tee $0
     global.get $std/symbol/key4
     local.tee $1
     i32.eq
-    br_if $__inlined_func$~lib/string/String.__eq$207
+    br_if $__inlined_func$~lib/string/String.__eq$208
     drop
     i32.const 0
     local.get $1
@@ -3641,7 +3684,7 @@
     local.get $0
     i32.eqz
     i32.or
-    br_if $__inlined_func$~lib/string/String.__eq$207
+    br_if $__inlined_func$~lib/string/String.__eq$208
     drop
     i32.const 0
     local.get $0
@@ -3658,7 +3701,7 @@
     i32.const 1
     i32.shr_u
     i32.ne
-    br_if $__inlined_func$~lib/string/String.__eq$207
+    br_if $__inlined_func$~lib/string/String.__eq$208
     drop
     local.get $0
     local.get $1
@@ -3675,7 +3718,7 @@
     call $~lib/builtins/abort
     unreachable
    end
-   block $__inlined_func$~lib/string/String.__eq$209 (result i32)
+   block $__inlined_func$~lib/string/String.__eq$210 (result i32)
     global.get $~lib/symbol/Symbol.nextId
     local.tee $0
     i32.const 1
@@ -3696,12 +3739,12 @@
     local.tee $0
     i32.const 832
     i32.eq
-    br_if $__inlined_func$~lib/string/String.__eq$209
+    br_if $__inlined_func$~lib/string/String.__eq$210
     drop
     i32.const 0
     local.get $0
     i32.eqz
-    br_if $__inlined_func$~lib/string/String.__eq$209
+    br_if $__inlined_func$~lib/string/String.__eq$210
     drop
     i32.const 0
     local.get $0
@@ -3713,7 +3756,7 @@
     local.tee $1
     i32.const 8
     i32.ne
-    br_if $__inlined_func$~lib/string/String.__eq$209
+    br_if $__inlined_func$~lib/string/String.__eq$210
     drop
     local.get $0
     i32.const 832
@@ -3730,19 +3773,19 @@
     call $~lib/builtins/abort
     unreachable
    end
-   block $__inlined_func$~lib/string/String.__eq$210 (result i32)
+   block $__inlined_func$~lib/string/String.__eq$211 (result i32)
     i32.const 1
     global.get $std/symbol/sym3
     call $~lib/symbol/symbol#toString
     local.tee $0
     i32.const 960
     i32.eq
-    br_if $__inlined_func$~lib/string/String.__eq$210
+    br_if $__inlined_func$~lib/string/String.__eq$211
     drop
     i32.const 0
     local.get $0
     i32.eqz
-    br_if $__inlined_func$~lib/string/String.__eq$210
+    br_if $__inlined_func$~lib/string/String.__eq$211
     drop
     i32.const 0
     local.get $0
@@ -3754,7 +3797,7 @@
     local.tee $1
     i32.const 11
     i32.ne
-    br_if $__inlined_func$~lib/string/String.__eq$210
+    br_if $__inlined_func$~lib/string/String.__eq$211
     drop
     local.get $0
     i32.const 960
@@ -3779,19 +3822,19 @@
    i32.const 1
    i32.const 1008
    call $"~lib/map/Map<usize,~lib/string/String|null>#set"
-   block $__inlined_func$~lib/string/String.__eq$212 (result i32)
+   block $__inlined_func$~lib/string/String.__eq$213 (result i32)
     i32.const 1
     i32.const 1
     call $~lib/symbol/symbol#toString
     local.tee $0
     i32.const 1056
     i32.eq
-    br_if $__inlined_func$~lib/string/String.__eq$212
+    br_if $__inlined_func$~lib/string/String.__eq$213
     drop
     i32.const 0
     local.get $0
     i32.eqz
-    br_if $__inlined_func$~lib/string/String.__eq$212
+    br_if $__inlined_func$~lib/string/String.__eq$213
     drop
     i32.const 0
     local.get $0
@@ -3803,7 +3846,7 @@
     local.tee $1
     i32.const 16
     i32.ne
-    br_if $__inlined_func$~lib/string/String.__eq$212
+    br_if $__inlined_func$~lib/string/String.__eq$213
     drop
     local.get $0
     i32.const 1056

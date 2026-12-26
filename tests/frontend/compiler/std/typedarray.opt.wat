@@ -2131,7 +2131,7 @@
   if
    i32.const 144
    i32.const 208
-   i32.const 255
+   i32.const 256
    i32.const 31
    call $~lib/builtins/abort
    unreachable
@@ -2367,7 +2367,7 @@
    if
     i32.const 0
     i32.const 208
-    i32.const 291
+    i32.const 293
     i32.const 14
     call $~lib/builtins/abort
     unreachable
@@ -4815,6 +4815,18 @@
   i32.sub
   i32.le_u
   if
+   local.get $2
+   i32.load offset=12
+   i32.const 2
+   i32.eq
+   if
+    local.get $2
+    local.get $2
+    i32.load offset=4
+    i32.const 3
+    i32.and
+    i32.store offset=4
+   end
    local.get $2
    local.get $1
    i32.store offset=16
@@ -10471,7 +10483,7 @@
     i32.lt_s
     if
      local.get $2
-     block $__inlined_func$~lib/util/number/itoa_buffered<u8>$718 (result i32)
+     block $__inlined_func$~lib/util/number/itoa_buffered<u8>$721 (result i32)
       local.get $2
       local.get $1
       i32.const 1
@@ -10492,7 +10504,7 @@
        i32.or
        i32.store16
        i32.const 1
-       br $__inlined_func$~lib/util/number/itoa_buffered<u8>$718
+       br $__inlined_func$~lib/util/number/itoa_buffered<u8>$721
       end
       local.get $6
       local.get $4
@@ -10522,7 +10534,7 @@
      br $for-loop|0
     end
    end
-   block $__inlined_func$~lib/util/number/itoa_buffered<u8>$719 (result i32)
+   block $__inlined_func$~lib/util/number/itoa_buffered<u8>$722 (result i32)
     local.get $2
     local.get $1
     i32.const 1
@@ -10543,7 +10555,7 @@
      i32.or
      i32.store16
      i32.const 1
-     br $__inlined_func$~lib/util/number/itoa_buffered<u8>$719
+     br $__inlined_func$~lib/util/number/itoa_buffered<u8>$722
     end
     local.get $3
     local.get $0
@@ -10862,7 +10874,7 @@
     i32.lt_s
     if
      local.get $2
-     block $__inlined_func$~lib/util/number/itoa_buffered<u16>$751 (result i32)
+     block $__inlined_func$~lib/util/number/itoa_buffered<u16>$754 (result i32)
       local.get $2
       local.get $1
       i32.const 1
@@ -10885,7 +10897,7 @@
        i32.or
        i32.store16
        i32.const 1
-       br $__inlined_func$~lib/util/number/itoa_buffered<u16>$751
+       br $__inlined_func$~lib/util/number/itoa_buffered<u16>$754
       end
       local.get $6
       local.get $4
@@ -10915,7 +10927,7 @@
      br $for-loop|0
     end
    end
-   block $__inlined_func$~lib/util/number/itoa_buffered<u16>$752 (result i32)
+   block $__inlined_func$~lib/util/number/itoa_buffered<u16>$755 (result i32)
     local.get $2
     local.get $1
     i32.const 1
@@ -10938,7 +10950,7 @@
      i32.or
      i32.store16
      i32.const 1
-     br $__inlined_func$~lib/util/number/itoa_buffered<u16>$752
+     br $__inlined_func$~lib/util/number/itoa_buffered<u16>$755
     end
     local.get $3
     local.get $0
@@ -11233,7 +11245,7 @@
     i32.lt_s
     if
      local.get $2
-     block $__inlined_func$~lib/util/number/itoa_buffered<u32>$778 (result i32)
+     block $__inlined_func$~lib/util/number/itoa_buffered<u32>$781 (result i32)
       local.get $2
       local.get $1
       i32.const 1
@@ -11256,7 +11268,7 @@
        i32.or
        i32.store16
        i32.const 1
-       br $__inlined_func$~lib/util/number/itoa_buffered<u32>$778
+       br $__inlined_func$~lib/util/number/itoa_buffered<u32>$781
       end
       local.get $6
       local.get $4
@@ -11286,7 +11298,7 @@
      br $for-loop|0
     end
    end
-   block $__inlined_func$~lib/util/number/itoa_buffered<u32>$779 (result i32)
+   block $__inlined_func$~lib/util/number/itoa_buffered<u32>$782 (result i32)
     local.get $2
     local.get $1
     i32.const 1
@@ -11309,7 +11321,7 @@
      i32.or
      i32.store16
      i32.const 1
-     br $__inlined_func$~lib/util/number/itoa_buffered<u32>$779
+     br $__inlined_func$~lib/util/number/itoa_buffered<u32>$782
     end
     local.get $3
     local.get $0
@@ -42246,7 +42258,7 @@
                                                                                            i32.add
                                                                                            i32.const 5
                                                                                            i32.store8
-                                                                                           block $__inlined_func$~lib/string/String.__eq$710 (result i32)
+                                                                                           block $__inlined_func$~lib/string/String.__eq$713 (result i32)
                                                                                             i32.const 1
                                                                                             local.get $0
                                                                                             i32.load offset=4
@@ -42256,12 +42268,12 @@
                                                                                             local.tee $1
                                                                                             i32.const 8496
                                                                                             i32.eq
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$710
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$713
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $1
                                                                                             i32.eqz
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$710
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$713
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $1
@@ -42273,7 +42285,7 @@
                                                                                             local.tee $3
                                                                                             i32.const 9
                                                                                             i32.ne
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$710
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$713
                                                                                             drop
                                                                                             local.get $1
                                                                                             i32.const 8496
@@ -42283,7 +42295,7 @@
                                                                                            end
                                                                                            i32.eqz
                                                                                            br_if $folding-inner85
-                                                                                           block $__inlined_func$~lib/string/String.__eq$712 (result i32)
+                                                                                           block $__inlined_func$~lib/string/String.__eq$715 (result i32)
                                                                                             i32.const 1
                                                                                             local.get $0
                                                                                             i32.load offset=4
@@ -42293,12 +42305,12 @@
                                                                                             local.tee $0
                                                                                             i32.const 8496
                                                                                             i32.eq
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$712
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$715
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $0
                                                                                             i32.eqz
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$712
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$715
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $0
@@ -42310,7 +42322,7 @@
                                                                                             local.tee $1
                                                                                             i32.const 9
                                                                                             i32.ne
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$712
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$715
                                                                                             drop
                                                                                             local.get $0
                                                                                             i32.const 8496
@@ -42437,7 +42449,7 @@
                                                                                            i32.add
                                                                                            i32.const 5
                                                                                            i32.store16
-                                                                                           block $__inlined_func$~lib/string/String.__eq$743 (result i32)
+                                                                                           block $__inlined_func$~lib/string/String.__eq$746 (result i32)
                                                                                             i32.const 1
                                                                                             local.get $0
                                                                                             i32.load offset=4
@@ -42449,12 +42461,12 @@
                                                                                             local.tee $1
                                                                                             i32.const 8496
                                                                                             i32.eq
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$743
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$746
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $1
                                                                                             i32.eqz
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$743
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$746
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $1
@@ -42466,7 +42478,7 @@
                                                                                             local.tee $3
                                                                                             i32.const 9
                                                                                             i32.ne
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$743
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$746
                                                                                             drop
                                                                                             local.get $1
                                                                                             i32.const 8496
@@ -42476,7 +42488,7 @@
                                                                                            end
                                                                                            i32.eqz
                                                                                            br_if $folding-inner85
-                                                                                           block $__inlined_func$~lib/string/String.__eq$745 (result i32)
+                                                                                           block $__inlined_func$~lib/string/String.__eq$748 (result i32)
                                                                                             i32.const 1
                                                                                             local.get $0
                                                                                             i32.load offset=4
@@ -42488,12 +42500,12 @@
                                                                                             local.tee $0
                                                                                             i32.const 8496
                                                                                             i32.eq
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$745
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$748
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $0
                                                                                             i32.eqz
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$745
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$748
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $0
@@ -42505,7 +42517,7 @@
                                                                                             local.tee $1
                                                                                             i32.const 9
                                                                                             i32.ne
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$745
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$748
                                                                                             drop
                                                                                             local.get $0
                                                                                             i32.const 8496
@@ -42626,7 +42638,7 @@
                                                                                            i32.add
                                                                                            i32.const 5
                                                                                            i32.store16
-                                                                                           block $__inlined_func$~lib/string/String.__eq$758 (result i32)
+                                                                                           block $__inlined_func$~lib/string/String.__eq$761 (result i32)
                                                                                             i32.const 1
                                                                                             local.get $0
                                                                                             i32.load offset=4
@@ -42638,12 +42650,12 @@
                                                                                             local.tee $1
                                                                                             i32.const 8496
                                                                                             i32.eq
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$758
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$761
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $1
                                                                                             i32.eqz
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$758
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$761
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $1
@@ -42655,7 +42667,7 @@
                                                                                             local.tee $3
                                                                                             i32.const 9
                                                                                             i32.ne
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$758
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$761
                                                                                             drop
                                                                                             local.get $1
                                                                                             i32.const 8496
@@ -42665,7 +42677,7 @@
                                                                                            end
                                                                                            i32.eqz
                                                                                            br_if $folding-inner85
-                                                                                           block $__inlined_func$~lib/string/String.__eq$760 (result i32)
+                                                                                           block $__inlined_func$~lib/string/String.__eq$763 (result i32)
                                                                                             i32.const 1
                                                                                             local.get $0
                                                                                             i32.load offset=4
@@ -42677,12 +42689,12 @@
                                                                                             local.tee $0
                                                                                             i32.const 8496
                                                                                             i32.eq
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$760
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$763
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $0
                                                                                             i32.eqz
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$760
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$763
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $0
@@ -42694,7 +42706,7 @@
                                                                                             local.tee $1
                                                                                             i32.const 9
                                                                                             i32.ne
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$760
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$763
                                                                                             drop
                                                                                             local.get $0
                                                                                             i32.const 8496
@@ -42815,7 +42827,7 @@
                                                                                            i32.add
                                                                                            i32.const 5
                                                                                            i32.store
-                                                                                           block $__inlined_func$~lib/string/String.__eq$770 (result i32)
+                                                                                           block $__inlined_func$~lib/string/String.__eq$773 (result i32)
                                                                                             i32.const 1
                                                                                             local.get $0
                                                                                             i32.load offset=4
@@ -42827,12 +42839,12 @@
                                                                                             local.tee $1
                                                                                             i32.const 8496
                                                                                             i32.eq
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$770
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$773
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $1
                                                                                             i32.eqz
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$770
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$773
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $1
@@ -42844,7 +42856,7 @@
                                                                                             local.tee $3
                                                                                             i32.const 9
                                                                                             i32.ne
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$770
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$773
                                                                                             drop
                                                                                             local.get $1
                                                                                             i32.const 8496
@@ -42854,7 +42866,7 @@
                                                                                            end
                                                                                            i32.eqz
                                                                                            br_if $folding-inner85
-                                                                                           block $__inlined_func$~lib/string/String.__eq$772 (result i32)
+                                                                                           block $__inlined_func$~lib/string/String.__eq$775 (result i32)
                                                                                             i32.const 1
                                                                                             local.get $0
                                                                                             i32.load offset=4
@@ -42866,12 +42878,12 @@
                                                                                             local.tee $0
                                                                                             i32.const 8496
                                                                                             i32.eq
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$772
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$775
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $0
                                                                                             i32.eqz
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$772
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$775
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $0
@@ -42883,7 +42895,7 @@
                                                                                             local.tee $1
                                                                                             i32.const 9
                                                                                             i32.ne
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$772
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$775
                                                                                             drop
                                                                                             local.get $0
                                                                                             i32.const 8496
@@ -43004,7 +43016,7 @@
                                                                                            i32.add
                                                                                            i32.const 5
                                                                                            i32.store
-                                                                                           block $__inlined_func$~lib/string/String.__eq$785 (result i32)
+                                                                                           block $__inlined_func$~lib/string/String.__eq$788 (result i32)
                                                                                             i32.const 1
                                                                                             local.get $0
                                                                                             i32.load offset=4
@@ -43016,12 +43028,12 @@
                                                                                             local.tee $1
                                                                                             i32.const 8496
                                                                                             i32.eq
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$785
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$788
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $1
                                                                                             i32.eqz
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$785
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$788
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $1
@@ -43033,7 +43045,7 @@
                                                                                             local.tee $3
                                                                                             i32.const 9
                                                                                             i32.ne
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$785
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$788
                                                                                             drop
                                                                                             local.get $1
                                                                                             i32.const 8496
@@ -43043,7 +43055,7 @@
                                                                                            end
                                                                                            i32.eqz
                                                                                            br_if $folding-inner85
-                                                                                           block $__inlined_func$~lib/string/String.__eq$787 (result i32)
+                                                                                           block $__inlined_func$~lib/string/String.__eq$790 (result i32)
                                                                                             i32.const 1
                                                                                             local.get $0
                                                                                             i32.load offset=4
@@ -43055,12 +43067,12 @@
                                                                                             local.tee $0
                                                                                             i32.const 8496
                                                                                             i32.eq
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$787
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$790
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $0
                                                                                             i32.eqz
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$787
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$790
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $0
@@ -43072,7 +43084,7 @@
                                                                                             local.tee $1
                                                                                             i32.const 9
                                                                                             i32.ne
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$787
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$790
                                                                                             drop
                                                                                             local.get $0
                                                                                             i32.const 8496
@@ -43193,7 +43205,7 @@
                                                                                            i32.add
                                                                                            i64.const 5
                                                                                            i64.store
-                                                                                           block $__inlined_func$~lib/string/String.__eq$797 (result i32)
+                                                                                           block $__inlined_func$~lib/string/String.__eq$800 (result i32)
                                                                                             i32.const 1
                                                                                             local.get $0
                                                                                             i32.load offset=4
@@ -43205,12 +43217,12 @@
                                                                                             local.tee $1
                                                                                             i32.const 8496
                                                                                             i32.eq
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$797
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$800
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $1
                                                                                             i32.eqz
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$797
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$800
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $1
@@ -43222,7 +43234,7 @@
                                                                                             local.tee $3
                                                                                             i32.const 9
                                                                                             i32.ne
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$797
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$800
                                                                                             drop
                                                                                             local.get $1
                                                                                             i32.const 8496
@@ -43232,7 +43244,7 @@
                                                                                            end
                                                                                            i32.eqz
                                                                                            br_if $folding-inner85
-                                                                                           block $__inlined_func$~lib/string/String.__eq$799 (result i32)
+                                                                                           block $__inlined_func$~lib/string/String.__eq$802 (result i32)
                                                                                             i32.const 1
                                                                                             local.get $0
                                                                                             i32.load offset=4
@@ -43244,12 +43256,12 @@
                                                                                             local.tee $0
                                                                                             i32.const 8496
                                                                                             i32.eq
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$799
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$802
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $0
                                                                                             i32.eqz
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$799
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$802
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $0
@@ -43261,7 +43273,7 @@
                                                                                             local.tee $1
                                                                                             i32.const 9
                                                                                             i32.ne
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$799
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$802
                                                                                             drop
                                                                                             local.get $0
                                                                                             i32.const 8496
@@ -43382,7 +43394,7 @@
                                                                                            i32.add
                                                                                            i64.const 5
                                                                                            i64.store
-                                                                                           block $__inlined_func$~lib/string/String.__eq$809 (result i32)
+                                                                                           block $__inlined_func$~lib/string/String.__eq$812 (result i32)
                                                                                             i32.const 1
                                                                                             local.get $0
                                                                                             i32.load offset=4
@@ -43394,12 +43406,12 @@
                                                                                             local.tee $1
                                                                                             i32.const 8496
                                                                                             i32.eq
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$809
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$812
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $1
                                                                                             i32.eqz
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$809
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$812
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $1
@@ -43411,7 +43423,7 @@
                                                                                             local.tee $3
                                                                                             i32.const 9
                                                                                             i32.ne
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$809
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$812
                                                                                             drop
                                                                                             local.get $1
                                                                                             i32.const 8496
@@ -43421,7 +43433,7 @@
                                                                                            end
                                                                                            i32.eqz
                                                                                            br_if $folding-inner85
-                                                                                           block $__inlined_func$~lib/string/String.__eq$811 (result i32)
+                                                                                           block $__inlined_func$~lib/string/String.__eq$814 (result i32)
                                                                                             i32.const 1
                                                                                             local.get $0
                                                                                             i32.load offset=4
@@ -43433,12 +43445,12 @@
                                                                                             local.tee $0
                                                                                             i32.const 8496
                                                                                             i32.eq
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$811
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$814
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $0
                                                                                             i32.eqz
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$811
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$814
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $0
@@ -43450,7 +43462,7 @@
                                                                                             local.tee $1
                                                                                             i32.const 9
                                                                                             i32.ne
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$811
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$814
                                                                                             drop
                                                                                             local.get $0
                                                                                             i32.const 8496
@@ -43571,7 +43583,7 @@
                                                                                            i32.add
                                                                                            f32.const 5
                                                                                            f32.store
-                                                                                           block $__inlined_func$~lib/string/String.__eq$821 (result i32)
+                                                                                           block $__inlined_func$~lib/string/String.__eq$824 (result i32)
                                                                                             i32.const 1
                                                                                             local.get $0
                                                                                             i32.load offset=4
@@ -43583,12 +43595,12 @@
                                                                                             local.tee $1
                                                                                             i32.const 9680
                                                                                             i32.eq
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$821
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$824
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $1
                                                                                             i32.eqz
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$821
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$824
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $1
@@ -43600,7 +43612,7 @@
                                                                                             local.tee $3
                                                                                             i32.const 19
                                                                                             i32.ne
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$821
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$824
                                                                                             drop
                                                                                             local.get $1
                                                                                             i32.const 9680
@@ -43610,7 +43622,7 @@
                                                                                            end
                                                                                            i32.eqz
                                                                                            br_if $folding-inner87
-                                                                                           block $__inlined_func$~lib/string/String.__eq$823 (result i32)
+                                                                                           block $__inlined_func$~lib/string/String.__eq$826 (result i32)
                                                                                             i32.const 1
                                                                                             local.get $0
                                                                                             i32.load offset=4
@@ -43622,12 +43634,12 @@
                                                                                             local.tee $0
                                                                                             i32.const 9680
                                                                                             i32.eq
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$823
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$826
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $0
                                                                                             i32.eqz
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$823
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$826
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $0
@@ -43639,7 +43651,7 @@
                                                                                             local.tee $1
                                                                                             i32.const 19
                                                                                             i32.ne
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$823
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$826
                                                                                             drop
                                                                                             local.get $0
                                                                                             i32.const 9680
@@ -43760,7 +43772,7 @@
                                                                                            i32.add
                                                                                            f64.const 5
                                                                                            f64.store
-                                                                                           block $__inlined_func$~lib/string/String.__eq$833 (result i32)
+                                                                                           block $__inlined_func$~lib/string/String.__eq$836 (result i32)
                                                                                             i32.const 1
                                                                                             local.get $0
                                                                                             i32.load offset=4
@@ -43772,12 +43784,12 @@
                                                                                             local.tee $1
                                                                                             i32.const 9680
                                                                                             i32.eq
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$833
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$836
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $1
                                                                                             i32.eqz
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$833
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$836
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $1
@@ -43789,7 +43801,7 @@
                                                                                             local.tee $3
                                                                                             i32.const 19
                                                                                             i32.ne
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$833
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$836
                                                                                             drop
                                                                                             local.get $1
                                                                                             i32.const 9680
@@ -43799,7 +43811,7 @@
                                                                                            end
                                                                                            i32.eqz
                                                                                            br_if $folding-inner87
-                                                                                           block $__inlined_func$~lib/string/String.__eq$835 (result i32)
+                                                                                           block $__inlined_func$~lib/string/String.__eq$838 (result i32)
                                                                                             i32.const 1
                                                                                             local.get $0
                                                                                             i32.load offset=4
@@ -43811,12 +43823,12 @@
                                                                                             local.tee $0
                                                                                             i32.const 9680
                                                                                             i32.eq
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$835
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$838
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $0
                                                                                             i32.eqz
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$835
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$838
                                                                                             drop
                                                                                             i32.const 0
                                                                                             local.get $0
@@ -43828,7 +43840,7 @@
                                                                                             local.tee $1
                                                                                             i32.const 19
                                                                                             i32.ne
-                                                                                            br_if $__inlined_func$~lib/string/String.__eq$835
+                                                                                            br_if $__inlined_func$~lib/string/String.__eq$838
                                                                                             drop
                                                                                             local.get $0
                                                                                             i32.const 9680
@@ -53638,7 +53650,7 @@
    i32.add
    i32.const 5
    i32.store8
-   block $__inlined_func$~lib/string/String.__eq$725 (result i32)
+   block $__inlined_func$~lib/string/String.__eq$728 (result i32)
     i32.const 1
     local.get $1
     i32.load offset=4
@@ -53648,12 +53660,12 @@
     local.tee $0
     i32.const 8496
     i32.eq
-    br_if $__inlined_func$~lib/string/String.__eq$725
+    br_if $__inlined_func$~lib/string/String.__eq$728
     drop
     i32.const 0
     local.get $0
     i32.eqz
-    br_if $__inlined_func$~lib/string/String.__eq$725
+    br_if $__inlined_func$~lib/string/String.__eq$728
     drop
     i32.const 0
     local.get $0
@@ -53665,7 +53677,7 @@
     local.tee $2
     i32.const 9
     i32.ne
-    br_if $__inlined_func$~lib/string/String.__eq$725
+    br_if $__inlined_func$~lib/string/String.__eq$728
     drop
     local.get $0
     i32.const 8496
@@ -53682,7 +53694,7 @@
     call $~lib/builtins/abort
     unreachable
    end
-   block $__inlined_func$~lib/string/String.__eq$727 (result i32)
+   block $__inlined_func$~lib/string/String.__eq$730 (result i32)
     i32.const 1
     local.get $1
     i32.load offset=4
@@ -53692,12 +53704,12 @@
     local.tee $0
     i32.const 8496
     i32.eq
-    br_if $__inlined_func$~lib/string/String.__eq$727
+    br_if $__inlined_func$~lib/string/String.__eq$730
     drop
     i32.const 0
     local.get $0
     i32.eqz
-    br_if $__inlined_func$~lib/string/String.__eq$727
+    br_if $__inlined_func$~lib/string/String.__eq$730
     drop
     i32.const 0
     local.get $0
@@ -53709,7 +53721,7 @@
     local.tee $1
     i32.const 9
     i32.ne
-    br_if $__inlined_func$~lib/string/String.__eq$727
+    br_if $__inlined_func$~lib/string/String.__eq$730
     drop
     local.get $0
     i32.const 8496

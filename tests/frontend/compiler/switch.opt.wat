@@ -1238,7 +1238,7 @@
   if
    i32.const 304
    i32.const 368
-   i32.const 255
+   i32.const 256
    i32.const 31
    call $~lib/builtins/abort
    unreachable

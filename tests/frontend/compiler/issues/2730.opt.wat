@@ -951,7 +951,7 @@
   if
    i32.const 32
    i32.const 96
-   i32.const 255
+   i32.const 256
    i32.const 31
    call $~lib/builtins/abort
    unreachable
@@ -1652,35 +1652,35 @@
   if
    i32.const 376
    i32.load
-   local.tee $2
+   local.tee $1
    i32.const 2
    i32.shr_u
    i32.eqz
    if
     i32.const 368
     i32.load
-    local.tee $1
+    local.tee $2
     block $__inlined_func$~lib/rt/itcms/__renew$16 (result i32)
      i32.const 32
      i32.const 1073741820
-     local.get $2
+     local.get $1
      i32.const 1
      i32.shl
-     local.tee $2
-     local.get $2
+     local.tee $1
+     local.get $1
      i32.const 1073741820
      i32.ge_u
      select
-     local.tee $2
-     local.get $2
+     local.tee $1
+     local.get $1
      i32.const 32
      i32.le_u
      select
-     local.tee $2
-     local.get $1
+     local.tee $3
+     local.get $2
      i32.const 20
      i32.sub
-     local.tee $3
+     local.tee $1
      i32.load
      i32.const -4
      i32.and
@@ -1688,24 +1688,36 @@
      i32.sub
      i32.le_u
      if
-      local.get $3
-      local.get $2
-      i32.store offset=16
       local.get $1
+      i32.load offset=12
+      i32.const 2
+      i32.eq
+      if
+       local.get $1
+       local.get $1
+       i32.load offset=4
+       i32.const 3
+       i32.and
+       i32.store offset=4
+      end
+      local.get $1
+      local.get $3
+      i32.store offset=16
+      local.get $2
       br $__inlined_func$~lib/rt/itcms/__renew$16
      end
-     local.get $2
      local.get $3
+     local.get $1
      i32.load offset=12
      call $~lib/rt/itcms/__new
      local.tee $4
-     local.get $1
      local.get $2
      local.get $3
+     local.get $1
      i32.load offset=16
      local.tee $1
      local.get $1
-     local.get $2
+     local.get $3
      i32.gt_u
      select
      memory.copy
@@ -1735,7 +1747,7 @@
       local.get $1
       i32.const 20
       i32.sub
-      local.tee $3
+      local.tee $2
       i32.load offset=4
       i32.const 3
       i32.and
@@ -1747,7 +1759,7 @@
        i32.const 33340
        i32.le_u
        if (result i32)
-        local.get $3
+        local.get $2
         i32.load offset=8
        else
         i32.const 1
@@ -1763,12 +1775,12 @@
        i32.load
        i32.const 3
        i32.and
-       local.set $3
+       local.set $2
        global.get $~lib/rt/itcms/whiteChildWrites
        i32.const 1
        i32.add
        global.set $~lib/rt/itcms/whiteChildWrites
-       local.get $3
+       local.get $2
        global.get $~lib/rt/itcms/white
        i32.ne
        if
@@ -1777,7 +1789,7 @@
         i32.add
         global.set $~lib/rt/itcms/rememberedWrites
        end
-       local.get $3
+       local.get $2
        global.get $~lib/rt/itcms/white
        i32.eqz
        i32.eq
@@ -1789,7 +1801,7 @@
      end
     end
     i32.const 376
-    local.get $2
+    local.get $3
     i32.store
    end
    i32.const 380

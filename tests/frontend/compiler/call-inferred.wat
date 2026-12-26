@@ -3191,7 +3191,7 @@
     (call $~lib/builtins/abort
      (i32.const 96)
      (i32.const 160)
-     (i32.const 255)
+     (i32.const 256)
      (i32.const 31)
     )
     (unreachable)

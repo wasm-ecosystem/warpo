@@ -977,7 +977,7 @@
    end
    local.get $0
    i32.load
-   local.tee $6
+   local.tee $7
    block $__inlined_func$~lib/rt/itcms/__renew$4 (result i32)
     i32.const 1073741820
     local.get $2
@@ -998,10 +998,10 @@
     i32.lt_u
     select
     local.tee $5
-    local.get $6
+    local.get $7
     i32.const 20
     i32.sub
-    local.tee $7
+    local.tee $6
     i32.load
     i32.const -4
     i32.and
@@ -1009,13 +1009,25 @@
     i32.sub
     i32.le_u
     if
-     local.get $7
+     local.get $6
+     i32.load offset=12
+     i32.const 2
+     i32.eq
+     if
+      local.get $6
+      local.get $6
+      i32.load offset=4
+      i32.const 3
+      i32.and
+      i32.store offset=4
+     end
+     local.get $6
      local.get $5
      i32.store offset=16
-     local.get $6
+     local.get $7
      br $__inlined_func$~lib/rt/itcms/__renew$4
     end
-    local.get $7
+    local.get $6
     i32.load offset=12
     local.set $9
     local.get $5
@@ -1024,7 +1036,7 @@
     if
      i32.const 608
      i32.const 672
-     i32.const 255
+     i32.const 256
      i32.const 31
      call $~lib/builtins/abort
      unreachable
@@ -1706,9 +1718,9 @@
     local.get $5
     memory.fill
     local.get $1
-    local.get $6
-    local.get $5
     local.get $7
+    local.get $5
+    local.get $6
     i32.load offset=16
     local.tee $2
     local.get $2
@@ -1736,7 +1748,7 @@
      if
       i32.const 0
       i32.const 672
-      i32.const 291
+      i32.const 293
       i32.const 14
       call $~lib/builtins/abort
       unreachable

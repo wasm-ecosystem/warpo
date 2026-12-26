@@ -8,8 +8,8 @@
  (type $6 (func (param i32 i32 i32)))
  (type $7 (func (param i32 i32 i32) (result i32)))
  (type $8 (func (param i32 i64) (result i32)))
- (type $9 (func (param i32 i32 i32 i32)))
- (type $10 (func (param i64) (result i32)))
+ (type $9 (func (param i64) (result i32)))
+ (type $10 (func (param i32 i32 i32 i32)))
  (type $11 (func (param i32 f32) (result i32)))
  (type $12 (func (param i32 f64) (result i32)))
  (type $13 (func (param i32) (result i64)))
@@ -17,14 +17,14 @@
  (type $15 (func (param i32 i64)))
  (type $16 (func (param i32 i32 i64)))
  (type $17 (func (param i32 i32) (result i64)))
- (type $18 (func (param i32 i32 i64) (result i32)))
- (type $19 (func (param f32) (result i32)))
- (type $20 (func (param i32) (result f32)))
- (type $21 (func (param i32 f32 i32) (result i32)))
- (type $22 (func (param i32 f32)))
- (type $23 (func (param i32 i32 f32)))
- (type $24 (func (param i32 i32) (result f32)))
- (type $25 (func (param f64) (result i32)))
+ (type $18 (func (param f32) (result i32)))
+ (type $19 (func (param f64) (result i32)))
+ (type $20 (func (param i32 i32 i64) (result i32)))
+ (type $21 (func (param i32) (result f32)))
+ (type $22 (func (param i32 f32 i32) (result i32)))
+ (type $23 (func (param i32 f32)))
+ (type $24 (func (param i32 i32 f32)))
+ (type $25 (func (param i32 i32) (result f32)))
  (type $26 (func (param i32) (result f64)))
  (type $27 (func (param i32 f64 i32) (result i32)))
  (type $28 (func (param i32 f64)))
@@ -3160,7 +3160,7 @@
     (call $~lib/builtins/abort
      (i32.const 144)
      (i32.const 208)
-     (i32.const 255)
+     (i32.const 256)
      (i32.const 31)
     )
     (unreachable)
@@ -3280,7 +3280,7 @@
     (call $~lib/builtins/abort
      (i32.const 0)
      (i32.const 208)
-     (i32.const 291)
+     (i32.const 293)
      (i32.const 14)
     )
     (unreachable)
@@ -3643,6 +3643,16 @@
    )
   )
  )
+ (func $~lib/util/hash/BUCKET_HASH<i8> (param $key i32) (result i32)
+  (drop
+   (i32.const 0)
+  )
+  (return
+   (call $~lib/util/hash/HASH<i8>
+    (local.get $key)
+   )
+  )
+ )
  (func $~lib/set/Set<i8>#get:buckets (param $this i32) (result i32)
   (i32.load
    (local.get $this)
@@ -3754,7 +3764,7 @@
       (local.get $this)
      )
      (local.get $key)
-     (call $~lib/util/hash/HASH<i8>
+     (call $~lib/util/hash/BUCKET_HASH<i8>
       (local.get $key)
      )
     )
@@ -3918,7 +3928,7 @@
         )
         (local.set $newBucketIndex
          (i32.and
-          (call $~lib/util/hash/HASH<i8>
+          (call $~lib/util/hash/BUCKET_HASH<i8>
            (local.get $oldEntryKey)
           )
           (local.get $newBucketsMask)
@@ -4013,7 +4023,7 @@
   (local $4 i32)
   (local $bucketPtrBase i32)
   (local.set $hashCode
-   (call $~lib/util/hash/HASH<i8>
+   (call $~lib/util/hash/BUCKET_HASH<i8>
     (local.get $key)
    )
   )
@@ -4341,6 +4351,25 @@
     )
    )
    (then
+    (if
+     (i32.eq
+      (call $~lib/rt/itcms/Object#get:rtId
+       (local.get $oldObj)
+      )
+      (i32.const 2)
+     )
+     (then
+      (call $~lib/rt/itcms/Object#set:nextWithColor
+       (local.get $oldObj)
+       (i32.and
+        (call $~lib/rt/itcms/Object#get:nextWithColor
+         (local.get $oldObj)
+        )
+        (i32.const 3)
+       )
+      )
+     )
+    )
     (call $~lib/rt/itcms/Object#set:rtSize
      (local.get $oldObj)
      (local.get $size)
@@ -4770,7 +4799,7 @@
      (local.get $this)
     )
     (local.get $key)
-    (call $~lib/util/hash/HASH<i8>
+    (call $~lib/util/hash/BUCKET_HASH<i8>
      (local.get $key)
     )
    )
@@ -5634,6 +5663,16 @@
    )
   )
  )
+ (func $~lib/util/hash/BUCKET_HASH<u8> (param $key i32) (result i32)
+  (drop
+   (i32.const 0)
+  )
+  (return
+   (call $~lib/util/hash/HASH<u8>
+    (local.get $key)
+   )
+  )
+ )
  (func $~lib/set/Set<u8>#get:buckets (param $this i32) (result i32)
   (i32.load
    (local.get $this)
@@ -5747,7 +5786,7 @@
       (local.get $this)
      )
      (local.get $key)
-     (call $~lib/util/hash/HASH<u8>
+     (call $~lib/util/hash/BUCKET_HASH<u8>
       (local.get $key)
      )
     )
@@ -5911,7 +5950,7 @@
         )
         (local.set $newBucketIndex
          (i32.and
-          (call $~lib/util/hash/HASH<u8>
+          (call $~lib/util/hash/BUCKET_HASH<u8>
            (local.get $oldEntryKey)
           )
           (local.get $newBucketsMask)
@@ -6006,7 +6045,7 @@
   (local $4 i32)
   (local $bucketPtrBase i32)
   (local.set $hashCode
-   (call $~lib/util/hash/HASH<u8>
+   (call $~lib/util/hash/BUCKET_HASH<u8>
     (local.get $key)
    )
   )
@@ -6545,7 +6584,7 @@
      (local.get $this)
     )
     (local.get $key)
-    (call $~lib/util/hash/HASH<u8>
+    (call $~lib/util/hash/BUCKET_HASH<u8>
      (local.get $key)
     )
    )
@@ -7408,6 +7447,16 @@
    )
   )
  )
+ (func $~lib/util/hash/BUCKET_HASH<i16> (param $key i32) (result i32)
+  (drop
+   (i32.const 0)
+  )
+  (return
+   (call $~lib/util/hash/HASH<i16>
+    (local.get $key)
+   )
+  )
+ )
  (func $~lib/set/Set<i16>#get:buckets (param $this i32) (result i32)
   (i32.load
    (local.get $this)
@@ -7519,7 +7568,7 @@
       (local.get $this)
      )
      (local.get $key)
-     (call $~lib/util/hash/HASH<i16>
+     (call $~lib/util/hash/BUCKET_HASH<i16>
       (local.get $key)
      )
     )
@@ -7683,7 +7732,7 @@
         )
         (local.set $newBucketIndex
          (i32.and
-          (call $~lib/util/hash/HASH<i16>
+          (call $~lib/util/hash/BUCKET_HASH<i16>
            (local.get $oldEntryKey)
           )
           (local.get $newBucketsMask)
@@ -7778,7 +7827,7 @@
   (local $4 i32)
   (local $bucketPtrBase i32)
   (local.set $hashCode
-   (call $~lib/util/hash/HASH<i16>
+   (call $~lib/util/hash/BUCKET_HASH<i16>
     (local.get $key)
    )
   )
@@ -8317,7 +8366,7 @@
      (local.get $this)
     )
     (local.get $key)
-    (call $~lib/util/hash/HASH<i16>
+    (call $~lib/util/hash/BUCKET_HASH<i16>
      (local.get $key)
     )
    )
@@ -9181,6 +9230,16 @@
    )
   )
  )
+ (func $~lib/util/hash/BUCKET_HASH<u16> (param $key i32) (result i32)
+  (drop
+   (i32.const 0)
+  )
+  (return
+   (call $~lib/util/hash/HASH<u16>
+    (local.get $key)
+   )
+  )
+ )
  (func $~lib/set/Set<u16>#get:buckets (param $this i32) (result i32)
   (i32.load
    (local.get $this)
@@ -9294,7 +9353,7 @@
       (local.get $this)
      )
      (local.get $key)
-     (call $~lib/util/hash/HASH<u16>
+     (call $~lib/util/hash/BUCKET_HASH<u16>
       (local.get $key)
      )
     )
@@ -9458,7 +9517,7 @@
         )
         (local.set $newBucketIndex
          (i32.and
-          (call $~lib/util/hash/HASH<u16>
+          (call $~lib/util/hash/BUCKET_HASH<u16>
            (local.get $oldEntryKey)
           )
           (local.get $newBucketsMask)
@@ -9553,7 +9612,7 @@
   (local $4 i32)
   (local $bucketPtrBase i32)
   (local.set $hashCode
-   (call $~lib/util/hash/HASH<u16>
+   (call $~lib/util/hash/BUCKET_HASH<u16>
     (local.get $key)
    )
   )
@@ -10092,7 +10151,7 @@
      (local.get $this)
     )
     (local.get $key)
-    (call $~lib/util/hash/HASH<u16>
+    (call $~lib/util/hash/BUCKET_HASH<u16>
      (local.get $key)
     )
    )
@@ -10953,6 +11012,16 @@
    )
   )
  )
+ (func $~lib/util/hash/BUCKET_HASH<i32> (param $key i32) (result i32)
+  (drop
+   (i32.const 0)
+  )
+  (return
+   (call $~lib/util/hash/HASH<i32>
+    (local.get $key)
+   )
+  )
+ )
  (func $~lib/set/Set<i32>#get:buckets (param $this i32) (result i32)
   (i32.load
    (local.get $this)
@@ -11060,7 +11129,7 @@
       (local.get $this)
      )
      (local.get $key)
-     (call $~lib/util/hash/HASH<i32>
+     (call $~lib/util/hash/BUCKET_HASH<i32>
       (local.get $key)
      )
     )
@@ -11224,7 +11293,7 @@
         )
         (local.set $newBucketIndex
          (i32.and
-          (call $~lib/util/hash/HASH<i32>
+          (call $~lib/util/hash/BUCKET_HASH<i32>
            (local.get $oldEntryKey)
           )
           (local.get $newBucketsMask)
@@ -11319,7 +11388,7 @@
   (local $4 i32)
   (local $bucketPtrBase i32)
   (local.set $hashCode
-   (call $~lib/util/hash/HASH<i32>
+   (call $~lib/util/hash/BUCKET_HASH<i32>
     (local.get $key)
    )
   )
@@ -11858,7 +11927,7 @@
      (local.get $this)
     )
     (local.get $key)
-    (call $~lib/util/hash/HASH<i32>
+    (call $~lib/util/hash/BUCKET_HASH<i32>
      (local.get $key)
     )
    )
@@ -12719,6 +12788,16 @@
    )
   )
  )
+ (func $~lib/util/hash/BUCKET_HASH<u32> (param $key i32) (result i32)
+  (drop
+   (i32.const 0)
+  )
+  (return
+   (call $~lib/util/hash/HASH<u32>
+    (local.get $key)
+   )
+  )
+ )
  (func $~lib/set/Set<u32>#get:buckets (param $this i32) (result i32)
   (i32.load
    (local.get $this)
@@ -12826,7 +12905,7 @@
       (local.get $this)
      )
      (local.get $key)
-     (call $~lib/util/hash/HASH<u32>
+     (call $~lib/util/hash/BUCKET_HASH<u32>
       (local.get $key)
      )
     )
@@ -12990,7 +13069,7 @@
         )
         (local.set $newBucketIndex
          (i32.and
-          (call $~lib/util/hash/HASH<u32>
+          (call $~lib/util/hash/BUCKET_HASH<u32>
            (local.get $oldEntryKey)
           )
           (local.get $newBucketsMask)
@@ -13085,7 +13164,7 @@
   (local $4 i32)
   (local $bucketPtrBase i32)
   (local.set $hashCode
-   (call $~lib/util/hash/HASH<u32>
+   (call $~lib/util/hash/BUCKET_HASH<u32>
     (local.get $key)
    )
   )
@@ -13624,7 +13703,7 @@
      (local.get $this)
     )
     (local.get $key)
-    (call $~lib/util/hash/HASH<u32>
+    (call $~lib/util/hash/BUCKET_HASH<u32>
      (local.get $key)
     )
    )
@@ -14587,6 +14666,16 @@
    )
   )
  )
+ (func $~lib/util/hash/BUCKET_HASH<i64> (param $key i64) (result i32)
+  (drop
+   (i32.const 0)
+  )
+  (return
+   (call $~lib/util/hash/HASH<i64>
+    (local.get $key)
+   )
+  )
+ )
  (func $~lib/set/Set<i64>#get:buckets (param $this i32) (result i32)
   (i32.load
    (local.get $this)
@@ -14694,7 +14783,7 @@
       (local.get $this)
      )
      (local.get $key)
-     (call $~lib/util/hash/HASH<i64>
+     (call $~lib/util/hash/BUCKET_HASH<i64>
       (local.get $key)
      )
     )
@@ -14858,7 +14947,7 @@
         )
         (local.set $newBucketIndex
          (i32.and
-          (call $~lib/util/hash/HASH<i64>
+          (call $~lib/util/hash/BUCKET_HASH<i64>
            (local.get $oldEntryKey)
           )
           (local.get $newBucketsMask)
@@ -14953,7 +15042,7 @@
   (local $4 i32)
   (local $bucketPtrBase i32)
   (local.set $hashCode
-   (call $~lib/util/hash/HASH<i64>
+   (call $~lib/util/hash/BUCKET_HASH<i64>
     (local.get $key)
    )
   )
@@ -15492,7 +15581,7 @@
      (local.get $this)
     )
     (local.get $key)
-    (call $~lib/util/hash/HASH<i64>
+    (call $~lib/util/hash/BUCKET_HASH<i64>
      (local.get $key)
     )
    )
@@ -16358,6 +16447,16 @@
    )
   )
  )
+ (func $~lib/util/hash/BUCKET_HASH<u64> (param $key i64) (result i32)
+  (drop
+   (i32.const 0)
+  )
+  (return
+   (call $~lib/util/hash/HASH<u64>
+    (local.get $key)
+   )
+  )
+ )
  (func $~lib/set/Set<u64>#get:buckets (param $this i32) (result i32)
   (i32.load
    (local.get $this)
@@ -16465,7 +16564,7 @@
       (local.get $this)
      )
      (local.get $key)
-     (call $~lib/util/hash/HASH<u64>
+     (call $~lib/util/hash/BUCKET_HASH<u64>
       (local.get $key)
      )
     )
@@ -16629,7 +16728,7 @@
         )
         (local.set $newBucketIndex
          (i32.and
-          (call $~lib/util/hash/HASH<u64>
+          (call $~lib/util/hash/BUCKET_HASH<u64>
            (local.get $oldEntryKey)
           )
           (local.get $newBucketsMask)
@@ -16724,7 +16823,7 @@
   (local $4 i32)
   (local $bucketPtrBase i32)
   (local.set $hashCode
-   (call $~lib/util/hash/HASH<u64>
+   (call $~lib/util/hash/BUCKET_HASH<u64>
     (local.get $key)
    )
   )
@@ -17263,7 +17362,7 @@
      (local.get $this)
     )
     (local.get $key)
-    (call $~lib/util/hash/HASH<u64>
+    (call $~lib/util/hash/BUCKET_HASH<u64>
      (local.get $key)
     )
    )
@@ -18126,6 +18225,16 @@
    )
   )
  )
+ (func $~lib/util/hash/BUCKET_HASH<f32> (param $key f32) (result i32)
+  (drop
+   (i32.const 0)
+  )
+  (return
+   (call $~lib/util/hash/HASH<f32>
+    (local.get $key)
+   )
+  )
+ )
  (func $~lib/set/Set<f32>#get:buckets (param $this i32) (result i32)
   (i32.load
    (local.get $this)
@@ -18233,7 +18342,7 @@
       (local.get $this)
      )
      (local.get $key)
-     (call $~lib/util/hash/HASH<f32>
+     (call $~lib/util/hash/BUCKET_HASH<f32>
       (local.get $key)
      )
     )
@@ -18397,7 +18506,7 @@
         )
         (local.set $newBucketIndex
          (i32.and
-          (call $~lib/util/hash/HASH<f32>
+          (call $~lib/util/hash/BUCKET_HASH<f32>
            (local.get $oldEntryKey)
           )
           (local.get $newBucketsMask)
@@ -18492,7 +18601,7 @@
   (local $4 i32)
   (local $bucketPtrBase i32)
   (local.set $hashCode
-   (call $~lib/util/hash/HASH<f32>
+   (call $~lib/util/hash/BUCKET_HASH<f32>
     (local.get $key)
    )
   )
@@ -19031,7 +19140,7 @@
      (local.get $this)
     )
     (local.get $key)
-    (call $~lib/util/hash/HASH<f32>
+    (call $~lib/util/hash/BUCKET_HASH<f32>
      (local.get $key)
     )
    )
@@ -19899,6 +20008,16 @@
    )
   )
  )
+ (func $~lib/util/hash/BUCKET_HASH<f64> (param $key f64) (result i32)
+  (drop
+   (i32.const 0)
+  )
+  (return
+   (call $~lib/util/hash/HASH<f64>
+    (local.get $key)
+   )
+  )
+ )
  (func $~lib/set/Set<f64>#get:buckets (param $this i32) (result i32)
   (i32.load
    (local.get $this)
@@ -20006,7 +20125,7 @@
       (local.get $this)
      )
      (local.get $key)
-     (call $~lib/util/hash/HASH<f64>
+     (call $~lib/util/hash/BUCKET_HASH<f64>
       (local.get $key)
      )
     )
@@ -20170,7 +20289,7 @@
         )
         (local.set $newBucketIndex
          (i32.and
-          (call $~lib/util/hash/HASH<f64>
+          (call $~lib/util/hash/BUCKET_HASH<f64>
            (local.get $oldEntryKey)
           )
           (local.get $newBucketsMask)
@@ -20265,7 +20384,7 @@
   (local $4 i32)
   (local $bucketPtrBase i32)
   (local.set $hashCode
-   (call $~lib/util/hash/HASH<f64>
+   (call $~lib/util/hash/BUCKET_HASH<f64>
     (local.get $key)
    )
   )
@@ -20804,7 +20923,7 @@
      (local.get $this)
     )
     (local.get $key)
-    (call $~lib/util/hash/HASH<f64>
+    (call $~lib/util/hash/BUCKET_HASH<f64>
      (local.get $key)
     )
    )

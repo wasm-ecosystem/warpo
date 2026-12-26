@@ -2201,7 +2201,7 @@
   if
    i32.const 352
    i32.const 416
-   i32.const 255
+   i32.const 256
    i32.const 31
    call $~lib/builtins/abort
    unreachable
@@ -2684,7 +2684,7 @@
    if
     i32.const 0
     i32.const 416
-    i32.const 291
+    i32.const 293
     i32.const 14
     call $~lib/builtins/abort
     unreachable
@@ -5833,6 +5833,18 @@
   i32.sub
   i32.le_u
   if
+   local.get $2
+   i32.load offset=12
+   i32.const 2
+   i32.eq
+   if
+    local.get $2
+    local.get $2
+    i32.load offset=4
+    i32.const 3
+    i32.and
+    i32.store offset=4
+   end
    local.get $2
    local.get $1
    i32.store offset=16

@@ -1258,7 +1258,7 @@
   if
    i32.const 144
    i32.const 208
-   i32.const 255
+   i32.const 256
    i32.const 31
    call $~lib/builtins/abort
    unreachable
@@ -1650,7 +1650,7 @@
    if
     i32.const 0
     i32.const 208
-    i32.const 291
+    i32.const 293
     i32.const 14
     call $~lib/builtins/abort
     unreachable
@@ -2287,10 +2287,11 @@
  )
  (func $~lib/array/ensureCapacity (param $0 i32) (param $1 i32) (param $2 i32) (param $3 i32)
   (local $4 i32)
+  (local $5 i32)
   local.get $1
   local.get $0
   i32.load offset=8
-  local.tee $4
+  local.tee $5
   local.get $2
   i32.shr_u
   i32.gt_u
@@ -2319,31 +2320,31 @@
    local.set $1
    local.get $0
    i32.load
-   local.tee $2
+   local.tee $4
    block $__inlined_func$~lib/rt/itcms/__renew$4 (result i32)
     local.get $3
     if
      i32.const 1073741820
-     local.get $4
+     local.get $5
      i32.const 1
      i32.shl
-     local.tee $3
-     local.get $3
+     local.tee $2
+     local.get $2
      i32.const 1073741820
      i32.ge_u
      select
-     local.tee $3
+     local.tee $2
      local.get $1
      local.get $1
-     local.get $3
+     local.get $2
      i32.lt_u
      select
      local.set $1
     end
-    local.get $2
+    local.get $4
     i32.const 20
     i32.sub
-    local.tee $3
+    local.tee $2
     i32.load
     i32.const -4
     i32.and
@@ -2352,20 +2353,32 @@
     local.get $1
     i32.ge_u
     if
-     local.get $3
+     local.get $2
+     i32.load offset=12
+     i32.const 2
+     i32.eq
+     if
+      local.get $2
+      local.get $2
+      i32.load offset=4
+      i32.const 3
+      i32.and
+      i32.store offset=4
+     end
+     local.get $2
      local.get $1
      i32.store offset=16
-     local.get $2
+     local.get $4
      br $__inlined_func$~lib/rt/itcms/__renew$4
     end
     local.get $1
-    local.get $3
+    local.get $2
     i32.load offset=12
     call $~lib/rt/itcms/__new
-    local.tee $4
-    local.get $2
+    local.tee $3
+    local.get $4
     local.get $1
-    local.get $3
+    local.get $2
     i32.load offset=16
     local.tee $2
     local.get $1
@@ -2373,7 +2386,7 @@
     i32.lt_u
     select
     memory.copy
-    local.get $4
+    local.get $3
    end
    local.tee $2
    i32.ne
