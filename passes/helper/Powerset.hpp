@@ -27,8 +27,6 @@
 
 namespace warpo::passes {
 
-using std::size_t;
-
 // Represents a powerset lattice constructed from a finite set of consecutive
 // integers from 0 to n which can be represented by a bitvector. Set elements
 // are represented by FiniteIntPowersetLattice::Element, which represents
