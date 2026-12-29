@@ -14,6 +14,7 @@
 #include "AdvancedInlining.hpp"
 #include "GC/FastLower.hpp"
 #include "GC/OptLower.hpp"
+#include "InlinedDecoratorLower.hpp"
 #include "binaryen-c.h"
 #include "helper/ToString.hpp"
 #include "pass.h"
@@ -46,6 +47,7 @@ std::string passes::runOnWatForTest(AsModule const &m, std::regex const &targetF
     fmt::println("Do not allow to enable FastLower and OptLower at the same time");
     std::terminate();
   }
+  passRunner.add(std::unique_ptr<wasm::Pass>{createInlinedDecoratorLower(m.forceInlineHints_)});
   if (EnableGCOptLowerPassForTesting.get())
     passRunner.add(std::unique_ptr<wasm::Pass>{new passes::gc::OptLower(&m.variableInfo_)});
   if (EnableGCFastLowerPassForTesting.get())
