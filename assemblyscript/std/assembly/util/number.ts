@@ -800,7 +800,7 @@ export function itoa_buffered<T extends number>(buffer: usize, value: T): u32 {
               ((<u64>(CharCode._0 + 2)) << 32) |
               ((<u64>(CharCode._0 + 7)) << 48)
           ); // -327
-          store<u32>(buffer + 8, ((CharCode._0 + 6) << 0) | ((CharCode._0 + 8) << 16)); // 68
+          store<u32>(buffer, ((CharCode._0 + 6) << 0) | ((CharCode._0 + 8) << 16), 8); // 68
           return 6;
         }
       }

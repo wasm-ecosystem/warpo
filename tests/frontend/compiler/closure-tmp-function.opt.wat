@@ -1599,10 +1599,8 @@
   i32.const 1
   i32.store
   local.get $1
-  i32.const 4
-  i32.add
   local.get $0
-  i32.store
+  i32.store offset=4
   local.get $1
  )
  (func $closure-tmp-function/foo (result i32)

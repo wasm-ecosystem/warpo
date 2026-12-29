@@ -12,16 +12,16 @@ export function memcpy(dest: usize, src: usize, n: usize): void {
   if ((dest & 3) == 0) {
     while (n >= 16) {
       store<u32>(dest, load<u32>(src));
-      store<u32>(dest + 4, load<u32>(src + 4));
-      store<u32>(dest + 8, load<u32>(src + 8));
-      store<u32>(dest + 12, load<u32>(src + 12));
+      store<u32>(dest, load<u32>(src, 4), 4);
+      store<u32>(dest, load<u32>(src, 8), 8);
+      store<u32>(dest, load<u32>(src, 12), 12);
       src += 16;
       dest += 16;
       n -= 16;
     }
     if (n & 8) {
       store<u32>(dest, load<u32>(src));
-      store<u32>(dest + 4, load<u32>(src + 4));
+      store<u32>(dest, load<u32>(src, 4), 4);
       dest += 8;
       src += 8;
     }
@@ -55,14 +55,14 @@ export function memcpy(dest: usize, src: usize, n: usize): void {
         store<u8>(dest++, load<u8>(src++));
         n -= 3;
         while (n >= 17) {
-          x = load<u32>(src + 1);
+          x = load<u32>(src, 1);
           store<u32>(dest, (w >> 24) | (x << 8));
-          w = load<u32>(src + 5);
-          store<u32>(dest + 4, (x >> 24) | (w << 8));
-          x = load<u32>(src + 9);
-          store<u32>(dest + 8, (w >> 24) | (x << 8));
-          w = load<u32>(src + 13);
-          store<u32>(dest + 12, (x >> 24) | (w << 8));
+          w = load<u32>(src, 5);
+          store<u32>(dest, (x >> 24) | (w << 8), 4);
+          x = load<u32>(src, 9);
+          store<u32>(dest, (w >> 24) | (x << 8), 8);
+          w = load<u32>(src, 13);
+          store<u32>(dest, (x >> 24) | (w << 8), 12);
           src += 16;
           dest += 16;
           n -= 16;
@@ -75,14 +75,14 @@ export function memcpy(dest: usize, src: usize, n: usize): void {
         store<u8>(dest++, load<u8>(src++));
         n -= 2;
         while (n >= 18) {
-          x = load<u32>(src + 2);
+          x = load<u32>(src, 2);
           store<u32>(dest, (w >> 16) | (x << 16));
-          w = load<u32>(src + 6);
-          store<u32>(dest + 4, (x >> 16) | (w << 16));
-          x = load<u32>(src + 10);
-          store<u32>(dest + 8, (w >> 16) | (x << 16));
-          w = load<u32>(src + 14);
-          store<u32>(dest + 12, (x >> 16) | (w << 16));
+          w = load<u32>(src, 6);
+          store<u32>(dest, (x >> 16) | (w << 16), 4);
+          x = load<u32>(src, 10);
+          store<u32>(dest, (w >> 16) | (x << 16), 8);
+          w = load<u32>(src, 14);
+          store<u32>(dest, (x >> 16) | (w << 16), 12);
           src += 16;
           dest += 16;
           n -= 16;
@@ -94,14 +94,14 @@ export function memcpy(dest: usize, src: usize, n: usize): void {
         store<u8>(dest++, load<u8>(src++));
         n -= 1;
         while (n >= 19) {
-          x = load<u32>(src + 3);
+          x = load<u32>(src, 3);
           store<u32>(dest, (w >> 8) | (x << 24));
-          w = load<u32>(src + 7);
-          store<u32>(dest + 4, (x >> 8) | (w << 24));
-          x = load<u32>(src + 11);
-          store<u32>(dest + 8, (w >> 8) | (x << 24));
-          w = load<u32>(src + 15);
-          store<u32>(dest + 12, (x >> 8) | (w << 24));
+          w = load<u32>(src, 7);
+          store<u32>(dest, (x >> 8) | (w << 24), 4);
+          x = load<u32>(src, 11);
+          store<u32>(dest, (w >> 8) | (x << 24), 8);
+          w = load<u32>(src, 15);
+          store<u32>(dest, (x >> 8) | (w << 24), 12);
           src += 16;
           dest += 16;
           n -= 16;

@@ -10771,10 +10771,8 @@
     i64.const 15481338470793261
     i64.store
     local.get $0
-    i32.const 8
-    i32.add
     i32.const 3670070
-    i32.store
+    i32.store offset=8
     i32.const 6
     return
    end
