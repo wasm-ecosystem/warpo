@@ -52161,11 +52161,8 @@
          )
         )
        )
-       (i32.store
-        (i32.add
-         (local.get $buffer)
-         (i32.const 8)
-        )
+       (i32.store offset=8
+        (local.get $buffer)
         (i32.or
          (i32.shl
           (i32.add

@@ -3409,11 +3409,8 @@
    (local.get $ptr)
    (local.get $functionIdnex)
   )
-  (i32.store
-   (i32.add
-    (local.get $ptr)
-    (i32.const 4)
-   )
+  (i32.store offset=4
+   (local.get $ptr)
    (local.get $env)
   )
   (return

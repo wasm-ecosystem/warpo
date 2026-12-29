@@ -1714,10 +1714,8 @@
   i32.const 1
   i32.store
   local.get $0
-  i32.const 4
-  i32.add
   local.get $1
-  i32.store
+  i32.store offset=4
   local.get $0
   i32.load offset=4
   global.set $~lib/rt/closure/env
@@ -1757,10 +1755,8 @@
   i32.const 2
   i32.store
   local.get $0
-  i32.const 4
-  i32.add
   local.get $1
-  i32.store
+  i32.store offset=4
   local.get $0
   i32.load offset=4
   global.set $~lib/rt/closure/env

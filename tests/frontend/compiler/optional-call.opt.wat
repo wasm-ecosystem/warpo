@@ -1957,10 +1957,8 @@
    i32.const 2
    i32.store
    local.get $1
-   i32.const 4
-   i32.add
    local.get $0
-   i32.store
+   i32.store offset=4
    global.get $~lib/memory/__stack_pointer
    i32.const 4
    i32.add
