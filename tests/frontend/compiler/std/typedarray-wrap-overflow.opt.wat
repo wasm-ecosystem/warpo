@@ -7,18 +7,18 @@
  (type $5 (func (param i32 i32 i32)))
  (type $6 (func (param i32 i32 i64)))
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
- (global $~lib/rt/itcms/toSpace (mut i32) (i32.const 0))
+ (global $~lib/memory/__stack_pointer (mut i32) (i32.const 33384))
  (global $~lib/rt/itcms/total (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/threshold (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/state (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/visitCount (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/pinSpace (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/iter (mut i32) (i32.const 0))
+ (global $~lib/rt/itcms/toSpace (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/white (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/fromSpace (mut i32) (i32.const 0))
  (global $~lib/rt/tlsf/ROOT (mut i32) (i32.const 0))
  (global $std/typedarray-wrap-overflow/buffer (mut i32) (i32.const 0))
- (global $~lib/memory/__stack_pointer (mut i32) (i32.const 33384))
  (memory $0 1)
  (data $0 (i32.const 12) ",")
  (data $0.1 (i32.const 24) "\02\00\00\00\1c\00\00\00I\00n\00v\00a\00l\00i\00d\00 \00l\00e\00n\00g\00t\00h\00<")
@@ -131,7 +131,7 @@
    end
    global.set $~lib/rt/itcms/iter
   end
-  block $__inlined_func$~lib/rt/itcms/Object#unlink$36
+  block $__inlined_func$~lib/rt/itcms/Object#unlink$39
    local.get $0
    i32.load offset=4
    i32.const -4
@@ -155,7 +155,7 @@
      call $~lib/builtins/abort
      unreachable
     end
-    br $__inlined_func$~lib/rt/itcms/Object#unlink$36
+    br $__inlined_func$~lib/rt/itcms/Object#unlink$39
    end
    local.get $0
    i32.load offset=8
@@ -990,7 +990,7 @@
     local.set $2
     loop $do-loop|0
      local.get $2
-     block $__inlined_func$~lib/rt/itcms/step$40 (result i32)
+     block $__inlined_func$~lib/rt/itcms/step$44 (result i32)
       block $break|0
        block $case2|0
         block $case1|0
@@ -1006,7 +1006,7 @@
          global.get $~lib/rt/itcms/toSpace
          global.set $~lib/rt/itcms/iter
          global.get $~lib/rt/itcms/visitCount
-         br $__inlined_func$~lib/rt/itcms/step$40
+         br $__inlined_func$~lib/rt/itcms/step$44
         end
         global.get $~lib/rt/itcms/white
         i32.eqz
@@ -1045,7 +1045,7 @@
            i32.add
            call $~lib/rt/__visit_members
            global.get $~lib/rt/itcms/visitCount
-           br $__inlined_func$~lib/rt/itcms/step$40
+           br $__inlined_func$~lib/rt/itcms/step$44
           end
           local.get $2
           i32.load offset=4
@@ -1137,7 +1137,7 @@
          global.set $~lib/rt/itcms/state
         end
         global.get $~lib/rt/itcms/visitCount
-        br $__inlined_func$~lib/rt/itcms/step$40
+        br $__inlined_func$~lib/rt/itcms/step$44
        end
        global.get $~lib/rt/itcms/iter
        local.tee $2
@@ -1236,7 +1236,7 @@
          end
         end
         i32.const 10
-        br $__inlined_func$~lib/rt/itcms/step$40
+        br $__inlined_func$~lib/rt/itcms/step$44
        end
        global.get $~lib/rt/itcms/toSpace
        global.get $~lib/rt/itcms/toSpace
@@ -1592,8 +1592,24 @@
   global.get $~lib/memory/__stack_pointer
   global.get $std/typedarray-wrap-overflow/buffer
   i32.store align=1
+  global.get $~lib/memory/__stack_pointer
+  i32.const 4
+  i32.sub
+  global.set $~lib/memory/__stack_pointer
+  global.get $~lib/memory/__stack_pointer
+  i32.const 0
+  i32.store align=1
+  global.get $~lib/memory/__stack_pointer
+  i32.const 616
+  i32.lt_s
+  if
+   unreachable
+  end
+  global.get $~lib/memory/__stack_pointer
   global.get $std/typedarray-wrap-overflow/buffer
   local.tee $0
+  i32.store align=1
+  local.get $0
   i32.const 20
   i32.sub
   i32.load offset=16
@@ -1669,6 +1685,10 @@
   local.get $1
   local.get $0
   i32.store offset=4
+  global.get $~lib/memory/__stack_pointer
+  i32.const 4
+  i32.add
+  global.set $~lib/memory/__stack_pointer
   global.get $~lib/memory/__stack_pointer
   i32.const 4
   i32.add

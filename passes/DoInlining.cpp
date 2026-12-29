@@ -15,6 +15,7 @@
 #include <cassert>
 
 #include "DoInlining.hpp"
+#include "GC/GCInfo.hpp"
 #include "ir/branch-utils.h"
 #include "ir/drop.h"
 #include "ir/literal-utils.h"
@@ -159,6 +160,13 @@ struct Updater final : public wasm::TryDepthWalker<Updater> {
   }
 };
 
+static wasm::Expression *makeParamSet(wasm::Builder &builder, wasm::Index localIndex, wasm::Expression *value) {
+  if (wasm::Call *const stackRoot = value->dynCast<wasm::Call>();
+      stackRoot != nullptr && stackRoot->target == gc::FnTmpToStack)
+    stackRoot->target = gc::FnLocalToStack;
+  return builder.makeLocalSet(localIndex, value);
+}
+
 // Core inlining logic. Modifies the outside function (adding locals as
 // needed) by copying the inlined code into it.
 static void doCodeInlining(wasm::Module *module, wasm::Function *into, const InliningAction &action,
@@ -247,7 +255,7 @@ static void doCodeInlining(wasm::Module *module, wasm::Function *into, const Inl
     if (numParams != 0U) {
       auto *branchBlock = builder.makeBlock();
       for (wasm::Index i = 0; i < numParams; i++) {
-        branchBlock->list.push_back(builder.makeLocalSet(updater.localMapping[i], call->operands[i]));
+        branchBlock->list.push_back(makeParamSet(builder, updater.localMapping[i], call->operands[i]));
       }
       branchBlock->list.push_back(builder.makeBreak(bodyName));
       branchBlock->finalize(wasm::Type::unreachable);
@@ -258,7 +266,7 @@ static void doCodeInlining(wasm::Module *module, wasm::Function *into, const Inl
   } else {
     // Assign the operands into the params
     for (wasm::Index i = 0; i < from->getParams().size(); i++) {
-      block->list.push_back(builder.makeLocalSet(updater.localMapping[i], call->operands[i]));
+      block->list.push_back(makeParamSet(builder, updater.localMapping[i], call->operands[i]));
     }
     // Zero out the vars (as we may be in a loop, and may depend on their
     // zero-init value

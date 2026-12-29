@@ -34,9 +34,10 @@ struct CallReplacer : public wasm::PostWalker<CallReplacer> {
       : module_(module), variableInfo_(variableInfo) {}
 
   void visitCall(wasm::Call *expr) {
+    if (expr->target != FnTmpToStack && expr->target != FnLocalToStack)
+      return;
     using namespace matcher;
-    auto match = isCall(call::callee(FnTmpToStack), call::operands(has(1)),
-                        call::operands(at(0, isGlobalGet().bind("global.get"))));
+    auto match = isCall(call::operands(has(1)), call::operands(at(0, isGlobalGet().bind("global.get"))));
     Context ctx{};
     if (!match(*expr, ctx))
       return;
@@ -46,7 +47,7 @@ struct CallReplacer : public wasm::PostWalker<CallReplacer> {
       return;
     if (support::isDebug(PASS_NAME, getFunction()->name.view()))
       fmt::println("[" PASS_NAME "] in fn '{}' remove call ${} for global.get ${}", getFunction()->name.view(),
-                   FnTmpToStack, globalGet->name.view());
+                   expr->target.view(), globalGet->name.view());
     replaceCurrent(expr->operands[0]);
   }
 };
