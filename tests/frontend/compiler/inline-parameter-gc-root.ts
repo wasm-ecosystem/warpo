@@ -10,4 +10,4 @@ function readAfterCollect(value: Box): i32 {
   return value.value;
 }
 
-readAfterCollect(new Box());
+assert(readAfterCollect(new Box()) != 0);

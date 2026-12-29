@@ -28,7 +28,9 @@
  (data $5.1 (i32.const 280) "\02\00\00\00\14\00\00\00~\00l\00i\00b\00/\00r\00t\00.\00t\00s")
  (data $7 (i32.const 348) "<")
  (data $7.1 (i32.const 360) "\02\00\00\00\1e\00\00\00~\00l\00i\00b\00/\00r\00t\00/\00t\00l\00s\00f\00.\00t\00s")
- (data $8 (i32.const 416) "\05\00\00\00 \00\00\00 \00\00\00 \00\00\00\00\00\00\00 ")
+ (data $8 (i32.const 412) "L")
+ (data $8.1 (i32.const 424) "\02\00\00\006\00\00\00i\00n\00l\00i\00n\00e\00-\00p\00a\00r\00a\00m\00e\00t\00e\00r\00-\00g\00c\00-\00r\00o\00o\00t\00.\00t\00s")
+ (data $9 (i32.const 496) "\05\00\00\00 \00\00\00 \00\00\00 \00\00\00\00\00\00\00 ")
  (export "memory" (memory $0))
  (start $~start)
  (func $~lib/rt/itcms/visitRoots
@@ -628,10 +630,10 @@
   if
    unreachable
   end
-  i32.const 33216
+  i32.const 33296
   i32.const 0
   i32.store
-  i32.const 34784
+  i32.const 34864
   i32.const 0
   i32.store
   i32.const 0
@@ -644,7 +646,7 @@
     local.get $0
     i32.const 2
     i32.shl
-    i32.const 33216
+    i32.const 33296
     i32.add
     i32.const 0
     i32.store offset=4
@@ -662,7 +664,7 @@
       i32.add
       i32.const 2
       i32.shl
-      i32.const 33216
+      i32.const 33296
       i32.add
       i32.const 0
       i32.store offset=96
@@ -680,14 +682,14 @@
     br $for-loop|0
    end
   end
-  i32.const 33216
-  i32.const 34788
+  i32.const 33296
+  i32.const 34868
   memory.size
   i64.extend_i32_s
   i64.const 16
   i64.shl
   call $~lib/rt/tlsf/addMemory
-  i32.const 33216
+  i32.const 33296
   global.set $~lib/rt/tlsf/ROOT
  )
  (func $~lib/rt/itcms/step (result i32)
@@ -847,7 +849,7 @@
      unreachable
     end
     local.get $0
-    i32.const 33208
+    i32.const 33288
     i32.lt_u
     if
      local.get $0
@@ -877,7 +879,7 @@
      i32.const 4
      i32.add
      local.tee $1
-     i32.const 33208
+     i32.const 33288
      i32.ge_u
      if
       global.get $~lib/rt/tlsf/ROOT
@@ -1052,7 +1054,7 @@
         i32.load offset=8
         i32.eqz
         local.get $0
-        i32.const 33208
+        i32.const 33288
         i32.lt_u
         i32.and
         i32.eqz
@@ -1101,7 +1103,7 @@
        i32.const 1
       else
        local.get $0
-       i32.const 416
+       i32.const 496
        i32.load
        i32.gt_u
        if
@@ -1115,7 +1117,7 @@
        local.get $0
        i32.const 2
        i32.shl
-       i32.const 420
+       i32.const 500
        i32.add
        i32.load
        i32.const 32
@@ -1148,7 +1150,7 @@
   memory.size
   i32.const 16
   i32.shl
-  i32.const 33208
+  i32.const 33288
   i32.sub
   i32.const 1
   i32.shr_u
@@ -1416,5 +1418,16 @@
   i32.const 1024
   i32.add
   global.set $~lib/rt/itcms/threshold
+  local.get $0
+  i32.load
+  i32.eqz
+  if
+   i32.const 0
+   i32.const 432
+   i32.const 13
+   i32.const 1
+   call $~lib/builtins/abort
+   unreachable
+  end
  )
 )

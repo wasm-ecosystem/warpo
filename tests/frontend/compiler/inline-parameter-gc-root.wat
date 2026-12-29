@@ -25,10 +25,10 @@
  (global $~lib/rt/itcms/fromSpace (mut i32) (i32.const 0))
  (global $~lib/rt/tlsf/ROOT (mut i32) (i32.const 0))
  (global $~lib/native/ASC_LOW_MEMORY_LIMIT i32 (i32.const 0))
- (global $~lib/rt/__rtti_base i32 (i32.const 416))
- (global $~lib/memory/__data_end i32 (i32.const 440))
- (global $~lib/memory/__stack_pointer (mut i32) (i32.const 33208))
- (global $~lib/memory/__heap_base i32 (i32.const 33208))
+ (global $~lib/rt/__rtti_base i32 (i32.const 496))
+ (global $~lib/memory/__data_end i32 (i32.const 520))
+ (global $~lib/memory/__stack_pointer (mut i32) (i32.const 33288))
+ (global $~lib/memory/__heap_base i32 (i32.const 33288))
  (memory $0 1)
  (data $0 (i32.const 12) "<\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00(\00\00\00A\00l\00l\00o\00c\00a\00t\00i\00o\00n\00 \00t\00o\00o\00 \00l\00a\00r\00g\00e\00\00\00\00\00")
  (data $1 (i32.const 76) "<\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00 \00\00\00~\00l\00i\00b\00/\00r\00t\00/\00i\00t\00c\00m\00s\00.\00t\00s\00\00\00\00\00\00\00\00\00\00\00\00\00")
@@ -38,7 +38,8 @@
  (data $5 (i32.const 268) ",\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\14\00\00\00~\00l\00i\00b\00/\00r\00t\00.\00t\00s\00\00\00\00\00\00\00\00\00")
  (data $6 (i32.const 320) "\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
  (data $7 (i32.const 348) "<\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\1e\00\00\00~\00l\00i\00b\00/\00r\00t\00/\00t\00l\00s\00f\00.\00t\00s\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00")
- (data $8 (i32.const 416) "\05\00\00\00 \00\00\00 \00\00\00 \00\00\00\00\00\00\00 \00\00\00")
+ (data $8 (i32.const 412) "L\00\00\00\00\00\00\00\00\00\00\00\02\00\00\006\00\00\00i\00n\00l\00i\00n\00e\00-\00p\00a\00r\00a\00m\00e\00t\00e\00r\00-\00g\00c\00-\00r\00o\00o\00t\00.\00t\00s\00\00\00\00\00\00\00")
+ (data $9 (i32.const 496) "\05\00\00\00 \00\00\00 \00\00\00 \00\00\00\00\00\00\00 \00\00\00")
  (table $0 1 1 funcref)
  (elem $0 (i32.const 1))
  (export "memory" (memory $0))
@@ -3061,18 +3062,32 @@
     (i32.const 320)
    )
   )
-  (drop
-   (call $inline-parameter-gc-root/readAfterCollect
-    (call $~lib/rt/__tmptostack
-     (call $inline-parameter-gc-root/Box#constructor
+  (if
+   (i32.eqz
+    (i32.ne
+     (call $inline-parameter-gc-root/readAfterCollect
       (call $~lib/rt/__tmptostack
-       (call $~lib/rt/itcms/__new
-        (i32.const 4)
-        (i32.const 4)
+       (call $inline-parameter-gc-root/Box#constructor
+        (call $~lib/rt/__tmptostack
+         (call $~lib/rt/itcms/__new
+          (i32.const 4)
+          (i32.const 4)
+         )
+        )
        )
       )
      )
+     (i32.const 0)
     )
+   )
+   (then
+    (call $~lib/builtins/abort
+     (i32.const 0)
+     (i32.const 432)
+     (i32.const 13)
+     (i32.const 1)
+    )
+    (unreachable)
    )
   )
  )
