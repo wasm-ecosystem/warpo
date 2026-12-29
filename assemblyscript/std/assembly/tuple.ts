@@ -9,19 +9,6 @@ import { OBJECT, TOTAL_OVERHEAD } from "rt/common";
   // 0 = non-reference
   // 1 = reference
 
-  private __get<T>(offset: usize): T {
-    const elementPtr = changetype<usize>(this) + offset;
-    return load<T>(elementPtr);
-  }
-
-  private __set<T>(offset: usize, value: T): void {
-    const elementPtr = changetype<usize>(this) + offset;
-    store<T>(elementPtr, value);
-    if (isReference<T>()) {
-      __link(changetype<usize>(this), changetype<usize>(value), false);
-    }
-  }
-
   // RT integration
   private __visit(cookie: u32): void {
     const rtSize = <usize>changetype<OBJECT>(changetype<usize>(this) - TOTAL_OVERHEAD).rtSize;

@@ -152,7 +152,7 @@
    end
    global.set $~lib/rt/itcms/iter
   end
-  block $__inlined_func$~lib/rt/itcms/Object#unlink$43
+  block $__inlined_func$~lib/rt/itcms/Object#unlink$38
    local.get $0
    i32.load offset=4
    i32.const -4
@@ -176,7 +176,7 @@
      call $~lib/builtins/abort
      unreachable
     end
-    br $__inlined_func$~lib/rt/itcms/Object#unlink$43
+    br $__inlined_func$~lib/rt/itcms/Object#unlink$38
    end
    local.get $0
    i32.load offset=8
@@ -1594,10 +1594,8 @@
   i32.const 5
   call $~lib/rt/itcms/__new
   local.tee $0
-  i32.const 4
-  i32.add
   i64.const 1
-  i64.store
+  i64.store offset=4
   local.get $0
   global.get $~lib/rt/closure/env
   local.tee $1
@@ -1609,21 +1607,18 @@
   global.set $~lib/rt/closure/env
   local.get $0
   i32.load
-  i32.const 8
-  i32.add
-  i32.load
+  i32.load offset=8
   i32.load
  )
  (func $static-function-gc-roots/createObjectReader (param $0 i32) (result i32)
   (local $1 i32)
-  (local $2 i32)
   global.get $~lib/memory/__stack_pointer
-  i32.const 4
+  i32.const 8
   i32.sub
   global.set $~lib/memory/__stack_pointer
   global.get $~lib/memory/__stack_pointer
-  i32.const 0
-  i32.store align=1
+  i64.const 0
+  i64.store align=1
   global.get $~lib/memory/__stack_pointer
   i32.const 560
   i32.lt_s
@@ -1633,14 +1628,13 @@
   i32.const 20
   i32.const 5
   call $~lib/rt/itcms/__new
-  local.tee $1
-  i32.const 12
-  i32.add
-  i64.const 5
-  i64.store
+  local.set $1
   global.get $~lib/memory/__stack_pointer
   local.get $1
   i32.store align=1
+  local.get $1
+  i64.const 5
+  i64.store offset=12
   local.get $1
   i32.const 0
   i32.store
@@ -1648,19 +1642,17 @@
   i32.const 0
   call $~lib/rt/itcms/__link
   local.get $1
-  i32.const 4
-  i32.add
-  local.tee $2
   local.get $0
-  i32.store
+  i32.store offset=4
+  global.get $~lib/memory/__stack_pointer
   local.get $1
-  i32.const 8
-  i32.add
-  local.get $2
-  i32.load
+  i32.store offset=4 align=1
+  local.get $1
+  local.get $1
+  i32.load offset=4
   call $static-function-gc-roots/RootedValue#constructor@new
   local.tee $0
-  i32.store
+  i32.store offset=8
   local.get $1
   local.get $0
   call $~lib/rt/itcms/__link
@@ -1671,12 +1663,10 @@
   i32.const 2
   i32.store
   local.get $0
-  i32.const 4
-  i32.add
   local.get $1
-  i32.store
+  i32.store offset=4
   global.get $~lib/memory/__stack_pointer
-  i32.const 4
+  i32.const 8
   i32.add
   global.set $~lib/memory/__stack_pointer
   local.get $0

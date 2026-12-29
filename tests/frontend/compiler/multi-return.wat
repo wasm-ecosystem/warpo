@@ -2,21 +2,18 @@
  (type $0 (func (param i32) (result i32)))
  (type $1 (func (param i32 i32)))
  (type $2 (func (param i32)))
- (type $3 (func (param i32 i32 i32)))
- (type $4 (func (param i32 i32) (result i32)))
- (type $5 (func))
+ (type $3 (func))
+ (type $4 (func (param i32 i32 i32)))
+ (type $5 (func (param i32 i32) (result i32)))
  (type $6 (func (param i32 i32 i32 i32)))
  (type $7 (func (result i32)))
  (type $8 (func (result i32 i32)))
  (type $9 (func (param i32 i32 i32) (result i32)))
  (type $10 (func (param i32 i32 i64) (result i32)))
- (type $11 (func (param i32 i64) (result i32)))
  (import "env" "multi_return_api" (func $multi-return/multi_return_api (result i32 i32)))
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
  (import "as-builtin-fn" "~lib/rt/__localtostack" (func $~lib/rt/__localtostack (param i32) (result i32)))
  (import "as-builtin-fn" "~lib/rt/__tmptostack" (func $~lib/rt/__tmptostack (param i32) (result i32)))
- (global $~lib/shared/runtime/Runtime.Radical i32 (i32.const 1))
- (global $~lib/shared/runtime/Runtime.Incremental i32 (i32.const 2))
  (global $~lib/rt/itcms/total (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/threshold (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/state (mut i32) (i32.const 0))
@@ -25,6 +22,8 @@
  (global $~lib/rt/itcms/iter (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/toSpace (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/white (mut i32) (i32.const 0))
+ (global $~lib/shared/runtime/Runtime.Radical i32 (i32.const 1))
+ (global $~lib/shared/runtime/Runtime.Incremental i32 (i32.const 2))
  (global $~lib/rt/itcms/fromSpace (mut i32) (i32.const 0))
  (global $~lib/rt/tlsf/ROOT (mut i32) (i32.const 0))
  (global $~lib/native/ASC_LOW_MEMORY_LIMIT i32 (i32.const 0))
@@ -2912,62 +2911,6 @@
    (local.get $ptr)
   )
  )
- (func $~lib/rt/__newTuple (param $elementSize i32) (param $bitmap i64) (result i32)
-  (local $totalSize i32)
-  (local $ptr i32)
-  (local.set $totalSize
-   (i32.add
-    (local.get $elementSize)
-    (i32.const 8)
-   )
-  )
-  (local.set $ptr
-   (call $~lib/rt/itcms/__new
-    (local.get $totalSize)
-    (i32.const 4)
-   )
-  )
-  (i64.store
-   (i32.add
-    (local.get $ptr)
-    (local.get $elementSize)
-   )
-   (local.get $bitmap)
-  )
-  (return
-   (local.get $ptr)
-  )
- )
- (func $~lib/tuple/SmallTuple#__set<i32> (param $this i32) (param $offset i32) (param $value i32)
-  (local $elementPtr i32)
-  (local.set $elementPtr
-   (i32.add
-    (local.get $this)
-    (local.get $offset)
-   )
-  )
-  (i32.store
-   (local.get $elementPtr)
-   (local.get $value)
-  )
-  (drop
-   (i32.const 0)
-  )
- )
- (func $~lib/tuple/SmallTuple#__get<i32> (param $this i32) (param $offset i32) (result i32)
-  (local $elementPtr i32)
-  (local.set $elementPtr
-   (i32.add
-    (local.get $this)
-    (local.get $offset)
-   )
-  )
-  (return
-   (i32.load
-    (local.get $elementPtr)
-   )
-  )
- )
  (func $multi-return/testMultiReturnUnpack
   (local $0 (tuple i32 i32))
   (local $1 i32)
@@ -2980,28 +2923,29 @@
      (local.set $0
       (call $multi-return/multi_return_api)
      )
-     (local.set $1
-      (call $~lib/rt/__localtostack
-       (call $~lib/rt/__newTuple
-        (i32.const 8)
-        (i64.const 0)
+     (i64.store offset=8
+      (local.tee $1
+       (call $~lib/rt/__localtostack
+        (call $~lib/rt/itcms/__new
+         (i32.const 16)
+         (i32.const 4)
+        )
        )
       )
+      (i64.const 0)
      )
-     (call $~lib/tuple/SmallTuple#__set<i32>
+     (i32.store
       (call $~lib/rt/__tmptostack
        (local.get $1)
       )
-      (i32.const 0)
       (tuple.extract 2 0
        (local.get $0)
       )
      )
-     (call $~lib/tuple/SmallTuple#__set<i32>
+     (i32.store offset=4
       (call $~lib/rt/__tmptostack
        (local.get $1)
       )
-      (i32.const 4)
       (tuple.extract 2 1
        (local.get $0)
       )
@@ -3011,19 +2955,13 @@
    )
   )
   (local.set $firstValue
-   (call $~lib/tuple/SmallTuple#__get<i32>
-    (call $~lib/rt/__tmptostack
-     (local.get $2)
-    )
-    (i32.const 0)
+   (i32.load
+    (local.get $2)
    )
   )
   (local.set $secondValue
-   (call $~lib/tuple/SmallTuple#__get<i32>
-    (call $~lib/rt/__tmptostack
-     (local.get $2)
-    )
-    (i32.const 4)
+   (i32.load offset=4
+    (local.get $2)
    )
   )
   (if
@@ -3072,28 +3010,29 @@
      (local.set $0
       (call $multi-return/multi_return_api)
      )
-     (local.set $1
-      (call $~lib/rt/__localtostack
-       (call $~lib/rt/__newTuple
-        (i32.const 8)
-        (i64.const 0)
+     (i64.store offset=8
+      (local.tee $1
+       (call $~lib/rt/__localtostack
+        (call $~lib/rt/itcms/__new
+         (i32.const 16)
+         (i32.const 4)
+        )
        )
       )
+      (i64.const 0)
      )
-     (call $~lib/tuple/SmallTuple#__set<i32>
+     (i32.store
       (call $~lib/rt/__tmptostack
        (local.get $1)
       )
-      (i32.const 0)
       (tuple.extract 2 0
        (local.get $0)
       )
      )
-     (call $~lib/tuple/SmallTuple#__set<i32>
+     (i32.store offset=4
       (call $~lib/rt/__tmptostack
        (local.get $1)
       )
-      (i32.const 4)
       (tuple.extract 2 1
        (local.get $0)
       )
@@ -3104,17 +3043,11 @@
   )
   (return
    (i32.add
-    (call $~lib/tuple/SmallTuple#__get<i32>
-     (call $~lib/rt/__tmptostack
-      (local.get $result)
-     )
-     (i32.const 0)
+    (i32.load
+     (local.get $result)
     )
-    (call $~lib/tuple/SmallTuple#__get<i32>
-     (call $~lib/rt/__tmptostack
-      (local.get $result)
-     )
-     (i32.const 4)
+    (i32.load offset=4
+     (local.get $result)
     )
    )
   )

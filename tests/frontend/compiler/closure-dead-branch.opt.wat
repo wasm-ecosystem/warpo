@@ -1410,21 +1410,16 @@
   i32.const 16
   memory.fill
   local.get $0
-  i32.const 8
-  i32.add
   i64.const 1
-  i64.store
+  i64.store offset=8
   local.get $0
   i32.const 0
   i32.store
   local.get $0
-  i32.const 4
-  i32.add
-  local.tee $0
   i32.const 42
-  i32.store
+  i32.store offset=4
   local.get $0
-  i32.load
+  i32.load offset=4
   i32.const 42
   i32.ne
   if

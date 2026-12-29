@@ -22,7 +22,6 @@
  (type $20 (func (param f64 i32 i32 i32) (result i32)))
  (type $21 (func (param i32 f64 i32) (result i32)))
  (type $22 (func (param f64) (result i32)))
- (type $23 (func (param i32 i64) (result i32)))
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
  (import "as-builtin-fn" "~lib/rt/closure/setClosureEnv" (func $~lib/rt/closure/setClosureEnv (param i32)))
  (import "as-builtin-fn" "~lib/rt/closure/getClosureEnvByLevel" (func $~lib/rt/closure/getClosureEnvByLevel (param i32) (result i32)))
@@ -7977,135 +7976,40 @@
    )
   )
  )
- (func $~lib/tuple/SmallTuple#__set<~lib/string/String> (param $this i32) (param $offset i32) (param $value i32)
-  (local $elementPtr i32)
-  (local.set $elementPtr
-   (i32.add
-    (local.get $this)
-    (local.get $offset)
-   )
-  )
-  (i32.store
-   (local.get $elementPtr)
-   (local.get $value)
-  )
-  (drop
-   (i32.const 1)
-  )
-  (call $~lib/rt/itcms/__link
-   (local.get $this)
-   (local.get $value)
-   (i32.const 0)
-  )
- )
- (func $~lib/tuple/SmallTuple#__set<i32> (param $this i32) (param $offset i32) (param $value i32)
-  (local $elementPtr i32)
-  (local.set $elementPtr
-   (i32.add
-    (local.get $this)
-    (local.get $offset)
-   )
-  )
-  (i32.store
-   (local.get $elementPtr)
-   (local.get $value)
-  )
-  (drop
-   (i32.const 0)
-  )
- )
- (func $~lib/tuple/SmallTuple#__get<~lib/string/String> (param $this i32) (param $offset i32) (result i32)
-  (local $elementPtr i32)
-  (local.set $elementPtr
-   (i32.add
-    (local.get $this)
-    (local.get $offset)
-   )
-  )
-  (return
-   (i32.load
-    (local.get $elementPtr)
-   )
-  )
- )
- (func $~lib/tuple/SmallTuple#__get<i32> (param $this i32) (param $offset i32) (result i32)
-  (local $elementPtr i32)
-  (local.set $elementPtr
-   (i32.add
-    (local.get $this)
-    (local.get $offset)
-   )
-  )
-  (return
-   (i32.load
-    (local.get $elementPtr)
-   )
-  )
- )
- (func $~lib/rt/__newTuple (param $elementSize i32) (param $bitmap i64) (result i32)
-  (local $totalSize i32)
-  (local $ptr i32)
-  (local.set $totalSize
-   (i32.add
-    (local.get $elementSize)
-    (i32.const 8)
-   )
-  )
-  (local.set $ptr
-   (call $~lib/rt/itcms/__new
-    (local.get $totalSize)
-    (i32.const 7)
-   )
-  )
-  (i64.store
-   (i32.add
-    (local.get $ptr)
-    (local.get $elementSize)
-   )
-   (local.get $bitmap)
-  )
-  (return
-   (local.get $ptr)
-  )
- )
- (func $~lib/tuple/SmallTuple#__set<~lib/tuple/SmallTuple|null> (param $this i32) (param $offset i32) (param $value i32)
-  (local $elementPtr i32)
-  (local.set $elementPtr
-   (i32.add
-    (local.get $this)
-    (local.get $offset)
-   )
-  )
-  (i32.store
-   (local.get $elementPtr)
-   (local.get $value)
-  )
-  (drop
-   (i32.const 1)
-  )
-  (call $~lib/rt/itcms/__link
-   (local.get $this)
-   (local.get $value)
-   (i32.const 0)
-  )
- )
  (func $templateliteral/tag~anonymous|2 (param $value i32) (param $index i32) (param $array i32)
   (local $3 i32)
-  (local.set $3
-   (call $~lib/rt/__localtostack
-    (call $~lib/rt/__newTuple
-     (i32.const 4)
-     (i64.const 1)
+  (local $4 i32)
+  (local $5 i32)
+  (local $6 i32)
+  (local $7 i32)
+  (i64.store offset=4
+   (local.tee $3
+    (call $~lib/rt/__localtostack
+     (call $~lib/rt/itcms/__new
+      (i32.const 12)
+      (i32.const 7)
+     )
     )
    )
+   (i64.const 1)
   )
-  (call $~lib/tuple/SmallTuple#__set<~lib/tuple/SmallTuple|null>
-   (call $~lib/rt/__tmptostack
-    (local.get $3)
+  (block
+   (i32.store
+    (local.tee $6
+     (call $~lib/rt/__localtostack
+      (local.get $3)
+     )
+    )
+    (local.tee $7
+     (call $~lib/rt/__localtostack
+      (global.get $~lib/rt/closure/env)
+     )
+    )
    )
-   (i32.const 0)
-   (call $~lib/rt/__tmptostack
-    (global.get $~lib/rt/closure/env)
+   (call $~lib/rt/itcms/__link
+    (local.get $6)
+    (local.get $7)
+    (i32.const 0)
    )
   )
   (global.set $~lib/rt/closure/env
@@ -8137,34 +8041,34 @@
     (unreachable)
    )
   )
-  (call $~lib/tuple/SmallTuple#__set<~lib/string/String>
-   (call $~lib/rt/__tmptostack
-    (call $~lib/rt/closure/getClosureEnvByLevel
-     (i32.const 1)
+  (i32.store offset=4
+   (local.tee $4
+    (call $~lib/rt/__localtostack
+     (call $~lib/rt/closure/getClosureEnvByLevel
+      (i32.const 1)
+     )
     )
    )
-   (i32.const 4)
-   (call $~lib/rt/__tmptostack
-    (call $~lib/string/String.__concat
-     (call $~lib/rt/__tmptostack
-      (call $~lib/tuple/SmallTuple#__get<~lib/string/String>
-       (call $~lib/rt/__tmptostack
+   (local.tee $5
+    (call $~lib/rt/__localtostack
+     (call $~lib/string/String.__concat
+      (call $~lib/rt/__tmptostack
+       (i32.load offset=4
         (call $~lib/rt/closure/getClosureEnvByLevel
          (i32.const 1)
         )
        )
-       (i32.const 4)
       )
-     )
-     (call $~lib/rt/__tmptostack
-      (call $~lib/string/String.__concat
-       (call $~lib/rt/__tmptostack
-        (local.get $value)
-       )
-       (call $~lib/rt/__tmptostack
-        (call $~lib/number/I32#toString
-         (local.get $index)
-         (i32.const 10)
+      (call $~lib/rt/__tmptostack
+       (call $~lib/string/String.__concat
+        (call $~lib/rt/__tmptostack
+         (local.get $value)
+        )
+        (call $~lib/rt/__tmptostack
+         (call $~lib/number/I32#toString
+          (local.get $index)
+          (i32.const 10)
+         )
         )
        )
       )
@@ -8172,21 +8076,22 @@
     )
    )
   )
-  (call $~lib/tuple/SmallTuple#__set<i32>
+  (call $~lib/rt/itcms/__link
+   (local.get $4)
+   (local.get $5)
+   (i32.const 0)
+  )
+  (i32.store offset=8
    (call $~lib/rt/__tmptostack
     (call $~lib/rt/closure/getClosureEnvByLevel
      (i32.const 1)
     )
    )
-   (i32.const 8)
    (i32.add
-    (call $~lib/tuple/SmallTuple#__get<i32>
-     (call $~lib/rt/__tmptostack
-      (call $~lib/rt/closure/getClosureEnvByLevel
-       (i32.const 1)
-      )
+    (i32.load offset=8
+     (call $~lib/rt/closure/getClosureEnvByLevel
+      (i32.const 1)
      )
-     (i32.const 8)
     )
     (i32.const 1)
    )
@@ -8204,11 +8109,8 @@
    (local.get $ptr)
    (local.get $functionIdnex)
   )
-  (i32.store
-   (i32.add
-    (local.get $ptr)
-    (i32.const 4)
-   )
+  (i32.store offset=4
+   (local.get $ptr)
    (local.get $env)
   )
   (return
@@ -10493,6 +10395,8 @@
   (local $3 i32)
   (local $raw i32)
   (local $forEachResult i32)
+  (local $6 i32)
+  (local $7 i32)
   (local $count i32)
   (local $mapped i32)
   (local $filtered i32)
@@ -10502,24 +10406,41 @@
   (local $concatenated i32)
   (local $sliced i32)
   (local $iterated i32)
-  (local $15 i32)
-  (local $16 i32)
   (local $17 i32)
+  (local $18 i32)
+  (local $19 i32)
   (local $value i32)
-  (local.set $3
-   (call $~lib/rt/__localtostack
-    (call $~lib/rt/__newTuple
-     (i32.const 12)
-     (i64.const 3)
+  (local $21 i32)
+  (local $22 i32)
+  (i64.store offset=12
+   (local.tee $3
+    (call $~lib/rt/__localtostack
+     (call $~lib/rt/itcms/__new
+      (i32.const 20)
+      (i32.const 7)
+     )
     )
    )
+   (i64.const 3)
   )
-  (call $~lib/tuple/SmallTuple#__set<~lib/tuple/SmallTuple|null>
-   (call $~lib/rt/__tmptostack
-    (local.get $3)
+  (block
+   (i32.store
+    (local.tee $21
+     (call $~lib/rt/__localtostack
+      (local.get $3)
+     )
+    )
+    (local.tee $22
+     (call $~lib/rt/__localtostack
+      (i32.const 0)
+     )
+    )
    )
-   (i32.const 0)
-   (i32.const 0)
+   (call $~lib/rt/itcms/__link
+    (local.get $21)
+    (local.get $22)
+    (i32.const 0)
+   )
   )
   (local.set $raw
    (call $~lib/rt/__localtostack
@@ -10874,18 +10795,27 @@
     (unreachable)
    )
   )
-  (call $~lib/tuple/SmallTuple#__set<~lib/string/String>
-   (call $~lib/rt/__tmptostack
-    (local.get $3)
+  (i32.store offset=4
+   (local.tee $6
+    (call $~lib/rt/__localtostack
+     (local.get $3)
+    )
    )
-   (i32.const 4)
-   (i32.const 160)
+   (local.tee $7
+    (call $~lib/rt/__localtostack
+     (i32.const 160)
+    )
+   )
   )
-  (call $~lib/tuple/SmallTuple#__set<i32>
+  (call $~lib/rt/itcms/__link
+   (local.get $6)
+   (local.get $7)
+   (i32.const 0)
+  )
+  (i32.store offset=8
    (call $~lib/rt/__tmptostack
     (local.get $3)
    )
-   (i32.const 8)
    (i32.const 0)
   )
   (call $~lib/templatestringsarray/TemplateStringsArray#forEach
@@ -10904,11 +10834,8 @@
    (i32.eqz
     (call $~lib/string/String.__eq
      (call $~lib/rt/__tmptostack
-      (call $~lib/tuple/SmallTuple#__get<~lib/string/String>
-       (call $~lib/rt/__tmptostack
-        (local.get $3)
-       )
-       (i32.const 4)
+      (i32.load offset=4
+       (local.get $3)
       )
      )
      (i32.const 4928)
@@ -10927,11 +10854,8 @@
   (if
    (i32.eqz
     (i32.eq
-     (call $~lib/tuple/SmallTuple#__get<i32>
-      (call $~lib/rt/__tmptostack
-       (local.get $3)
-      )
-      (i32.const 8)
+     (i32.load offset=8
+      (local.get $3)
      )
      (call $~lib/templatestringsarray/TemplateStringsArray#get:length
       (call $~lib/rt/__tmptostack
@@ -11371,25 +11295,25 @@
     (i32.const 160)
    )
   )
-  (local.set $15
+  (local.set $17
    (call $~lib/rt/__localtostack
     (local.get $parts)
    )
   )
-  (local.set $16
+  (local.set $18
    (call $~lib/rt/__localtostack
     (call $"~lib/templatestringsarray/TemplateStringsArray#[~lib/symbol/Symbol.iterator]"
      (call $~lib/rt/__tmptostack
-      (local.get $15)
+      (local.get $17)
      )
     )
    )
   )
-  (local.set $17
+  (local.set $19
    (call $~lib/rt/__localtostack
     (call $~lib/iterator/Iterator<~lib/string/String>#next@override
      (call $~lib/rt/__tmptostack
-      (local.get $16)
+      (local.get $18)
      )
     )
    )
@@ -11399,7 +11323,7 @@
     (i32.eqz
      (call $~lib/iterator/IteratorResult<~lib/string/String>#get:done
       (call $~lib/rt/__tmptostack
-       (local.get $17)
+       (local.get $19)
       )
      )
     )
@@ -11408,7 +11332,7 @@
       (call $~lib/rt/__localtostack
        (call $~lib/iterator/IteratorResult<~lib/string/String>#get:value
         (call $~lib/rt/__tmptostack
-         (local.get $17)
+         (local.get $19)
         )
        )
       )
@@ -11425,11 +11349,11 @@
        )
       )
      )
-     (local.set $17
+     (local.set $19
       (call $~lib/rt/__localtostack
        (call $~lib/iterator/Iterator<~lib/string/String>#next@override
         (call $~lib/rt/__tmptostack
-         (local.get $16)
+         (local.get $18)
         )
        )
       )

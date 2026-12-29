@@ -149,7 +149,7 @@
    end
    global.set $~lib/rt/itcms/iter
   end
-  block $__inlined_func$~lib/rt/itcms/Object#unlink$168
+  block $__inlined_func$~lib/rt/itcms/Object#unlink$90
    local.get $0
    i32.load offset=4
    i32.const -4
@@ -173,7 +173,7 @@
      call $~lib/builtins/abort
      unreachable
     end
-    br $__inlined_func$~lib/rt/itcms/Object#unlink$168
+    br $__inlined_func$~lib/rt/itcms/Object#unlink$90
    end
    local.get $0
    i32.load offset=8
@@ -2225,24 +2225,21 @@
      i32.const 16
      i32.const 5
      call $~lib/rt/itcms/__new
-     local.tee $3
-     i32.const 8
-     i32.add
-     i64.const 0
-     i64.store
+     local.set $3
      global.get $~lib/memory/__stack_pointer
      local.get $3
      i32.store align=1
+     local.get $3
+     i64.const 0
+     i64.store offset=8
      local.get $3
      local.get $2
      i32.load
      i32.store
      local.get $3
-     i32.const 4
-     i32.add
      local.get $2
      i32.load offset=4
-     i32.store
+     i32.store offset=4
      i32.const 4
      i32.const 9
      call $~lib/rt/itcms/__new
@@ -2316,9 +2313,7 @@
   i32.eq
   if (result i32)
    local.get $2
-   i32.const 4
-   i32.add
-   i32.load
+   i32.load offset=4
    i32.const 10
    i32.eq
   else
@@ -2342,9 +2337,7 @@
   i32.eq
   if (result i32)
    local.get $2
-   i32.const 4
-   i32.add
-   i32.load
+   i32.load offset=4
    i32.const 30
    i32.eq
   else
@@ -2373,9 +2366,7 @@
   i32.eq
   if (result i32)
    local.get $0
-   i32.const 4
-   i32.add
-   i32.load
+   i32.load offset=4
    i32.const 20
    i32.eq
   else
@@ -2399,9 +2390,7 @@
   i32.eq
   if (result i32)
    local.get $0
-   i32.const 4
-   i32.add
-   i32.load
+   i32.load offset=4
    i32.const 40
    i32.eq
   else
@@ -2551,9 +2540,7 @@
   i32.eq
   if (result i32)
    local.get $2
-   i32.const 4
-   i32.add
-   i32.load
+   i32.load offset=4
    i32.const 10
    i32.eq
   else
@@ -2577,9 +2564,7 @@
   i32.eq
   if (result i32)
    local.get $2
-   i32.const 4
-   i32.add
-   i32.load
+   i32.load offset=4
    i32.const 30
    i32.eq
   else
@@ -2652,9 +2637,7 @@
   i32.eq
   if (result i32)
    local.get $2
-   i32.const 4
-   i32.add
-   i32.load
+   i32.load offset=4
    i32.const 10
    i32.eq
   else
@@ -2686,9 +2669,7 @@
   i32.eq
   if (result i32)
    local.get $0
-   i32.const 4
-   i32.add
-   i32.load
+   i32.load offset=4
    i32.const 20
    i32.eq
   else
@@ -2712,9 +2693,7 @@
   i32.eq
   if (result i32)
    local.get $0
-   i32.const 4
-   i32.add
-   i32.load
+   i32.load offset=4
    i32.const 30
    i32.eq
   else
@@ -2738,9 +2717,7 @@
   i32.eq
   if (result i32)
    local.get $0
-   i32.const 4
-   i32.add
-   i32.load
+   i32.load offset=4
    i32.const 40
    i32.eq
   else
@@ -2764,9 +2741,7 @@
   i32.eq
   if (result i32)
    local.get $0
-   i32.const 4
-   i32.add
-   i32.load
+   i32.load offset=4
    i32.const 50
    i32.eq
   else
@@ -2871,9 +2846,7 @@
   i32.eq
   if (result i32)
    local.get $2
-   i32.const 4
-   i32.add
-   i32.load
+   i32.load offset=4
    i32.const 10
    i32.eq
   else
@@ -2914,9 +2887,7 @@
   i32.eq
   if (result i32)
    local.get $0
-   i32.const 4
-   i32.add
-   i32.load
+   i32.load offset=4
    i32.const 30
    i32.eq
   else
@@ -2940,9 +2911,7 @@
   i32.eq
   if (result i32)
    local.get $0
-   i32.const 4
-   i32.add
-   i32.load
+   i32.load offset=4
    i32.const 40
    i32.eq
   else
@@ -2966,9 +2935,7 @@
   i32.eq
   if (result i32)
    local.get $0
-   i32.const 4
-   i32.add
-   i32.load
+   i32.load offset=4
    i32.const 50
    i32.eq
   else
@@ -2992,9 +2959,7 @@
   i32.eq
   if (result i32)
    local.get $0
-   i32.const 4
-   i32.add
-   i32.load
+   i32.load offset=4
    i32.const 60
    i32.eq
   else
@@ -3371,9 +3336,7 @@
   i32.eq
   if (result i32)
    local.get $2
-   i32.const 4
-   i32.add
-   i32.load
+   i32.load offset=4
    i32.const 10
    i32.eq
   else
@@ -3405,9 +3368,7 @@
   i32.eq
   if (result i32)
    local.get $0
-   i32.const 4
-   i32.add
-   i32.load
+   i32.load offset=4
    i32.const 30
    i32.eq
   else
@@ -3431,9 +3392,7 @@
   i32.eq
   if (result i32)
    local.get $0
-   i32.const 4
-   i32.add
-   i32.load
+   i32.load offset=4
    i32.const 22
    i32.eq
   else
@@ -3511,7 +3470,7 @@
     local.get $0
     i32.load
     local.tee $5
-    block $__inlined_func$~lib/rt/itcms/__renew$107 (result i32)
+    block $__inlined_func$~lib/rt/itcms/__renew$56 (result i32)
      i32.const 1073741820
      local.get $4
      i32.const 1
@@ -3551,7 +3510,7 @@
       local.get $3
       i32.store offset=16
       local.get $5
-      br $__inlined_func$~lib/rt/itcms/__renew$107
+      br $__inlined_func$~lib/rt/itcms/__renew$56
      end
      local.get $3
      local.get $4
@@ -4127,14 +4086,13 @@
      i32.const 16
      i32.const 5
      call $~lib/rt/itcms/__new
-     local.tee $2
-     i32.const 8
-     i32.add
-     i64.const 3
-     i64.store
+     local.set $2
      global.get $~lib/memory/__stack_pointer
      local.get $2
      i32.store align=1
+     local.get $2
+     i64.const 3
+     i64.store offset=8
      local.get $2
      local.get $3
      i32.load
@@ -4145,12 +4103,10 @@
      i32.const 0
      call $~lib/rt/itcms/__link
      local.get $2
-     i32.const 4
-     i32.add
      local.get $3
      i32.load offset=4
      local.tee $0
-     i32.store
+     i32.store offset=4
      local.get $2
      local.get $0
      i32.const 0
@@ -4378,9 +4334,7 @@
   i32.eq
   if (result i32)
    local.get $3
-   i32.const 4
-   i32.add
-   i32.load
+   i32.load offset=4
    i32.load
    i32.const 10
    i32.eq
@@ -4510,9 +4464,7 @@
   i32.eq
   if (result i32)
    local.get $2
-   i32.const 4
-   i32.add
-   i32.load
+   i32.load offset=4
    i32.load
    i32.const 20
    i32.eq
@@ -4538,9 +4490,7 @@
   i32.eq
   if (result i32)
    local.get $2
-   i32.const 4
-   i32.add
-   i32.load
+   i32.load offset=4
    i32.load
    i32.const 30
    i32.eq
@@ -4566,9 +4516,7 @@
   i32.eq
   if (result i32)
    local.get $2
-   i32.const 4
-   i32.add
-   i32.load
+   i32.load offset=4
    i32.load
    i32.const 40
    i32.eq
@@ -4594,9 +4542,7 @@
   i32.eq
   if (result i32)
    local.get $2
-   i32.const 4
-   i32.add
-   i32.load
+   i32.load offset=4
    i32.load
    i32.const 50
    i32.eq
@@ -4665,9 +4611,7 @@
   i32.eq
   if (result i32)
    local.get $1
-   i32.const 4
-   i32.add
-   i32.load
+   i32.load offset=4
    i32.const 10
    i32.eq
   else
@@ -4691,9 +4635,7 @@
   i32.eq
   if (result i32)
    local.get $1
-   i32.const 4
-   i32.add
-   i32.load
+   i32.load offset=4
    i32.const 30
    i32.eq
   else
@@ -4717,9 +4659,7 @@
   i32.eq
   if (result i32)
    local.get $1
-   i32.const 4
-   i32.add
-   i32.load
+   i32.load offset=4
    i32.const 20
    i32.eq
   else
@@ -4869,9 +4809,7 @@
   i32.eq
   if (result i32)
    local.get $2
-   i32.const 4
-   i32.add
-   i32.load
+   i32.load offset=4
    i32.const 10
    i32.eq
   else
@@ -4902,9 +4840,7 @@
   i32.eq
   if (result i32)
    local.get $0
-   i32.const 4
-   i32.add
-   i32.load
+   i32.load offset=4
    i32.const 30
    i32.eq
   else
@@ -5019,18 +4955,16 @@
    i32.const 10
    i32.le_s
    if
-    local.get $0
     local.get $1
     call $"~lib/map/MapIterator<i32,i32>#next"
     i32.load
     local.tee $2
     i32.load
+    local.get $0
     i32.eq
     if (result i32)
      local.get $2
-     i32.const 4
-     i32.add
-     i32.load
+     i32.load offset=4
      local.get $0
      i32.const 10
      i32.mul

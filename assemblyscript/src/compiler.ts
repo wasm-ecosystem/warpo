@@ -159,7 +159,7 @@ import {
   ArrayBindingPattern,
   CommentKind,
 } from "./ast";
-import { Type, TypeKind, TypeFlags, Signature, typesToRefs, SmallTupleTypeInfo } from "./types";
+import { Type, TypeKind, TypeFlags, Signature, typesToRefs, SmallTupleTypeInfo, TupleElementInfo } from "./types";
 import {
   writeI8,
   writeI16,
@@ -1728,8 +1728,6 @@ export class Compiler extends DiagnosticEmitter {
         stmts.push(module.unreachable());
       }
 
-      this.currentFlow = previousFlow;
-
       const heapLocalsTupleType = instance.heapLocalsTypeBuilder.finalize(
         instance.declarationBase.nameRange,
         ReportMode.Report
@@ -1742,27 +1740,21 @@ export class Compiler extends DiagnosticEmitter {
         );
         instance.set(CommonFlags.Errored);
         mir.leaveFunction();
+        this.currentFlow = previousFlow;
         this.currentType = previousType;
         pendingElements.delete(instance);
         return false;
       }
       const tupleInfo = assert(heapLocalsTupleType.tupleInfo);
-      const heapLocalsTuple = this.makeNewTuple(tupleInfo.getElementsAreaByteSize(), tupleInfo.getBitmap(), bodyNode);
-
       const functionClosurePrepareStmts: ExpressionRef[] = new Array();
-      const heapLocalsStmt = module.local_set(heapLocalsStorage.index, heapLocalsTuple, true);
-      functionClosurePrepareStmts.push(heapLocalsStmt);
+      functionClosurePrepareStmts.push(this.initializeTuple(heapLocalsStorage, tupleInfo, bodyNode));
       const parentEnvElementInfo = tupleInfo.elements[0];
       const nestedLevel = instance.prototype.nestedLevel;
       const getClosureEnvStmt = nestedLevel > 0 ? this.getClosureEnv() : this.makeZero(Type.usize32);
-      const parentEnvSetter = assert(this.program.smallTupleInstance.getMethod("__set", [parentEnvElementInfo.type]));
-      const saveParentEnvStmt = this.makeCallDirect(
-        parentEnvSetter,
-        [
-          module.local_get(heapLocalsStorage.index, this.program.smallTupleInstance.type.toRef()),
-          module.usize(parentEnvElementInfo.offset),
-          getClosureEnvStmt,
-        ],
+      const saveParentEnvStmt = this.makeTupleElementStore(
+        module.local_get(heapLocalsStorage.index, TypeRef.I32),
+        parentEnvElementInfo,
+        getClosureEnvStmt,
         bodyNode
       );
 
@@ -1776,14 +1768,10 @@ export class Compiler extends DiagnosticEmitter {
         const paramLocal = instance.localsByIndex[i];
         if (paramLocal.isClosureVariable()) {
           const tupleElementInfo = paramLocal.getTupleElementInfo();
-          const paramSetter = assert(this.program.smallTupleInstance.getMethod("__set", [tupleElementInfo.type]));
-          const saveClosureParamStmt = this.makeCallDirect(
-            paramSetter,
-            [
-              module.local_get(heapLocalsStorage.index, this.program.smallTupleInstance.type.toRef()),
-              module.usize(tupleElementInfo.offset),
-              module.local_get(paramLocal.index, paramLocal.type.toRef()),
-            ],
+          const saveClosureParamStmt = this.makeTupleElementStore(
+            module.local_get(heapLocalsStorage.index, TypeRef.I32),
+            tupleElementInfo,
+            module.local_get(paramLocal.index, paramLocal.type.toRef()),
             bodyNode
           );
           functionClosurePrepareStmts.push(saveClosureParamStmt);
@@ -1800,6 +1788,7 @@ export class Compiler extends DiagnosticEmitter {
         typesToRefs(instance.getNonParameterLocalTypes()),
         module.flatten(stmts, instance.signature.returnType.toRef())
       );
+      this.currentFlow = previousFlow;
     }
 
     instance.finalize(module, funcRef);
@@ -1837,40 +1826,29 @@ export class Compiler extends DiagnosticEmitter {
     let parentStorage = targetFunction.currentHeapLocalsStorage;
     let tupleInfo = loopClosureTupleInfo.tupleInfo;
     let loopHeapLocalsStorage = loopClosureTupleInfo.loopHeapLocalsStorage;
-    //  allocate tuple for captured variables
-    let heapLocalsTuple = this.makeNewTuple(tupleInfo.getElementsAreaByteSize(), tupleInfo.getBitmap(), statement);
     let parentEnvElementInfo = tupleInfo.elements[0];
-    let parentEnvSetter = assert(this.program.smallTupleInstance.getMethod("__set", [parentEnvElementInfo.type]));
     let stmts = new Array<ExpressionRef>();
-    stmts.push(module.local_set(loopHeapLocalsStorage.index, heapLocalsTuple, true));
+    stmts.push(this.initializeTuple(loopHeapLocalsStorage, tupleInfo, statement));
     stmts.push(
-      this.makeCallDirect(
-        parentEnvSetter,
-        [
-          module.local_get(loopHeapLocalsStorage.index, this.program.smallTupleInstance.type.toRef()),
-          module.usize(parentEnvElementInfo.offset),
-          module.local_get(parentStorage.index, Type.i32.toRef()),
-        ],
+      this.makeTupleElementStore(
+        module.local_get(loopHeapLocalsStorage.index, TypeRef.I32),
+        parentEnvElementInfo,
+        module.local_get(parentStorage.index, TypeRef.I32),
         statement
       )
     );
     if (initClosureLocals && initClosureLocals.length > 0) {
-      let tupleClass = this.program.smallTupleInstance;
       let locals = initClosureLocals.getLocals();
       // copy loop closure variables from local to tuple after the tuple has been created,
       // then when the values are accessed in the loop body, the tuple value is referred
       for (let k = 0; k < locals.length; k++) {
         let initLocal = locals[k];
         let elementInfo = initLocal.getTupleElementInfo();
-        let setter = assert(tupleClass.getMethod("__set", [elementInfo.type]));
         stmts.push(
-          this.makeCallDirect(
-            setter,
-            [
-              module.local_get(assert(loopStorage).index, tupleClass.type.toRef()),
-              module.usize(elementInfo.offset),
-              module.local_get(initLocal.index, initLocal.type.toRef()),
-            ],
+          this.makeTupleElementStore(
+            module.local_get(assert(loopStorage).index, TypeRef.I32),
+            elementInfo,
+            module.local_get(initLocal.index, initLocal.type.toRef()),
             statement
           )
         );
@@ -2908,23 +2886,14 @@ export class Compiler extends DiagnosticEmitter {
       if (initClosureLocals) {
         // Copy tuple -> local before the next iteration (and before the incrementor, if present).
         // The body may have modified an initializer variable via the tuple.
-        let tupleClass = this.program.smallTupleInstance;
         let locals = initClosureLocals.getLocals();
         for (let k = 0; k < locals.length; k++) {
           let initLocal = locals[k];
           let elementInfo = initLocal.getTupleElementInfo();
-          let getter = assert(tupleClass.getMethod("__get", [elementInfo.type]));
           bodyStmts.push(
             module.local_set(
               initLocal.index,
-              this.makeCallDirect(
-                getter,
-                [
-                  module.local_get(assert(loopStorage).index, tupleClass.type.toRef()),
-                  module.usize(elementInfo.offset),
-                ],
-                statement
-              ),
+              this.makeTupleElementLoad(module.local_get(assert(loopStorage).index, TypeRef.I32), elementInfo),
               initLocal.type.isManaged
             )
           );
@@ -3629,16 +3598,12 @@ export class Compiler extends DiagnosticEmitter {
 
       let tupleLocal = this.currentFlow.getTempLocal(valueType);
       initializers.push(module.local_set(tupleLocal.index, initValueExpr, valueType.isManaged));
-      let tupleClass = this.program.smallTupleInstance;
       for (let i = 0, k = arrayPattern.length; i < k; ++i) {
         let name = arrayPattern[i];
         let elementInfo = tupleInfo.elements[i];
-        let getter = assert(tupleClass.getMethod("__get", [elementInfo.type]));
-        let elementValueExpr = this.makeCallDirect(
-          getter,
-          [module.local_get(tupleLocal.index, valueType.toRef()), module.usize(elementInfo.offset)],
-          name,
-          true
+        let elementValueExpr = this.makeTupleElementLoad(
+          module.local_get(tupleLocal.index, valueType.toRef()),
+          elementInfo
         );
         let local = this.addLocal(declaration, name, elementInfo.type);
         if (!local) return null;
@@ -7043,10 +7008,7 @@ export class Compiler extends DiagnosticEmitter {
     tee: bool
   ): ExpressionRef {
     let module = this.module;
-    let flow = this.currentFlow;
-    const program = this.program;
-
-    const tupleClass = program.smallTupleInstance;
+    const tupleClass = this.program.smallTupleInstance;
     const tupleExpr = this.compileExpression(
       tupleExpression,
       tupleClass.type,
@@ -7070,35 +7032,8 @@ export class Compiler extends DiagnosticEmitter {
       return module.unreachable();
     }
     const elementInfo = tupleInfo.elements[indexValue];
-    const getterInstance = tupleClass.getMethod("__get", [elementInfo.type])!;
-    const setterInstance = tupleClass.getMethod("__set", [elementInfo.type])!;
     const valueExpr = this.compileExpression(valueExpression, elementInfo.type);
-    if (tee) {
-      const tempTarget = flow.getTempLocal(program.smallTupleInstance.type);
-      const ret = module.block(
-        null,
-        [
-          this.makeCallDirect(
-            setterInstance,
-            [module.local_tee(tempTarget.index, tupleExpr, true), module.usize(elementInfo.offset), valueExpr],
-            valueExpression
-          ),
-          this.makeCallDirect(
-            getterInstance,
-            [module.local_get(tempTarget.index, tempTarget.type.toRef()), module.usize(elementInfo.offset)],
-            valueExpression
-          ),
-        ],
-        elementInfo.type.toRef()
-      );
-      return ret;
-    } else {
-      return this.makeCallDirect(
-        setterInstance,
-        [tupleExpr, module.usize(elementInfo.offset), valueExpr],
-        valueExpression
-      );
-    }
+    return this.makeTupleElementStore(tupleExpr, elementInfo, valueExpr, valueExpression, tee);
   }
 
   /** Makes an assignment expression or block, assigning a value to a target. */
@@ -7356,27 +7291,13 @@ export class Compiler extends DiagnosticEmitter {
         return module.local_set(localIndex, valueExpr, type.isManaged);
       }
     } else {
-      const envTupleExpr = this.makeGetHeapLocalTuple(local);
-      const elementInfo = local.getTupleElementInfo();
-      const tupleClass = this.program.smallTupleInstance;
-      const setter = tupleClass.getMethod("__set", [elementInfo.type])!;
-      const setExpr = this.makeCallDirect(
-        setter,
-        [envTupleExpr, module.usize(elementInfo.offset), valueExpr],
-        local.identifierNode
+      return this.makeTupleElementStore(
+        this.makeGetHeapLocalTuple(local),
+        local.getTupleElementInfo(),
+        valueExpr,
+        local.identifierNode,
+        tee
       );
-
-      if (tee) {
-        const getter = tupleClass.getMethod("__get", [elementInfo.type])!;
-        const loadExpr = this.makeCallDirect(
-          getter,
-          [envTupleExpr, module.usize(elementInfo.offset)],
-          local.identifierNode
-        );
-        return module.flatten([setExpr, loadExpr]);
-      } else {
-        return setExpr;
-      }
     }
   }
 
@@ -8690,11 +8611,7 @@ export class Compiler extends DiagnosticEmitter {
       );
       return module.unreachable();
     }
-    const elementInfo = tupleInfo.elements[tupleIndex];
-    const getter = tupleClass.getMethod("__get", [elementInfo.type])!;
-    const expr = this.makeCallDirect(getter, [thisArg, module.usize(elementInfo.offset)], expression);
-    this.currentType = elementInfo.type;
-    return expr;
+    return this.makeTupleElementLoad(thisArg, tupleInfo.elements[tupleIndex]);
   }
 
   private compileElementAccessExpression(
@@ -9193,16 +9110,7 @@ export class Compiler extends DiagnosticEmitter {
       const expr = module.local_get(local.index, local.type.toRef());
       return expr;
     } else {
-      const envTupleExpr = this.makeGetHeapLocalTuple(local);
-      const elementInfo = local.getTupleElementInfo();
-      const tupleClass = this.program.smallTupleInstance;
-      const getter = tupleClass.getMethod("__get", [elementInfo.type])!;
-      const loadExpr = this.makeCallDirect(
-        getter,
-        [envTupleExpr, module.usize(elementInfo.offset)],
-        local.identifierNode
-      );
-      return loadExpr;
+      return this.makeTupleElementLoad(this.makeGetHeapLocalTuple(local), local.getTupleElementInfo());
     }
   }
 
@@ -9864,16 +9772,79 @@ export class Compiler extends DiagnosticEmitter {
     );
   }
 
-  /** Makes a new tuple instance from a static buffer segment. */
-  makeNewTuple(elementSlotSize: i32, bitmap: i64, reportNode: Node): ExpressionRef {
+  /** Allocates a tuple into its destination local and initializes the trailing GC bitmap. */
+  initializeTuple(target: Local, tupleInfo: SmallTupleTypeInfo, reportNode: Node): ExpressionRef {
     const program = this.program;
     const module = this.module;
-    const expr = this.makeCallDirect(
-      program.newTupleInstance,
-      [module.usize(elementSlotSize), module.i64(i64_low(bitmap), i64_high(bitmap))],
+    const elementSize = tupleInfo.getElementsAreaByteSize();
+    const bitmapSize = Type.u64.byteSize;
+    const allocation = this.makeCallDirect(
+      program.newInstance,
+      [module.usize(elementSize + bitmapSize), module.i32(program.smallTupleInstance.id)],
       reportNode
     );
-    return expr;
+    const bitmap = tupleInfo.getBitmap();
+    this.currentType = Type.void;
+    return module.store(
+      bitmapSize,
+      module.local_tee(target.index, allocation, true),
+      module.i64(i64_low(bitmap), i64_high(bitmap)),
+      TypeRef.I64,
+      elementSize
+    );
+  }
+
+  private makeTupleElementLoad(tuple: ExpressionRef, element: TupleElementInfo): ExpressionRef {
+    const type = element.type;
+    this.currentType = type;
+    return this.module.load(type.byteSize, type.isSignedIntegerValue, tuple, type.toRef(), element.offset);
+  }
+
+  makeTupleElementStore(
+    tuple: ExpressionRef,
+    element: TupleElementInfo,
+    value: ExpressionRef,
+    reportNode: Node,
+    tee: bool = false
+  ): ExpressionRef {
+    const module = this.module;
+    const type = element.type;
+    const typeRef = type.toRef();
+    this.currentType = Type.void;
+    if (!type.isReference && !tee) {
+      if (this.options.stackSize && this.needToStack(tuple)) tuple = module.tmp_to_stack(tuple);
+      return module.store(type.byteSize, tuple, value, typeRef, element.offset);
+    }
+
+    // Root the receiver before evaluating the RHS, which may trigger GC.
+    const tupleLocal = this.currentFlow.getTempLocal(this.program.smallTupleInstance.type);
+    tuple = module.local_tee(tupleLocal.index, tuple, true);
+    const stmts = new Array<ExpressionRef>();
+    if (type.isReference) {
+      const valueLocal = this.currentFlow.getTempLocal(type);
+      stmts.push(
+        module.store(
+          type.byteSize,
+          tuple,
+          module.local_tee(valueLocal.index, value, type.isManaged),
+          typeRef,
+          element.offset
+        )
+      );
+      stmts.push(
+        this.makeCallDirect(
+          this.program.linkInstance,
+          [module.local_get(tupleLocal.index, TypeRef.I32), module.local_get(valueLocal.index, typeRef), module.i32(0)],
+          reportNode
+        )
+      );
+    } else {
+      stmts.push(module.store(type.byteSize, tuple, value, typeRef, element.offset));
+    }
+    if (tee) {
+      stmts.push(this.makeTupleElementLoad(module.local_get(tupleLocal.index, TypeRef.I32), element));
+    }
+    return module.flatten(stmts, tee ? typeRef : TypeRef.None);
   }
 
   private makeNewFunction(functionIndex: i32, envLocal: Local | null, rtid: u32, reportNode: Node): ExpressionRef {
@@ -9897,8 +9868,7 @@ export class Compiler extends DiagnosticEmitter {
     let flow = this.currentFlow;
 
     let tupleInfo = assert(contextualType.tupleInfo);
-    const tupleClass = contextualType.getClass();
-    if (!tupleClass) {
+    if (!contextualType.getClass()) {
       this.error(DiagnosticCode.Expression_cannot_be_represented_by_a_type, expression.range);
       this.currentType = contextualType;
       return module.unreachable();
@@ -9916,30 +9886,18 @@ export class Compiler extends DiagnosticEmitter {
       return module.unreachable();
     }
 
-    const tempThis = flow.getTempLocal(Type.usize32);
+    const tempThis = flow.getTempLocal(contextualType);
 
     let stmts = new Array<ExpressionRef>();
-    stmts.push(
-      module.local_set(
-        tempThis.index,
-        this.makeNewTuple(tupleInfo.getElementsAreaByteSize(), tupleInfo.getBitmap(), expression),
-        true
-      )
-    );
+    stmts.push(this.initializeTuple(tempThis, tupleInfo, expression));
     for (let i = 0, k = tupleInfo.elementCount; i < k; ++i) {
       const elementExpression = expressions[i];
       const elementTypeInfo = tupleInfo.elements[i];
-      const elementType = elementTypeInfo.type;
-      const setter = tupleClass.getMethod("__set", [elementType])!;
-      const setExpr = this.makeCallDirect(
-        setter,
-        [
-          module.local_get(tempThis.index, contextualType.toRef()),
-          module.usize(elementTypeInfo.offset),
-          this.compileExpression(<Expression>elementExpression, elementType, constraints),
-        ],
-        elementExpression,
-        true
+      const setExpr = this.makeTupleElementStore(
+        module.local_get(tempThis.index, contextualType.toRef()),
+        elementTypeInfo,
+        this.compileExpression(<Expression>elementExpression, elementTypeInfo.type, constraints),
+        elementExpression
       );
       stmts.push(setExpr);
     }

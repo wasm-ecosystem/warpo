@@ -2,13 +2,12 @@
  (type $0 (func (param i32 i32) (result i32)))
  (type $1 (func (param i32)))
  (type $2 (func))
- (type $3 (func (param i32 i32 i32)))
- (type $4 (func (param i32 i32)))
- (type $5 (func (param i32) (result i32)))
- (type $6 (func (param i32 i32 i32 i32)))
+ (type $3 (func (param i32 i32)))
+ (type $4 (func (param i32) (result i32)))
+ (type $5 (func (param i32 i32 i32 i32)))
+ (type $6 (func (param i32 i32 i32)))
  (type $7 (func (param i32 i32 i64)))
- (type $8 (func (param i32 i64) (result i32)))
- (type $9 (func (param i32 i32 i32) (result i32)))
+ (type $8 (func (param i32 i32 i32) (result i32)))
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
  (global $~lib/memory/__stack_pointer (mut i32) (i32.const 33928))
  (global $tuple-type/disableScriptMode i32 (i32.const 1))
@@ -164,7 +163,7 @@
    end
    global.set $~lib/rt/itcms/iter
   end
-  block $__inlined_func$~lib/rt/itcms/Object#unlink$93
+  block $__inlined_func$~lib/rt/itcms/Object#unlink$54
    local.get $0
    i32.load offset=4
    i32.const -4
@@ -188,7 +187,7 @@
      call $~lib/builtins/abort
      unreachable
     end
-    br $__inlined_func$~lib/rt/itcms/Object#unlink$93
+    br $__inlined_func$~lib/rt/itcms/Object#unlink$54
    end
    local.get $0
    i32.load offset=8
@@ -1023,7 +1022,7 @@
     local.set $2
     loop $do-loop|0
      local.get $2
-     block $__inlined_func$~lib/rt/itcms/step$110 (result i32)
+     block $__inlined_func$~lib/rt/itcms/step$66 (result i32)
       block $break|0
        block $case2|0
         block $case1|0
@@ -1039,7 +1038,7 @@
          global.get $~lib/rt/itcms/toSpace
          global.set $~lib/rt/itcms/iter
          global.get $~lib/rt/itcms/visitCount
-         br $__inlined_func$~lib/rt/itcms/step$110
+         br $__inlined_func$~lib/rt/itcms/step$66
         end
         global.get $~lib/rt/itcms/white
         i32.eqz
@@ -1078,7 +1077,7 @@
            i32.add
            call $~lib/rt/__visit_members
            global.get $~lib/rt/itcms/visitCount
-           br $__inlined_func$~lib/rt/itcms/step$110
+           br $__inlined_func$~lib/rt/itcms/step$66
           end
           local.get $2
           i32.load offset=4
@@ -1170,7 +1169,7 @@
          global.set $~lib/rt/itcms/state
         end
         global.get $~lib/rt/itcms/visitCount
-        br $__inlined_func$~lib/rt/itcms/step$110
+        br $__inlined_func$~lib/rt/itcms/step$66
        end
        global.get $~lib/rt/itcms/iter
        local.tee $2
@@ -1269,7 +1268,7 @@
          end
         end
         i32.const 10
-        br $__inlined_func$~lib/rt/itcms/step$110
+        br $__inlined_func$~lib/rt/itcms/step$66
        end
        global.get $~lib/rt/itcms/toSpace
        global.get $~lib/rt/itcms/toSpace
@@ -1543,27 +1542,8 @@
   memory.fill
   local.get $1
  )
- (func $~lib/rt/__newTuple (param $0 i32) (param $1 i64) (result i32)
-  (local $2 i32)
-  local.get $0
-  local.get $0
-  i32.const 8
-  i32.add
-  i32.const 4
-  call $~lib/rt/itcms/__new
-  local.tee $2
-  i32.add
+ (func $~lib/rt/itcms/__link (param $0 i32) (param $1 i32)
   local.get $1
-  i64.store
-  local.get $2
- )
- (func $~lib/tuple/SmallTuple#__set<~lib/string/String> (param $0 i32) (param $1 i32) (param $2 i32)
-  local.get $0
-  local.get $1
-  i32.add
-  local.get $2
-  i32.store
-  local.get $2
   if
    local.get $0
    i32.eqz
@@ -1576,7 +1556,7 @@
     unreachable
    end
    global.get $~lib/rt/itcms/white
-   local.get $2
+   local.get $1
    i32.const 20
    i32.sub
    local.tee $1
@@ -1743,9 +1723,7 @@
    unreachable
   end
   local.get $0
-  i32.const 4
-  i32.add
-  i32.load
+  i32.load offset=4
   i32.const 20
   i32.sub
   i32.load offset=16
@@ -1765,16 +1743,21 @@
  )
  (func $tuple-type/makeTuple (param $0 i32) (param $1 i32) (result i32)
   (local $2 i32)
-  i32.const 8
-  i64.const 2
-  call $~lib/rt/__newTuple
+  i32.const 16
+  i32.const 4
+  call $~lib/rt/itcms/__new
   local.tee $2
+  i64.const 2
+  i64.store offset=8
+  local.get $2
   local.get $0
   i32.store
   local.get $2
-  i32.const 4
   local.get $1
-  call $~lib/tuple/SmallTuple#__set<~lib/string/String>
+  i32.store offset=4
+  local.get $2
+  local.get $1
+  call $~lib/rt/itcms/__link
   local.get $2
  )
  (func $~lib/string/String#concat (param $0 i32) (param $1 i32) (result i32)
@@ -1817,37 +1800,60 @@
   memory.copy
   local.get $2
  )
+ (func $tuple-type/incFirst (param $0 i32) (param $1 i32) (result i32)
+  (local $2 i32)
+  i32.const 16
+  i32.const 4
+  call $~lib/rt/itcms/__new
+  local.tee $2
+  i64.const 2
+  i64.store offset=8
+  local.get $2
+  local.get $0
+  i32.load
+  local.get $1
+  i32.add
+  i32.store
+  local.get $2
+  local.get $0
+  i32.load offset=4
+  local.tee $0
+  i32.store offset=4
+  local.get $2
+  local.get $0
+  call $~lib/rt/itcms/__link
+  local.get $2
+ )
  (func $tuple-type/makeTriple (param $0 i32) (param $1 i32) (param $2 i32) (result i32)
   (local $3 i32)
-  i32.const 12
-  i64.const 4
-  call $~lib/rt/__newTuple
+  i32.const 20
+  i32.const 4
+  call $~lib/rt/itcms/__new
   local.tee $3
+  i64.const 4
+  i64.store offset=12
+  local.get $3
   local.get $0
   i32.store
   local.get $3
-  i32.const 4
-  i32.add
   local.get $1
-  i32.store8
+  i32.store8 offset=4
   local.get $3
-  i32.const 8
   local.get $2
-  call $~lib/tuple/SmallTuple#__set<~lib/string/String>
+  i32.store offset=8
+  local.get $3
+  local.get $2
+  call $~lib/rt/itcms/__link
   local.get $3
  )
  (func $tuple-type/scoreTriple (param $0 i32) (result i32)
   local.get $0
-  i32.const 4
-  i32.add
-  i32.load8_u
+  i32.load8_u offset=4
   if
    local.get $0
    i32.load
    local.get $0
-   i32.const 8
-   i32.add
-   i32.load
+   i32.load offset=8
    i32.const 20
    i32.sub
    i32.load offset=16
@@ -1859,9 +1865,7 @@
   local.get $0
   i32.load
   local.get $0
-  i32.const 8
-  i32.add
-  i32.load
+  i32.load offset=8
   i32.const 20
   i32.sub
   i32.load offset=16
@@ -1960,16 +1964,21 @@
   i32.store
   i32.const 320
   global.set $~lib/rt/itcms/fromSpace
-  i32.const 8
-  i64.const 2
-  call $~lib/rt/__newTuple
+  i32.const 16
+  i32.const 4
+  call $~lib/rt/itcms/__new
   local.tee $0
+  i64.const 2
+  i64.store offset=8
+  local.get $0
   i32.const 1
   i32.store
   local.get $0
-  i32.const 4
   i32.const 432
-  call $~lib/tuple/SmallTuple#__set<~lib/string/String>
+  i32.store offset=4
+  local.get $0
+  i32.const 432
+  call $~lib/rt/itcms/__link
   local.get $0
   i32.load
   i32.const 1
@@ -1983,9 +1992,7 @@
    unreachable
   end
   local.get $0
-  i32.const 4
-  i32.add
-  i32.load
+  i32.load offset=4
   i32.const 432
   call $~lib/string/String.__eq
   i32.eqz
@@ -2001,9 +2008,11 @@
   i32.const 3
   i32.store
   local.get $0
-  i32.const 4
   i32.const 512
-  call $~lib/tuple/SmallTuple#__set<~lib/string/String>
+  i32.store offset=4
+  local.get $0
+  i32.const 512
+  call $~lib/rt/itcms/__link
   local.get $0
   i32.load
   i32.const 3
@@ -2017,9 +2026,7 @@
    unreachable
   end
   local.get $0
-  i32.const 4
-  i32.add
-  i32.load
+  i32.load offset=4
   i32.const 512
   call $~lib/string/String.__eq
   i32.eqz
@@ -2033,16 +2040,21 @@
   end
   i32.const 4
   call $~lib/rt/__decrease_sp
-  i32.const 8
-  i64.const 2
-  call $~lib/rt/__newTuple
+  i32.const 16
+  i32.const 4
+  call $~lib/rt/itcms/__new
   local.tee $0
+  i64.const 2
+  i64.store offset=8
+  local.get $0
   i32.const 7
   i32.store
   local.get $0
-  i32.const 4
   i32.const 544
-  call $~lib/tuple/SmallTuple#__set<~lib/string/String>
+  i32.store offset=4
+  local.get $0
+  i32.const 544
+  call $~lib/rt/itcms/__link
   global.get $~lib/memory/__stack_pointer
   local.get $0
   i32.store align=1
@@ -2074,9 +2086,7 @@
    unreachable
   end
   local.get $1
-  i32.const 4
-  i32.add
-  i32.load
+  i32.load offset=4
   i32.const 576
   call $~lib/string/String.__eq
   i32.eqz
@@ -2094,9 +2104,7 @@
   i32.add
   global.get $~lib/memory/__stack_pointer
   local.get $0
-  i32.const 4
-  i32.add
-  i32.load
+  i32.load offset=4
   local.tee $0
   i32.store align=1
   local.get $0
@@ -2121,9 +2129,7 @@
    unreachable
   end
   local.get $0
-  i32.const 4
-  i32.add
-  i32.load
+  i32.load offset=4
   i32.const 672
   call $~lib/string/String.__eq
   i32.eqz
@@ -2139,22 +2145,25 @@
   i32.const 4
   i32.add
   global.set $~lib/memory/__stack_pointer
-  i32.const 8
-  i64.const 2
-  call $~lib/rt/__newTuple
+  i32.const 16
+  i32.const 4
+  call $~lib/rt/itcms/__new
   local.tee $0
+  i64.const 2
+  i64.store offset=8
+  local.get $0
   i32.const 5
   i32.store
   local.get $0
-  i32.const 4
   i32.const 704
-  call $~lib/tuple/SmallTuple#__set<~lib/string/String>
+  i32.store offset=4
+  local.get $0
+  i32.const 704
+  call $~lib/rt/itcms/__link
   local.get $0
   i32.load
   local.get $0
-  i32.const 4
-  i32.add
-  i32.load
+  i32.load offset=4
   i32.const 20
   i32.sub
   i32.load offset=16
@@ -2175,15 +2184,15 @@
   i32.const 1
   i32.store
   local.get $0
-  i32.const 4
   i32.const 736
-  call $~lib/tuple/SmallTuple#__set<~lib/string/String>
+  i32.store offset=4
+  local.get $0
+  i32.const 736
+  call $~lib/rt/itcms/__link
   local.get $0
   i32.load
   local.get $0
-  i32.const 4
-  i32.add
-  i32.load
+  i32.load offset=4
   i32.const 20
   i32.sub
   i32.load offset=16
@@ -2200,32 +2209,45 @@
    call $~lib/builtins/abort
    unreachable
   end
-  i32.const 4
-  call $~lib/rt/__decrease_sp
   i32.const 8
-  i64.const 2
-  call $~lib/rt/__newTuple
+  call $~lib/rt/__decrease_sp
+  i32.const 16
+  i32.const 4
+  call $~lib/rt/itcms/__new
   local.set $0
   global.get $~lib/memory/__stack_pointer
   local.get $0
-  i32.store align=1
+  i32.store offset=4 align=1
+  local.get $0
+  i64.const 2
+  i64.store offset=8
   local.get $0
   i32.const 1
   i32.store
-  i32.const 8
-  i64.const 2
-  call $~lib/rt/__newTuple
+  global.get $~lib/memory/__stack_pointer
+  local.get $0
+  i32.store align=1
+  i32.const 16
+  i32.const 4
+  call $~lib/rt/itcms/__new
   local.tee $1
+  i64.const 2
+  i64.store offset=8
+  local.get $1
   i32.const 2
   i32.store
   local.get $1
-  i32.const 4
   i32.const 768
-  call $~lib/tuple/SmallTuple#__set<~lib/string/String>
-  local.get $0
-  i32.const 4
+  i32.store offset=4
   local.get $1
-  call $~lib/tuple/SmallTuple#__set<~lib/string/String>
+  i32.const 768
+  call $~lib/rt/itcms/__link
+  local.get $0
+  local.get $1
+  i32.store offset=4
+  local.get $0
+  local.get $1
+  call $~lib/rt/itcms/__link
   local.get $0
   i32.load
   i32.const 1
@@ -2239,9 +2261,7 @@
    unreachable
   end
   local.get $0
-  i32.const 4
-  i32.add
-  i32.load
+  i32.load offset=4
   i32.load
   i32.const 2
   i32.ne
@@ -2254,12 +2274,8 @@
    unreachable
   end
   local.get $0
-  i32.const 4
-  i32.add
-  i32.load
-  i32.const 4
-  i32.add
-  i32.load
+  i32.load offset=4
+  i32.load offset=4
   i32.const 768
   call $~lib/string/String.__eq
   i32.eqz
@@ -2272,22 +2288,19 @@
    unreachable
   end
   local.get $0
-  i32.const 4
-  i32.add
-  i32.load
+  i32.load offset=4
   i32.const 3
   i32.store
   local.get $0
-  i32.const 4
-  i32.add
-  i32.load
-  i32.const 4
+  i32.load offset=4
+  local.tee $1
   i32.const 800
-  call $~lib/tuple/SmallTuple#__set<~lib/string/String>
+  i32.store offset=4
+  local.get $1
+  i32.const 800
+  call $~lib/rt/itcms/__link
   local.get $0
-  i32.const 4
-  i32.add
-  i32.load
+  i32.load offset=4
   i32.load
   i32.const 3
   i32.ne
@@ -2300,12 +2313,8 @@
    unreachable
   end
   local.get $0
-  i32.const 4
-  i32.add
-  i32.load
-  i32.const 4
-  i32.add
-  i32.load
+  i32.load offset=4
+  i32.load offset=4
   i32.const 800
   call $~lib/string/String.__eq
   i32.eqz
@@ -2318,19 +2327,24 @@
    unreachable
   end
   global.get $~lib/memory/__stack_pointer
-  i32.const 4
+  i32.const 8
   i32.add
   global.set $~lib/memory/__stack_pointer
-  i32.const 8
-  i64.const 2
-  call $~lib/rt/__newTuple
+  i32.const 16
+  i32.const 4
+  call $~lib/rt/itcms/__new
   local.tee $0
+  i64.const 2
+  i64.store offset=8
+  local.get $0
   i32.const 11
   i32.store
   local.get $0
-  i32.const 4
   i32.const 832
-  call $~lib/tuple/SmallTuple#__set<~lib/string/String>
+  i32.store offset=4
+  local.get $0
+  i32.const 832
+  call $~lib/rt/itcms/__link
   local.get $0
   call $tuple-type/takeTuple
   i32.const 11
@@ -2345,46 +2359,38 @@
   end
   i32.const 4
   call $~lib/rt/__decrease_sp
-  i32.const 8
-  i64.const 2
-  call $~lib/rt/__newTuple
+  i32.const 16
+  i32.const 4
+  call $~lib/rt/itcms/__new
   local.set $0
   global.get $~lib/memory/__stack_pointer
   local.get $0
   i32.store align=1
   local.get $0
+  i64.const 2
+  i64.store offset=8
+  local.get $0
   i32.const 1
   i32.store
   local.get $0
-  i32.const 4
   i32.const 736
-  call $~lib/tuple/SmallTuple#__set<~lib/string/String>
-  i32.const 8
-  i64.const 2
-  call $~lib/rt/__newTuple
-  local.tee $1
+  i32.store offset=4
   local.get $0
-  i32.load
-  i32.const 4
-  i32.add
-  i32.store
-  local.get $1
-  i32.const 4
+  i32.const 736
+  call $~lib/rt/itcms/__link
   local.get $0
   i32.const 4
-  i32.add
-  i32.load
-  call $~lib/tuple/SmallTuple#__set<~lib/string/String>
-  local.get $1
+  call $tuple-type/incFirst
+  local.tee $0
   i32.load
   i32.const 5
   i32.ne
-  local.set $0
+  local.set $1
   global.get $~lib/memory/__stack_pointer
   i32.const 4
   i32.add
   global.set $~lib/memory/__stack_pointer
-  local.get $0
+  local.get $1
   if
    i32.const 0
    i32.const 464
@@ -2393,10 +2399,8 @@
    call $~lib/builtins/abort
    unreachable
   end
-  local.get $1
-  i32.const 4
-  i32.add
-  i32.load
+  local.get $0
+  i32.load offset=4
   i32.const 736
   call $~lib/string/String.__eq
   i32.eqz
@@ -2408,16 +2412,21 @@
    call $~lib/builtins/abort
    unreachable
   end
-  i32.const 8
-  i64.const 2
-  call $~lib/rt/__newTuple
+  i32.const 16
+  i32.const 4
+  call $~lib/rt/itcms/__new
   local.tee $0
+  i64.const 2
+  i64.store offset=8
+  local.get $0
   i32.const 2
   i32.store
   local.get $0
-  i32.const 4
   i32.const 864
-  call $~lib/tuple/SmallTuple#__set<~lib/string/String>
+  i32.store offset=4
+  local.get $0
+  i32.const 864
+  call $~lib/rt/itcms/__link
   local.get $0
   i32.load
   i32.const 2
@@ -2431,9 +2440,7 @@
    unreachable
   end
   local.get $0
-  i32.const 4
-  i32.add
-  i32.load
+  i32.load offset=4
   i32.const 864
   call $~lib/string/String.__eq
   i32.eqz
@@ -2475,15 +2482,18 @@
   global.get $~lib/memory/__stack_pointer
   local.get $2
   i32.store align=1
-  i32.const 12
+  i32.const 16
   call $~lib/rt/__decrease_sp
-  i32.const 8
-  i64.const 2
-  call $~lib/rt/__newTuple
+  i32.const 16
+  i32.const 4
+  call $~lib/rt/itcms/__new
   local.set $0
   global.get $~lib/memory/__stack_pointer
   local.get $0
-  i32.store align=1
+  i32.store offset=4 align=1
+  local.get $0
+  i64.const 2
+  i64.store offset=8
   local.get $0
   local.get $1
   i32.load
@@ -2492,27 +2502,29 @@
   i32.add
   i32.store
   global.get $~lib/memory/__stack_pointer
-  local.get $1
-  i32.const 4
-  i32.add
-  i32.load
-  local.tee $1
-  i32.store offset=4 align=1
   local.get $0
-  i32.const 4
+  i32.store align=1
+  global.get $~lib/memory/__stack_pointer
+  local.get $1
+  i32.load offset=4
+  local.tee $1
+  i32.store offset=8 align=1
+  local.get $0
   local.get $1
   global.get $~lib/memory/__stack_pointer
   local.get $2
-  i32.const 4
-  i32.add
-  i32.load
+  i32.load offset=4
   local.tee $1
-  i32.store offset=8 align=1
+  i32.store offset=12 align=1
   local.get $1
   call $~lib/string/String#concat
-  call $~lib/tuple/SmallTuple#__set<~lib/string/String>
+  local.tee $1
+  i32.store offset=4
+  local.get $0
+  local.get $1
+  call $~lib/rt/itcms/__link
   global.get $~lib/memory/__stack_pointer
-  i32.const 12
+  i32.const 16
   i32.add
   global.set $~lib/memory/__stack_pointer
   local.get $0
@@ -2534,9 +2546,7 @@
    unreachable
   end
   local.get $0
-  i32.const 4
-  i32.add
-  i32.load
+  i32.load offset=4
   i32.const 992
   call $~lib/string/String.__eq
   i32.eqz
@@ -2557,9 +2567,7 @@
   i32.const 5
   i32.const 1024
   call $tuple-type/makeTuple
-  i32.const 4
-  i32.add
-  i32.load
+  i32.load offset=4
   i32.const 20
   i32.sub
   i32.load offset=16
@@ -2576,16 +2584,21 @@
    call $~lib/builtins/abort
    unreachable
   end
-  i32.const 8
-  i64.const 2
-  call $~lib/rt/__newTuple
+  i32.const 16
+  i32.const 4
+  call $~lib/rt/itcms/__new
   local.tee $0
+  i64.const 2
+  i64.store offset=8
+  local.get $0
   i32.const 1
   i32.store
   local.get $0
-  i32.const 4
   i32.const 928
-  call $~lib/tuple/SmallTuple#__set<~lib/string/String>
+  i32.store offset=4
+  local.get $0
+  i32.const 928
+  call $~lib/rt/itcms/__link
   i32.const 2
   i32.const 960
   call $tuple-type/makeTuple
@@ -2602,9 +2615,7 @@
    unreachable
   end
   local.get $0
-  i32.const 4
-  i32.add
-  i32.load
+  i32.load offset=4
   i32.const 960
   call $~lib/string/String.__eq
   i32.eqz
@@ -2632,9 +2643,7 @@
    unreachable
   end
   local.get $0
-  i32.const 4
-  i32.add
-  i32.load
+  i32.load offset=4
   i32.const 1056
   call $~lib/string/String.__eq
   i32.eqz
@@ -2663,9 +2672,7 @@
    unreachable
   end
   local.get $0
-  i32.const 4
-  i32.add
-  i32.load8_u
+  i32.load8_u offset=4
   i32.eqz
   if
    i32.const 0
@@ -2676,9 +2683,7 @@
    unreachable
   end
   local.get $0
-  i32.const 8
-  i32.add
-  i32.load
+  i32.load offset=8
   i32.const 672
   call $~lib/string/String.__eq
   i32.eqz
@@ -2694,14 +2699,14 @@
   i32.const 3
   i32.store
   local.get $0
-  i32.const 4
-  i32.add
   i32.const 0
-  i32.store8
+  i32.store8 offset=4
   local.get $0
-  i32.const 8
   i32.const 736
-  call $~lib/tuple/SmallTuple#__set<~lib/string/String>
+  i32.store offset=8
+  local.get $0
+  i32.const 736
+  call $~lib/rt/itcms/__link
   local.get $0
   i32.load
   i32.const 3
@@ -2715,9 +2720,7 @@
    unreachable
   end
   local.get $0
-  i32.const 4
-  i32.add
-  i32.load8_u
+  i32.load8_u offset=4
   if
    i32.const 0
    i32.const 464
@@ -2727,9 +2730,7 @@
    unreachable
   end
   local.get $0
-  i32.const 8
-  i32.add
-  i32.load
+  i32.load offset=8
   i32.const 736
   call $~lib/string/String.__eq
   i32.eqz
@@ -2773,34 +2774,47 @@
   end
   i32.const 8
   call $~lib/rt/__decrease_sp
-  i32.const 4
+  i32.const 16
   call $~lib/rt/__decrease_sp
-  i32.const 8
-  i64.const 2
-  call $~lib/rt/__newTuple
+  i32.const 16
+  i32.const 4
+  call $~lib/rt/itcms/__new
   local.set $0
   global.get $~lib/memory/__stack_pointer
   local.get $0
   i32.store align=1
   local.get $0
+  i64.const 2
+  i64.store offset=8
+  local.get $0
   i32.const 5
   i32.store
-  i32.const 8
-  i64.const 2
-  call $~lib/rt/__newTuple
+  global.get $~lib/memory/__stack_pointer
+  local.get $0
+  i32.store offset=12 align=1
+  i32.const 16
+  i32.const 4
+  call $~lib/rt/itcms/__new
   local.tee $1
+  i64.const 2
+  i64.store offset=8
+  local.get $1
   i32.const 6
   i32.store
   local.get $1
-  i32.const 4
   i32.const 1120
-  call $~lib/tuple/SmallTuple#__set<~lib/string/String>
-  local.get $0
-  i32.const 4
+  i32.store offset=4
   local.get $1
-  call $~lib/tuple/SmallTuple#__set<~lib/string/String>
+  i32.const 1120
+  call $~lib/rt/itcms/__link
+  local.get $0
+  local.get $1
+  i32.store offset=4
+  local.get $0
+  local.get $1
+  call $~lib/rt/itcms/__link
   global.get $~lib/memory/__stack_pointer
-  i32.const 4
+  i32.const 16
   i32.add
   global.set $~lib/memory/__stack_pointer
   global.get $~lib/memory/__stack_pointer
@@ -2819,9 +2833,7 @@
    unreachable
   end
   local.get $0
-  i32.const 4
-  i32.add
-  i32.load
+  i32.load offset=4
   i32.load
   i32.const 6
   i32.ne
@@ -2834,12 +2846,8 @@
    unreachable
   end
   local.get $0
-  i32.const 4
-  i32.add
-  i32.load
-  i32.const 4
-  i32.add
-  i32.load
+  i32.load offset=4
+  i32.load offset=4
   i32.const 1120
   call $~lib/string/String.__eq
   i32.eqz
@@ -2852,9 +2860,7 @@
    unreachable
   end
   local.get $0
-  i32.const 4
-  i32.add
-  i32.load
+  i32.load offset=4
   call $tuple-type/takeTuple
   i32.const 6
   i32.ne
@@ -2868,28 +2874,13 @@
   end
   global.get $~lib/memory/__stack_pointer
   local.get $0
-  i32.const 4
-  i32.add
-  i32.load
-  local.tee $2
-  i32.store align=1
-  i32.const 8
-  i64.const 2
-  call $~lib/rt/__newTuple
+  i32.load offset=4
   local.tee $1
-  local.get $2
-  i32.load
+  i32.store align=1
+  local.get $1
   i32.const 2
-  i32.add
-  i32.store
-  local.get $1
-  i32.const 4
-  local.get $2
-  i32.const 4
-  i32.add
-  i32.load
-  call $~lib/tuple/SmallTuple#__set<~lib/string/String>
-  local.get $1
+  call $tuple-type/incFirst
+  local.tee $1
   i32.load
   i32.const 8
   i32.ne
@@ -2902,9 +2893,7 @@
    unreachable
   end
   local.get $1
-  i32.const 4
-  i32.add
-  i32.load
+  i32.load offset=4
   i32.const 1120
   call $~lib/string/String.__eq
   i32.eqz
@@ -2917,20 +2906,16 @@
    unreachable
   end
   local.get $0
-  i32.const 4
-  i32.add
+  i32.load offset=4
   i32.load
-  local.tee $0
-  i32.const 4
-  i32.add
-  i32.load
+  local.get $0
+  i32.load offset=4
+  i32.load offset=4
   i32.const 20
   i32.sub
   i32.load offset=16
   i32.const 1
   i32.shr_u
-  local.get $0
-  i32.load
   i32.add
   i32.const 8
   i32.ne

@@ -2818,8 +2818,7 @@ function builtin_multi_return_to_tuple(ctx: BuiltinFunctionContext): ExpressionR
     return module.unreachable();
   }
 
-  let tupleClass = tupleType.getClass();
-  if (!tupleClass) {
+  if (!tupleType.getClass()) {
     compiler.error(DiagnosticCode.Expression_cannot_be_represented_by_a_type, ctx.reportNode.range);
     return module.unreachable();
   }
@@ -2828,31 +2827,20 @@ function builtin_multi_return_to_tuple(ctx: BuiltinFunctionContext): ExpressionR
 
   let operand0 = compiler.compileExpression(ctx.operands[0], Type.auto);
   let tempOperand = flow.getTempLocal(operandTupleType);
-  let tempTuple = flow.getTempLocal(Type.usize32);
+  let tempTuple = flow.getTempLocal(tupleType);
   let stmts = new Array<ExpressionRef>();
 
   stmts.push(module.local_set(tempOperand.index, operand0, false));
-  stmts.push(
-    module.local_set(
-      tempTuple.index,
-      compiler.makeNewTuple(tupleInfo.getElementsAreaByteSize(), tupleInfo.getBitmap(), ctx.reportNode),
-      true
-    )
-  );
+  stmts.push(compiler.initializeTuple(tempTuple, tupleInfo, ctx.reportNode));
 
   for (let i = 0, k = tupleInfo.elementCount; i < k; ++i) {
     let elementInfo = tupleInfo.elements[i];
-    let setter = assert(tupleClass.getMethod("__set", [elementInfo.type]));
     stmts.push(
-      compiler.makeCallDirect(
-        setter,
-        [
-          module.local_get(tempTuple.index, tupleType.toRef()),
-          module.usize(elementInfo.offset),
-          module.tuple_extract(module.local_get(tempOperand.index, tempOperand.type.toRef()), i),
-        ],
-        ctx.reportNode,
-        true
+      compiler.makeTupleElementStore(
+        module.local_get(tempTuple.index, tupleType.toRef()),
+        elementInfo,
+        module.tuple_extract(module.local_get(tempOperand.index, tempOperand.type.toRef()), i),
+        ctx.reportNode
       )
     );
   }

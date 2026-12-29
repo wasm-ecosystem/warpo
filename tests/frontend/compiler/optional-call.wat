@@ -1,15 +1,14 @@
 (module
  (type $0 (func (param i32) (result i32)))
  (type $1 (func (param i32 i32)))
- (type $2 (func (param i32 i32) (result i32)))
- (type $3 (func (param i32)))
+ (type $2 (func (param i32)))
+ (type $3 (func (param i32 i32) (result i32)))
  (type $4 (func (param i32 i32 i32)))
  (type $5 (func))
  (type $6 (func (param i32 i32 i32 i32)))
  (type $7 (func (param i32 i32 i32) (result i32)))
  (type $8 (func (result i32)))
  (type $9 (func (param i32 i32 i64) (result i32)))
- (type $10 (func (param i32 i64) (result i32)))
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
  (import "as-builtin-fn" "~lib/rt/closure/setClosureEnv" (func $~lib/rt/closure/setClosureEnv (param i32)))
  (import "as-builtin-fn" "~lib/rt/closure/getClosureEnvByLevel" (func $~lib/rt/closure/getClosureEnvByLevel (param i32) (result i32)))
@@ -3165,105 +3164,38 @@
    )
   )
  )
- (func $~lib/tuple/SmallTuple#__set<optional-call/Link> (param $this i32) (param $offset i32) (param $value i32)
-  (local $elementPtr i32)
-  (local.set $elementPtr
-   (i32.add
-    (local.get $this)
-    (local.get $offset)
-   )
-  )
-  (i32.store
-   (local.get $elementPtr)
-   (local.get $value)
-  )
-  (drop
-   (i32.const 1)
-  )
-  (call $~lib/rt/itcms/__link
-   (local.get $this)
-   (local.get $value)
-   (i32.const 0)
-  )
- )
- (func $~lib/tuple/SmallTuple#__get<optional-call/Link> (param $this i32) (param $offset i32) (result i32)
-  (local $elementPtr i32)
-  (local.set $elementPtr
-   (i32.add
-    (local.get $this)
-    (local.get $offset)
-   )
-  )
-  (return
-   (i32.load
-    (local.get $elementPtr)
-   )
-  )
- )
- (func $~lib/rt/__newTuple (param $elementSize i32) (param $bitmap i64) (result i32)
-  (local $totalSize i32)
-  (local $ptr i32)
-  (local.set $totalSize
-   (i32.add
-    (local.get $elementSize)
-    (i32.const 8)
-   )
-  )
-  (local.set $ptr
-   (call $~lib/rt/itcms/__new
-    (local.get $totalSize)
-    (i32.const 6)
-   )
-  )
-  (i64.store
-   (i32.add
-    (local.get $ptr)
-    (local.get $elementSize)
-   )
-   (local.get $bitmap)
-  )
-  (return
-   (local.get $ptr)
-  )
- )
- (func $~lib/tuple/SmallTuple#__set<~lib/tuple/SmallTuple|null> (param $this i32) (param $offset i32) (param $value i32)
-  (local $elementPtr i32)
-  (local.set $elementPtr
-   (i32.add
-    (local.get $this)
-    (local.get $offset)
-   )
-  )
-  (i32.store
-   (local.get $elementPtr)
-   (local.get $value)
-  )
-  (drop
-   (i32.const 1)
-  )
-  (call $~lib/rt/itcms/__link
-   (local.get $this)
-   (local.get $value)
-   (i32.const 0)
-  )
- )
  (func $optional-call/makeAdder~anonymous|0 (param $value i32) (result i32)
   (local $1 i32)
-  (local.set $1
-   (call $~lib/rt/__localtostack
-    (call $~lib/rt/__newTuple
-     (i32.const 4)
-     (i64.const 1)
+  (local $2 i32)
+  (local $3 i32)
+  (i64.store offset=4
+   (local.tee $1
+    (call $~lib/rt/__localtostack
+     (call $~lib/rt/itcms/__new
+      (i32.const 12)
+      (i32.const 6)
+     )
     )
    )
+   (i64.const 1)
   )
-  (call $~lib/tuple/SmallTuple#__set<~lib/tuple/SmallTuple|null>
-   (call $~lib/rt/__tmptostack
-    (local.get $1)
+  (block
+   (i32.store
+    (local.tee $2
+     (call $~lib/rt/__localtostack
+      (local.get $1)
+     )
+    )
+    (local.tee $3
+     (call $~lib/rt/__localtostack
+      (global.get $~lib/rt/closure/env)
+     )
+    )
    )
-   (i32.const 0)
-   (call $~lib/rt/__tmptostack
-    (global.get $~lib/rt/closure/env)
+   (call $~lib/rt/itcms/__link
+    (local.get $2)
+    (local.get $3)
+    (i32.const 0)
    )
   )
   (global.set $~lib/rt/closure/env
@@ -3281,13 +3213,10 @@
     )
     (call $optional-call/Link#get:value
      (call $~lib/rt/__tmptostack
-      (call $~lib/tuple/SmallTuple#__get<optional-call/Link>
-       (call $~lib/rt/__tmptostack
-        (call $~lib/rt/closure/getClosureEnvByLevel
-         (i32.const 1)
-        )
+      (i32.load offset=4
+       (call $~lib/rt/closure/getClosureEnvByLevel
+        (i32.const 1)
        )
-       (i32.const 4)
       )
      )
     )
@@ -3309,11 +3238,8 @@
    (local.get $ptr)
    (local.get $functionIdnex)
   )
-  (i32.store
-   (i32.add
-    (local.get $ptr)
-    (i32.const 4)
-   )
+  (i32.store offset=4
+   (local.get $ptr)
    (local.get $env)
   )
   (return
@@ -3323,37 +3249,64 @@
  (func $optional-call/makeAdder (param $amount i32) (result i32)
   (local $1 i32)
   (local $captured i32)
-  (local.set $1
-   (call $~lib/rt/__localtostack
-    (call $~lib/rt/__newTuple
-     (i32.const 8)
-     (i64.const 3)
-    )
-   )
-  )
-  (call $~lib/tuple/SmallTuple#__set<~lib/tuple/SmallTuple|null>
-   (call $~lib/rt/__tmptostack
-    (local.get $1)
-   )
-   (i32.const 0)
-   (i32.const 0)
-  )
-  (call $~lib/tuple/SmallTuple#__set<optional-call/Link>
-   (call $~lib/rt/__tmptostack
-    (local.get $1)
-   )
-   (i32.const 4)
-   (call $~lib/rt/__tmptostack
-    (call $optional-call/Link#constructor
-     (call $~lib/rt/__tmptostack
-      (call $~lib/rt/itcms/__new
-       (i32.const 8)
-       (i32.const 4)
-      )
+  (local $3 i32)
+  (local $4 i32)
+  (local $5 i32)
+  (local $6 i32)
+  (i64.store offset=8
+   (local.tee $1
+    (call $~lib/rt/__localtostack
+     (call $~lib/rt/itcms/__new
+      (i32.const 16)
+      (i32.const 6)
      )
-     (local.get $amount)
     )
    )
+   (i64.const 3)
+  )
+  (block
+   (i32.store
+    (local.tee $5
+     (call $~lib/rt/__localtostack
+      (local.get $1)
+     )
+    )
+    (local.tee $6
+     (call $~lib/rt/__localtostack
+      (i32.const 0)
+     )
+    )
+   )
+   (call $~lib/rt/itcms/__link
+    (local.get $5)
+    (local.get $6)
+    (i32.const 0)
+   )
+  )
+  (i32.store offset=4
+   (local.tee $3
+    (call $~lib/rt/__localtostack
+     (local.get $1)
+    )
+   )
+   (local.tee $4
+    (call $~lib/rt/__localtostack
+     (call $optional-call/Link#constructor
+      (call $~lib/rt/__tmptostack
+       (call $~lib/rt/itcms/__new
+        (i32.const 8)
+        (i32.const 4)
+       )
+      )
+      (local.get $amount)
+     )
+    )
+   )
+  )
+  (call $~lib/rt/itcms/__link
+   (local.get $3)
+   (local.get $4)
+   (i32.const 0)
   )
   (return
    (call $~lib/rt/__newFunction

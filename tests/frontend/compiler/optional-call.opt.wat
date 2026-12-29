@@ -1,7 +1,7 @@
 (module
  (type $0 (func (param i32) (result i32)))
- (type $1 (func (param i32)))
- (type $2 (func))
+ (type $1 (func))
+ (type $2 (func (param i32)))
  (type $3 (func (param i32 i32)))
  (type $4 (func (result i32)))
  (type $5 (func (param i32 i32) (result i32)))
@@ -155,7 +155,7 @@
    end
    global.set $~lib/rt/itcms/iter
   end
-  block $__inlined_func$~lib/rt/itcms/Object#unlink$52
+  block $__inlined_func$~lib/rt/itcms/Object#unlink$50
    local.get $0
    i32.load offset=4
    i32.const -4
@@ -179,7 +179,7 @@
      call $~lib/builtins/abort
      unreachable
     end
-    br $__inlined_func$~lib/rt/itcms/Object#unlink$52
+    br $__inlined_func$~lib/rt/itcms/Object#unlink$50
    end
    local.get $0
    i32.load offset=8
@@ -1654,10 +1654,8 @@
   i32.const 6
   call $~lib/rt/itcms/__new
   local.tee $1
-  i32.const 4
-  i32.add
   i64.const 1
-  i64.store
+  i64.store offset=4
   local.get $1
   global.get $~lib/rt/closure/env
   local.tee $2
@@ -1672,9 +1670,7 @@
   i32.load offset=4
   local.get $1
   i32.load
-  i32.const 4
-  i32.add
-  i32.load
+  i32.load offset=4
   i32.load offset=4
   i32.add
   i32.store offset=4
@@ -1683,8 +1679,19 @@
  (func $optional-call/mixedChain (param $0 i32) (result i32)
   (local $1 i32)
   block $optional-chain|0 (result i32)
+   global.get $~lib/memory/__stack_pointer
    i32.const 8
-   call $~lib/rt/__decrease_sp
+   i32.sub
+   global.set $~lib/memory/__stack_pointer
+   global.get $~lib/memory/__stack_pointer
+   i64.const 0
+   i64.store align=1
+   global.get $~lib/memory/__stack_pointer
+   i32.const 712
+   i32.lt_s
+   if
+    unreachable
+   end
    i32.const 0
    local.get $0
    local.get $0
@@ -1806,8 +1813,19 @@
  (func $~start
   (local $0 i32)
   (local $1 i32)
+  global.get $~lib/memory/__stack_pointer
   i32.const 8
-  call $~lib/rt/__decrease_sp
+  i32.sub
+  global.set $~lib/memory/__stack_pointer
+  global.get $~lib/memory/__stack_pointer
+  i64.const 0
+  i64.store align=1
+  global.get $~lib/memory/__stack_pointer
+  i32.const 712
+  i32.lt_s
+  if
+   unreachable
+  end
   i32.const 20
   i32.const 16
   i32.store
@@ -1917,25 +1935,38 @@
   block $optional-chain|2 (result i32)
    i32.const 0
    global.set $~lib/rt/closure/env
-   i32.const 4
-   call $~lib/rt/__decrease_sp
+   global.get $~lib/memory/__stack_pointer
+   i32.const 8
+   i32.sub
+   global.set $~lib/memory/__stack_pointer
+   global.get $~lib/memory/__stack_pointer
+   i64.const 0
+   i64.store align=1
+   global.get $~lib/memory/__stack_pointer
+   i32.const 712
+   i32.lt_s
+   if
+    unreachable
+   end
    i32.const 16
    i32.const 6
    call $~lib/rt/itcms/__new
-   local.tee $0
-   i32.const 8
-   i32.add
-   i64.const 3
-   i64.store
+   local.set $0
    global.get $~lib/memory/__stack_pointer
    local.get $0
-   i32.store align=1
+   i32.store offset=4 align=1
+   local.get $0
+   i64.const 3
+   i64.store offset=8
    local.get $0
    i32.const 0
    i32.store
    local.get $0
    i32.const 0
    call $~lib/rt/itcms/__link
+   global.get $~lib/memory/__stack_pointer
+   local.get $0
+   i32.store align=1
    i32.const 8
    i32.const 4
    call $~lib/rt/itcms/__new
@@ -1943,10 +1974,8 @@
    i32.const 10
    i32.store offset=4
    local.get $0
-   i32.const 4
-   i32.add
    local.get $1
-   i32.store
+   i32.store offset=4
    local.get $0
    local.get $1
    call $~lib/rt/itcms/__link
@@ -1957,12 +1986,10 @@
    i32.const 2
    i32.store
    local.get $1
-   i32.const 4
-   i32.add
    local.get $0
-   i32.store
+   i32.store offset=4
    global.get $~lib/memory/__stack_pointer
-   i32.const 4
+   i32.const 8
    i32.add
    global.set $~lib/memory/__stack_pointer
    global.get $optional-call/calleeCalls
@@ -2162,21 +2189,5 @@
   i32.const 8
   i32.add
   global.set $~lib/memory/__stack_pointer
- )
- (func $~lib/rt/__decrease_sp (param $0 i32)
-  global.get $~lib/memory/__stack_pointer
-  local.get $0
-  i32.sub
-  global.set $~lib/memory/__stack_pointer
-  global.get $~lib/memory/__stack_pointer
-  i32.const 0
-  local.get $0
-  memory.fill
-  global.get $~lib/memory/__stack_pointer
-  i32.const 712
-  i32.lt_s
-  if
-   unreachable
-  end
  )
 )

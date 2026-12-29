@@ -3,14 +3,13 @@
  (type $1 (func (param i32 i32)))
  (type $2 (func (param i32 i32) (result i32)))
  (type $3 (func))
- (type $4 (func (param i32 i32 i32)))
- (type $5 (func (param i32)))
+ (type $4 (func (param i32)))
+ (type $5 (func (param i32 i32 i32)))
  (type $6 (func (result i32)))
  (type $7 (func (param i32 i32 i32) (result i32)))
  (type $8 (func (param i32 i32 i32 i32)))
  (type $9 (func (param i32 i32 i64) (result i32)))
- (type $10 (func (param i32 i64) (result i32)))
- (type $11 (func (param i32 i32 i32 i32) (result i32)))
+ (type $10 (func (param i32 i32 i32 i32) (result i32)))
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
  (import "as-builtin-fn" "~lib/rt/__localtostack" (func $~lib/rt/__localtostack (param i32) (result i32)))
  (import "as-builtin-fn" "~lib/rt/__tmptostack" (func $~lib/rt/__tmptostack (param i32) (result i32)))
@@ -4412,48 +4411,6 @@
    )
   )
  )
- (func $~lib/rt/__newTuple (param $elementSize i32) (param $bitmap i64) (result i32)
-  (local $totalSize i32)
-  (local $ptr i32)
-  (local.set $totalSize
-   (i32.add
-    (local.get $elementSize)
-    (i32.const 8)
-   )
-  )
-  (local.set $ptr
-   (call $~lib/rt/itcms/__new
-    (local.get $totalSize)
-    (i32.const 5)
-   )
-  )
-  (i64.store
-   (i32.add
-    (local.get $ptr)
-    (local.get $elementSize)
-   )
-   (local.get $bitmap)
-  )
-  (return
-   (local.get $ptr)
-  )
- )
- (func $~lib/tuple/SmallTuple#__set<i32> (param $this i32) (param $offset i32) (param $value i32)
-  (local $elementPtr i32)
-  (local.set $elementPtr
-   (i32.add
-    (local.get $this)
-    (local.get $offset)
-   )
-  )
-  (i32.store
-   (local.get $elementPtr)
-   (local.get $value)
-  )
-  (drop
-   (i32.const 0)
-  )
- )
  (func $"~lib/iterator/IteratorResult<[i32, i32]>#set:value" (param $this i32) (param $value i32)
   (i32.store
    (local.get $this)
@@ -4663,28 +4620,29 @@
         (call $"~lib/iterator/IteratorResult.fromValue<[i32, i32]>"
          (call $~lib/rt/__tmptostack
           (block (result i32)
-           (local.set $9
-            (call $~lib/rt/__localtostack
-             (call $~lib/rt/__newTuple
-              (i32.const 8)
-              (i64.const 0)
+           (i64.store offset=8
+            (local.tee $9
+             (call $~lib/rt/__localtostack
+              (call $~lib/rt/itcms/__new
+               (i32.const 16)
+               (i32.const 5)
+              )
              )
             )
+            (i64.const 0)
            )
-           (call $~lib/tuple/SmallTuple#__set<i32>
+           (i32.store
             (call $~lib/rt/__tmptostack
              (local.get $9)
             )
-            (i32.const 0)
             (call $"~lib/map/MapEntry<i32,i32>#get:key"
              (local.get $entry)
             )
            )
-           (call $~lib/tuple/SmallTuple#__set<i32>
+           (i32.store offset=4
             (call $~lib/rt/__tmptostack
              (local.get $9)
             )
-            (i32.const 4)
             (call $"~lib/map/MapEntry<i32,i32>#get:value"
              (local.get $entry)
             )
@@ -4725,20 +4683,6 @@
  (func $"~lib/iterator/IteratorResult<[i32, i32]>#get:value" (param $this i32) (result i32)
   (i32.load
    (local.get $this)
-  )
- )
- (func $~lib/tuple/SmallTuple#__get<i32> (param $this i32) (param $offset i32) (result i32)
-  (local $elementPtr i32)
-  (local.set $elementPtr
-   (i32.add
-    (local.get $this)
-    (local.get $offset)
-   )
-  )
-  (return
-   (i32.load
-    (local.get $elementPtr)
-   )
   )
  )
  (func $"~lib/iterator/IteratorResult<[i32, i32]>#get:done" (param $this i32) (result i32)
@@ -4812,21 +4756,15 @@
    (i32.eqz
     (if (result i32)
      (i32.eq
-      (call $~lib/tuple/SmallTuple#__get<i32>
-       (call $~lib/rt/__tmptostack
-        (local.get $kv)
-       )
-       (i32.const 0)
+      (i32.load
+       (local.get $kv)
       )
       (i32.const 1)
      )
      (then
       (i32.eq
-       (call $~lib/tuple/SmallTuple#__get<i32>
-        (call $~lib/rt/__tmptostack
-         (local.get $kv)
-        )
-        (i32.const 4)
+       (i32.load offset=4
+        (local.get $kv)
        )
        (i32.const 10)
       )
@@ -4863,21 +4801,15 @@
    (i32.eqz
     (if (result i32)
      (i32.eq
-      (call $~lib/tuple/SmallTuple#__get<i32>
-       (call $~lib/rt/__tmptostack
-        (local.get $kv)
-       )
-       (i32.const 0)
+      (i32.load
+       (local.get $kv)
       )
       (i32.const 3)
      )
      (then
       (i32.eq
-       (call $~lib/tuple/SmallTuple#__get<i32>
-        (call $~lib/rt/__tmptostack
-         (local.get $kv)
-        )
-        (i32.const 4)
+       (i32.load offset=4
+        (local.get $kv)
        )
        (i32.const 30)
       )
@@ -4923,21 +4855,15 @@
    (i32.eqz
     (if (result i32)
      (i32.eq
-      (call $~lib/tuple/SmallTuple#__get<i32>
-       (call $~lib/rt/__tmptostack
-        (local.get $kv)
-       )
-       (i32.const 0)
+      (i32.load
+       (local.get $kv)
       )
       (i32.const 2)
      )
      (then
       (i32.eq
-       (call $~lib/tuple/SmallTuple#__get<i32>
-        (call $~lib/rt/__tmptostack
-         (local.get $kv)
-        )
-        (i32.const 4)
+       (i32.load offset=4
+        (local.get $kv)
        )
        (i32.const 20)
       )
@@ -4974,21 +4900,15 @@
    (i32.eqz
     (if (result i32)
      (i32.eq
-      (call $~lib/tuple/SmallTuple#__get<i32>
-       (call $~lib/rt/__tmptostack
-        (local.get $kv)
-       )
-       (i32.const 0)
+      (i32.load
+       (local.get $kv)
       )
       (i32.const 4)
      )
      (then
       (i32.eq
-       (call $~lib/tuple/SmallTuple#__get<i32>
-        (call $~lib/rt/__tmptostack
-         (local.get $kv)
-        )
-        (i32.const 4)
+       (i32.load offset=4
+        (local.get $kv)
        )
        (i32.const 40)
       )
@@ -5213,21 +5133,15 @@
    (i32.eqz
     (if (result i32)
      (i32.eq
-      (call $~lib/tuple/SmallTuple#__get<i32>
-       (call $~lib/rt/__tmptostack
-        (local.get $kv)
-       )
-       (i32.const 0)
+      (i32.load
+       (local.get $kv)
       )
       (i32.const 1)
      )
      (then
       (i32.eq
-       (call $~lib/tuple/SmallTuple#__get<i32>
-        (call $~lib/rt/__tmptostack
-         (local.get $kv)
-        )
-        (i32.const 4)
+       (i32.load offset=4
+        (local.get $kv)
        )
        (i32.const 10)
       )
@@ -5264,21 +5178,15 @@
    (i32.eqz
     (if (result i32)
      (i32.eq
-      (call $~lib/tuple/SmallTuple#__get<i32>
-       (call $~lib/rt/__tmptostack
-        (local.get $kv)
-       )
-       (i32.const 0)
+      (i32.load
+       (local.get $kv)
       )
       (i32.const 3)
      )
      (then
       (i32.eq
-       (call $~lib/tuple/SmallTuple#__get<i32>
-        (call $~lib/rt/__tmptostack
-         (local.get $kv)
-        )
-        (i32.const 4)
+       (i32.load offset=4
+        (local.get $kv)
        )
        (i32.const 30)
       )
@@ -5398,21 +5306,15 @@
    (i32.eqz
     (if (result i32)
      (i32.eq
-      (call $~lib/tuple/SmallTuple#__get<i32>
-       (call $~lib/rt/__tmptostack
-        (local.get $kv)
-       )
-       (i32.const 0)
+      (i32.load
+       (local.get $kv)
       )
       (i32.const 1)
      )
      (then
       (i32.eq
-       (call $~lib/tuple/SmallTuple#__get<i32>
-        (call $~lib/rt/__tmptostack
-         (local.get $kv)
-        )
-        (i32.const 4)
+       (i32.load offset=4
+        (local.get $kv)
        )
        (i32.const 10)
       )
@@ -5466,21 +5368,15 @@
    (i32.eqz
     (if (result i32)
      (i32.eq
-      (call $~lib/tuple/SmallTuple#__get<i32>
-       (call $~lib/rt/__tmptostack
-        (local.get $kv)
-       )
-       (i32.const 0)
+      (i32.load
+       (local.get $kv)
       )
       (i32.const 2)
      )
      (then
       (i32.eq
-       (call $~lib/tuple/SmallTuple#__get<i32>
-        (call $~lib/rt/__tmptostack
-         (local.get $kv)
-        )
-        (i32.const 4)
+       (i32.load offset=4
+        (local.get $kv)
        )
        (i32.const 20)
       )
@@ -5517,21 +5413,15 @@
    (i32.eqz
     (if (result i32)
      (i32.eq
-      (call $~lib/tuple/SmallTuple#__get<i32>
-       (call $~lib/rt/__tmptostack
-        (local.get $kv)
-       )
-       (i32.const 0)
+      (i32.load
+       (local.get $kv)
       )
       (i32.const 3)
      )
      (then
       (i32.eq
-       (call $~lib/tuple/SmallTuple#__get<i32>
-        (call $~lib/rt/__tmptostack
-         (local.get $kv)
-        )
-        (i32.const 4)
+       (i32.load offset=4
+        (local.get $kv)
        )
        (i32.const 30)
       )
@@ -5568,21 +5458,15 @@
    (i32.eqz
     (if (result i32)
      (i32.eq
-      (call $~lib/tuple/SmallTuple#__get<i32>
-       (call $~lib/rt/__tmptostack
-        (local.get $kv)
-       )
-       (i32.const 0)
+      (i32.load
+       (local.get $kv)
       )
       (i32.const 4)
      )
      (then
       (i32.eq
-       (call $~lib/tuple/SmallTuple#__get<i32>
-        (call $~lib/rt/__tmptostack
-         (local.get $kv)
-        )
-        (i32.const 4)
+       (i32.load offset=4
+        (local.get $kv)
        )
        (i32.const 40)
       )
@@ -5619,21 +5503,15 @@
    (i32.eqz
     (if (result i32)
      (i32.eq
-      (call $~lib/tuple/SmallTuple#__get<i32>
-       (call $~lib/rt/__tmptostack
-        (local.get $kv)
-       )
-       (i32.const 0)
+      (i32.load
+       (local.get $kv)
       )
       (i32.const 5)
      )
      (then
       (i32.eq
-       (call $~lib/tuple/SmallTuple#__get<i32>
-        (call $~lib/rt/__tmptostack
-         (local.get $kv)
-        )
-        (i32.const 4)
+       (i32.load offset=4
+        (local.get $kv)
        )
        (i32.const 50)
       )
@@ -5814,21 +5692,15 @@
    (i32.eqz
     (if (result i32)
      (i32.eq
-      (call $~lib/tuple/SmallTuple#__get<i32>
-       (call $~lib/rt/__tmptostack
-        (local.get $kv)
-       )
-       (i32.const 0)
+      (i32.load
+       (local.get $kv)
       )
       (i32.const 1)
      )
      (then
       (i32.eq
-       (call $~lib/tuple/SmallTuple#__get<i32>
-        (call $~lib/rt/__tmptostack
-         (local.get $kv)
-        )
-        (i32.const 4)
+       (i32.load offset=4
+        (local.get $kv)
        )
        (i32.const 10)
       )
@@ -5900,21 +5772,15 @@
    (i32.eqz
     (if (result i32)
      (i32.eq
-      (call $~lib/tuple/SmallTuple#__get<i32>
-       (call $~lib/rt/__tmptostack
-        (local.get $kv)
-       )
-       (i32.const 0)
+      (i32.load
+       (local.get $kv)
       )
       (i32.const 3)
      )
      (then
       (i32.eq
-       (call $~lib/tuple/SmallTuple#__get<i32>
-        (call $~lib/rt/__tmptostack
-         (local.get $kv)
-        )
-        (i32.const 4)
+       (i32.load offset=4
+        (local.get $kv)
        )
        (i32.const 30)
       )
@@ -5951,21 +5817,15 @@
    (i32.eqz
     (if (result i32)
      (i32.eq
-      (call $~lib/tuple/SmallTuple#__get<i32>
-       (call $~lib/rt/__tmptostack
-        (local.get $kv)
-       )
-       (i32.const 0)
+      (i32.load
+       (local.get $kv)
       )
       (i32.const 4)
      )
      (then
       (i32.eq
-       (call $~lib/tuple/SmallTuple#__get<i32>
-        (call $~lib/rt/__tmptostack
-         (local.get $kv)
-        )
-        (i32.const 4)
+       (i32.load offset=4
+        (local.get $kv)
        )
        (i32.const 40)
       )
@@ -6002,21 +5862,15 @@
    (i32.eqz
     (if (result i32)
      (i32.eq
-      (call $~lib/tuple/SmallTuple#__get<i32>
-       (call $~lib/rt/__tmptostack
-        (local.get $kv)
-       )
-       (i32.const 0)
+      (i32.load
+       (local.get $kv)
       )
       (i32.const 5)
      )
      (then
       (i32.eq
-       (call $~lib/tuple/SmallTuple#__get<i32>
-        (call $~lib/rt/__tmptostack
-         (local.get $kv)
-        )
-        (i32.const 4)
+       (i32.load offset=4
+        (local.get $kv)
        )
        (i32.const 50)
       )
@@ -6053,21 +5907,15 @@
    (i32.eqz
     (if (result i32)
      (i32.eq
-      (call $~lib/tuple/SmallTuple#__get<i32>
-       (call $~lib/rt/__tmptostack
-        (local.get $kv)
-       )
-       (i32.const 0)
+      (i32.load
+       (local.get $kv)
       )
       (i32.const 6)
      )
      (then
       (i32.eq
-       (call $~lib/tuple/SmallTuple#__get<i32>
-        (call $~lib/rt/__tmptostack
-         (local.get $kv)
-        )
-        (i32.const 4)
+       (i32.load offset=4
+        (local.get $kv)
        )
        (i32.const 60)
       )
@@ -6174,19 +6022,16 @@
   (if
    (i32.eqz
     (i32.eq
-     (call $~lib/tuple/SmallTuple#__get<i32>
-      (call $~lib/rt/__tmptostack
-       (call $"~lib/iterator/IteratorResult<[i32, i32]>#get:value"
-        (call $~lib/rt/__tmptostack
-         (call $"~lib/map/MapIterator<i32,i32>#next"
-          (call $~lib/rt/__tmptostack
-           (local.get $first)
-          )
+     (i32.load
+      (call $"~lib/iterator/IteratorResult<[i32, i32]>#get:value"
+       (call $~lib/rt/__tmptostack
+        (call $"~lib/map/MapIterator<i32,i32>#next"
+         (call $~lib/rt/__tmptostack
+          (local.get $first)
          )
         )
        )
       )
-      (i32.const 0)
      )
      (i32.const 1)
     )
@@ -6204,19 +6049,16 @@
   (if
    (i32.eqz
     (i32.eq
-     (call $~lib/tuple/SmallTuple#__get<i32>
-      (call $~lib/rt/__tmptostack
-       (call $"~lib/iterator/IteratorResult<[i32, i32]>#get:value"
-        (call $~lib/rt/__tmptostack
-         (call $"~lib/map/MapIterator<i32,i32>#next"
-          (call $~lib/rt/__tmptostack
-           (local.get $first)
-          )
+     (i32.load
+      (call $"~lib/iterator/IteratorResult<[i32, i32]>#get:value"
+       (call $~lib/rt/__tmptostack
+        (call $"~lib/map/MapIterator<i32,i32>#next"
+         (call $~lib/rt/__tmptostack
+          (local.get $first)
          )
         )
        )
       )
-      (i32.const 0)
      )
      (i32.const 2)
     )
@@ -6234,19 +6076,16 @@
   (if
    (i32.eqz
     (i32.eq
-     (call $~lib/tuple/SmallTuple#__get<i32>
-      (call $~lib/rt/__tmptostack
-       (call $"~lib/iterator/IteratorResult<[i32, i32]>#get:value"
-        (call $~lib/rt/__tmptostack
-         (call $"~lib/map/MapIterator<i32,i32>#next"
-          (call $~lib/rt/__tmptostack
-           (local.get $second)
-          )
+     (i32.load
+      (call $"~lib/iterator/IteratorResult<[i32, i32]>#get:value"
+       (call $~lib/rt/__tmptostack
+        (call $"~lib/map/MapIterator<i32,i32>#next"
+         (call $~lib/rt/__tmptostack
+          (local.get $second)
          )
         )
        )
       )
-      (i32.const 0)
      )
      (i32.const 1)
     )
@@ -6281,19 +6120,16 @@
   (if
    (i32.eqz
     (i32.eq
-     (call $~lib/tuple/SmallTuple#__get<i32>
-      (call $~lib/rt/__tmptostack
-       (call $"~lib/iterator/IteratorResult<[i32, i32]>#get:value"
-        (call $~lib/rt/__tmptostack
-         (call $"~lib/map/MapIterator<i32,i32>#next"
-          (call $~lib/rt/__tmptostack
-           (local.get $first)
-          )
+     (i32.load
+      (call $"~lib/iterator/IteratorResult<[i32, i32]>#get:value"
+       (call $~lib/rt/__tmptostack
+        (call $"~lib/map/MapIterator<i32,i32>#next"
+         (call $~lib/rt/__tmptostack
+          (local.get $first)
          )
         )
        )
       )
-      (i32.const 0)
      )
      (i32.const 3)
     )
@@ -6311,19 +6147,16 @@
   (if
    (i32.eqz
     (i32.eq
-     (call $~lib/tuple/SmallTuple#__get<i32>
-      (call $~lib/rt/__tmptostack
-       (call $"~lib/iterator/IteratorResult<[i32, i32]>#get:value"
-        (call $~lib/rt/__tmptostack
-         (call $"~lib/map/MapIterator<i32,i32>#next"
-          (call $~lib/rt/__tmptostack
-           (local.get $second)
-          )
+     (i32.load
+      (call $"~lib/iterator/IteratorResult<[i32, i32]>#get:value"
+       (call $~lib/rt/__tmptostack
+        (call $"~lib/map/MapIterator<i32,i32>#next"
+         (call $~lib/rt/__tmptostack
+          (local.get $second)
          )
         )
        )
       )
-      (i32.const 0)
      )
      (i32.const 2)
     )
@@ -6415,19 +6248,16 @@
   (if
    (i32.eqz
     (i32.eq
-     (call $~lib/tuple/SmallTuple#__get<i32>
-      (call $~lib/rt/__tmptostack
-       (call $"~lib/iterator/IteratorResult<[i32, i32]>#get:value"
-        (call $~lib/rt/__tmptostack
-         (call $"~lib/map/MapIterator<i32,i32>#next"
-          (call $~lib/rt/__tmptostack
-           (local.get $at)
-          )
+     (i32.load
+      (call $"~lib/iterator/IteratorResult<[i32, i32]>#get:value"
+       (call $~lib/rt/__tmptostack
+        (call $"~lib/map/MapIterator<i32,i32>#next"
+         (call $~lib/rt/__tmptostack
+          (local.get $at)
          )
         )
        )
       )
-      (i32.const 0)
      )
      (i32.const 1)
     )
@@ -6455,19 +6285,16 @@
      (if
       (i32.eqz
        (i32.eq
-        (call $~lib/tuple/SmallTuple#__get<i32>
-         (call $~lib/rt/__tmptostack
-          (call $"~lib/iterator/IteratorResult<[i32, i32]>#get:value"
-           (call $~lib/rt/__tmptostack
-            (call $"~lib/map/MapIterator<i32,i32>#next"
-             (call $~lib/rt/__tmptostack
-              (local.get $after)
-             )
+        (i32.load
+         (call $"~lib/iterator/IteratorResult<[i32, i32]>#get:value"
+          (call $~lib/rt/__tmptostack
+           (call $"~lib/map/MapIterator<i32,i32>#next"
+            (call $~lib/rt/__tmptostack
+             (local.get $after)
             )
            )
           )
          )
-         (i32.const 0)
         )
         (local.get $key)
        )
@@ -6531,19 +6358,16 @@
      (if
       (i32.eqz
        (i32.eq
-        (call $~lib/tuple/SmallTuple#__get<i32>
-         (call $~lib/rt/__tmptostack
-          (call $"~lib/iterator/IteratorResult<[i32, i32]>#get:value"
-           (call $~lib/rt/__tmptostack
-            (call $"~lib/map/MapIterator<i32,i32>#next"
-             (call $~lib/rt/__tmptostack
-              (local.get $before)
-             )
+        (i32.load
+         (call $"~lib/iterator/IteratorResult<[i32, i32]>#get:value"
+          (call $~lib/rt/__tmptostack
+           (call $"~lib/map/MapIterator<i32,i32>#next"
+            (call $~lib/rt/__tmptostack
+             (local.get $before)
             )
            )
           )
          )
-         (i32.const 0)
         )
         (local.get $key|5)
        )
@@ -6561,19 +6385,16 @@
      (if
       (i32.eqz
        (i32.eq
-        (call $~lib/tuple/SmallTuple#__get<i32>
-         (call $~lib/rt/__tmptostack
-          (call $"~lib/iterator/IteratorResult<[i32, i32]>#get:value"
-           (call $~lib/rt/__tmptostack
-            (call $"~lib/map/MapIterator<i32,i32>#next"
-             (call $~lib/rt/__tmptostack
-              (local.get $at)
-             )
+        (i32.load
+         (call $"~lib/iterator/IteratorResult<[i32, i32]>#get:value"
+          (call $~lib/rt/__tmptostack
+           (call $"~lib/map/MapIterator<i32,i32>#next"
+            (call $~lib/rt/__tmptostack
+             (local.get $at)
             )
            )
           )
          )
-         (i32.const 0)
         )
         (local.get $key|5)
        )
@@ -6601,19 +6422,16 @@
   (if
    (i32.eqz
     (i32.eq
-     (call $~lib/tuple/SmallTuple#__get<i32>
-      (call $~lib/rt/__tmptostack
-       (call $"~lib/iterator/IteratorResult<[i32, i32]>#get:value"
-        (call $~lib/rt/__tmptostack
-         (call $"~lib/map/MapIterator<i32,i32>#next"
-          (call $~lib/rt/__tmptostack
-           (local.get $after)
-          )
+     (i32.load
+      (call $"~lib/iterator/IteratorResult<[i32, i32]>#get:value"
+       (call $~lib/rt/__tmptostack
+        (call $"~lib/map/MapIterator<i32,i32>#next"
+         (call $~lib/rt/__tmptostack
+          (local.get $after)
          )
         )
        )
       )
-      (i32.const 0)
      )
      (i32.const 5)
     )
@@ -6758,21 +6576,15 @@
    (i32.eqz
     (if (result i32)
      (i32.eq
-      (call $~lib/tuple/SmallTuple#__get<i32>
-       (call $~lib/rt/__tmptostack
-        (local.get $kv)
-       )
-       (i32.const 0)
+      (i32.load
+       (local.get $kv)
       )
       (i32.const 1)
      )
      (then
       (i32.eq
-       (call $~lib/tuple/SmallTuple#__get<i32>
-        (call $~lib/rt/__tmptostack
-         (local.get $kv)
-        )
-        (i32.const 4)
+       (i32.load offset=4
+        (local.get $kv)
        )
        (i32.const 10)
       )
@@ -6826,21 +6638,15 @@
    (i32.eqz
     (if (result i32)
      (i32.eq
-      (call $~lib/tuple/SmallTuple#__get<i32>
-       (call $~lib/rt/__tmptostack
-        (local.get $kv)
-       )
-       (i32.const 0)
+      (i32.load
+       (local.get $kv)
       )
       (i32.const 3)
      )
      (then
       (i32.eq
-       (call $~lib/tuple/SmallTuple#__get<i32>
-        (call $~lib/rt/__tmptostack
-         (local.get $kv)
-        )
-        (i32.const 4)
+       (i32.load offset=4
+        (local.get $kv)
        )
        (i32.const 30)
       )
@@ -6877,21 +6683,15 @@
    (i32.eqz
     (if (result i32)
      (i32.eq
-      (call $~lib/tuple/SmallTuple#__get<i32>
-       (call $~lib/rt/__tmptostack
-        (local.get $kv)
-       )
-       (i32.const 0)
+      (i32.load
+       (local.get $kv)
       )
       (i32.const 2)
      )
      (then
       (i32.eq
-       (call $~lib/tuple/SmallTuple#__get<i32>
-        (call $~lib/rt/__tmptostack
-         (local.get $kv)
-        )
-        (i32.const 4)
+       (i32.load offset=4
+        (local.get $kv)
        )
        (i32.const 22)
       )
@@ -8409,27 +8209,6 @@
    )
   )
  )
- (func $~lib/tuple/SmallTuple#__set<std/map-iterator/MapIteratorBox> (param $this i32) (param $offset i32) (param $value i32)
-  (local $elementPtr i32)
-  (local.set $elementPtr
-   (i32.add
-    (local.get $this)
-    (local.get $offset)
-   )
-  )
-  (i32.store
-   (local.get $elementPtr)
-   (local.get $value)
-  )
-  (drop
-   (i32.const 1)
-  )
-  (call $~lib/rt/itcms/__link
-   (local.get $this)
-   (local.get $value)
-   (i32.const 0)
-  )
- )
  (func $"~lib/iterator/IteratorResult<[std/map-iterator/MapIteratorBox, std/map-iterator/MapIteratorBox]>#set:value" (param $this i32) (param $value i32)
   (i32.store
    (local.get $this)
@@ -8477,6 +8256,10 @@
   (local $i i32)
   (local $entry i32)
   (local $9 i32)
+  (local $10 i32)
+  (local $11 i32)
+  (local $12 i32)
+  (local $13 i32)
   (local.set $map
    (call $~lib/rt/__localtostack
     (call $"~lib/map/MapIterator<std/map-iterator/MapIteratorBox,std/map-iterator/MapIteratorBox>#get:map"
@@ -8639,34 +8422,57 @@
         (call $"~lib/iterator/IteratorResult.fromValue<[std/map-iterator/MapIteratorBox, std/map-iterator/MapIteratorBox]>"
          (call $~lib/rt/__tmptostack
           (block (result i32)
-           (local.set $9
-            (call $~lib/rt/__localtostack
-             (call $~lib/rt/__newTuple
-              (i32.const 8)
-              (i64.const 3)
+           (i64.store offset=8
+            (local.tee $9
+             (call $~lib/rt/__localtostack
+              (call $~lib/rt/itcms/__new
+               (i32.const 16)
+               (i32.const 5)
+              )
              )
+            )
+            (i64.const 3)
+           )
+           (block
+            (i32.store
+             (local.tee $10
+              (call $~lib/rt/__localtostack
+               (local.get $9)
+              )
+             )
+             (local.tee $11
+              (call $~lib/rt/__localtostack
+               (call $"~lib/map/MapEntry<std/map-iterator/MapIteratorBox,std/map-iterator/MapIteratorBox>#get:key"
+                (local.get $entry)
+               )
+              )
+             )
+            )
+            (call $~lib/rt/itcms/__link
+             (local.get $10)
+             (local.get $11)
+             (i32.const 0)
             )
            )
-           (call $~lib/tuple/SmallTuple#__set<std/map-iterator/MapIteratorBox>
-            (call $~lib/rt/__tmptostack
-             (local.get $9)
-            )
-            (i32.const 0)
-            (call $~lib/rt/__tmptostack
-             (call $"~lib/map/MapEntry<std/map-iterator/MapIteratorBox,std/map-iterator/MapIteratorBox>#get:key"
-              (local.get $entry)
+           (block
+            (i32.store offset=4
+             (local.tee $12
+              (call $~lib/rt/__localtostack
+               (local.get $9)
+              )
+             )
+             (local.tee $13
+              (call $~lib/rt/__localtostack
+               (call $"~lib/map/MapEntry<std/map-iterator/MapIteratorBox,std/map-iterator/MapIteratorBox>#get:value"
+                (local.get $entry)
+               )
+              )
              )
             )
-           )
-           (call $~lib/tuple/SmallTuple#__set<std/map-iterator/MapIteratorBox>
-            (call $~lib/rt/__tmptostack
-             (local.get $9)
-            )
-            (i32.const 4)
-            (call $~lib/rt/__tmptostack
-             (call $"~lib/map/MapEntry<std/map-iterator/MapIteratorBox,std/map-iterator/MapIteratorBox>#get:value"
-              (local.get $entry)
-             )
+            (call $~lib/rt/itcms/__link
+             (local.get $12)
+             (local.get $13)
+             (i32.const 0)
             )
            )
            (local.get $9)
@@ -8705,20 +8511,6 @@
  (func $"~lib/iterator/IteratorResult<[std/map-iterator/MapIteratorBox, std/map-iterator/MapIteratorBox]>#get:value" (param $this i32) (result i32)
   (i32.load
    (local.get $this)
-  )
- )
- (func $~lib/tuple/SmallTuple#__get<std/map-iterator/MapIteratorBox> (param $this i32) (param $offset i32) (result i32)
-  (local $elementPtr i32)
-  (local.set $elementPtr
-   (i32.add
-    (local.get $this)
-    (local.get $offset)
-   )
-  )
-  (return
-   (i32.load
-    (local.get $elementPtr)
-   )
   )
  )
  (func $std/map-iterator/MapIteratorBox#get:value (param $this i32) (result i32)
@@ -9076,11 +8868,8 @@
      (i32.eq
       (call $std/map-iterator/MapIteratorBox#get:value
        (call $~lib/rt/__tmptostack
-        (call $~lib/tuple/SmallTuple#__get<std/map-iterator/MapIteratorBox>
-         (call $~lib/rt/__tmptostack
-          (local.get $kv)
-         )
-         (i32.const 0)
+        (i32.load
+         (local.get $kv)
         )
        )
       )
@@ -9090,11 +8879,8 @@
       (i32.eq
        (call $std/map-iterator/MapIteratorBox#get:value
         (call $~lib/rt/__tmptostack
-         (call $~lib/tuple/SmallTuple#__get<std/map-iterator/MapIteratorBox>
-          (call $~lib/rt/__tmptostack
-           (local.get $kv)
-          )
-          (i32.const 4)
+         (i32.load offset=4
+          (local.get $kv)
          )
         )
        )
@@ -9180,11 +8966,8 @@
      (i32.eq
       (call $std/map-iterator/MapIteratorBox#get:value
        (call $~lib/rt/__tmptostack
-        (call $~lib/tuple/SmallTuple#__get<std/map-iterator/MapIteratorBox>
-         (call $~lib/rt/__tmptostack
-          (local.get $kv)
-         )
-         (i32.const 0)
+        (i32.load
+         (local.get $kv)
         )
        )
       )
@@ -9194,11 +8977,8 @@
       (i32.eq
        (call $std/map-iterator/MapIteratorBox#get:value
         (call $~lib/rt/__tmptostack
-         (call $~lib/tuple/SmallTuple#__get<std/map-iterator/MapIteratorBox>
-          (call $~lib/rt/__tmptostack
-           (local.get $kv)
-          )
-          (i32.const 4)
+         (i32.load offset=4
+          (local.get $kv)
          )
         )
        )
@@ -9239,11 +9019,8 @@
      (i32.eq
       (call $std/map-iterator/MapIteratorBox#get:value
        (call $~lib/rt/__tmptostack
-        (call $~lib/tuple/SmallTuple#__get<std/map-iterator/MapIteratorBox>
-         (call $~lib/rt/__tmptostack
-          (local.get $kv)
-         )
-         (i32.const 0)
+        (i32.load
+         (local.get $kv)
         )
        )
       )
@@ -9253,11 +9030,8 @@
       (i32.eq
        (call $std/map-iterator/MapIteratorBox#get:value
         (call $~lib/rt/__tmptostack
-         (call $~lib/tuple/SmallTuple#__get<std/map-iterator/MapIteratorBox>
-          (call $~lib/rt/__tmptostack
-           (local.get $kv)
-          )
-          (i32.const 4)
+         (i32.load offset=4
+          (local.get $kv)
          )
         )
        )
@@ -9298,11 +9072,8 @@
      (i32.eq
       (call $std/map-iterator/MapIteratorBox#get:value
        (call $~lib/rt/__tmptostack
-        (call $~lib/tuple/SmallTuple#__get<std/map-iterator/MapIteratorBox>
-         (call $~lib/rt/__tmptostack
-          (local.get $kv)
-         )
-         (i32.const 0)
+        (i32.load
+         (local.get $kv)
         )
        )
       )
@@ -9312,11 +9083,8 @@
       (i32.eq
        (call $std/map-iterator/MapIteratorBox#get:value
         (call $~lib/rt/__tmptostack
-         (call $~lib/tuple/SmallTuple#__get<std/map-iterator/MapIteratorBox>
-          (call $~lib/rt/__tmptostack
-           (local.get $kv)
-          )
-          (i32.const 4)
+         (i32.load offset=4
+          (local.get $kv)
          )
         )
        )
@@ -9357,11 +9125,8 @@
      (i32.eq
       (call $std/map-iterator/MapIteratorBox#get:value
        (call $~lib/rt/__tmptostack
-        (call $~lib/tuple/SmallTuple#__get<std/map-iterator/MapIteratorBox>
-         (call $~lib/rt/__tmptostack
-          (local.get $kv)
-         )
-         (i32.const 0)
+        (i32.load
+         (local.get $kv)
         )
        )
       )
@@ -9371,11 +9136,8 @@
       (i32.eq
        (call $std/map-iterator/MapIteratorBox#get:value
         (call $~lib/rt/__tmptostack
-         (call $~lib/tuple/SmallTuple#__get<std/map-iterator/MapIteratorBox>
-          (call $~lib/rt/__tmptostack
-           (local.get $kv)
-          )
-          (i32.const 4)
+         (i32.load offset=4
+          (local.get $kv)
          )
         )
        )
@@ -9495,21 +9257,15 @@
    (i32.eqz
     (if (result i32)
      (i32.eq
-      (call $~lib/tuple/SmallTuple#__get<i32>
-       (call $~lib/rt/__tmptostack
-        (local.get $kv)
-       )
-       (i32.const 0)
+      (i32.load
+       (local.get $kv)
       )
       (i32.const 1)
      )
      (then
       (i32.eq
-       (call $~lib/tuple/SmallTuple#__get<i32>
-        (call $~lib/rt/__tmptostack
-         (local.get $kv)
-        )
-        (i32.const 4)
+       (i32.load offset=4
+        (local.get $kv)
        )
        (i32.const 10)
       )
@@ -9546,21 +9302,15 @@
    (i32.eqz
     (if (result i32)
      (i32.eq
-      (call $~lib/tuple/SmallTuple#__get<i32>
-       (call $~lib/rt/__tmptostack
-        (local.get $kv)
-       )
-       (i32.const 0)
+      (i32.load
+       (local.get $kv)
       )
       (i32.const 3)
      )
      (then
       (i32.eq
-       (call $~lib/tuple/SmallTuple#__get<i32>
-        (call $~lib/rt/__tmptostack
-         (local.get $kv)
-        )
-        (i32.const 4)
+       (i32.load offset=4
+        (local.get $kv)
        )
        (i32.const 30)
       )
@@ -9597,21 +9347,15 @@
    (i32.eqz
     (if (result i32)
      (i32.eq
-      (call $~lib/tuple/SmallTuple#__get<i32>
-       (call $~lib/rt/__tmptostack
-        (local.get $kv)
-       )
-       (i32.const 0)
+      (i32.load
+       (local.get $kv)
       )
       (i32.const 2)
      )
      (then
       (i32.eq
-       (call $~lib/tuple/SmallTuple#__get<i32>
-        (call $~lib/rt/__tmptostack
-         (local.get $kv)
-        )
-        (i32.const 4)
+       (i32.load offset=4
+        (local.get $kv)
        )
        (i32.const 20)
       )
@@ -9879,21 +9623,15 @@
    (i32.eqz
     (if (result i32)
      (i32.eq
-      (call $~lib/tuple/SmallTuple#__get<i32>
-       (call $~lib/rt/__tmptostack
-        (local.get $kv)
-       )
-       (i32.const 0)
+      (i32.load
+       (local.get $kv)
       )
       (i32.const 1)
      )
      (then
       (i32.eq
-       (call $~lib/tuple/SmallTuple#__get<i32>
-        (call $~lib/rt/__tmptostack
-         (local.get $kv)
-        )
-        (i32.const 4)
+       (i32.load offset=4
+        (local.get $kv)
        )
        (i32.const 10)
       )
@@ -9944,21 +9682,15 @@
    (i32.eqz
     (if (result i32)
      (i32.eq
-      (call $~lib/tuple/SmallTuple#__get<i32>
-       (call $~lib/rt/__tmptostack
-        (local.get $kv)
-       )
-       (i32.const 0)
+      (i32.load
+       (local.get $kv)
       )
       (i32.const 3)
      )
      (then
       (i32.eq
-       (call $~lib/tuple/SmallTuple#__get<i32>
-        (call $~lib/rt/__tmptostack
-         (local.get $kv)
-        )
-        (i32.const 4)
+       (i32.load offset=4
+        (local.get $kv)
        )
        (i32.const 30)
       )
@@ -10057,19 +9789,16 @@
   (if
    (i32.eqz
     (i32.eq
-     (call $~lib/tuple/SmallTuple#__get<i32>
-      (call $~lib/rt/__tmptostack
-       (call $"~lib/iterator/IteratorResult<[i32, i32]>#get:value"
-        (call $~lib/rt/__tmptostack
-         (call $"~lib/map/MapIterator<i32,i32>#next"
-          (call $~lib/rt/__tmptostack
-           (local.get $it)
-          )
+     (i32.load
+      (call $"~lib/iterator/IteratorResult<[i32, i32]>#get:value"
+       (call $~lib/rt/__tmptostack
+        (call $"~lib/map/MapIterator<i32,i32>#next"
+         (call $~lib/rt/__tmptostack
+          (local.get $it)
          )
         )
        )
       )
-      (i32.const 0)
      )
      (i32.const 1)
     )
@@ -10178,21 +9907,15 @@
       (i32.eqz
        (if (result i32)
         (i32.eq
-         (call $~lib/tuple/SmallTuple#__get<i32>
-          (call $~lib/rt/__tmptostack
-           (local.get $kv)
-          )
-          (i32.const 0)
+         (i32.load
+          (local.get $kv)
          )
          (local.get $key)
         )
         (then
          (i32.eq
-          (call $~lib/tuple/SmallTuple#__get<i32>
-           (call $~lib/rt/__tmptostack
-            (local.get $kv)
-           )
-           (i32.const 4)
+          (i32.load offset=4
+           (local.get $kv)
           )
           (i32.mul
            (local.get $key)
@@ -10338,19 +10061,16 @@
   (if
    (i32.eqz
     (i32.eq
-     (call $~lib/tuple/SmallTuple#__get<i32>
-      (call $~lib/rt/__tmptostack
-       (call $"~lib/iterator/IteratorResult<[i32, i32]>#get:value"
-        (call $~lib/rt/__tmptostack
-         (call $"~lib/map/MapIterator<i32,i32>#next"
-          (call $~lib/rt/__tmptostack
-           (local.get $it)
-          )
+     (i32.load
+      (call $"~lib/iterator/IteratorResult<[i32, i32]>#get:value"
+       (call $~lib/rt/__tmptostack
+        (call $"~lib/map/MapIterator<i32,i32>#next"
+         (call $~lib/rt/__tmptostack
+          (local.get $it)
          )
         )
        )
       )
-      (i32.const 0)
      )
      (i32.const 1)
     )

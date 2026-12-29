@@ -66,6 +66,6 @@ export function __newTuple(elementSize: usize, bitmap: u64): usize {
 export function __newFunction(functionIdnex: usize, env: usize, rtid: u32): usize {
   const ptr = __new(8, rtid);
   store<usize>(ptr, functionIdnex);
-  store<usize>(ptr + 4, env);
+  store<usize>(ptr, env, 4);
   return ptr;
 }

@@ -1,22 +1,19 @@
 (module
  (type $0 (func (param i32) (result i32)))
  (type $1 (func (param i32 i32)))
- (type $2 (func (param i32 i32 i32)))
- (type $3 (func (param i32)))
- (type $4 (func (result i32)))
+ (type $2 (func (param i32)))
+ (type $3 (func (result i32)))
+ (type $4 (func (param i32 i32 i32)))
  (type $5 (func (param i32 i32) (result i32)))
  (type $6 (func))
  (type $7 (func (param i32 i32 i32) (result i32)))
  (type $8 (func (param i32 i32 i32 i32)))
  (type $9 (func (param i32 i32 i64) (result i32)))
- (type $10 (func (param i32 i64) (result i32)))
  (import "as-builtin-fn" "~lib/rt/closure/getClosureEnvByLevel" (func $~lib/rt/closure/getClosureEnvByLevel (param i32) (result i32)))
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
  (import "as-builtin-fn" "~lib/rt/closure/setClosureEnv" (func $~lib/rt/closure/setClosureEnv (param i32)))
  (import "as-builtin-fn" "~lib/rt/__localtostack" (func $~lib/rt/__localtostack (param i32) (result i32)))
  (import "as-builtin-fn" "~lib/rt/__tmptostack" (func $~lib/rt/__tmptostack (param i32) (result i32)))
- (global $~lib/shared/runtime/Runtime.Radical i32 (i32.const 1))
- (global $~lib/shared/runtime/Runtime.Incremental i32 (i32.const 2))
  (global $~lib/rt/itcms/total (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/threshold (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/state (mut i32) (i32.const 0))
@@ -25,6 +22,8 @@
  (global $~lib/rt/itcms/iter (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/toSpace (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/white (mut i32) (i32.const 0))
+ (global $~lib/shared/runtime/Runtime.Radical i32 (i32.const 1))
+ (global $~lib/shared/runtime/Runtime.Incremental i32 (i32.const 2))
  (global $~lib/rt/itcms/fromSpace (mut i32) (i32.const 0))
  (global $~lib/rt/tlsf/ROOT (mut i32) (i32.const 0))
  (global $~lib/native/ASC_LOW_MEMORY_LIMIT i32 (i32.const 0))
@@ -50,50 +49,6 @@
  (export "threeLevel" (func $closure-nested-branch-3level/threeLevel))
  (export "memory" (memory $0))
  (start $~start)
- (func $~lib/tuple/SmallTuple#__set<i32> (param $this i32) (param $offset i32) (param $value i32)
-  (local $elementPtr i32)
-  (local.set $elementPtr
-   (i32.add
-    (local.get $this)
-    (local.get $offset)
-   )
-  )
-  (i32.store
-   (local.get $elementPtr)
-   (local.get $value)
-  )
-  (drop
-   (i32.const 0)
-  )
- )
- (func $~lib/tuple/SmallTuple#__get<i32> (param $this i32) (param $offset i32) (result i32)
-  (local $elementPtr i32)
-  (local.set $elementPtr
-   (i32.add
-    (local.get $this)
-    (local.get $offset)
-   )
-  )
-  (return
-   (i32.load
-    (local.get $elementPtr)
-   )
-  )
- )
- (func $~lib/tuple/SmallTuple#__get<bool> (param $this i32) (param $offset i32) (result i32)
-  (local $elementPtr i32)
-  (local.set $elementPtr
-   (i32.add
-    (local.get $this)
-    (local.get $offset)
-   )
-  )
-  (return
-   (i32.load8_u
-    (local.get $elementPtr)
-   )
-  )
- )
  (func $~lib/rt/itcms/Object#set:nextWithColor (param $this i32) (param $nextWithColor i32)
   (i32.store offset=4
    (local.get $this)
@@ -2958,32 +2913,6 @@
    (local.get $ptr)
   )
  )
- (func $~lib/rt/__newTuple (param $elementSize i32) (param $bitmap i64) (result i32)
-  (local $totalSize i32)
-  (local $ptr i32)
-  (local.set $totalSize
-   (i32.add
-    (local.get $elementSize)
-    (i32.const 8)
-   )
-  )
-  (local.set $ptr
-   (call $~lib/rt/itcms/__new
-    (local.get $totalSize)
-    (i32.const 4)
-   )
-  )
-  (i64.store
-   (i32.add
-    (local.get $ptr)
-    (local.get $elementSize)
-   )
-   (local.get $bitmap)
-  )
-  (return
-   (local.get $ptr)
-  )
- )
  (func $~lib/rt/itcms/__link (param $parentPtr i32) (param $childPtr i32) (param $expectMultiple i32)
   (local $child i32)
   (local $parent i32)
@@ -3088,45 +3017,39 @@
    )
   )
  )
- (func $~lib/tuple/SmallTuple#__set<~lib/tuple/SmallTuple|null> (param $this i32) (param $offset i32) (param $value i32)
-  (local $elementPtr i32)
-  (local.set $elementPtr
-   (i32.add
-    (local.get $this)
-    (local.get $offset)
-   )
-  )
-  (i32.store
-   (local.get $elementPtr)
-   (local.get $value)
-  )
-  (drop
-   (i32.const 1)
-  )
-  (call $~lib/rt/itcms/__link
-   (local.get $this)
-   (local.get $value)
-   (i32.const 0)
-  )
- )
  (func $closure-nested-branch-3level/threeLevel~level1~level2~level3 (result i32)
   (local $0 i32)
   (local $base i32)
-  (local.set $0
-   (call $~lib/rt/__localtostack
-    (call $~lib/rt/__newTuple
-     (i32.const 4)
-     (i64.const 1)
+  (local $2 i32)
+  (local $3 i32)
+  (i64.store offset=4
+   (local.tee $0
+    (call $~lib/rt/__localtostack
+     (call $~lib/rt/itcms/__new
+      (i32.const 12)
+      (i32.const 4)
+     )
     )
    )
+   (i64.const 1)
   )
-  (call $~lib/tuple/SmallTuple#__set<~lib/tuple/SmallTuple|null>
-   (call $~lib/rt/__tmptostack
-    (local.get $0)
+  (block
+   (i32.store
+    (local.tee $2
+     (call $~lib/rt/__localtostack
+      (local.get $0)
+     )
+    )
+    (local.tee $3
+     (call $~lib/rt/__localtostack
+      (global.get $~lib/rt/closure/env)
+     )
+    )
    )
-   (i32.const 0)
-   (call $~lib/rt/__tmptostack
-    (global.get $~lib/rt/closure/env)
+   (call $~lib/rt/itcms/__link
+    (local.get $2)
+    (local.get $3)
+    (i32.const 0)
    )
   )
   (global.set $~lib/rt/closure/env
@@ -3134,54 +3057,39 @@
   )
   (local.set $base
    (i32.add
-    (call $~lib/tuple/SmallTuple#__get<i32>
-     (call $~lib/rt/__tmptostack
-      (call $~lib/rt/closure/getClosureEnvByLevel
-       (i32.const 1)
-      )
+    (i32.load offset=4
+     (call $~lib/rt/closure/getClosureEnvByLevel
+      (i32.const 1)
      )
-     (i32.const 4)
     )
-    (call $~lib/tuple/SmallTuple#__get<i32>
-     (call $~lib/rt/__tmptostack
-      (call $~lib/rt/closure/getClosureEnvByLevel
-       (i32.const 1)
-      )
+    (i32.load offset=4
+     (call $~lib/rt/closure/getClosureEnvByLevel
+      (i32.const 1)
      )
-     (i32.const 4)
     )
    )
   )
   (if
-   (call $~lib/tuple/SmallTuple#__get<bool>
-    (call $~lib/rt/__tmptostack
-     (call $~lib/rt/closure/getClosureEnvByLevel
-      (i32.const 3)
-     )
+   (i32.load8_u offset=4
+    (call $~lib/rt/closure/getClosureEnvByLevel
+     (i32.const 3)
     )
-    (i32.const 4)
    )
    (then
     (return
      (i32.add
       (i32.add
        (local.get $base)
-       (call $~lib/tuple/SmallTuple#__get<i32>
-        (call $~lib/rt/__tmptostack
-         (call $~lib/rt/closure/getClosureEnvByLevel
-          (i32.const 2)
-         )
+       (i32.load offset=4
+        (call $~lib/rt/closure/getClosureEnvByLevel
+         (i32.const 2)
         )
-        (i32.const 4)
        )
       )
-      (call $~lib/tuple/SmallTuple#__get<i32>
-       (call $~lib/rt/__tmptostack
-        (call $~lib/rt/closure/getClosureEnvByLevel
-         (i32.const 3)
-        )
+      (i32.load offset=8
+       (call $~lib/rt/closure/getClosureEnvByLevel
+        (i32.const 3)
        )
-       (i32.const 8)
       )
      )
     )
@@ -3191,22 +3099,16 @@
      (i32.add
       (i32.add
        (local.get $base)
-       (call $~lib/tuple/SmallTuple#__get<i32>
-        (call $~lib/rt/__tmptostack
-         (call $~lib/rt/closure/getClosureEnvByLevel
-          (i32.const 3)
-         )
+       (i32.load offset=12
+        (call $~lib/rt/closure/getClosureEnvByLevel
+         (i32.const 3)
         )
-        (i32.const 12)
        )
       )
-      (call $~lib/tuple/SmallTuple#__get<i32>
-       (call $~lib/rt/__tmptostack
-        (call $~lib/rt/closure/getClosureEnvByLevel
-         (i32.const 1)
-        )
+      (i32.load offset=4
+       (call $~lib/rt/closure/getClosureEnvByLevel
+        (i32.const 1)
        )
-       (i32.const 4)
       )
      )
     )
@@ -3225,11 +3127,8 @@
    (local.get $ptr)
    (local.get $functionIdnex)
   )
-  (i32.store
-   (i32.add
-    (local.get $ptr)
-    (i32.const 4)
-   )
+  (i32.store offset=4
+   (local.get $ptr)
    (local.get $env)
   )
   (return
@@ -3240,39 +3139,50 @@
   (local $0 i32)
   (local $z i32)
   (local $level3 i32)
-  (local.set $0
-   (call $~lib/rt/__localtostack
-    (call $~lib/rt/__newTuple
-     (i32.const 8)
-     (i64.const 1)
+  (local $3 i32)
+  (local $4 i32)
+  (i64.store offset=8
+   (local.tee $0
+    (call $~lib/rt/__localtostack
+     (call $~lib/rt/itcms/__new
+      (i32.const 16)
+      (i32.const 4)
+     )
     )
    )
+   (i64.const 1)
   )
-  (call $~lib/tuple/SmallTuple#__set<~lib/tuple/SmallTuple|null>
-   (call $~lib/rt/__tmptostack
-    (local.get $0)
+  (block
+   (i32.store
+    (local.tee $3
+     (call $~lib/rt/__localtostack
+      (local.get $0)
+     )
+    )
+    (local.tee $4
+     (call $~lib/rt/__localtostack
+      (global.get $~lib/rt/closure/env)
+     )
+    )
    )
-   (i32.const 0)
-   (call $~lib/rt/__tmptostack
-    (global.get $~lib/rt/closure/env)
+   (call $~lib/rt/itcms/__link
+    (local.get $3)
+    (local.get $4)
+    (i32.const 0)
    )
   )
   (global.set $~lib/rt/closure/env
    (i32.const 0)
   )
-  (call $~lib/tuple/SmallTuple#__set<i32>
+  (i32.store offset=4
    (call $~lib/rt/__tmptostack
     (local.get $0)
    )
-   (i32.const 4)
    (i32.add
-    (call $~lib/tuple/SmallTuple#__get<i32>
-     (call $~lib/rt/__tmptostack
-      (call $~lib/rt/closure/getClosureEnvByLevel
-       (i32.const 1)
-      )
+    (i32.load offset=4
+     (call $~lib/rt/closure/getClosureEnvByLevel
+      (i32.const 1)
      )
-     (i32.const 4)
     )
     (i32.const 100)
    )
@@ -3289,7 +3199,7 @@
    )
   )
   (return
-   (call_indirect (type $4)
+   (call_indirect (type $3)
     (block (result i32)
      (call $~lib/rt/closure/setClosureEnv
       (i32.load offset=4
@@ -3310,39 +3220,50 @@
   (local $0 i32)
   (local $y i32)
   (local $level2 i32)
-  (local.set $0
-   (call $~lib/rt/__localtostack
-    (call $~lib/rt/__newTuple
-     (i32.const 8)
-     (i64.const 1)
+  (local $3 i32)
+  (local $4 i32)
+  (i64.store offset=8
+   (local.tee $0
+    (call $~lib/rt/__localtostack
+     (call $~lib/rt/itcms/__new
+      (i32.const 16)
+      (i32.const 4)
+     )
     )
    )
+   (i64.const 1)
   )
-  (call $~lib/tuple/SmallTuple#__set<~lib/tuple/SmallTuple|null>
-   (call $~lib/rt/__tmptostack
-    (local.get $0)
+  (block
+   (i32.store
+    (local.tee $3
+     (call $~lib/rt/__localtostack
+      (local.get $0)
+     )
+    )
+    (local.tee $4
+     (call $~lib/rt/__localtostack
+      (global.get $~lib/rt/closure/env)
+     )
+    )
    )
-   (i32.const 0)
-   (call $~lib/rt/__tmptostack
-    (global.get $~lib/rt/closure/env)
+   (call $~lib/rt/itcms/__link
+    (local.get $3)
+    (local.get $4)
+    (i32.const 0)
    )
   )
   (global.set $~lib/rt/closure/env
    (i32.const 0)
   )
-  (call $~lib/tuple/SmallTuple#__set<i32>
+  (i32.store offset=4
    (call $~lib/rt/__tmptostack
     (local.get $0)
    )
-   (i32.const 4)
    (i32.add
-    (call $~lib/tuple/SmallTuple#__get<i32>
-     (call $~lib/rt/__tmptostack
-      (call $~lib/rt/closure/getClosureEnvByLevel
-       (i32.const 1)
-      )
+    (i32.load offset=8
+     (call $~lib/rt/closure/getClosureEnvByLevel
+      (i32.const 1)
      )
-     (i32.const 8)
     )
     (i32.const 10)
    )
@@ -3359,7 +3280,7 @@
    )
   )
   (return
-   (call_indirect (type $4)
+   (call_indirect (type $3)
     (block (result i32)
      (call $~lib/rt/closure/setClosureEnv
       (i32.load offset=4
@@ -3376,61 +3297,59 @@
    )
   )
  )
- (func $~lib/tuple/SmallTuple#__set<bool> (param $this i32) (param $offset i32) (param $value i32)
-  (local $elementPtr i32)
-  (local.set $elementPtr
-   (i32.add
-    (local.get $this)
-    (local.get $offset)
-   )
-  )
-  (i32.store8
-   (local.get $elementPtr)
-   (local.get $value)
-  )
-  (drop
-   (i32.const 0)
-  )
- )
  (func $closure-nested-branch-3level/threeLevel (param $a i32) (param $b i32) (param $flag i32) (result i32)
   (local $3 i32)
   (local $x i32)
   (local $w i32)
   (local $level1 i32)
-  (local.set $3
-   (call $~lib/rt/__localtostack
-    (call $~lib/rt/__newTuple
-     (i32.const 16)
-     (i64.const 1)
+  (local $7 i32)
+  (local $8 i32)
+  (i64.store offset=16
+   (local.tee $3
+    (call $~lib/rt/__localtostack
+     (call $~lib/rt/itcms/__new
+      (i32.const 24)
+      (i32.const 4)
+     )
     )
    )
+   (i64.const 1)
   )
-  (call $~lib/tuple/SmallTuple#__set<~lib/tuple/SmallTuple|null>
+  (block
+   (i32.store
+    (local.tee $7
+     (call $~lib/rt/__localtostack
+      (local.get $3)
+     )
+    )
+    (local.tee $8
+     (call $~lib/rt/__localtostack
+      (i32.const 0)
+     )
+    )
+   )
+   (call $~lib/rt/itcms/__link
+    (local.get $7)
+    (local.get $8)
+    (i32.const 0)
+   )
+  )
+  (i32.store8 offset=4
    (call $~lib/rt/__tmptostack
     (local.get $3)
    )
-   (i32.const 0)
-   (i32.const 0)
-  )
-  (call $~lib/tuple/SmallTuple#__set<bool>
-   (call $~lib/rt/__tmptostack
-    (local.get $3)
-   )
-   (i32.const 4)
    (local.get $flag)
   )
-  (call $~lib/tuple/SmallTuple#__set<i32>
+  (i32.store offset=8
    (call $~lib/rt/__tmptostack
     (local.get $3)
    )
-   (i32.const 8)
    (local.get $a)
   )
-  (call $~lib/tuple/SmallTuple#__set<i32>
+  (i32.store offset=12
    (call $~lib/rt/__tmptostack
     (local.get $3)
    )
-   (i32.const 12)
    (local.get $b)
   )
   (drop
@@ -3445,7 +3364,7 @@
    )
   )
   (return
-   (call_indirect (type $4)
+   (call_indirect (type $3)
     (block (result i32)
      (call $~lib/rt/closure/setClosureEnv
       (i32.load offset=4
