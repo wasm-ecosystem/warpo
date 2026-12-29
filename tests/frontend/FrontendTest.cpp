@@ -103,8 +103,7 @@ public:
           if (separator == std::string::npos)
             throw std::logic_error("invalid --use flag: " + use);
           config.uses[use.substr(0, separator)] = use.substr(separator + 1);
-        }
-        else if (flag == "--runtime incremental")
+        } else if (flag == "--runtime incremental")
           config.runtime = frontend::RuntimeKind::Incremental;
         else if (flag == "--runtime radical")
           config.runtime = frontend::RuntimeKind::Radical;
