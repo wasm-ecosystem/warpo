@@ -3064,7 +3064,7 @@
   )
   (if
    (i32.eqz
-    (i32.ne
+    (i32.eq
      (call $inline-parameter-gc-root/readAfterCollect
       (call $~lib/rt/__tmptostack
        (call $inline-parameter-gc-root/Box#constructor
@@ -3077,7 +3077,7 @@
        )
       )
      )
-     (i32.const 0)
+     (i32.const 42)
     )
    )
    (then

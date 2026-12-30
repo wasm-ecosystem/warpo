@@ -5451,6 +5451,8 @@
    global.get $~lib/memory/__stack_pointer
    i32.const 160
    i32.store align=1
+   i32.const 0
+   local.set $0
    i32.const 12
    call $~lib/rt/__decrease_sp
    global.get $~lib/memory/__stack_pointer
@@ -5458,8 +5460,6 @@
    i32.store offset=8 align=1
    i32.const 160
    local.set $1
-   i32.const 0
-   local.set $0
    local.get $2
    i32.load offset=12
    local.set $3

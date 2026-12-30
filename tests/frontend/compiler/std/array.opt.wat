@@ -11524,9 +11524,9 @@
   (local $4 i32)
   (local $5 i32)
   (local $6 i32)
-  (local $7 i64)
-  (local $8 f64)
-  (local $9 i32)
+  (local $7 i32)
+  (local $8 i64)
+  (local $9 f64)
   (local $10 i32)
   (local $11 i32)
   (local $12 i32)
@@ -13272,7 +13272,7 @@
    i32.load offset=4
    local.tee $0
    i32.load
-   local.set $4
+   local.set $2
    local.get $0
    local.get $0
    i32.const 4
@@ -13294,7 +13294,7 @@
    local.get $1
    local.get $3
    i32.store offset=12
-   local.get $4
+   local.get $2
    global.set $std/array/i
    global.get $std/array/i
    i32.const 41
@@ -13680,14 +13680,14 @@
     local.get $3
     i32.const 1
     i32.shr_u
-    local.set $4
+    local.set $2
     local.get $3
     i32.const 1
     i32.sub
     local.set $3
     loop $while-continue|0
      local.get $0
-     local.get $4
+     local.get $2
      i32.lt_u
      if
       local.get $1
@@ -13695,10 +13695,10 @@
       i32.const 2
       i32.shl
       i32.add
-      local.tee $5
+      local.tee $4
       i32.load
-      local.set $9
-      local.get $5
+      local.set $5
+      local.get $4
       local.get $1
       local.get $3
       local.get $0
@@ -13706,11 +13706,11 @@
       i32.const 2
       i32.shl
       i32.add
-      local.tee $5
+      local.tee $4
       i32.load
       i32.store
+      local.get $4
       local.get $5
-      local.get $9
       i32.store
       local.get $0
       i32.const 1
@@ -13795,6 +13795,8 @@
    global.get $std/array/arr
    i32.const 44
    call $~lib/array/Array<i32>#push
+   i32.const 0
+   local.set $2
    i32.const 4
    i32.const 0
    i32.const 7
@@ -14643,8 +14645,8 @@
       i32.shl
       i32.add
       f64.load
-      local.tee $8
-      local.get $8
+      local.tee $9
+      local.get $9
       f64.ne
       br_if $__inlined_func$~lib/array/Array<f64>#includes$238
       drop
@@ -15666,7 +15668,7 @@
    i32.const 2
    i32.shl
    i32.add
-   local.tee $9
+   local.tee $11
    local.get $3
    i32.const 2
    i32.shl
@@ -15678,7 +15680,7 @@
    local.get $1
    i32.ne
    if
-    local.get $9
+    local.get $11
     local.get $5
     local.get $2
     i32.const 2
@@ -16461,62 +16463,63 @@
    call $~lib/array/Array<i32>#push
    global.get $~lib/memory/__stack_pointer
    global.get $std/array/arr
-   local.tee $0
    i32.store align=1
+   global.get $std/array/arr
+   local.set $1
    i32.const 0
-   local.set $2
+   local.set $0
    i32.const 4
    call $~lib/rt/__decrease_sp
-   local.get $0
+   local.get $1
    i32.load offset=12
-   local.tee $3
+   local.tee $2
    i32.const 2
    i32.const 16
    i32.const 0
    call $~lib/rt/__newArray
-   local.set $1
+   local.set $3
    global.get $~lib/memory/__stack_pointer
-   local.get $1
+   local.get $3
    i32.store align=1
-   local.get $1
+   local.get $3
    i32.load offset=4
    local.set $4
    loop $for-loop|02
-    local.get $2
-    local.get $3
     local.get $0
+    local.get $2
+    local.get $1
     i32.load offset=12
     local.tee $5
-    local.get $3
+    local.get $2
     local.get $5
     i32.lt_s
     select
     i32.lt_s
     if
      local.get $4
-     local.get $2
+     local.get $0
      i32.const 2
      i32.shl
      local.tee $5
      i32.add
      local.get $5
-     local.get $0
+     local.get $1
      i32.load offset=4
      i32.add
      i32.load
-     local.get $2
      local.get $0
+     local.get $1
      call $start:std/array~anonymous|25
      local.tee $5
      i32.store
-     local.get $1
+     local.get $3
      local.get $5
      i32.const 1
      call $~lib/rt/itcms/__link
-     local.get $2
+     local.get $0
      i32.const 1
      i32.add
-     local.set $2
+     local.set $0
      br $for-loop|02
     end
    end
@@ -16526,57 +16529,58 @@
    global.set $~lib/memory/__stack_pointer
    global.get $~lib/memory/__stack_pointer
    global.get $std/array/arr
-   local.tee $0
    i32.store align=1
+   global.get $std/array/arr
+   local.set $1
    i32.const 0
-   local.set $2
+   local.set $0
    i32.const 4
    call $~lib/rt/__decrease_sp
-   local.get $0
+   local.get $1
    i32.load offset=12
-   local.tee $3
+   local.tee $2
    i32.const 2
    i32.const 9
    i32.const 0
    call $~lib/rt/__newArray
-   local.set $1
+   local.set $3
    global.get $~lib/memory/__stack_pointer
-   local.get $1
+   local.get $3
    i32.store align=1
-   local.get $1
+   local.get $3
    i32.load offset=4
    local.set $4
    loop $for-loop|03
-    local.get $2
-    local.get $3
     local.get $0
+    local.get $2
+    local.get $1
     i32.load offset=12
     local.tee $5
-    local.get $3
+    local.get $2
     local.get $5
     i32.lt_s
     select
     i32.lt_s
     if
      local.get $4
-     local.get $2
+     local.get $0
      i32.const 2
      i32.shl
      local.tee $5
      i32.add
      local.get $5
-     local.get $0
+     local.get $1
      i32.load offset=4
      i32.add
      i32.load
-     local.get $2
      local.get $0
+     local.get $1
      call $start:std/array~anonymous|26
      f32.store
-     local.get $2
+     local.get $0
      i32.const 1
      i32.add
-     local.set $2
+     local.set $0
      br $for-loop|03
     end
    end
@@ -16584,7 +16588,7 @@
    i32.const 4
    i32.add
    global.set $~lib/memory/__stack_pointer
-   local.get $1
+   local.get $3
    i32.load offset=12
    i32.const 4
    i32.ne
@@ -16596,7 +16600,7 @@
     call $~lib/builtins/abort
     unreachable
    end
-   local.get $1
+   local.get $3
    i32.const 0
    call $~lib/array/Array<f32>#__get
    global.get $std/array/arr
@@ -16616,9 +16620,8 @@
    global.set $std/array/i
    global.get $~lib/memory/__stack_pointer
    global.get $std/array/arr
-   local.tee $0
    i32.store align=1
-   local.get $0
+   global.get $std/array/arr
    i32.const 28
    call $~lib/array/Array<i32>#mapImpl<i32>
    global.get $std/array/i
@@ -16648,9 +16651,8 @@
    global.set $std/array/i
    global.get $~lib/memory/__stack_pointer
    global.get $std/array/arr
-   local.tee $0
    i32.store align=1
-   local.get $0
+   global.get $std/array/arr
    i32.const 29
    call $~lib/array/Array<i32>#mapImpl<i32>
    global.get $std/array/i
@@ -16680,9 +16682,8 @@
    global.set $std/array/i
    global.get $~lib/memory/__stack_pointer
    global.get $std/array/arr
-   local.tee $0
    i32.store align=1
-   local.get $0
+   global.get $std/array/arr
    i32.const 30
    call $~lib/array/Array<i32>#mapImpl<i32>
    global.get $std/array/i
@@ -16722,9 +16723,8 @@
    call $~lib/array/Array<i32>#push
    global.get $~lib/memory/__stack_pointer
    global.get $std/array/arr
-   local.tee $0
    i32.store align=1
-   local.get $0
+   global.get $std/array/arr
    i32.const 31
    call $~lib/array/Array<i32>#filterImpl
    i32.load offset=12
@@ -16742,9 +16742,8 @@
    global.set $std/array/i
    global.get $~lib/memory/__stack_pointer
    global.get $std/array/arr
-   local.tee $0
    i32.store align=1
-   local.get $0
+   global.get $std/array/arr
    i32.const 32
    call $~lib/array/Array<i32>#filterImpl
    drop
@@ -16775,9 +16774,8 @@
    global.set $std/array/i
    global.get $~lib/memory/__stack_pointer
    global.get $std/array/arr
-   local.tee $0
    i32.store align=1
-   local.get $0
+   global.get $std/array/arr
    i32.const 33
    call $~lib/array/Array<i32>#filterImpl
    drop
@@ -16808,9 +16806,8 @@
    global.set $std/array/i
    global.get $~lib/memory/__stack_pointer
    global.get $std/array/arr
-   local.tee $0
    i32.store align=1
-   local.get $0
+   global.get $std/array/arr
    i32.const 34
    call $~lib/array/Array<i32>#filterImpl
    drop
@@ -16851,9 +16848,8 @@
    call $~lib/array/Array<i32>#push
    global.get $~lib/memory/__stack_pointer
    global.get $std/array/arr
-   local.tee $0
    i32.store align=1
-   local.get $0
+   global.get $std/array/arr
    i32.const 35
    i32.const 0
    call $~lib/array/Array<i32>#reduceImpl<i32>
@@ -16871,9 +16867,8 @@
    end
    global.get $~lib/memory/__stack_pointer
    global.get $std/array/arr
-   local.tee $0
    i32.store align=1
-   local.get $0
+   global.get $std/array/arr
    i32.const 36
    i32.const 4
    call $~lib/array/Array<i32>#reduceImpl<i32>
@@ -16891,9 +16886,8 @@
    end
    global.get $~lib/memory/__stack_pointer
    global.get $std/array/arr
-   local.tee $0
    i32.store align=1
-   local.get $0
+   global.get $std/array/arr
    i32.const 37
    i32.const 0
    call $~lib/array/Array<i32>#reduceImpl<i32>
@@ -16908,9 +16902,8 @@
    end
    global.get $~lib/memory/__stack_pointer
    global.get $std/array/arr
-   local.tee $0
    i32.store align=1
-   local.get $0
+   global.get $std/array/arr
    i32.const 38
    i32.const 0
    call $~lib/array/Array<i32>#reduceImpl<i32>
@@ -16924,9 +16917,8 @@
    end
    global.get $~lib/memory/__stack_pointer
    global.get $std/array/arr
-   local.tee $0
    i32.store align=1
-   local.get $0
+   global.get $std/array/arr
    i32.const 39
    i32.const 0
    call $~lib/array/Array<i32>#reduceImpl<i32>
@@ -16956,9 +16948,8 @@
    end
    global.get $~lib/memory/__stack_pointer
    global.get $std/array/arr
-   local.tee $0
    i32.store align=1
-   local.get $0
+   global.get $std/array/arr
    i32.const 40
    i32.const 0
    call $~lib/array/Array<i32>#reduceImpl<i32>
@@ -16988,9 +16979,8 @@
    drop
    global.get $~lib/memory/__stack_pointer
    global.get $std/array/arr
-   local.tee $0
    i32.store align=1
-   local.get $0
+   global.get $std/array/arr
    i32.const 41
    i32.const 0
    call $~lib/array/Array<i32>#reduceImpl<i32>
@@ -17032,9 +17022,8 @@
    call $~lib/array/Array<i32>#push
    global.get $~lib/memory/__stack_pointer
    global.get $std/array/arr
-   local.tee $0
    i32.store align=1
-   local.get $0
+   global.get $std/array/arr
    i32.const 42
    i32.const 0
    call $~lib/array/Array<i32>#reduceRightImpl<i32>
@@ -17052,9 +17041,8 @@
    end
    global.get $~lib/memory/__stack_pointer
    global.get $std/array/arr
-   local.tee $0
    i32.store align=1
-   local.get $0
+   global.get $std/array/arr
    i32.const 43
    i32.const 4
    call $~lib/array/Array<i32>#reduceRightImpl<i32>
@@ -17072,9 +17060,8 @@
    end
    global.get $~lib/memory/__stack_pointer
    global.get $std/array/arr
-   local.tee $0
    i32.store align=1
-   local.get $0
+   global.get $std/array/arr
    i32.const 44
    i32.const 0
    call $~lib/array/Array<i32>#reduceRightImpl<i32>
@@ -17089,9 +17076,8 @@
    end
    global.get $~lib/memory/__stack_pointer
    global.get $std/array/arr
-   local.tee $0
    i32.store align=1
-   local.get $0
+   global.get $std/array/arr
    i32.const 45
    i32.const 0
    call $~lib/array/Array<i32>#reduceRightImpl<i32>
@@ -17105,9 +17091,8 @@
    end
    global.get $~lib/memory/__stack_pointer
    global.get $std/array/arr
-   local.tee $0
    i32.store align=1
-   local.get $0
+   global.get $std/array/arr
    i32.const 46
    i32.const 0
    call $~lib/array/Array<i32>#reduceRightImpl<i32>
@@ -17137,9 +17122,8 @@
    end
    global.get $~lib/memory/__stack_pointer
    global.get $std/array/arr
-   local.tee $0
    i32.store align=1
-   local.get $0
+   global.get $std/array/arr
    i32.const 47
    i32.const 0
    call $~lib/array/Array<i32>#reduceRightImpl<i32>
@@ -17169,9 +17153,8 @@
    drop
    global.get $~lib/memory/__stack_pointer
    global.get $std/array/arr
-   local.tee $0
    i32.store align=1
-   local.get $0
+   global.get $std/array/arr
    i32.const 48
    i32.const 0
    call $~lib/array/Array<i32>#reduceRightImpl<i32>
@@ -17224,51 +17207,51 @@
    i64.const -7046029254386353131
    call $~lib/math/NativeMath.random
    i64.reinterpret_f64
-   local.tee $7
-   local.get $7
+   local.tee $8
+   local.get $8
    i64.eqz
    select
-   local.tee $7
+   local.tee $8
    i64.const 33
    i64.shr_u
-   local.get $7
+   local.get $8
    i64.xor
    i64.const -49064778989728563
    i64.mul
-   local.tee $7
+   local.tee $8
    i64.const 33
    i64.shr_u
-   local.get $7
+   local.get $8
    i64.xor
    i64.const -4265267296055464877
    i64.mul
-   local.tee $7
+   local.tee $8
    i64.const 33
    i64.shr_u
-   local.get $7
+   local.get $8
    i64.xor
    global.set $~lib/math/random_state0_64
    global.get $~lib/math/random_state0_64
    i64.const -1
    i64.xor
-   local.tee $7
+   local.tee $8
    i64.const 33
    i64.shr_u
-   local.get $7
+   local.get $8
    i64.xor
    i64.const -49064778989728563
    i64.mul
-   local.tee $7
+   local.tee $8
    i64.const 33
    i64.shr_u
-   local.get $7
+   local.get $8
    i64.xor
    i64.const -4265267296055464877
    i64.mul
-   local.tee $7
+   local.tee $8
    i64.const 33
    i64.shr_u
-   local.get $7
+   local.get $8
    i64.xor
    global.set $~lib/math/random_state1_64
    i32.const 1
@@ -17670,19 +17653,19 @@
    i32.const 12
    i32.const 9424
    call $~lib/rt/__newArray
-   local.set $10
+   local.set $7
    global.get $~lib/memory/__stack_pointer
-   local.get $10
+   local.get $7
    i32.store align=1
    i32.const 0
    global.set $~argumentsLength
-   local.get $10
+   local.get $7
    i32.load offset=4
    local.set $6
    i32.const 0
    local.set $0
    block $__inlined_func$~lib/util/sort/SORT<f64>$48
-    local.get $10
+    local.get $7
     i32.load offset=12
     local.tee $1
     i32.const 48
@@ -17706,7 +17689,7 @@
        end
        local.get $6
        f64.load
-       local.set $8
+       local.set $9
        local.get $6
        f64.load offset=8
        local.set $13
@@ -17714,8 +17697,8 @@
        global.set $~argumentsLength
        local.get $6
        local.get $13
-       local.get $8
-       local.get $8
+       local.get $9
+       local.get $9
        local.get $13
        i32.const 9520
        i32.load
@@ -17730,11 +17713,11 @@
        local.set $16
        i32.const 2
        global.set $~argumentsLength
-       local.get $8
+       local.get $9
        local.get $13
        local.get $0
        select
-       local.tee $8
+       local.tee $9
        local.get $16
        i32.const 9520
        i32.load
@@ -17744,12 +17727,12 @@
        local.set $0
        local.get $6
        local.get $16
-       local.get $8
+       local.get $9
        local.get $0
        select
        f64.store offset=8
        local.get $6
-       local.get $8
+       local.get $9
        local.get $16
        local.get $0
        select
@@ -17757,7 +17740,7 @@
       end
       local.get $6
       f64.load
-      local.set $8
+      local.set $9
       local.get $6
       f64.load offset=8
       local.set $13
@@ -17765,8 +17748,8 @@
       global.set $~argumentsLength
       local.get $6
       local.get $13
-      local.get $8
-      local.get $8
+      local.get $9
+      local.get $9
       local.get $13
       i32.const 9520
       i32.load
@@ -17777,7 +17760,7 @@
       select
       f64.store
       local.get $6
-      local.get $8
+      local.get $9
       local.get $13
       local.get $0
       select
@@ -17834,7 +17817,7 @@
     local.get $1
     i32.const 1
     i32.sub
-    local.tee $11
+    local.tee $10
     call $~lib/util/sort/extendRunRight<f64>
     local.tee $4
     i32.const 1
@@ -17846,8 +17829,8 @@
      local.get $6
      i32.const 0
      i32.const 31
-     local.get $11
-     local.get $11
+     local.get $10
+     local.get $10
      i32.const 31
      i32.ge_s
      select
@@ -17865,7 +17848,7 @@
     local.set $0
     loop $while-continue|2
      local.get $4
-     local.get $11
+     local.get $10
      i32.lt_s
      if
       local.get $6
@@ -17873,7 +17856,7 @@
       i32.const 1
       i32.add
       local.tee $2
-      local.get $11
+      local.get $10
       call $~lib/util/sort/extendRunRight<f64>
       local.tee $3
       local.get $2
@@ -17886,20 +17869,20 @@
       if
        local.get $6
        local.get $2
-       local.get $11
+       local.get $10
        local.get $2
        i32.const 31
        i32.add
        local.tee $3
        local.get $3
-       local.get $11
+       local.get $10
        i32.gt_s
        select
        local.tee $3
        local.get $5
        call $~lib/util/sort/insertionSort<f64>
       end
-      local.get $11
+      local.get $10
       local.get $0
       local.get $2
       local.get $3
@@ -17918,12 +17901,12 @@
         i32.add
         local.tee $18
         i32.load
-        local.tee $9
+        local.tee $11
         i32.const -1
         i32.ne
         if
          local.get $6
-         local.get $9
+         local.get $11
          local.get $15
          local.get $17
          i32.add
@@ -17936,7 +17919,7 @@
          local.get $18
          i32.const -1
          i32.store
-         local.get $9
+         local.get $11
          local.set $0
         end
         local.get $1
@@ -17990,7 +17973,7 @@
        i32.load
        i32.const 1
        i32.add
-       local.get $11
+       local.get $10
        local.get $14
        call $~lib/util/sort/mergeRuns<f64>
       end
@@ -18016,7 +17999,7 @@
     i32.const 0
     local.set $0
     i32.const 0
-    local.get $10
+    local.get $7
     i32.load offset=12
     local.tee $3
     local.get $1
@@ -18026,7 +18009,7 @@
     drop
     i32.const 1
     local.get $1
-    local.get $10
+    local.get $7
     i32.eq
     br_if $__inlined_func$std/array/isArraysEqual<f64>$368
     drop
@@ -18035,18 +18018,18 @@
      local.get $3
      i32.lt_s
      if
-      local.get $10
+      local.get $7
       local.get $0
       call $~lib/array/Array<f64>#__get
-      local.tee $8
-      local.get $8
+      local.tee $9
+      local.get $9
       f64.ne
       if (result i32)
        local.get $1
        local.get $0
        call $~lib/array/Array<f64>#__get
-       local.tee $8
-       local.get $8
+       local.tee $9
+       local.get $9
        f64.ne
       else
        i32.const 0
@@ -18054,7 +18037,7 @@
       i32.eqz
       if
        i32.const 0
-       local.get $10
+       local.get $7
        local.get $0
        call $~lib/array/Array<f64>#__get
        i64.reinterpret_f64
@@ -18072,7 +18055,7 @@
        br_if $__inlined_func$std/array/isArraysEqual<f64>$368
        drop
        i32.const 0
-       local.get $10
+       local.get $7
        local.get $0
        call $~lib/array/Array<f64>#__get
        local.get $1
@@ -18137,19 +18120,20 @@
    i32.const 8
    i32.const 9776
    call $~lib/rt/__newArray
-   local.set $12
+   local.set $0
    global.get $~lib/memory/__stack_pointer
-   local.get $12
+   local.get $0
    i32.store align=1
    i32.const 0
    global.set $~argumentsLength
-   local.get $12
+   local.get $0
+   local.tee $6
    i32.load offset=4
-   local.set $6
+   local.set $7
    i32.const 0
    local.set $0
    block $__inlined_func$~lib/util/sort/SORT<u32>$50
-    local.get $12
+    local.get $6
     i32.load offset=12
     local.tee $1
     i32.const 48
@@ -18171,15 +18155,15 @@
         br_if $case1|015
         br $break|014
        end
-       local.get $6
+       local.get $7
        i32.load
        local.set $0
-       local.get $6
+       local.get $7
        i32.load offset=4
        local.set $1
        i32.const 2
        global.set $~argumentsLength
-       local.get $6
+       local.get $7
        local.get $1
        local.get $0
        local.get $0
@@ -18192,7 +18176,7 @@
        local.tee $2
        select
        i32.store
-       local.get $6
+       local.get $7
        i32.load offset=8
        local.set $3
        i32.const 2
@@ -18209,28 +18193,28 @@
        i32.const 0
        i32.gt_s
        local.set $1
-       local.get $6
+       local.get $7
        local.get $3
        local.get $0
        local.get $1
        select
        i32.store offset=4
-       local.get $6
+       local.get $7
        local.get $0
        local.get $3
        local.get $1
        select
        i32.store offset=8
       end
-      local.get $6
+      local.get $7
       i32.load
       local.set $0
-      local.get $6
+      local.get $7
       i32.load offset=4
       local.set $1
       i32.const 2
       global.set $~argumentsLength
-      local.get $6
+      local.get $7
       local.get $1
       local.get $0
       local.get $0
@@ -18243,7 +18227,7 @@
       local.tee $3
       select
       i32.store
-      local.get $6
+      local.get $7
       local.get $0
       local.get $1
       local.get $3
@@ -18251,7 +18235,7 @@
       i32.store offset=4
       br $__inlined_func$~lib/util/sort/SORT<u32>$50
      end
-     local.get $6
+     local.get $7
      i32.const 0
      local.get $1
      i32.const 1
@@ -18271,13 +18255,13 @@
     i32.const 1
     i32.shl
     call $~lib/rt/tlsf/__alloc
-    local.set $11
+    local.set $12
     loop $for-loop|116
      local.get $0
      local.get $3
      i32.lt_u
      if
-      local.get $11
+      local.get $12
       local.get $0
       i32.const 2
       i32.shl
@@ -18296,7 +18280,7 @@
     i32.shl
     call $~lib/rt/tlsf/__alloc
     local.set $14
-    local.get $6
+    local.get $7
     i32.const 0
     local.get $1
     i32.const 1
@@ -18310,7 +18294,7 @@
     i32.const 32
     i32.lt_s
     if
-     local.get $6
+     local.get $7
      i32.const 0
      i32.const 31
      local.get $10
@@ -18323,7 +18307,7 @@
      call $~lib/util/sort/insertionSort<u32>
     end
     local.get $2
-    local.get $11
+    local.get $12
     i32.add
     local.set $15
     i32.const 0
@@ -18335,7 +18319,7 @@
      local.get $10
      i32.lt_s
      if
-      local.get $6
+      local.get $7
       local.get $1
       i32.const 1
       i32.add
@@ -18351,7 +18335,7 @@
       i32.const 32
       i32.lt_s
       if
-       local.get $6
+       local.get $7
        local.get $4
        local.get $10
        local.get $4
@@ -18377,7 +18361,7 @@
        local.get $5
        i32.gt_u
        if
-        local.get $11
+        local.get $12
         local.get $2
         i32.const 2
         i32.shl
@@ -18385,12 +18369,12 @@
         i32.add
         local.tee $18
         i32.load
-        local.tee $9
+        local.tee $11
         i32.const -1
         i32.ne
         if
-         local.get $6
-         local.get $9
+         local.get $7
+         local.get $11
          local.get $15
          local.get $17
          i32.add
@@ -18403,7 +18387,7 @@
          local.get $18
          i32.const -1
          i32.store
-         local.get $9
+         local.get $11
          local.set $0
         end
         local.get $2
@@ -18413,7 +18397,7 @@
         br $for-loop|318
        end
       end
-      local.get $11
+      local.get $12
       local.get $5
       i32.const 2
       i32.shl
@@ -18438,7 +18422,7 @@
     loop $for-loop|419
      local.get $2
      if
-      local.get $11
+      local.get $12
       local.get $2
       i32.const 2
       i32.shl
@@ -18449,7 +18433,7 @@
       i32.const -1
       i32.ne
       if
-       local.get $6
+       local.get $7
        local.get $1
        local.get $0
        local.get $15
@@ -18470,10 +18454,10 @@
     end
     local.get $14
     call $~lib/rt/tlsf/__free
-    local.get $11
+    local.get $12
     call $~lib/rt/tlsf/__free
    end
-   local.get $12
+   local.get $6
    i32.const 5
    i32.const 2
    i32.const 8
@@ -18494,9 +18478,9 @@
    i32.const 4
    i32.const 9904
    call $~lib/rt/__newArray
-   local.set $10
+   local.set $7
    global.get $~lib/memory/__stack_pointer
-   local.get $10
+   local.get $7
    i32.store offset=36 align=1
    i32.const 1
    i32.const 2
@@ -18548,9 +18532,9 @@
    i32.store offset=12 align=1
    i32.const 1024
    call $std/array/createReverseOrderedArray
-   local.set $9
+   local.set $11
    global.get $~lib/memory/__stack_pointer
-   local.get $9
+   local.get $11
    i32.store offset=8 align=1
    i32.const 10000
    call $std/array/createReverseOrderedArray
@@ -18560,11 +18544,11 @@
    i32.store offset=4 align=1
    i32.const 512
    call $std/array/createRandomOrderedArray
-   local.set $11
+   local.set $10
    global.get $~lib/memory/__stack_pointer
-   local.get $11
-   i32.store align=1
    local.get $10
+   i32.store align=1
+   local.get $7
    i32.const 9696
    call $std/array/assertSorted<i32>
    local.get $1
@@ -18655,10 +18639,10 @@
     call $~lib/builtins/abort
     unreachable
    end
-   local.get $9
+   local.get $11
    i32.const 9696
    call $std/array/assertSorted<i32>
-   local.get $9
+   local.get $11
    local.get $0
    i32.const 4
    call $std/array/isArraysEqual<i32>
@@ -18687,7 +18671,7 @@
     call $~lib/builtins/abort
     unreachable
    end
-   local.get $11
+   local.get $10
    i32.const 9696
    call $std/array/assertSorted<i32>
    i32.const 0
@@ -18751,10 +18735,10 @@
      local.get $3
      i32.add
      i32.load
-     local.tee $9
+     local.tee $11
      i32.store
      local.get $1
-     local.get $9
+     local.get $11
      i32.const 1
      call $~lib/rt/itcms/__link
      local.get $2
@@ -19274,7 +19258,7 @@
     i32.mul
     i32.const 5
     i32.add
-    local.tee $9
+    local.tee $11
     i32.const 1
     i32.shl
     i32.const 2
@@ -19360,7 +19344,7 @@
     local.get $1
     i32.add
     local.tee $0
-    local.get $9
+    local.get $11
     i32.lt_s
     if
      local.get $3
@@ -19510,33 +19494,33 @@
       i32.const 11264
       local.get $4
       f64.load
-      local.tee $8
+      local.tee $9
       f64.const 0
       f64.eq
       br_if $__inlined_func$~lib/util/number/dtoa_impl$1
       drop
-      local.get $8
-      local.get $8
+      local.get $9
+      local.get $9
       f64.sub
       f64.const 0
       f64.ne
       if
        i32.const 11296
-       local.get $8
-       local.get $8
+       local.get $9
+       local.get $9
        f64.ne
        br_if $__inlined_func$~lib/util/number/dtoa_impl$1
        drop
        i32.const 11328
        i32.const 11376
-       local.get $8
+       local.get $9
        f64.const 0
        f64.lt
        select
        br $__inlined_func$~lib/util/number/dtoa_impl$1
       end
       i32.const 11408
-      local.get $8
+      local.get $9
       call $~lib/util/number/dtoa_core
       i32.const 1
       i32.shl
@@ -20254,16 +20238,16 @@
     if
      local.get $4
      i64.load
-     local.tee $7
+     local.tee $8
      i64.eqz
      if (result i32)
       i32.const 6688
      else
-      local.get $7
+      local.get $8
       i64.const 4294967295
       i64.le_u
       if
-       local.get $7
+       local.get $8
        i32.wrap_i64
        local.tee $1
        call $~lib/util/number/decimalCount32
@@ -20277,7 +20261,7 @@
        local.get $3
        call $~lib/util/number/utoa32_dec_lut
       else
-       local.get $7
+       local.get $8
        call $~lib/util/number/decimalCount64High
        local.tee $1
        i32.const 1
@@ -20285,7 +20269,7 @@
        i32.const 2
        call $~lib/rt/itcms/__new
        local.tee $0
-       local.get $7
+       local.get $8
        local.get $1
        call $~lib/util/number/utoa64_dec_lut
       end
@@ -20439,16 +20423,16 @@
      local.get $4
      i64.load
      i64.extend32_s
-     local.tee $7
+     local.tee $8
      i64.eqz
      if (result i32)
       i32.const 6688
      else
       i64.const 0
-      local.get $7
+      local.get $8
       i64.sub
-      local.get $7
-      local.get $7
+      local.get $8
+      local.get $8
       i64.const 63
       i64.shr_u
       i32.wrap_i64
@@ -20456,11 +20440,11 @@
       i32.shl
       local.tee $0
       select
-      local.tee $7
+      local.tee $8
       i64.const 4294967295
       i64.le_u
       if
-       local.get $7
+       local.get $8
        i32.wrap_i64
        local.tee $1
        call $~lib/util/number/decimalCount32
@@ -20478,7 +20462,7 @@
        local.get $3
        call $~lib/util/number/utoa32_dec_lut
       else
-       local.get $7
+       local.get $8
        call $~lib/util/number/decimalCount64High
        local.tee $1
        i32.const 1
@@ -20490,7 +20474,7 @@
        local.tee $2
        local.get $0
        i32.add
-       local.get $7
+       local.get $8
        local.get $1
        call $~lib/util/number/utoa64_dec_lut
       end
@@ -21315,12 +21299,12 @@
    local.set $2
    local.get $0
    i32.load offset=12
-   local.set $9
+   local.set $11
    i32.const 0
    local.set $0
    loop $for-loop|034
     local.get $0
-    local.get $9
+    local.get $11
     i32.lt_s
     if
      local.get $2
@@ -21381,7 +21365,7 @@
    local.set $0
    loop $for-loop|135
     local.get $0
-    local.get $9
+    local.get $11
     i32.lt_s
     if
      local.get $2
