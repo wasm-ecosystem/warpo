@@ -462,43 +462,76 @@ function initialize(): void {
   ROOT = root;
 }
 
-// Keep a used block as a source of aligned small allocations. Every slice
-// has a regular TLSF header so freeing and coalescing need no special cases.
+// Only requests that fit in a small TLSF block can use the reserve.
 // @ts-ignore: decorator
-@lazy let reserve: usize = 0;
+@inline const MAX_RESERVE_REQUEST_SIZE: usize = SB_SIZE - BLOCK_OVERHEAD;
+
+// Aim for a 16 KiB reserve block, including its header.
+// @ts-ignore: decorator
+@inline const RESERVE_TARGET_PAYLOAD_SIZE: usize = 16 * 1024 - BLOCK_OVERHEAD;
+
+// The unused tail stays marked as used until it is returned to TLSF.
+// @ts-ignore: decorator
+@lazy let reserve: Block | null = null;
 
 function flushReserve(): void {
-  let p = reserve;
-  if (p) {
-    reserve = 0;
-    freeBlock(ROOT, changetype<Block>(p));
+  const block = reserve;
+  if (block) {
+    reserve = null;
+    freeBlock(ROOT, block);
   }
 }
 
+// @ts-ignore: decorator
+@inline function canSplitReserve(capacity: usize, payloadSize: usize): bool {
+  return capacity >= payloadSize + BLOCK_OVERHEAD + BLOCK_MINSIZE;
+}
+
+function acquireReserve(payloadSize: usize): Block | null {
+  if (!ROOT) initialize();
+
+  const block = searchBlock(ROOT, payloadSize);
+  if (!block) return null;
+
+  const freeBlockPayloadSize = block.mmInfo & ~TAGS_MASK;
+  if (!canSplitReserve(freeBlockPayloadSize, payloadSize)) return null;
+
+  removeBlock(ROOT, block);
+  const reservePayloadSize = min<usize>(freeBlockPayloadSize, RESERVE_TARGET_PAYLOAD_SIZE);
+  prepareBlock(ROOT, block, reservePayloadSize);
+  return block;
+}
+
+// @ts-ignore: decorator
+@inline function blockPayloadAddress(block: Block): usize {
+  return changetype<usize>(block) + BLOCK_OVERHEAD;
+}
+
+// @ts-ignore: decorator
+@inline function allocateFromReserve(block: Block, payloadSize: usize): usize {
+  const info = block.mmInfo;
+  const allocatedBytes = BLOCK_OVERHEAD + payloadSize;
+  const tail = changetype<Block>(changetype<usize>(block) + allocatedBytes);
+  tail.mmInfo = (info & ~TAGS_MASK) - allocatedBytes;
+  // The preceding block may have been freed since the last allocation.
+  block.mmInfo = payloadSize | (info & LEFTFREE);
+  reserve = tail;
+  return blockPayloadAddress(block);
+}
+
 export function allocateManaged(size: usize): usize {
-  if (size > SB_SIZE - BLOCK_OVERHEAD) return __alloc(size);
-  let bytes = computeSize(size) + BLOCK_OVERHEAD;
-  let p = reserve;
-  if (!p || (load<usize>(p) & ~TAGS_MASK) < bytes + BLOCK_MINSIZE) {
-    flushReserve();
-    if (!ROOT) initialize();
-    let block = searchBlock(ROOT, bytes - BLOCK_OVERHEAD);
-    if (!block) return __alloc(size);
-    removeBlock(ROOT, block);
-    let capacity = block.mmInfo & ~TAGS_MASK;
-    if (capacity < bytes + BLOCK_MINSIZE) {
-      prepareBlock(ROOT, block, bytes - BLOCK_OVERHEAD);
-      return changetype<usize>(block) + BLOCK_OVERHEAD;
-    }
-    prepareBlock(ROOT, block, min<usize>(capacity, 16384 - BLOCK_OVERHEAD));
-    p = changetype<usize>(block);
+  if (size > MAX_RESERVE_REQUEST_SIZE) return __alloc(size);
+
+  const payloadSize = computeSize(size);
+  const tail = reserve;
+  if (tail && canSplitReserve(tail.mmInfo & ~TAGS_MASK, payloadSize)) {
+    return allocateFromReserve(tail, payloadSize);
   }
-  // A preceding free can set LEFTFREE between successive allocations.
-  let info = load<usize>(p);
-  reserve = p + bytes;
-  store<usize>(reserve, (info & ~TAGS_MASK) - bytes);
-  store<usize>(p, (bytes - BLOCK_OVERHEAD) | (info & LEFTFREE));
-  return p + BLOCK_OVERHEAD;
+
+  flushReserve();
+  const newReserve = acquireReserve(payloadSize);
+  if (!newReserve) return __alloc(size);
+  return allocateFromReserve(newReserve, payloadSize);
 }
 
 /** Allocates a block of the specified size. */
@@ -506,6 +539,7 @@ export function allocateBlock(root: Root, size: usize): Block {
   let payloadSize = prepareSize(size);
   let block = searchBlock(root, payloadSize);
   if (!block && reserve) {
+    // Make unused reserve space available before retrying the search.
     flushReserve();
     block = searchBlock(root, payloadSize);
   }
@@ -584,7 +618,7 @@ function checkUsedBlock(ptr: usize): Block {
 @global @unsafe
 export function __alloc(size: usize): usize {
   if (!ROOT) initialize();
-  return changetype<usize>(allocateBlock(ROOT, size)) + BLOCK_OVERHEAD;
+  return blockPayloadAddress(allocateBlock(ROOT, size));
 }
 
 // @ts-ignore: decorator

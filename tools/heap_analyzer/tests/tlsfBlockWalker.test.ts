@@ -21,8 +21,8 @@ describeIntegration("walkBlocks", (ctx) => {
     blocks = walkBlocks(dump.memory, dump.rtGlobals.heapBase);
   });
 
-  it("returns 110 used blocks from the fixture", () => {
-    assert.strictEqual(blocks.length, 110);
+  it("returns 111 used TLSF blocks from the fixture, including the reserve tail", () => {
+    assert.strictEqual(blocks.length, 111);
   });
 
   it("all returned blocks are used (not free)", () => {
@@ -91,10 +91,11 @@ describeIntegration("object header parsing", (ctx) => {
     assert.strictEqual(counts[11], 31);
   });
 
-  it("block at index 4 has rtId 12, rtSize 12, blockSize 28", () => {
-    assert.strictEqual(blocks[4].rtId, 12);
-    assert.strictEqual(blocks[4].rtSize, 12);
-    assert.strictEqual(blocks[4].mmInfo & ~TAGS_MASK, 28);
+  it("preserves the rtId 12 object's header", () => {
+    const block = blocks.find((candidate) => candidate.rtId === 12);
+    assert.ok(block);
+    assert.strictEqual(block.rtSize, 12);
+    assert.strictEqual(block.mmInfo & ~TAGS_MASK, 28);
   });
 
   it("blocks with rtId 2 have non-zero rtSize", () => {

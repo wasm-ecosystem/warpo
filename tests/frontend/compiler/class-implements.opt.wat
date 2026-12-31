@@ -184,7 +184,7 @@
      end
      global.set $~lib/rt/itcms/iter
     end
-    block $__inlined_func$~lib/rt/itcms/Object#unlink$78
+    block $__inlined_func$~lib/rt/itcms/Object#unlink$79
      local.get $0
      i32.load offset=4
      i32.const -4
@@ -208,7 +208,7 @@
        call $~lib/builtins/abort
        unreachable
       end
-      br $__inlined_func$~lib/rt/itcms/Object#unlink$78
+      br $__inlined_func$~lib/rt/itcms/Object#unlink$79
      end
      local.get $0
      i32.load offset=8
@@ -1205,7 +1205,7 @@
    if
     i32.const 0
     i32.const 368
-    i32.const 515
+    i32.const 549
     i32.const 16
     call $~lib/builtins/abort
     unreachable
@@ -1220,7 +1220,7 @@
   if
    i32.const 0
    i32.const 368
-   i32.const 517
+   i32.const 551
    i32.const 14
    call $~lib/builtins/abort
    unreachable
@@ -1238,6 +1238,8 @@
   (local $2 i32)
   (local $3 i32)
   (local $4 i32)
+  (local $5 i32)
+  (local $6 i32)
   local.get $0
   i32.const 1073741804
   i32.ge_u
@@ -1253,12 +1255,12 @@
   global.get $~lib/rt/itcms/threshold
   i32.ge_u
   if
-   block $__inlined_func$~lib/rt/itcms/interrupt$31
+   block $__inlined_func$~lib/rt/itcms/interrupt$32
     i32.const 2048
     local.set $2
     loop $do-loop|0
      local.get $2
-     block $__inlined_func$~lib/rt/itcms/step$88 (result i32)
+     block $__inlined_func$~lib/rt/itcms/step$89 (result i32)
       block $break|0
        block $case2|0
         block $case1|0
@@ -1274,7 +1276,7 @@
          global.get $~lib/rt/itcms/toSpace
          global.set $~lib/rt/itcms/iter
          global.get $~lib/rt/itcms/visitCount
-         br $__inlined_func$~lib/rt/itcms/step$88
+         br $__inlined_func$~lib/rt/itcms/step$89
         end
         global.get $~lib/rt/itcms/white
         i32.eqz
@@ -1313,7 +1315,7 @@
            i32.add
            call $~lib/rt/__visit_members
            global.get $~lib/rt/itcms/visitCount
-           br $__inlined_func$~lib/rt/itcms/step$88
+           br $__inlined_func$~lib/rt/itcms/step$89
           end
           local.get $2
           i32.load offset=4
@@ -1384,7 +1386,7 @@
          global.set $~lib/rt/itcms/state
         end
         global.get $~lib/rt/itcms/visitCount
-        br $__inlined_func$~lib/rt/itcms/step$88
+        br $__inlined_func$~lib/rt/itcms/step$89
        end
        global.get $~lib/rt/itcms/iter
        local.tee $2
@@ -1466,7 +1468,7 @@
           if
            i32.const 0
            i32.const 368
-           i32.const 575
+           i32.const 609
            i32.const 3
            call $~lib/builtins/abort
            unreachable
@@ -1483,7 +1485,7 @@
          end
         end
         i32.const 10
-        br $__inlined_func$~lib/rt/itcms/step$88
+        br $__inlined_func$~lib/rt/itcms/step$89
        end
        global.get $~lib/rt/itcms/toSpace
        global.get $~lib/rt/itcms/toSpace
@@ -1507,7 +1509,7 @@
       i32.const 1024
       i32.add
       global.set $~lib/rt/itcms/threshold
-      br $__inlined_func$~lib/rt/itcms/interrupt$31
+      br $__inlined_func$~lib/rt/itcms/interrupt$32
      end
      local.get $2
      i32.const 0
@@ -1526,7 +1528,7 @@
     global.set $~lib/rt/itcms/threshold
    end
   end
-  block $__inlined_func$~lib/rt/tlsf/allocateManaged$89 (result i32)
+  block $__inlined_func$~lib/rt/tlsf/allocateManaged$90 (result i32)
    local.get $0
    i32.const 16
    i32.add
@@ -1544,7 +1546,7 @@
     call $~lib/rt/tlsf/allocateBlock
     i32.const 4
     i32.add
-    br $__inlined_func$~lib/rt/tlsf/allocateManaged$89
+    br $__inlined_func$~lib/rt/tlsf/allocateManaged$90
    end
    i32.const 12
    local.get $4
@@ -1558,122 +1560,146 @@
    i32.const 12
    i32.le_u
    select
-   i32.const 4
-   i32.add
-   local.set $3
+   local.set $2
    global.get $~lib/rt/tlsf/reserve
-   local.tee $2
+   local.tee $3
    if (result i32)
-    local.get $3
-    i32.const 12
-    i32.add
     local.get $2
+    i32.const 16
+    i32.add
+    local.get $3
     i32.load
     i32.const -4
     i32.and
-    i32.gt_u
+    i32.le_u
    else
-    i32.const 1
+    i32.const 0
    end
    if
-    global.get $~lib/rt/tlsf/reserve
-    local.tee $2
+    local.get $2
+    i32.const 4
+    i32.add
+    local.tee $4
+    local.get $3
+    i32.add
+    local.tee $5
+    local.get $3
+    i32.load
+    local.tee $6
+    i32.const -4
+    i32.and
+    local.get $4
+    i32.sub
+    i32.store
+    local.get $3
+    local.get $2
+    local.get $6
+    i32.const 2
+    i32.and
+    i32.or
+    i32.store
+    local.get $5
+    global.set $~lib/rt/tlsf/reserve
+    local.get $3
+    i32.const 4
+    i32.add
+    br $__inlined_func$~lib/rt/tlsf/allocateManaged$90
+   end
+   global.get $~lib/rt/tlsf/reserve
+   local.tee $3
+   if
+    i32.const 0
+    global.set $~lib/rt/tlsf/reserve
+    local.get $3
+    local.get $3
+    i32.load
+    i32.const 1
+    i32.or
+    i32.store
+    global.get $~lib/rt/tlsf/ROOT
+    local.get $3
+    call $~lib/rt/tlsf/insertBlock
+   end
+   block $__inlined_func$~lib/rt/tlsf/acquireReserve$30 (result i32)
+    global.get $~lib/rt/tlsf/ROOT
+    i32.eqz
     if
-     i32.const 0
-     global.set $~lib/rt/tlsf/reserve
-     local.get $2
-     local.get $2
-     i32.load
-     i32.const 1
-     i32.or
-     i32.store
-     global.get $~lib/rt/tlsf/ROOT
-     local.get $2
-     call $~lib/rt/tlsf/insertBlock
+     call $~lib/rt/tlsf/initialize
     end
+    i32.const 0
+    global.get $~lib/rt/tlsf/ROOT
+    local.get $2
+    call $~lib/rt/tlsf/searchBlock
+    local.tee $3
+    i32.eqz
+    br_if $__inlined_func$~lib/rt/tlsf/acquireReserve$30
+    drop
+    i32.const 0
+    local.get $3
+    i32.load
+    i32.const -4
+    i32.and
+    local.tee $5
+    local.get $2
+    i32.const 16
+    i32.add
+    i32.lt_u
+    br_if $__inlined_func$~lib/rt/tlsf/acquireReserve$30
+    drop
+    global.get $~lib/rt/tlsf/ROOT
+    local.get $3
+    call $~lib/rt/tlsf/removeBlock
+    global.get $~lib/rt/tlsf/ROOT
+    local.get $3
+    i32.const 16380
+    local.get $5
+    local.get $5
+    i32.const 16380
+    i32.ge_u
+    select
+    call $~lib/rt/tlsf/prepareBlock
+    local.get $3
+   end
+   local.tee $3
+   i32.eqz
+   if
     global.get $~lib/rt/tlsf/ROOT
     i32.eqz
     if
      call $~lib/rt/tlsf/initialize
     end
     global.get $~lib/rt/tlsf/ROOT
-    local.get $3
+    local.get $4
+    call $~lib/rt/tlsf/allocateBlock
     i32.const 4
-    i32.sub
-    call $~lib/rt/tlsf/searchBlock
-    local.tee $2
-    i32.eqz
-    if
-     global.get $~lib/rt/tlsf/ROOT
-     i32.eqz
-     if
-      call $~lib/rt/tlsf/initialize
-     end
-     global.get $~lib/rt/tlsf/ROOT
-     local.get $4
-     call $~lib/rt/tlsf/allocateBlock
-     i32.const 4
-     i32.add
-     br $__inlined_func$~lib/rt/tlsf/allocateManaged$89
-    end
-    global.get $~lib/rt/tlsf/ROOT
-    local.get $2
-    call $~lib/rt/tlsf/removeBlock
-    local.get $2
-    i32.load
-    i32.const -4
-    i32.and
-    local.tee $4
-    local.get $3
-    i32.const 12
     i32.add
-    i32.lt_u
-    if
-     global.get $~lib/rt/tlsf/ROOT
-     local.get $2
-     local.get $3
-     i32.const 4
-     i32.sub
-     call $~lib/rt/tlsf/prepareBlock
-     local.get $2
-     i32.const 4
-     i32.add
-     br $__inlined_func$~lib/rt/tlsf/allocateManaged$89
-    end
-    global.get $~lib/rt/tlsf/ROOT
-    local.get $2
-    i32.const 16380
-    local.get $4
-    local.get $4
-    i32.const 16380
-    i32.ge_u
-    select
-    call $~lib/rt/tlsf/prepareBlock
+    br $__inlined_func$~lib/rt/tlsf/allocateManaged$90
    end
    local.get $2
-   i32.load
-   local.set $4
-   local.get $2
+   i32.const 4
+   i32.add
+   local.tee $4
    local.get $3
    i32.add
-   global.set $~lib/rt/tlsf/reserve
-   global.get $~lib/rt/tlsf/reserve
-   local.get $4
+   local.tee $5
+   local.get $3
+   i32.load
+   local.tee $6
    i32.const -4
    i32.and
-   local.get $3
+   local.get $4
    i32.sub
    i32.store
-   local.get $2
    local.get $3
-   i32.const 4
-   i32.sub
-   local.get $4
+   local.get $2
+   local.get $6
    i32.const 2
    i32.and
    i32.or
    i32.store
-   local.get $2
+   local.get $5
+   global.set $~lib/rt/tlsf/reserve
+   local.get $3
    i32.const 4
    i32.add
   end
@@ -1934,7 +1960,7 @@
   i32.const 9
   call $~lib/rt/itcms/__new
   global.set $class-implements/h
-  block $__inlined_func$class-implements/I#foo@override$53 (result i32)
+  block $__inlined_func$class-implements/I#foo@override$54 (result i32)
    block $case3
     block $case2
      block $case1
@@ -1960,13 +1986,13 @@
        unreachable
       end
       i32.const 4
-      br $__inlined_func$class-implements/I#foo@override$53
+      br $__inlined_func$class-implements/I#foo@override$54
      end
      i32.const 1
-     br $__inlined_func$class-implements/I#foo@override$53
+     br $__inlined_func$class-implements/I#foo@override$54
     end
     i32.const 2
-    br $__inlined_func$class-implements/I#foo@override$53
+    br $__inlined_func$class-implements/I#foo@override$54
    end
    i32.const 3
   end
@@ -1980,7 +2006,7 @@
    call $~lib/builtins/abort
    unreachable
   end
-  block $__inlined_func$class-implements/J#foo@override$55 (result i32)
+  block $__inlined_func$class-implements/J#foo@override$56 (result i32)
    block $case20
     block $case11
      i32.const 0
@@ -2008,10 +2034,10 @@
       unreachable
      end
      i32.const 4
-     br $__inlined_func$class-implements/J#foo@override$55
+     br $__inlined_func$class-implements/J#foo@override$56
     end
     i32.const 3
-    br $__inlined_func$class-implements/J#foo@override$55
+    br $__inlined_func$class-implements/J#foo@override$56
    end
    i32.const 1
   end

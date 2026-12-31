@@ -3853,19 +3853,19 @@
   )
  )
  (func $~lib/rt/tlsf/flushReserve
-  (local $p i32)
-  (local.set $p
+  (local $block i32)
+  (local.set $block
    (global.get $~lib/rt/tlsf/reserve)
   )
   (if
-   (local.get $p)
+   (local.get $block)
    (then
     (global.set $~lib/rt/tlsf/reserve
      (i32.const 0)
     )
     (call $~lib/rt/tlsf/freeBlock
      (global.get $~lib/rt/tlsf/ROOT)
-     (local.get $p)
+     (local.get $block)
     )
    )
   )
@@ -4168,7 +4168,7 @@
       (call $~lib/wasi_snapshot_preview1/wasi_internal/wasi_abort
        (i32.const 0)
        (i32.const 3344)
-       (i32.const 515)
+       (i32.const 549)
        (i32.const 16)
       )
       (unreachable)
@@ -4198,7 +4198,7 @@
     (call $~lib/wasi_snapshot_preview1/wasi_internal/wasi_abort
      (i32.const 0)
      (i32.const 3344)
-     (i32.const 517)
+     (i32.const 551)
      (i32.const 14)
     )
     (unreachable)
@@ -4217,6 +4217,14 @@
    (local.get $block)
   )
  )
+ (func $~lib/rt/tlsf/blockPayloadAddress (param $block i32) (result i32)
+  (return
+   (i32.add
+    (local.get $block)
+    (i32.const 4)
+   )
+  )
+ )
  (func $~lib/rt/tlsf/__alloc (param $size i32) (result i32)
   (if
    (i32.eqz
@@ -4227,12 +4235,11 @@
    )
   )
   (return
-   (i32.add
+   (call $~lib/rt/tlsf/blockPayloadAddress
     (call $~lib/rt/tlsf/allocateBlock
      (global.get $~lib/rt/tlsf/ROOT)
      (local.get $size)
     )
-    (i32.const 4)
    )
   )
  )
@@ -4283,7 +4290,7 @@
     (call $~lib/wasi_snapshot_preview1/wasi_internal/wasi_abort
      (i32.const 0)
      (i32.const 3344)
-     (i32.const 575)
+     (i32.const 609)
      (i32.const 3)
     )
     (unreachable)

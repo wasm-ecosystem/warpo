@@ -1865,7 +1865,7 @@
    if
     i32.const 0
     i32.const 3344
-    i32.const 515
+    i32.const 549
     i32.const 16
     call $~lib/wasi_snapshot_preview1/wasi_internal/wasi_abort
     unreachable
@@ -1880,7 +1880,7 @@
   if
    i32.const 0
    i32.const 3344
-   i32.const 517
+   i32.const 551
    i32.const 14
    call $~lib/wasi_snapshot_preview1/wasi_internal/wasi_abort
    unreachable
@@ -2020,7 +2020,7 @@
    if
     i32.const 0
     i32.const 3344
-    i32.const 575
+    i32.const 609
     i32.const 3
     call $~lib/wasi_snapshot_preview1/wasi_internal/wasi_abort
     unreachable

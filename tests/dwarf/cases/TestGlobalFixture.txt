@@ -284,7 +284,7 @@ DW_TAG_compile_unit
 
   DW_TAG_variable
                 DW_AT_name	("~lib/rt/tlsf/reserve")
-                DW_AT_type	("usize")
+                DW_AT_type	("~lib/rt/tlsf/Block")
                 DW_AT_location	(0x0000000d)
 
   DW_TAG_subprogram
