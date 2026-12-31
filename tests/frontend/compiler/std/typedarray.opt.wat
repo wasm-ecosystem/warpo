@@ -3,8 +3,8 @@
  (type $1 (func (param i32 i32 i32) (result i32)))
  (type $2 (func (param i32 i32 i32 i32) (result i32)))
  (type $3 (func (param i32) (result i32)))
- (type $4 (func (param i32 i32)))
- (type $5 (func (param i32 i32 i32)))
+ (type $4 (func (param i32 i32 i32)))
+ (type $5 (func (param i32 i32)))
  (type $6 (func (param i64 i64) (result i32)))
  (type $7 (func (param i64 i32 i32) (result i32)))
  (type $8 (func (param i32)))
@@ -56,6 +56,7 @@
  (global $~lib/rt/itcms/white (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/fromSpace (mut i32) (i32.const 0))
  (global $~lib/rt/tlsf/ROOT (mut i32) (i32.const 0))
+ (global $~lib/rt/tlsf/reserve (mut i32) (i32.const 0))
  (global $~argumentsLength (mut i32) (i32.const 0))
  (global $std/typedarray/forEachCallCount (mut i32) (i32.const 0))
  (global $std/typedarray/forEachSelf (mut i32) (i32.const 0))
@@ -683,7 +684,7 @@
     if
      i32.const 0
      i32.const 208
-     i32.const 159
+     i32.const 160
      i32.const 16
      call $~lib/builtins/abort
      unreachable
@@ -741,14 +742,14 @@
    else
     i32.const 0
     i32.const 208
-    i32.const 147
+    i32.const 148
     i32.const 30
     call $~lib/builtins/abort
     unreachable
    end
    global.set $~lib/rt/itcms/iter
   end
-  block $__inlined_func$~lib/rt/itcms/Object#unlink$914
+  block $__inlined_func$~lib/rt/itcms/Object#unlink$917
    local.get $0
    i32.load offset=4
    i32.const -4
@@ -767,12 +768,12 @@
     if
      i32.const 0
      i32.const 208
-     i32.const 127
+     i32.const 128
      i32.const 18
      call $~lib/builtins/abort
      unreachable
     end
-    br $__inlined_func$~lib/rt/itcms/Object#unlink$914
+    br $__inlined_func$~lib/rt/itcms/Object#unlink$917
    end
    local.get $0
    i32.load offset=8
@@ -781,7 +782,7 @@
    if
     i32.const 0
     i32.const 208
-    i32.const 131
+    i32.const 132
     i32.const 16
     call $~lib/builtins/abort
     unreachable
@@ -1487,7 +1488,7 @@
    if
     i32.const 0
     i32.const 480
-    i32.const 532
+    i32.const 609
     i32.const 3
     call $~lib/builtins/abort
     unreachable
@@ -1674,7 +1675,7 @@
     if
      i32.const 0
      i32.const 208
-     i32.const 229
+     i32.const 230
      i32.const 20
      call $~lib/builtins/abort
      unreachable
@@ -1847,147 +1848,13 @@
    end
   end
  )
- (func $~lib/rt/tlsf/__alloc (param $0 i32) (result i32)
-  (local $1 i32)
-  (local $2 i32)
+ (func $~lib/rt/tlsf/prepareBlock (param $0 i32) (param $1 i32) (param $2 i32)
   (local $3 i32)
   (local $4 i32)
-  global.get $~lib/rt/tlsf/ROOT
-  i32.eqz
-  if
-   call $~lib/rt/tlsf/initialize
-  end
-  global.get $~lib/rt/tlsf/ROOT
-  local.tee $3
-  local.get $0
-  i32.const 1073741820
-  i32.gt_u
-  if
-   i32.const 144
-   i32.const 480
-   i32.const 435
-   i32.const 29
-   call $~lib/builtins/abort
-   unreachable
-  end
-  i32.const 12
-  local.get $0
-  i32.const 19
-  i32.add
-  i32.const -16
-  i32.and
-  i32.const 4
-  i32.sub
-  local.get $0
-  i32.const 12
-  i32.le_u
-  select
-  local.tee $0
-  call $~lib/rt/tlsf/searchBlock
-  local.tee $1
-  i32.eqz
-  if
-   i32.const 4
-   local.get $3
-   i32.load offset=1568
-   memory.size
-   local.tee $1
-   i32.const 16
-   i32.shl
-   i32.const 4
-   i32.sub
-   i32.ne
-   i32.shl
-   local.get $0
-   i32.const 1
-   i32.const 27
-   local.get $0
-   i32.clz
-   i32.sub
-   i32.shl
-   i32.add
-   i32.const 1
-   i32.sub
-   local.get $0
-   local.get $0
-   i32.const 536870910
-   i32.lt_u
-   select
-   local.get $0
-   local.get $0
-   i32.const 256
-   i32.ge_u
-   select
-   i32.add
-   i32.const 65535
-   i32.add
-   i32.const -65536
-   i32.and
-   i32.const 16
-   i32.shr_u
-   local.set $2
-   local.get $1
-   local.get $2
-   local.get $1
-   local.get $2
-   i32.gt_s
-   select
-   memory.grow
-   i32.const 0
-   i32.lt_s
-   if
-    local.get $2
-    memory.grow
-    i32.const 0
-    i32.lt_s
-    if
-     unreachable
-    end
-   end
-   local.get $3
-   local.get $1
-   i32.const 16
-   i32.shl
-   memory.size
-   i64.extend_i32_s
-   i64.const 16
-   i64.shl
-   call $~lib/rt/tlsf/addMemory
-   local.get $3
-   local.get $0
-   call $~lib/rt/tlsf/searchBlock
-   local.tee $1
-   i32.eqz
-   if
-    i32.const 0
-    i32.const 480
-    i32.const 472
-    i32.const 16
-    call $~lib/builtins/abort
-    unreachable
-   end
-  end
-  local.get $0
   local.get $1
   i32.load
-  i32.const -4
-  i32.and
-  i32.gt_u
-  if
-   i32.const 0
-   i32.const 480
-   i32.const 474
-   i32.const 14
-   call $~lib/builtins/abort
-   unreachable
-  end
-  local.get $3
-  local.get $1
-  call $~lib/rt/tlsf/removeBlock
-  local.get $1
-  i32.load
-  local.set $2
-  local.get $0
+  local.set $3
+  local.get $2
   i32.const 4
   i32.add
   i32.const 15
@@ -2000,18 +1867,18 @@
    call $~lib/builtins/abort
    unreachable
   end
-  local.get $2
+  local.get $3
   i32.const -4
   i32.and
-  local.get $0
+  local.get $2
   i32.sub
   local.tee $4
   i32.const 16
   i32.ge_u
   if
    local.get $1
-   local.get $0
    local.get $2
+   local.get $3
    i32.const 2
    i32.and
    i32.or
@@ -2019,21 +1886,21 @@
    local.get $1
    i32.const 4
    i32.add
-   local.get $0
+   local.get $2
    i32.add
-   local.tee $0
+   local.tee $1
    local.get $4
    i32.const 4
    i32.sub
    i32.const 1
    i32.or
    i32.store
-   local.get $3
    local.get $0
-   call $~lib/rt/tlsf/insertBlock
+   local.get $1
+   return_call $~lib/rt/tlsf/insertBlock
   else
    local.get $1
-   local.get $2
+   local.get $3
    i32.const -2
    i32.and
    i32.store
@@ -2052,19 +1919,191 @@
    i32.and
    i32.store
   end
+ )
+ (func $~lib/rt/tlsf/__alloc (param $0 i32) (result i32)
+  (local $1 i32)
+  (local $2 i32)
+  (local $3 i32)
+  global.get $~lib/rt/tlsf/ROOT
+  i32.eqz
+  if
+   call $~lib/rt/tlsf/initialize
+  end
+  global.get $~lib/rt/tlsf/ROOT
+  local.set $2
+  local.get $0
+  i32.const 1073741820
+  i32.gt_u
+  if
+   i32.const 144
+   i32.const 480
+   i32.const 435
+   i32.const 29
+   call $~lib/builtins/abort
+   unreachable
+  end
+  local.get $2
+  i32.const 12
+  local.get $0
+  i32.const 19
+  i32.add
+  i32.const -16
+  i32.and
+  i32.const 4
+  i32.sub
+  local.get $0
+  i32.const 12
+  i32.le_u
+  select
+  local.tee $1
+  call $~lib/rt/tlsf/searchBlock
+  local.set $0
+  i32.const 0
+  global.get $~lib/rt/tlsf/reserve
+  local.get $0
+  select
+  if
+   global.get $~lib/rt/tlsf/reserve
+   local.tee $0
+   if
+    i32.const 0
+    global.set $~lib/rt/tlsf/reserve
+    local.get $0
+    local.get $0
+    i32.load
+    i32.const 1
+    i32.or
+    i32.store
+    global.get $~lib/rt/tlsf/ROOT
+    local.get $0
+    call $~lib/rt/tlsf/insertBlock
+   end
+   local.get $2
+   local.get $1
+   call $~lib/rt/tlsf/searchBlock
+   local.set $0
+  end
+  local.get $0
+  i32.eqz
+  if
+   i32.const 4
+   local.get $2
+   i32.load offset=1568
+   memory.size
+   local.tee $0
+   i32.const 16
+   i32.shl
+   i32.const 4
+   i32.sub
+   i32.ne
+   i32.shl
+   local.get $1
+   i32.const 1
+   i32.const 27
+   local.get $1
+   i32.clz
+   i32.sub
+   i32.shl
+   i32.add
+   i32.const 1
+   i32.sub
+   local.get $1
+   local.get $1
+   i32.const 536870910
+   i32.lt_u
+   select
+   local.get $1
+   local.get $1
+   i32.const 256
+   i32.ge_u
+   select
+   i32.add
+   i32.const 65535
+   i32.add
+   i32.const -65536
+   i32.and
+   i32.const 16
+   i32.shr_u
+   local.set $3
+   local.get $0
+   local.get $3
+   local.get $0
+   local.get $3
+   i32.gt_s
+   select
+   memory.grow
+   i32.const 0
+   i32.lt_s
+   if
+    local.get $3
+    memory.grow
+    i32.const 0
+    i32.lt_s
+    if
+     unreachable
+    end
+   end
+   local.get $2
+   local.get $0
+   i32.const 16
+   i32.shl
+   memory.size
+   i64.extend_i32_s
+   i64.const 16
+   i64.shl
+   call $~lib/rt/tlsf/addMemory
+   local.get $2
+   local.get $1
+   call $~lib/rt/tlsf/searchBlock
+   local.tee $0
+   i32.eqz
+   if
+    i32.const 0
+    i32.const 480
+    i32.const 549
+    i32.const 16
+    call $~lib/builtins/abort
+    unreachable
+   end
+  end
   local.get $1
+  local.get $0
+  i32.load
+  i32.const -4
+  i32.and
+  i32.gt_u
+  if
+   i32.const 0
+   i32.const 480
+   i32.const 551
+   i32.const 14
+   call $~lib/builtins/abort
+   unreachable
+  end
+  local.get $2
+  local.get $0
+  call $~lib/rt/tlsf/removeBlock
+  local.get $2
+  local.get $0
+  local.get $1
+  call $~lib/rt/tlsf/prepareBlock
+  local.get $0
   i32.const 4
   i32.add
  )
  (func $~lib/rt/itcms/__new (param $0 i32) (param $1 i32) (result i32)
   (local $2 i32)
+  (local $3 i32)
+  (local $4 i32)
+  (local $5 i32)
+  (local $6 i32)
   local.get $0
   i32.const 1073741804
   i32.ge_u
   if
    i32.const 144
    i32.const 208
-   i32.const 262
+   i32.const 263
    i32.const 31
    call $~lib/builtins/abort
    unreachable
@@ -2073,14 +2112,14 @@
   global.get $~lib/rt/itcms/threshold
   i32.ge_u
   if
-   block $__inlined_func$~lib/rt/itcms/interrupt$27
+   block $__inlined_func$~lib/rt/itcms/interrupt$30
     i32.const 2048
-    local.set $2
+    local.set $3
     loop $do-loop|0
-     local.get $2
+     local.get $3
      call $~lib/rt/itcms/step
      i32.sub
-     local.set $2
+     local.set $3
      global.get $~lib/rt/itcms/state
      i32.eqz
      if
@@ -2090,9 +2129,9 @@
       i32.const 1024
       i32.add
       global.set $~lib/rt/itcms/threshold
-      br $__inlined_func$~lib/rt/itcms/interrupt$27
+      br $__inlined_func$~lib/rt/itcms/interrupt$30
      end
-     local.get $2
+     local.get $3
      i32.const 0
      i32.gt_s
      br_if $do-loop|0
@@ -2109,24 +2148,179 @@
     global.set $~lib/rt/itcms/threshold
    end
   end
-  local.get $0
-  i32.const 16
-  i32.add
-  call $~lib/rt/tlsf/__alloc
+  block $__inlined_func$~lib/rt/tlsf/allocateManaged$1132 (result i32)
+   local.get $0
+   i32.const 16
+   i32.add
+   local.tee $4
+   i32.const 252
+   i32.gt_u
+   if
+    local.get $4
+    call $~lib/rt/tlsf/__alloc
+    br $__inlined_func$~lib/rt/tlsf/allocateManaged$1132
+   end
+   i32.const 12
+   local.get $4
+   i32.const 19
+   i32.add
+   i32.const -16
+   i32.and
+   i32.const 4
+   i32.sub
+   local.get $4
+   i32.const 12
+   i32.le_u
+   select
+   local.set $3
+   global.get $~lib/rt/tlsf/reserve
+   local.tee $2
+   if (result i32)
+    local.get $3
+    i32.const 16
+    i32.add
+    local.get $2
+    i32.load
+    i32.const -4
+    i32.and
+    i32.le_u
+   else
+    i32.const 0
+   end
+   if
+    local.get $3
+    i32.const 4
+    i32.add
+    local.tee $4
+    local.get $2
+    i32.add
+    local.tee $5
+    local.get $2
+    i32.load
+    local.tee $6
+    i32.const -4
+    i32.and
+    local.get $4
+    i32.sub
+    i32.store
+    local.get $2
+    local.get $3
+    local.get $6
+    i32.const 2
+    i32.and
+    i32.or
+    i32.store
+    local.get $5
+    global.set $~lib/rt/tlsf/reserve
+    local.get $2
+    i32.const 4
+    i32.add
+    br $__inlined_func$~lib/rt/tlsf/allocateManaged$1132
+   end
+   global.get $~lib/rt/tlsf/reserve
+   local.tee $2
+   if
+    i32.const 0
+    global.set $~lib/rt/tlsf/reserve
+    local.get $2
+    local.get $2
+    i32.load
+    i32.const 1
+    i32.or
+    i32.store
+    global.get $~lib/rt/tlsf/ROOT
+    local.get $2
+    call $~lib/rt/tlsf/insertBlock
+   end
+   block $__inlined_func$~lib/rt/tlsf/acquireReserve$29 (result i32)
+    global.get $~lib/rt/tlsf/ROOT
+    i32.eqz
+    if
+     call $~lib/rt/tlsf/initialize
+    end
+    i32.const 0
+    global.get $~lib/rt/tlsf/ROOT
+    local.get $3
+    call $~lib/rt/tlsf/searchBlock
+    local.tee $2
+    i32.eqz
+    br_if $__inlined_func$~lib/rt/tlsf/acquireReserve$29
+    drop
+    i32.const 0
+    local.get $2
+    i32.load
+    i32.const -4
+    i32.and
+    local.tee $5
+    local.get $3
+    i32.const 16
+    i32.add
+    i32.lt_u
+    br_if $__inlined_func$~lib/rt/tlsf/acquireReserve$29
+    drop
+    global.get $~lib/rt/tlsf/ROOT
+    local.get $2
+    call $~lib/rt/tlsf/removeBlock
+    global.get $~lib/rt/tlsf/ROOT
+    local.get $2
+    i32.const 16380
+    local.get $5
+    local.get $5
+    i32.const 16380
+    i32.ge_u
+    select
+    call $~lib/rt/tlsf/prepareBlock
+    local.get $2
+   end
+   local.tee $2
+   i32.eqz
+   if
+    local.get $4
+    call $~lib/rt/tlsf/__alloc
+    br $__inlined_func$~lib/rt/tlsf/allocateManaged$1132
+   end
+   local.get $3
+   i32.const 4
+   i32.add
+   local.tee $4
+   local.get $2
+   i32.add
+   local.tee $5
+   local.get $2
+   i32.load
+   local.tee $6
+   i32.const -4
+   i32.and
+   local.get $4
+   i32.sub
+   i32.store
+   local.get $2
+   local.get $3
+   local.get $6
+   i32.const 2
+   i32.and
+   i32.or
+   i32.store
+   local.get $5
+   global.set $~lib/rt/tlsf/reserve
+   local.get $2
+   i32.const 4
+   i32.add
+  end
   i32.const 4
   i32.sub
-  local.tee $2
+  local.tee $3
   local.get $1
   i32.store offset=12
-  local.get $2
+  local.get $3
   local.get $0
   i32.store offset=16
-  local.get $2
+  local.get $3
   global.get $~lib/rt/itcms/fromSpace
   global.get $~lib/rt/itcms/white
   call $~lib/rt/itcms/Object#linkTo
   global.get $~lib/rt/itcms/total
-  local.get $2
+  local.get $3
   i32.load
   i32.const -4
   i32.and
@@ -2134,7 +2328,7 @@
   i32.add
   i32.add
   global.set $~lib/rt/itcms/total
-  local.get $2
+  local.get $3
   i32.const 20
   i32.add
   local.tee $1
@@ -2151,7 +2345,7 @@
    if
     i32.const 0
     i32.const 208
-    i32.const 296
+    i32.const 297
     i32.const 14
     call $~lib/builtins/abort
     unreachable
@@ -3221,7 +3415,7 @@
   local.set $4
   i32.const 0
   local.set $1
-  block $__inlined_func$~lib/util/sort/SORT<f64>$70
+  block $__inlined_func$~lib/util/sort/SORT<f64>$73
    local.get $0
    i32.load offset=8
    i32.const 3
@@ -3233,7 +3427,7 @@
     local.get $2
     i32.const 1
     i32.le_u
-    br_if $__inlined_func$~lib/util/sort/SORT<f64>$70
+    br_if $__inlined_func$~lib/util/sort/SORT<f64>$73
     block $break|0
      block $case1|0
       local.get $2
@@ -3324,7 +3518,7 @@
      local.get $1
      select
      f64.store offset=8
-     br $__inlined_func$~lib/util/sort/SORT<f64>$70
+     br $__inlined_func$~lib/util/sort/SORT<f64>$73
     end
     local.get $3
     i32.const 0
@@ -3334,7 +3528,7 @@
     i32.const 0
     local.get $4
     call $~lib/util/sort/insertionSort<f64>
-    br $__inlined_func$~lib/util/sort/SORT<f64>$70
+    br $__inlined_func$~lib/util/sort/SORT<f64>$73
    end
    i32.const 33
    local.get $2
@@ -3976,7 +4170,7 @@
  )
  (func $~lib/typedarray/Int32Array#fill (param $0 i32) (param $1 i32) (param $2 i32) (param $3 i32)
   (local $4 i32)
-  block $__inlined_func$~lib/util/bytes/FILL<u32>$75
+  block $__inlined_func$~lib/util/bytes/FILL<u32>$78
    local.get $0
    i32.load offset=4
    local.set $4
@@ -4036,7 +4230,7 @@
      i32.shl
      memory.fill
     end
-    br $__inlined_func$~lib/util/bytes/FILL<u32>$75
+    br $__inlined_func$~lib/util/bytes/FILL<u32>$78
    end
    loop $for-loop|0
     local.get $0
@@ -7571,7 +7765,7 @@
  (func $"std/typedarray/testArrayEvery<~lib/typedarray/Float32Array,f32>~anonymous|0" (param $0 f32) (param $1 i32) (param $2 i32) (result i32)
   (local $3 i32)
   (local $4 i32)
-  block $__inlined_func$~lib/math/NativeMathf.mod$362 (result f32)
+  block $__inlined_func$~lib/math/NativeMathf.mod$365 (result f32)
    local.get $0
    i32.reinterpret_f32
    local.tee $3
@@ -7589,7 +7783,7 @@
     local.tee $0
     local.get $0
     f32.div
-    br $__inlined_func$~lib/math/NativeMathf.mod$362
+    br $__inlined_func$~lib/math/NativeMathf.mod$365
    end
    local.get $3
    i32.const 1
@@ -7604,7 +7798,7 @@
     i32.ne
     f32.convert_i32_u
     f32.mul
-    br $__inlined_func$~lib/math/NativeMathf.mod$362
+    br $__inlined_func$~lib/math/NativeMathf.mod$365
    end
    local.get $2
    if (result i32)
@@ -7646,7 +7840,7 @@
       local.get $1
       i32.const 8388608
       i32.eq
-      br_if $__inlined_func$~lib/math/NativeMathf.mod$362
+      br_if $__inlined_func$~lib/math/NativeMathf.mod$365
       drop
       local.get $1
       i32.const 8388608
@@ -7674,7 +7868,7 @@
     local.get $1
     i32.const 8388608
     i32.eq
-    br_if $__inlined_func$~lib/math/NativeMathf.mod$362
+    br_if $__inlined_func$~lib/math/NativeMathf.mod$365
     drop
     local.get $1
     i32.const 8388608
@@ -7782,7 +7976,7 @@
   (local $4 i64)
   (local $5 i64)
   (local $6 i64)
-  block $__inlined_func$~lib/math/NativeMath.mod$366 (result f64)
+  block $__inlined_func$~lib/math/NativeMath.mod$369 (result f64)
    local.get $0
    i64.reinterpret_f64
    local.tee $5
@@ -7800,7 +7994,7 @@
     local.tee $0
     local.get $0
     f64.div
-    br $__inlined_func$~lib/math/NativeMath.mod$366
+    br $__inlined_func$~lib/math/NativeMath.mod$369
    end
    local.get $5
    i64.const 1
@@ -7815,7 +8009,7 @@
     i64.ne
     f64.convert_i32_u
     f64.mul
-    br $__inlined_func$~lib/math/NativeMath.mod$366
+    br $__inlined_func$~lib/math/NativeMath.mod$369
    end
    local.get $4
    i64.eqz
@@ -7858,7 +8052,7 @@
       local.get $3
       i64.const 4503599627370496
       i64.eq
-      br_if $__inlined_func$~lib/math/NativeMath.mod$366
+      br_if $__inlined_func$~lib/math/NativeMath.mod$369
       drop
       local.get $3
       i64.const 4503599627370496
@@ -7886,7 +8080,7 @@
     local.get $3
     i64.const 4503599627370496
     i64.eq
-    br_if $__inlined_func$~lib/math/NativeMath.mod$366
+    br_if $__inlined_func$~lib/math/NativeMath.mod$369
     drop
     local.get $3
     i64.const 4503599627370496
@@ -8034,7 +8228,7 @@
     global.set $~argumentsLength
     local.get $1
     i32.load
-    call_indirect (type $5)
+    call_indirect (type $4)
     local.get $0
     i32.const 1
     i32.add
@@ -10325,7 +10519,7 @@
    i32.const 0
    return
   end
-  block $__inlined_func$~lib/util/string/compareImpl$524 (result i32)
+  block $__inlined_func$~lib/util/string/compareImpl$527 (result i32)
    local.get $0
    local.tee $2
    i32.const 7
@@ -10385,7 +10579,7 @@
       local.get $3
       local.get $4
       i32.sub
-      br $__inlined_func$~lib/util/string/compareImpl$524
+      br $__inlined_func$~lib/util/string/compareImpl$527
      end
      local.get $2
      i32.const 2
@@ -10436,7 +10630,7 @@
   (local $3 i32)
   (local $4 i32)
   (local $5 i32)
-  block $__inlined_func$~lib/util/string/joinIntegerArray<u8>$963 (result i32)
+  block $__inlined_func$~lib/util/string/joinIntegerArray<u8>$968 (result i32)
    local.get $0
    i32.load offset=4
    local.set $3
@@ -10457,7 +10651,7 @@
     i32.add
     global.set $~lib/memory/__stack_pointer
     i32.const 6752
-    br $__inlined_func$~lib/util/string/joinIntegerArray<u8>$963
+    br $__inlined_func$~lib/util/string/joinIntegerArray<u8>$968
    end
    local.get $2
    i32.eqz
@@ -10471,7 +10665,7 @@
     i32.add
     global.set $~lib/memory/__stack_pointer
     local.get $0
-    br $__inlined_func$~lib/util/string/joinIntegerArray<u8>$963
+    br $__inlined_func$~lib/util/string/joinIntegerArray<u8>$968
    end
    local.get $2
    i32.const 11
@@ -10550,7 +10744,7 @@
     i32.add
     global.set $~lib/memory/__stack_pointer
     local.get $0
-    br $__inlined_func$~lib/util/string/joinIntegerArray<u8>$963
+    br $__inlined_func$~lib/util/string/joinIntegerArray<u8>$968
    end
    global.get $~lib/memory/__stack_pointer
    i32.const 4
@@ -10632,7 +10826,7 @@
   (local $3 i32)
   (local $4 i32)
   (local $5 i32)
-  block $__inlined_func$~lib/util/string/joinIntegerArray<i16>$964 (result i32)
+  block $__inlined_func$~lib/util/string/joinIntegerArray<i16>$969 (result i32)
    local.get $0
    i32.load offset=4
    local.set $3
@@ -10655,7 +10849,7 @@
     i32.add
     global.set $~lib/memory/__stack_pointer
     i32.const 6752
-    br $__inlined_func$~lib/util/string/joinIntegerArray<i16>$964
+    br $__inlined_func$~lib/util/string/joinIntegerArray<i16>$969
    end
    local.get $2
    i32.eqz
@@ -10669,7 +10863,7 @@
     i32.add
     global.set $~lib/memory/__stack_pointer
     local.get $0
-    br $__inlined_func$~lib/util/string/joinIntegerArray<i16>$964
+    br $__inlined_func$~lib/util/string/joinIntegerArray<i16>$969
    end
    local.get $2
    i32.const 12
@@ -10752,7 +10946,7 @@
     i32.add
     global.set $~lib/memory/__stack_pointer
     local.get $0
-    br $__inlined_func$~lib/util/string/joinIntegerArray<i16>$964
+    br $__inlined_func$~lib/util/string/joinIntegerArray<i16>$969
    end
    global.get $~lib/memory/__stack_pointer
    i32.const 4
@@ -10773,7 +10967,7 @@
   (local $3 i32)
   (local $4 i32)
   (local $5 i32)
-  block $__inlined_func$~lib/util/string/joinIntegerArray<u16>$965 (result i32)
+  block $__inlined_func$~lib/util/string/joinIntegerArray<u16>$970 (result i32)
    local.get $0
    i32.load offset=4
    local.set $3
@@ -10796,7 +10990,7 @@
     i32.add
     global.set $~lib/memory/__stack_pointer
     i32.const 6752
-    br $__inlined_func$~lib/util/string/joinIntegerArray<u16>$965
+    br $__inlined_func$~lib/util/string/joinIntegerArray<u16>$970
    end
    local.get $2
    i32.eqz
@@ -10810,7 +11004,7 @@
     i32.add
     global.set $~lib/memory/__stack_pointer
     local.get $0
-    br $__inlined_func$~lib/util/string/joinIntegerArray<u16>$965
+    br $__inlined_func$~lib/util/string/joinIntegerArray<u16>$970
    end
    local.get $2
    i32.const 11
@@ -10893,7 +11087,7 @@
     i32.add
     global.set $~lib/memory/__stack_pointer
     local.get $0
-    br $__inlined_func$~lib/util/string/joinIntegerArray<u16>$965
+    br $__inlined_func$~lib/util/string/joinIntegerArray<u16>$970
    end
    global.get $~lib/memory/__stack_pointer
    i32.const 4
@@ -10953,7 +11147,7 @@
   (local $3 i32)
   (local $4 i32)
   (local $5 i32)
-  block $__inlined_func$~lib/util/string/joinIntegerArray<i32>$966 (result i32)
+  block $__inlined_func$~lib/util/string/joinIntegerArray<i32>$971 (result i32)
    local.get $0
    i32.load offset=4
    local.set $3
@@ -10976,7 +11170,7 @@
     i32.add
     global.set $~lib/memory/__stack_pointer
     i32.const 6752
-    br $__inlined_func$~lib/util/string/joinIntegerArray<i32>$966
+    br $__inlined_func$~lib/util/string/joinIntegerArray<i32>$971
    end
    local.get $2
    i32.eqz
@@ -10990,7 +11184,7 @@
     i32.add
     global.set $~lib/memory/__stack_pointer
     local.get $0
-    br $__inlined_func$~lib/util/string/joinIntegerArray<i32>$966
+    br $__inlined_func$~lib/util/string/joinIntegerArray<i32>$971
    end
    local.get $2
    i32.const 12
@@ -11073,7 +11267,7 @@
     i32.add
     global.set $~lib/memory/__stack_pointer
     local.get $0
-    br $__inlined_func$~lib/util/string/joinIntegerArray<i32>$966
+    br $__inlined_func$~lib/util/string/joinIntegerArray<i32>$971
    end
    global.get $~lib/memory/__stack_pointer
    i32.const 4
@@ -11090,7 +11284,7 @@
   (local $5 i32)
   (local $6 i32)
   (local $7 i32)
-  block $__inlined_func$~lib/util/string/joinIntegerArray<u32>$967 (result i32)
+  block $__inlined_func$~lib/util/string/joinIntegerArray<u32>$972 (result i32)
    local.get $0
    i32.load offset=4
    local.set $5
@@ -11113,7 +11307,7 @@
     i32.add
     global.set $~lib/memory/__stack_pointer
     i32.const 6752
-    br $__inlined_func$~lib/util/string/joinIntegerArray<u32>$967
+    br $__inlined_func$~lib/util/string/joinIntegerArray<u32>$972
    end
    local.get $1
    i32.eqz
@@ -11127,7 +11321,7 @@
     i32.add
     global.set $~lib/memory/__stack_pointer
     local.get $0
-    br $__inlined_func$~lib/util/string/joinIntegerArray<u32>$967
+    br $__inlined_func$~lib/util/string/joinIntegerArray<u32>$972
    end
    local.get $1
    i32.const 11
@@ -11151,7 +11345,7 @@
     i32.gt_s
     if
      local.get $2
-     block $__inlined_func$~lib/util/number/itoa_buffered<u32>$567 (result i32)
+     block $__inlined_func$~lib/util/number/itoa_buffered<u32>$570 (result i32)
       local.get $2
       local.get $0
       i32.const 1
@@ -11174,7 +11368,7 @@
        i32.or
        i32.store16
        i32.const 1
-       br $__inlined_func$~lib/util/number/itoa_buffered<u32>$567
+       br $__inlined_func$~lib/util/number/itoa_buffered<u32>$570
       end
       local.get $6
       local.get $4
@@ -11204,7 +11398,7 @@
      br $for-loop|0
     end
    end
-   block $__inlined_func$~lib/util/number/itoa_buffered<u32>$568 (result i32)
+   block $__inlined_func$~lib/util/number/itoa_buffered<u32>$571 (result i32)
     local.get $2
     local.get $0
     i32.const 1
@@ -11227,7 +11421,7 @@
      i32.or
      i32.store16
      i32.const 1
-     br $__inlined_func$~lib/util/number/itoa_buffered<u32>$568
+     br $__inlined_func$~lib/util/number/itoa_buffered<u32>$571
     end
     local.get $3
     local.get $1
@@ -11252,7 +11446,7 @@
     i32.add
     global.set $~lib/memory/__stack_pointer
     local.get $0
-    br $__inlined_func$~lib/util/string/joinIntegerArray<u32>$967
+    br $__inlined_func$~lib/util/string/joinIntegerArray<u32>$972
    end
    global.get $~lib/memory/__stack_pointer
    i32.const 4
@@ -11464,7 +11658,7 @@
   (local $4 i32)
   (local $5 i32)
   (local $6 i32)
-  block $__inlined_func$~lib/util/string/joinIntegerArray<i64>$968 (result i32)
+  block $__inlined_func$~lib/util/string/joinIntegerArray<i64>$973 (result i32)
    local.get $0
    i32.load offset=4
    local.set $4
@@ -11487,7 +11681,7 @@
     i32.add
     global.set $~lib/memory/__stack_pointer
     i32.const 6752
-    br $__inlined_func$~lib/util/string/joinIntegerArray<i64>$968
+    br $__inlined_func$~lib/util/string/joinIntegerArray<i64>$973
    end
    local.get $2
    i32.eqz
@@ -11564,7 +11758,7 @@
     i32.add
     global.set $~lib/memory/__stack_pointer
     local.get $0
-    br $__inlined_func$~lib/util/string/joinIntegerArray<i64>$968
+    br $__inlined_func$~lib/util/string/joinIntegerArray<i64>$973
    end
    local.get $2
    i32.const 22
@@ -11647,7 +11841,7 @@
     i32.add
     global.set $~lib/memory/__stack_pointer
     local.get $0
-    br $__inlined_func$~lib/util/string/joinIntegerArray<i64>$968
+    br $__inlined_func$~lib/util/string/joinIntegerArray<i64>$973
    end
    global.get $~lib/memory/__stack_pointer
    i32.const 4
@@ -11703,7 +11897,7 @@
   (local $4 i32)
   (local $5 i32)
   (local $6 i32)
-  block $__inlined_func$~lib/util/string/joinIntegerArray<u64>$969 (result i32)
+  block $__inlined_func$~lib/util/string/joinIntegerArray<u64>$974 (result i32)
    local.get $0
    i32.load offset=4
    local.set $4
@@ -11726,7 +11920,7 @@
     i32.add
     global.set $~lib/memory/__stack_pointer
     i32.const 6752
-    br $__inlined_func$~lib/util/string/joinIntegerArray<u64>$969
+    br $__inlined_func$~lib/util/string/joinIntegerArray<u64>$974
    end
    local.get $2
    i32.eqz
@@ -11776,7 +11970,7 @@
     i32.add
     global.set $~lib/memory/__stack_pointer
     local.get $0
-    br $__inlined_func$~lib/util/string/joinIntegerArray<u64>$969
+    br $__inlined_func$~lib/util/string/joinIntegerArray<u64>$974
    end
    local.get $2
    i32.const 21
@@ -11859,7 +12053,7 @@
     i32.add
     global.set $~lib/memory/__stack_pointer
     local.get $0
-    br $__inlined_func$~lib/util/string/joinIntegerArray<u64>$969
+    br $__inlined_func$~lib/util/string/joinIntegerArray<u64>$974
    end
    global.get $~lib/memory/__stack_pointer
    i32.const 4
@@ -12081,7 +12275,7 @@
   i64.const 1
   i64.sub
   local.set $5
-  block $__inlined_func$~lib/util/number/prettify$593 (result i32)
+  block $__inlined_func$~lib/util/number/prettify$596 (result i32)
    local.get $0
    local.get $13
    i32.const 1
@@ -12130,7 +12324,7 @@
    i64.add
    i64.add
    local.set $9
-   block $__inlined_func$~lib/util/number/genDigits$592 (result i32)
+   block $__inlined_func$~lib/util/number/genDigits$595 (result i32)
     local.get $0
     local.set $10
     local.get $5
@@ -12421,7 +12615,7 @@
        local.get $2
        i32.store16
        local.get $0
-       br $__inlined_func$~lib/util/number/genDigits$592
+       br $__inlined_func$~lib/util/number/genDigits$595
       end
       br $while-continue|0
      end
@@ -12555,7 +12749,7 @@
     local.get $0
     i32.const 2
     i32.add
-    br $__inlined_func$~lib/util/number/prettify$593
+    br $__inlined_func$~lib/util/number/prettify$596
    end
    local.get $0
    local.get $3
@@ -12867,7 +13061,7 @@
   (local $4 i32)
   (local $5 i32)
   (local $6 i32)
-  block $__inlined_func$~lib/util/string/joinFloatArray<f32>$970 (result i32)
+  block $__inlined_func$~lib/util/string/joinFloatArray<f32>$975 (result i32)
    local.get $0
    i32.load offset=4
    local.set $4
@@ -12890,7 +13084,7 @@
     i32.add
     global.set $~lib/memory/__stack_pointer
     i32.const 6752
-    br $__inlined_func$~lib/util/string/joinFloatArray<f32>$970
+    br $__inlined_func$~lib/util/string/joinFloatArray<f32>$975
    end
    local.get $3
    i32.eqz
@@ -12946,7 +13140,7 @@
     i32.add
     global.set $~lib/memory/__stack_pointer
     local.get $0
-    br $__inlined_func$~lib/util/string/joinFloatArray<f32>$970
+    br $__inlined_func$~lib/util/string/joinFloatArray<f32>$975
    end
    local.get $3
    i32.const 29
@@ -13029,7 +13223,7 @@
     i32.add
     global.set $~lib/memory/__stack_pointer
     local.get $0
-    br $__inlined_func$~lib/util/string/joinFloatArray<f32>$970
+    br $__inlined_func$~lib/util/string/joinFloatArray<f32>$975
    end
    global.get $~lib/memory/__stack_pointer
    i32.const 4
@@ -13118,7 +13312,7 @@
   (local $4 i32)
   (local $5 i32)
   (local $6 i32)
-  block $__inlined_func$~lib/util/string/joinFloatArray<f64>$971 (result i32)
+  block $__inlined_func$~lib/util/string/joinFloatArray<f64>$976 (result i32)
    local.get $0
    i32.load offset=4
    local.set $4
@@ -13141,7 +13335,7 @@
     i32.add
     global.set $~lib/memory/__stack_pointer
     i32.const 6752
-    br $__inlined_func$~lib/util/string/joinFloatArray<f64>$971
+    br $__inlined_func$~lib/util/string/joinFloatArray<f64>$976
    end
    local.get $3
    i32.eqz
@@ -13196,7 +13390,7 @@
     i32.add
     global.set $~lib/memory/__stack_pointer
     local.get $0
-    br $__inlined_func$~lib/util/string/joinFloatArray<f64>$971
+    br $__inlined_func$~lib/util/string/joinFloatArray<f64>$976
    end
    local.get $3
    i32.const 29
@@ -13279,7 +13473,7 @@
     i32.add
     global.set $~lib/memory/__stack_pointer
     local.get $0
-    br $__inlined_func$~lib/util/string/joinFloatArray<f64>$971
+    br $__inlined_func$~lib/util/string/joinFloatArray<f64>$976
    end
    global.get $~lib/memory/__stack_pointer
    i32.const 4
@@ -15546,7 +15740,7 @@
   local.set $5
   i32.const 0
   local.set $1
-  block $__inlined_func$~lib/util/sort/SORT<i8>$799
+  block $__inlined_func$~lib/util/sort/SORT<i8>$802
    local.get $0
    i32.load offset=8
    local.tee $2
@@ -15556,7 +15750,7 @@
     local.get $2
     i32.const 1
     i32.le_s
-    br_if $__inlined_func$~lib/util/sort/SORT<i8>$799
+    br_if $__inlined_func$~lib/util/sort/SORT<i8>$802
     block $break|0
      block $case1|0
       local.get $2
@@ -15647,7 +15841,7 @@
      local.get $4
      select
      i32.store8 offset=1
-     br $__inlined_func$~lib/util/sort/SORT<i8>$799
+     br $__inlined_func$~lib/util/sort/SORT<i8>$802
     end
     local.get $3
     i32.const 0
@@ -15657,7 +15851,7 @@
     i32.const 0
     local.get $5
     call $~lib/util/sort/insertionSort<i8>
-    br $__inlined_func$~lib/util/sort/SORT<i8>$799
+    br $__inlined_func$~lib/util/sort/SORT<i8>$802
    end
    i32.const 33
    local.get $2
@@ -16300,7 +16494,7 @@
   local.set $5
   i32.const 0
   local.set $1
-  block $__inlined_func$~lib/util/sort/SORT<u8>$801
+  block $__inlined_func$~lib/util/sort/SORT<u8>$804
    local.get $0
    i32.load offset=8
    local.tee $2
@@ -16310,7 +16504,7 @@
     local.get $2
     i32.const 1
     i32.le_s
-    br_if $__inlined_func$~lib/util/sort/SORT<u8>$801
+    br_if $__inlined_func$~lib/util/sort/SORT<u8>$804
     block $break|0
      block $case1|0
       local.get $2
@@ -16401,7 +16595,7 @@
      local.get $4
      select
      i32.store8 offset=1
-     br $__inlined_func$~lib/util/sort/SORT<u8>$801
+     br $__inlined_func$~lib/util/sort/SORT<u8>$804
     end
     local.get $3
     i32.const 0
@@ -16411,7 +16605,7 @@
     i32.const 0
     local.get $5
     call $~lib/util/sort/insertionSort<u8>
-    br $__inlined_func$~lib/util/sort/SORT<u8>$801
+    br $__inlined_func$~lib/util/sort/SORT<u8>$804
    end
    i32.const 33
    local.get $2
@@ -17118,7 +17312,7 @@
   local.set $5
   i32.const 0
   local.set $1
-  block $__inlined_func$~lib/util/sort/SORT<i16>$805
+  block $__inlined_func$~lib/util/sort/SORT<i16>$808
    local.get $0
    i32.load offset=8
    i32.const 1
@@ -17130,7 +17324,7 @@
     local.get $2
     i32.const 1
     i32.le_u
-    br_if $__inlined_func$~lib/util/sort/SORT<i16>$805
+    br_if $__inlined_func$~lib/util/sort/SORT<i16>$808
     block $break|0
      block $case1|0
       local.get $2
@@ -17221,7 +17415,7 @@
      local.get $4
      select
      i32.store16 offset=2
-     br $__inlined_func$~lib/util/sort/SORT<i16>$805
+     br $__inlined_func$~lib/util/sort/SORT<i16>$808
     end
     local.get $3
     i32.const 0
@@ -17231,7 +17425,7 @@
     i32.const 0
     local.get $5
     call $~lib/util/sort/insertionSort<i16>
-    br $__inlined_func$~lib/util/sort/SORT<i16>$805
+    br $__inlined_func$~lib/util/sort/SORT<i16>$808
    end
    i32.const 33
    local.get $2
@@ -17913,7 +18107,7 @@
   local.set $5
   i32.const 0
   local.set $1
-  block $__inlined_func$~lib/util/sort/SORT<u16>$808
+  block $__inlined_func$~lib/util/sort/SORT<u16>$811
    local.get $0
    i32.load offset=8
    i32.const 1
@@ -17925,7 +18119,7 @@
     local.get $2
     i32.const 1
     i32.le_u
-    br_if $__inlined_func$~lib/util/sort/SORT<u16>$808
+    br_if $__inlined_func$~lib/util/sort/SORT<u16>$811
     block $break|0
      block $case1|0
       local.get $2
@@ -18016,7 +18210,7 @@
      local.get $4
      select
      i32.store16 offset=2
-     br $__inlined_func$~lib/util/sort/SORT<u16>$808
+     br $__inlined_func$~lib/util/sort/SORT<u16>$811
     end
     local.get $3
     i32.const 0
@@ -18026,7 +18220,7 @@
     i32.const 0
     local.get $5
     call $~lib/util/sort/insertionSort<u16>
-    br $__inlined_func$~lib/util/sort/SORT<u16>$808
+    br $__inlined_func$~lib/util/sort/SORT<u16>$811
    end
    i32.const 33
    local.get $2
@@ -18718,7 +18912,7 @@
   local.set $5
   i32.const 0
   local.set $1
-  block $__inlined_func$~lib/util/sort/SORT<i32>$811
+  block $__inlined_func$~lib/util/sort/SORT<i32>$814
    local.get $0
    i32.load offset=8
    i32.const 2
@@ -18730,7 +18924,7 @@
     local.get $2
     i32.const 1
     i32.le_u
-    br_if $__inlined_func$~lib/util/sort/SORT<i32>$811
+    br_if $__inlined_func$~lib/util/sort/SORT<i32>$814
     block $break|0
      block $case1|0
       local.get $2
@@ -18821,7 +19015,7 @@
      local.get $4
      select
      i32.store offset=4
-     br $__inlined_func$~lib/util/sort/SORT<i32>$811
+     br $__inlined_func$~lib/util/sort/SORT<i32>$814
     end
     local.get $3
     i32.const 0
@@ -18831,7 +19025,7 @@
     i32.const 0
     local.get $5
     call $~lib/util/sort/insertionSort<i32>
-    br $__inlined_func$~lib/util/sort/SORT<i32>$811
+    br $__inlined_func$~lib/util/sort/SORT<i32>$814
    end
    i32.const 33
    local.get $2
@@ -19507,7 +19701,7 @@
   local.set $5
   i32.const 0
   local.set $1
-  block $__inlined_func$~lib/util/sort/SORT<u32>$814
+  block $__inlined_func$~lib/util/sort/SORT<u32>$817
    local.get $0
    i32.load offset=8
    i32.const 2
@@ -19519,7 +19713,7 @@
     local.get $2
     i32.const 1
     i32.le_u
-    br_if $__inlined_func$~lib/util/sort/SORT<u32>$814
+    br_if $__inlined_func$~lib/util/sort/SORT<u32>$817
     block $break|0
      block $case1|0
       local.get $2
@@ -19610,7 +19804,7 @@
      local.get $4
      select
      i32.store offset=4
-     br $__inlined_func$~lib/util/sort/SORT<u32>$814
+     br $__inlined_func$~lib/util/sort/SORT<u32>$817
     end
     local.get $3
     i32.const 0
@@ -19620,7 +19814,7 @@
     i32.const 0
     local.get $5
     call $~lib/util/sort/insertionSort<u32>
-    br $__inlined_func$~lib/util/sort/SORT<u32>$814
+    br $__inlined_func$~lib/util/sort/SORT<u32>$817
    end
    i32.const 33
    local.get $2
@@ -20306,7 +20500,7 @@
   local.set $4
   i32.const 0
   local.set $1
-  block $__inlined_func$~lib/util/sort/SORT<i64>$817
+  block $__inlined_func$~lib/util/sort/SORT<i64>$820
    local.get $0
    i32.load offset=8
    i32.const 3
@@ -20318,7 +20512,7 @@
     local.get $2
     i32.const 1
     i32.le_u
-    br_if $__inlined_func$~lib/util/sort/SORT<i64>$817
+    br_if $__inlined_func$~lib/util/sort/SORT<i64>$820
     block $break|0
      block $case1|0
       local.get $2
@@ -20409,7 +20603,7 @@
      local.get $1
      select
      i64.store offset=8
-     br $__inlined_func$~lib/util/sort/SORT<i64>$817
+     br $__inlined_func$~lib/util/sort/SORT<i64>$820
     end
     local.get $3
     i32.const 0
@@ -20419,7 +20613,7 @@
     i32.const 0
     local.get $4
     call $~lib/util/sort/insertionSort<i64>
-    br $__inlined_func$~lib/util/sort/SORT<i64>$817
+    br $__inlined_func$~lib/util/sort/SORT<i64>$820
    end
    i32.const 33
    local.get $2
@@ -21105,7 +21299,7 @@
   local.set $4
   i32.const 0
   local.set $1
-  block $__inlined_func$~lib/util/sort/SORT<u64>$820
+  block $__inlined_func$~lib/util/sort/SORT<u64>$823
    local.get $0
    i32.load offset=8
    i32.const 3
@@ -21117,7 +21311,7 @@
     local.get $2
     i32.const 1
     i32.le_u
-    br_if $__inlined_func$~lib/util/sort/SORT<u64>$820
+    br_if $__inlined_func$~lib/util/sort/SORT<u64>$823
     block $break|0
      block $case1|0
       local.get $2
@@ -21208,7 +21402,7 @@
      local.get $1
      select
      i64.store offset=8
-     br $__inlined_func$~lib/util/sort/SORT<u64>$820
+     br $__inlined_func$~lib/util/sort/SORT<u64>$823
     end
     local.get $3
     i32.const 0
@@ -21218,7 +21412,7 @@
     i32.const 0
     local.get $4
     call $~lib/util/sort/insertionSort<u64>
-    br $__inlined_func$~lib/util/sort/SORT<u64>$820
+    br $__inlined_func$~lib/util/sort/SORT<u64>$823
    end
    i32.const 33
    local.get $2
@@ -21904,7 +22098,7 @@
   local.set $4
   i32.const 0
   local.set $1
-  block $__inlined_func$~lib/util/sort/SORT<f32>$823
+  block $__inlined_func$~lib/util/sort/SORT<f32>$826
    local.get $0
    i32.load offset=8
    i32.const 2
@@ -21916,7 +22110,7 @@
     local.get $2
     i32.const 1
     i32.le_u
-    br_if $__inlined_func$~lib/util/sort/SORT<f32>$823
+    br_if $__inlined_func$~lib/util/sort/SORT<f32>$826
     block $break|0
      block $case1|0
       local.get $2
@@ -22007,7 +22201,7 @@
      local.get $1
      select
      f32.store offset=4
-     br $__inlined_func$~lib/util/sort/SORT<f32>$823
+     br $__inlined_func$~lib/util/sort/SORT<f32>$826
     end
     local.get $3
     i32.const 0
@@ -22017,7 +22211,7 @@
     i32.const 0
     local.get $4
     call $~lib/util/sort/insertionSort<f32>
-    br $__inlined_func$~lib/util/sort/SORT<f32>$823
+    br $__inlined_func$~lib/util/sort/SORT<f32>$826
    end
    i32.const 33
    local.get $2
@@ -29692,7 +29886,7 @@
                                                                       i32.const 3
                                                                       global.set $~argumentsLength
                                                                       i32.const 134
-                                                                      call_indirect (type $5)
+                                                                      call_indirect (type $4)
                                                                       local.get $1
                                                                       i32.const 1
                                                                       i32.add
@@ -29846,7 +30040,7 @@
                                                                       i32.const 3
                                                                       global.set $~argumentsLength
                                                                       i32.const 137
-                                                                      call_indirect (type $5)
+                                                                      call_indirect (type $4)
                                                                       local.get $1
                                                                       i32.const 1
                                                                       i32.add
@@ -29927,7 +30121,7 @@
                                                                       i32.const 3
                                                                       global.set $~argumentsLength
                                                                       i32.const 138
-                                                                      call_indirect (type $5)
+                                                                      call_indirect (type $4)
                                                                       local.get $1
                                                                       i32.const 1
                                                                       i32.add
@@ -30002,7 +30196,7 @@
                                                                       i32.const 3
                                                                       global.set $~argumentsLength
                                                                       i32.const 139
-                                                                      call_indirect (type $5)
+                                                                      call_indirect (type $4)
                                                                       local.get $1
                                                                       i32.const 1
                                                                       i32.add
@@ -30077,7 +30271,7 @@
                                                                       i32.const 3
                                                                       global.set $~argumentsLength
                                                                       i32.const 140
-                                                                      call_indirect (type $5)
+                                                                      call_indirect (type $4)
                                                                       local.get $1
                                                                       i32.const 1
                                                                       i32.add
@@ -41021,7 +41215,7 @@
  )
  (func $byn$mgfn-shared$~lib/util/number/itoa_buffered<u8> (param $0 i32) (param $1 i32) (param $2 i32) (result i32)
   (local $3 i32)
-  block $__inlined_func$byn$mgfn-shared$~lib/util/number/itoa_buffered<u8>$529 (result i32)
+  block $__inlined_func$byn$mgfn-shared$~lib/util/number/itoa_buffered<u8>$532 (result i32)
    local.get $1
    local.get $2
    i32.and
@@ -41035,7 +41229,7 @@
     i32.or
     i32.store16
     i32.const 1
-    br $__inlined_func$byn$mgfn-shared$~lib/util/number/itoa_buffered<u8>$529
+    br $__inlined_func$byn$mgfn-shared$~lib/util/number/itoa_buffered<u8>$532
    end
    local.get $1
    local.get $2

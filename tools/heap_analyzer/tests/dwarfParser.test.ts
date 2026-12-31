@@ -78,8 +78,8 @@ describeIntegration("dwarfParser", (ctx) => {
       const sections = extractWasmSections(ctx.loadFixtureWasm());
       const mutableGlobals = sections.globals.filter((entry) => entry.mutable);
 
-      assert.strictEqual(sections.globals.length, 25);
-      assert.strictEqual(mutableGlobals.length, 16);
+      assert.strictEqual(sections.globals.length, 26);
+      assert.strictEqual(mutableGlobals.length, 17);
     });
   });
 
@@ -134,8 +134,8 @@ describeIntegration("dwarfParser", (ctx) => {
     it("returns wasm globals alongside DWARF units", () => {
       const mutableGlobals = debugInfo.globals.filter((entry) => entry.mutable);
 
-      assert.strictEqual(debugInfo.globals.length, 25);
-      assert.strictEqual(mutableGlobals.length, 16);
+      assert.strictEqual(debugInfo.globals.length, 26);
+      assert.strictEqual(mutableGlobals.length, 17);
     });
 
     it("accepts ArrayBuffer input", () => {

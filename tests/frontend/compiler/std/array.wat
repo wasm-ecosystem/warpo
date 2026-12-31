@@ -1,6 +1,6 @@
 (module
- (type $0 (func (param i32 i32) (result i32)))
- (type $1 (func (param i32) (result i32)))
+ (type $0 (func (param i32) (result i32)))
+ (type $1 (func (param i32 i32) (result i32)))
  (type $2 (func (param i32 i32)))
  (type $3 (func (param i32 i32 i32) (result i32)))
  (type $4 (func (param i32 i32 i32)))
@@ -10,8 +10,8 @@
  (type $8 (func (param f64 f64) (result i32)))
  (type $9 (func (param i32)))
  (type $10 (func (param i32 i32 i32 i32 i32 i32)))
- (type $11 (func (result i32)))
- (type $12 (func))
+ (type $11 (func))
+ (type $12 (func (result i32)))
  (type $13 (func (param i32 f64 i32) (result i32)))
  (type $14 (func (param i32 i64 i32)))
  (type $15 (func (param i32 i32 i32 i32)))
@@ -57,6 +57,7 @@
  (global $~lib/rt/itcms/fromSpace (mut i32) (i32.const 0))
  (global $~lib/rt/tlsf/ROOT (mut i32) (i32.const 0))
  (global $~lib/native/ASC_LOW_MEMORY_LIMIT i32 (i32.const 0))
+ (global $~lib/rt/tlsf/reserve (mut i32) (i32.const 0))
  (global $std/array/arr (mut i32) (i32.const 0))
  (global $~lib/builtins/i32.MAX_VALUE i32 (i32.const 2147483647))
  (global $~argumentsLength (mut i32) (i32.const 0))
@@ -482,7 +483,7 @@
         (call $~lib/builtins/abort
          (i32.const 0)
          (i32.const 192)
-         (i32.const 159)
+         (i32.const 160)
          (i32.const 16)
         )
         (unreachable)
@@ -583,7 +584,7 @@
       (call $~lib/builtins/abort
        (i32.const 0)
        (i32.const 192)
-       (i32.const 127)
+       (i32.const 128)
        (i32.const 18)
       )
       (unreachable)
@@ -608,7 +609,7 @@
     (call $~lib/builtins/abort
      (i32.const 0)
      (i32.const 192)
-     (i32.const 131)
+     (i32.const 132)
      (i32.const 16)
     )
     (unreachable)
@@ -748,7 +749,7 @@
        (call $~lib/builtins/abort
         (i32.const 0)
         (i32.const 192)
-        (i32.const 147)
+        (i32.const 148)
         (i32.const 30)
        )
        (unreachable)
@@ -2092,7 +2093,7 @@
     (call $~lib/builtins/abort
      (i32.const 0)
      (i32.const 464)
-     (i32.const 532)
+     (i32.const 609)
      (i32.const 3)
     )
     (unreachable)
@@ -2424,7 +2425,7 @@
         (call $~lib/builtins/abort
          (i32.const 0)
          (i32.const 192)
-         (i32.const 229)
+         (i32.const 230)
          (i32.const 20)
         )
         (unreachable)
@@ -2825,6 +2826,24 @@
    (local.get $head)
   )
  )
+ (func $~lib/rt/tlsf/flushReserve
+  (local $block i32)
+  (local.set $block
+   (global.get $~lib/rt/tlsf/reserve)
+  )
+  (if
+   (local.get $block)
+   (then
+    (global.set $~lib/rt/tlsf/reserve
+     (i32.const 0)
+    )
+    (call $~lib/rt/tlsf/freeBlock
+     (global.get $~lib/rt/tlsf/ROOT)
+     (local.get $block)
+    )
+   )
+  )
+ )
  (func $~lib/rt/tlsf/growMemory (param $root i32) (param $size i32)
   (local $pagesBefore i32)
   (local $pagesNeeded i32)
@@ -3076,6 +3095,28 @@
    )
   )
   (if
+   (if (result i32)
+    (i32.eqz
+     (local.get $block)
+    )
+    (then
+     (global.get $~lib/rt/tlsf/reserve)
+    )
+    (else
+     (i32.const 0)
+    )
+   )
+   (then
+    (call $~lib/rt/tlsf/flushReserve)
+    (local.set $block
+     (call $~lib/rt/tlsf/searchBlock
+      (local.get $root)
+      (local.get $payloadSize)
+     )
+    )
+   )
+  )
+  (if
    (i32.eqz
     (local.get $block)
    )
@@ -3101,7 +3142,7 @@
       (call $~lib/builtins/abort
        (i32.const 0)
        (i32.const 464)
-       (i32.const 472)
+       (i32.const 549)
        (i32.const 16)
       )
       (unreachable)
@@ -3131,7 +3172,7 @@
     (call $~lib/builtins/abort
      (i32.const 0)
      (i32.const 464)
-     (i32.const 474)
+     (i32.const 551)
      (i32.const 14)
     )
     (unreachable)
@@ -3150,6 +3191,14 @@
    (local.get $block)
   )
  )
+ (func $~lib/rt/tlsf/blockPayloadAddress (param $block i32) (result i32)
+  (return
+   (i32.add
+    (local.get $block)
+    (i32.const 4)
+   )
+  )
+ )
  (func $~lib/rt/tlsf/__alloc (param $size i32) (result i32)
   (if
    (i32.eqz
@@ -3160,12 +3209,239 @@
    )
   )
   (return
-   (i32.add
+   (call $~lib/rt/tlsf/blockPayloadAddress
     (call $~lib/rt/tlsf/allocateBlock
      (global.get $~lib/rt/tlsf/ROOT)
      (local.get $size)
     )
+   )
+  )
+ )
+ (func $~lib/rt/tlsf/canSplitReserve (param $capacity i32) (param $payloadSize i32) (result i32)
+  (return
+   (i32.ge_u
+    (local.get $capacity)
+    (i32.add
+     (i32.add
+      (local.get $payloadSize)
+      (i32.const 4)
+     )
+     (i32.const 12)
+    )
+   )
+  )
+ )
+ (func $~lib/rt/tlsf/allocateFromReserve (param $block i32) (param $payloadSize i32) (result i32)
+  (local $info i32)
+  (local $allocatedBytes i32)
+  (local $tail i32)
+  (local.set $info
+   (call $~lib/rt/common/BLOCK#get:mmInfo
+    (local.get $block)
+   )
+  )
+  (local.set $allocatedBytes
+   (i32.add
     (i32.const 4)
+    (local.get $payloadSize)
+   )
+  )
+  (local.set $tail
+   (i32.add
+    (local.get $block)
+    (local.get $allocatedBytes)
+   )
+  )
+  (call $~lib/rt/common/BLOCK#set:mmInfo
+   (local.get $tail)
+   (i32.sub
+    (i32.and
+     (local.get $info)
+     (i32.xor
+      (i32.const 3)
+      (i32.const -1)
+     )
+    )
+    (local.get $allocatedBytes)
+   )
+  )
+  (call $~lib/rt/common/BLOCK#set:mmInfo
+   (local.get $block)
+   (i32.or
+    (local.get $payloadSize)
+    (i32.and
+     (local.get $info)
+     (i32.const 2)
+    )
+   )
+  )
+  (global.set $~lib/rt/tlsf/reserve
+   (local.get $tail)
+  )
+  (return
+   (call $~lib/rt/tlsf/blockPayloadAddress
+    (local.get $block)
+   )
+  )
+ )
+ (func $~lib/rt/tlsf/acquireReserve (param $payloadSize i32) (result i32)
+  (local $block i32)
+  (local $freeBlockPayloadSize i32)
+  (local $3 i32)
+  (local $4 i32)
+  (local $reservePayloadSize i32)
+  (if
+   (i32.eqz
+    (global.get $~lib/rt/tlsf/ROOT)
+   )
+   (then
+    (call $~lib/rt/tlsf/initialize)
+   )
+  )
+  (local.set $block
+   (call $~lib/rt/tlsf/searchBlock
+    (global.get $~lib/rt/tlsf/ROOT)
+    (local.get $payloadSize)
+   )
+  )
+  (if
+   (i32.eqz
+    (local.get $block)
+   )
+   (then
+    (return
+     (i32.const 0)
+    )
+   )
+  )
+  (local.set $freeBlockPayloadSize
+   (i32.and
+    (call $~lib/rt/common/BLOCK#get:mmInfo
+     (local.get $block)
+    )
+    (i32.xor
+     (i32.const 3)
+     (i32.const -1)
+    )
+   )
+  )
+  (if
+   (i32.eqz
+    (call $~lib/rt/tlsf/canSplitReserve
+     (local.get $freeBlockPayloadSize)
+     (local.get $payloadSize)
+    )
+   )
+   (then
+    (return
+     (i32.const 0)
+    )
+   )
+  )
+  (call $~lib/rt/tlsf/removeBlock
+   (global.get $~lib/rt/tlsf/ROOT)
+   (local.get $block)
+  )
+  (local.set $reservePayloadSize
+   (select
+    (local.tee $3
+     (local.get $freeBlockPayloadSize)
+    )
+    (local.tee $4
+     (i32.const 16380)
+    )
+    (i32.lt_u
+     (local.get $3)
+     (local.get $4)
+    )
+   )
+  )
+  (call $~lib/rt/tlsf/prepareBlock
+   (global.get $~lib/rt/tlsf/ROOT)
+   (local.get $block)
+   (local.get $reservePayloadSize)
+  )
+  (return
+   (local.get $block)
+  )
+ )
+ (func $~lib/rt/tlsf/allocateManaged (param $size i32) (result i32)
+  (local $payloadSize i32)
+  (local $tail i32)
+  (local $newReserve i32)
+  (if
+   (i32.gt_u
+    (local.get $size)
+    (i32.const 252)
+   )
+   (then
+    (return
+     (call $~lib/rt/tlsf/__alloc
+      (local.get $size)
+     )
+    )
+   )
+  )
+  (local.set $payloadSize
+   (call $~lib/rt/tlsf/computeSize
+    (local.get $size)
+   )
+  )
+  (local.set $tail
+   (global.get $~lib/rt/tlsf/reserve)
+  )
+  (if
+   (if (result i32)
+    (local.get $tail)
+    (then
+     (call $~lib/rt/tlsf/canSplitReserve
+      (i32.and
+       (call $~lib/rt/common/BLOCK#get:mmInfo
+        (local.get $tail)
+       )
+       (i32.xor
+        (i32.const 3)
+        (i32.const -1)
+       )
+      )
+      (local.get $payloadSize)
+     )
+    )
+    (else
+     (i32.const 0)
+    )
+   )
+   (then
+    (return
+     (call $~lib/rt/tlsf/allocateFromReserve
+      (local.get $tail)
+      (local.get $payloadSize)
+     )
+    )
+   )
+  )
+  (call $~lib/rt/tlsf/flushReserve)
+  (local.set $newReserve
+   (call $~lib/rt/tlsf/acquireReserve
+    (local.get $payloadSize)
+   )
+  )
+  (if
+   (i32.eqz
+    (local.get $newReserve)
+   )
+   (then
+    (return
+     (call $~lib/rt/tlsf/__alloc
+      (local.get $size)
+     )
+    )
+   )
+  )
+  (return
+   (call $~lib/rt/tlsf/allocateFromReserve
+    (local.get $newReserve)
+    (local.get $payloadSize)
    )
   )
  )
@@ -3193,7 +3469,7 @@
     (call $~lib/builtins/abort
      (i32.const 128)
      (i32.const 192)
-     (i32.const 262)
+     (i32.const 263)
      (i32.const 31)
     )
     (unreachable)
@@ -3210,7 +3486,7 @@
   )
   (local.set $obj
    (i32.sub
-    (call $~lib/rt/tlsf/__alloc
+    (call $~lib/rt/tlsf/allocateManaged
      (i32.add
       (i32.const 16)
       (local.get $size)
@@ -3278,7 +3554,7 @@
     (call $~lib/builtins/abort
      (i32.const 0)
      (i32.const 192)
-     (i32.const 296)
+     (i32.const 297)
      (i32.const 14)
     )
     (unreachable)
@@ -15032,7 +15308,7 @@
        )
        (if
         (i32.le_s
-         (call_indirect (type $0)
+         (call_indirect (type $1)
           (local.get $a)
           (local.get $b)
           (block (result i32)
@@ -15087,7 +15363,7 @@
            )
            (if
             (i32.gt_s
-             (call_indirect (type $0)
+             (call_indirect (type $1)
               (local.get $a)
               (local.get $max)
               (block (result i32)
@@ -15164,7 +15440,7 @@
            )
            (if
             (i32.gt_s
-             (call_indirect (type $0)
+             (call_indirect (type $1)
               (local.get $a)
               (local.get $min)
               (block (result i32)
@@ -15260,7 +15536,7 @@
      (local.set $5
       (local.get $comparator)
      )
-     (call_indirect (type $0)
+     (call_indirect (type $1)
       (i32.load
        (i32.add
         (local.get $ptr)
@@ -15316,7 +15592,7 @@
            (local.set $6
             (local.get $comparator)
            )
-           (call_indirect (type $0)
+           (call_indirect (type $1)
             (i32.load offset=4
              (i32.add
               (local.get $ptr)
@@ -15452,7 +15728,7 @@
            (local.set $9
             (local.get $comparator)
            )
-           (call_indirect (type $0)
+           (call_indirect (type $1)
             (i32.load offset=4
              (i32.add
               (local.get $ptr)
@@ -15652,7 +15928,7 @@
      )
      (if
       (i32.lt_s
-       (call_indirect (type $0)
+       (call_indirect (type $1)
         (local.get $a)
         (local.get $b)
         (block (result i32)
@@ -15804,7 +16080,7 @@
        )
        (local.set $c
         (i32.gt_s
-         (call_indirect (type $0)
+         (call_indirect (type $1)
           (local.get $a)
           (local.get $b)
           (block (result i32)
@@ -15846,7 +16122,7 @@
        )
        (local.set $c
         (i32.gt_s
-         (call_indirect (type $0)
+         (call_indirect (type $1)
           (local.get $a)
           (local.get $b)
           (block (result i32)
@@ -15897,7 +16173,7 @@
       )
       (local.set $c|9
        (i32.gt_s
-        (call_indirect (type $0)
+        (call_indirect (type $1)
          (local.get $a|7)
          (local.get $b|8)
          (block (result i32)
@@ -16486,7 +16762,7 @@
        )
        (if
         (i32.le_s
-         (call_indirect (type $0)
+         (call_indirect (type $1)
           (local.get $a)
           (local.get $b)
           (block (result i32)
@@ -16541,7 +16817,7 @@
            )
            (if
             (i32.gt_s
-             (call_indirect (type $0)
+             (call_indirect (type $1)
               (local.get $a)
               (local.get $max)
               (block (result i32)
@@ -16618,7 +16894,7 @@
            )
            (if
             (i32.gt_s
-             (call_indirect (type $0)
+             (call_indirect (type $1)
               (local.get $a)
               (local.get $min)
               (block (result i32)
@@ -16714,7 +16990,7 @@
      (local.set $5
       (local.get $comparator)
      )
-     (call_indirect (type $0)
+     (call_indirect (type $1)
       (i32.load
        (i32.add
         (local.get $ptr)
@@ -16770,7 +17046,7 @@
            (local.set $6
             (local.get $comparator)
            )
-           (call_indirect (type $0)
+           (call_indirect (type $1)
             (i32.load offset=4
              (i32.add
               (local.get $ptr)
@@ -16906,7 +17182,7 @@
            (local.set $9
             (local.get $comparator)
            )
-           (call_indirect (type $0)
+           (call_indirect (type $1)
             (i32.load offset=4
              (i32.add
               (local.get $ptr)
@@ -17106,7 +17382,7 @@
      )
      (if
       (i32.lt_s
-       (call_indirect (type $0)
+       (call_indirect (type $1)
         (local.get $a)
         (local.get $b)
         (block (result i32)
@@ -17258,7 +17534,7 @@
        )
        (local.set $c
         (i32.gt_s
-         (call_indirect (type $0)
+         (call_indirect (type $1)
           (local.get $a)
           (local.get $b)
           (block (result i32)
@@ -17300,7 +17576,7 @@
        )
        (local.set $c
         (i32.gt_s
-         (call_indirect (type $0)
+         (call_indirect (type $1)
           (local.get $a)
           (local.get $b)
           (block (result i32)
@@ -17351,7 +17627,7 @@
       )
       (local.set $c|9
        (i32.gt_s
-        (call_indirect (type $0)
+        (call_indirect (type $1)
          (local.get $a|7)
          (local.get $b|8)
          (block (result i32)
@@ -17992,7 +18268,7 @@
         (local.set $4
          (local.get $comparator)
         )
-        (call_indirect (type $0)
+        (call_indirect (type $1)
          (call $~lib/array/Array<i32>#__get
           (call $~lib/rt/__tmptostack
            (local.get $data)
@@ -18433,7 +18709,7 @@
        )
        (if
         (i32.le_s
-         (call_indirect (type $0)
+         (call_indirect (type $1)
           (call $~lib/rt/__tmptostack
            (local.get $a)
           )
@@ -18498,7 +18774,7 @@
            )
            (if
             (i32.gt_s
-             (call_indirect (type $0)
+             (call_indirect (type $1)
               (call $~lib/rt/__tmptostack
                (local.get $a)
               )
@@ -18581,7 +18857,7 @@
            )
            (if
             (i32.gt_s
-             (call_indirect (type $0)
+             (call_indirect (type $1)
               (call $~lib/rt/__tmptostack
                (local.get $a)
               )
@@ -18681,7 +18957,7 @@
      (local.set $5
       (local.get $comparator)
      )
-     (call_indirect (type $0)
+     (call_indirect (type $1)
       (call $~lib/rt/__tmptostack
        (i32.load
         (i32.add
@@ -18741,7 +19017,7 @@
            (local.set $6
             (local.get $comparator)
            )
-           (call_indirect (type $0)
+           (call_indirect (type $1)
             (call $~lib/rt/__tmptostack
              (i32.load offset=4
               (i32.add
@@ -18883,7 +19159,7 @@
            (local.set $9
             (local.get $comparator)
            )
-           (call_indirect (type $0)
+           (call_indirect (type $1)
             (call $~lib/rt/__tmptostack
              (i32.load offset=4
               (i32.add
@@ -19091,7 +19367,7 @@
      )
      (if
       (i32.lt_s
-       (call_indirect (type $0)
+       (call_indirect (type $1)
         (call $~lib/rt/__tmptostack
          (local.get $a)
         )
@@ -19251,7 +19527,7 @@
        )
        (local.set $c
         (i32.gt_s
-         (call_indirect (type $0)
+         (call_indirect (type $1)
           (call $~lib/rt/__tmptostack
            (local.get $a)
           )
@@ -19301,7 +19577,7 @@
        )
        (local.set $c
         (i32.gt_s
-         (call_indirect (type $0)
+         (call_indirect (type $1)
           (call $~lib/rt/__tmptostack
            (local.get $a)
           )
@@ -19360,7 +19636,7 @@
       )
       (local.set $c|9
        (i32.gt_s
-        (call_indirect (type $0)
+        (call_indirect (type $1)
          (call $~lib/rt/__tmptostack
           (local.get $a|7)
          )
@@ -20431,7 +20707,7 @@
        )
        (if
         (i32.le_s
-         (call_indirect (type $0)
+         (call_indirect (type $1)
           (call $~lib/rt/__tmptostack
            (local.get $a)
           )
@@ -20496,7 +20772,7 @@
            )
            (if
             (i32.gt_s
-             (call_indirect (type $0)
+             (call_indirect (type $1)
               (call $~lib/rt/__tmptostack
                (local.get $a)
               )
@@ -20579,7 +20855,7 @@
            )
            (if
             (i32.gt_s
-             (call_indirect (type $0)
+             (call_indirect (type $1)
               (call $~lib/rt/__tmptostack
                (local.get $a)
               )
@@ -20679,7 +20955,7 @@
      (local.set $5
       (local.get $comparator)
      )
-     (call_indirect (type $0)
+     (call_indirect (type $1)
       (call $~lib/rt/__tmptostack
        (i32.load
         (i32.add
@@ -20739,7 +21015,7 @@
            (local.set $6
             (local.get $comparator)
            )
-           (call_indirect (type $0)
+           (call_indirect (type $1)
             (call $~lib/rt/__tmptostack
              (i32.load offset=4
               (i32.add
@@ -20881,7 +21157,7 @@
            (local.set $9
             (local.get $comparator)
            )
-           (call_indirect (type $0)
+           (call_indirect (type $1)
             (call $~lib/rt/__tmptostack
              (i32.load offset=4
               (i32.add
@@ -21089,7 +21365,7 @@
      )
      (if
       (i32.lt_s
-       (call_indirect (type $0)
+       (call_indirect (type $1)
         (call $~lib/rt/__tmptostack
          (local.get $a)
         )
@@ -21249,7 +21525,7 @@
        )
        (local.set $c
         (i32.gt_s
-         (call_indirect (type $0)
+         (call_indirect (type $1)
           (call $~lib/rt/__tmptostack
            (local.get $a)
           )
@@ -21299,7 +21575,7 @@
        )
        (local.set $c
         (i32.gt_s
-         (call_indirect (type $0)
+         (call_indirect (type $1)
           (call $~lib/rt/__tmptostack
            (local.get $a)
           )
@@ -21358,7 +21634,7 @@
       )
       (local.set $c|9
        (i32.gt_s
-        (call_indirect (type $0)
+        (call_indirect (type $1)
          (call $~lib/rt/__tmptostack
           (local.get $a|7)
          )
@@ -21921,7 +22197,7 @@
         (local.set $4
          (local.get $comparator)
         )
-        (call_indirect (type $0)
+        (call_indirect (type $1)
          (call $~lib/rt/__tmptostack
           (call $~lib/array/Array<~lib/array/Array<i32>>#__get
            (call $~lib/rt/__tmptostack
@@ -22385,7 +22661,7 @@
        )
        (if
         (i32.le_s
-         (call_indirect (type $0)
+         (call_indirect (type $1)
           (call $~lib/rt/__tmptostack
            (local.get $a)
           )
@@ -22450,7 +22726,7 @@
            )
            (if
             (i32.gt_s
-             (call_indirect (type $0)
+             (call_indirect (type $1)
               (call $~lib/rt/__tmptostack
                (local.get $a)
               )
@@ -22533,7 +22809,7 @@
            )
            (if
             (i32.gt_s
-             (call_indirect (type $0)
+             (call_indirect (type $1)
               (call $~lib/rt/__tmptostack
                (local.get $a)
               )
@@ -22633,7 +22909,7 @@
      (local.set $5
       (local.get $comparator)
      )
-     (call_indirect (type $0)
+     (call_indirect (type $1)
       (call $~lib/rt/__tmptostack
        (i32.load
         (i32.add
@@ -22693,7 +22969,7 @@
            (local.set $6
             (local.get $comparator)
            )
-           (call_indirect (type $0)
+           (call_indirect (type $1)
             (call $~lib/rt/__tmptostack
              (i32.load offset=4
               (i32.add
@@ -22835,7 +23111,7 @@
            (local.set $9
             (local.get $comparator)
            )
-           (call_indirect (type $0)
+           (call_indirect (type $1)
             (call $~lib/rt/__tmptostack
              (i32.load offset=4
               (i32.add
@@ -23043,7 +23319,7 @@
      )
      (if
       (i32.lt_s
-       (call_indirect (type $0)
+       (call_indirect (type $1)
         (call $~lib/rt/__tmptostack
          (local.get $a)
         )
@@ -23203,7 +23479,7 @@
        )
        (local.set $c
         (i32.gt_s
-         (call_indirect (type $0)
+         (call_indirect (type $1)
           (call $~lib/rt/__tmptostack
            (local.get $a)
           )
@@ -23253,7 +23529,7 @@
        )
        (local.set $c
         (i32.gt_s
-         (call_indirect (type $0)
+         (call_indirect (type $1)
           (call $~lib/rt/__tmptostack
            (local.get $a)
           )
@@ -23312,7 +23588,7 @@
       )
       (local.set $c|9
        (i32.gt_s
-        (call_indirect (type $0)
+        (call_indirect (type $1)
          (call $~lib/rt/__tmptostack
           (local.get $a|7)
          )
@@ -23875,7 +24151,7 @@
         (local.set $4
          (local.get $comparator)
         )
-        (call_indirect (type $0)
+        (call_indirect (type $1)
          (call $~lib/rt/__tmptostack
           (call $~lib/array/Array<std/array/Proxy<i32>>#__get
            (call $~lib/rt/__tmptostack
@@ -24067,7 +24343,7 @@
        )
        (if
         (i32.le_s
-         (call_indirect (type $0)
+         (call_indirect (type $1)
           (call $~lib/rt/__tmptostack
            (local.get $a)
           )
@@ -24132,7 +24408,7 @@
            )
            (if
             (i32.gt_s
-             (call_indirect (type $0)
+             (call_indirect (type $1)
               (call $~lib/rt/__tmptostack
                (local.get $a)
               )
@@ -24215,7 +24491,7 @@
            )
            (if
             (i32.gt_s
-             (call_indirect (type $0)
+             (call_indirect (type $1)
               (call $~lib/rt/__tmptostack
                (local.get $a)
               )
@@ -24315,7 +24591,7 @@
      (local.set $5
       (local.get $comparator)
      )
-     (call_indirect (type $0)
+     (call_indirect (type $1)
       (call $~lib/rt/__tmptostack
        (i32.load
         (i32.add
@@ -24375,7 +24651,7 @@
            (local.set $6
             (local.get $comparator)
            )
-           (call_indirect (type $0)
+           (call_indirect (type $1)
             (call $~lib/rt/__tmptostack
              (i32.load offset=4
               (i32.add
@@ -24517,7 +24793,7 @@
            (local.set $9
             (local.get $comparator)
            )
-           (call_indirect (type $0)
+           (call_indirect (type $1)
             (call $~lib/rt/__tmptostack
              (i32.load offset=4
               (i32.add
@@ -24725,7 +25001,7 @@
      )
      (if
       (i32.lt_s
-       (call_indirect (type $0)
+       (call_indirect (type $1)
         (call $~lib/rt/__tmptostack
          (local.get $a)
         )
@@ -24885,7 +25161,7 @@
        )
        (local.set $c
         (i32.gt_s
-         (call_indirect (type $0)
+         (call_indirect (type $1)
           (call $~lib/rt/__tmptostack
            (local.get $a)
           )
@@ -24935,7 +25211,7 @@
        )
        (local.set $c
         (i32.gt_s
-         (call_indirect (type $0)
+         (call_indirect (type $1)
           (call $~lib/rt/__tmptostack
            (local.get $a)
           )
@@ -24994,7 +25270,7 @@
       )
       (local.set $c|9
        (i32.gt_s
-        (call_indirect (type $0)
+        (call_indirect (type $1)
          (call $~lib/rt/__tmptostack
           (local.get $a|7)
          )
@@ -25541,7 +25817,7 @@
         (local.set $4
          (local.get $comparator)
         )
-        (call_indirect (type $0)
+        (call_indirect (type $1)
          (call $~lib/rt/__tmptostack
           (call $~lib/array/Array<~lib/string/String|null>#__get
            (call $~lib/rt/__tmptostack
@@ -26667,7 +26943,7 @@
        )
        (if
         (i32.le_s
-         (call_indirect (type $0)
+         (call_indirect (type $1)
           (call $~lib/rt/__tmptostack
            (local.get $a)
           )
@@ -26732,7 +27008,7 @@
            )
            (if
             (i32.gt_s
-             (call_indirect (type $0)
+             (call_indirect (type $1)
               (call $~lib/rt/__tmptostack
                (local.get $a)
               )
@@ -26815,7 +27091,7 @@
            )
            (if
             (i32.gt_s
-             (call_indirect (type $0)
+             (call_indirect (type $1)
               (call $~lib/rt/__tmptostack
                (local.get $a)
               )
@@ -26915,7 +27191,7 @@
      (local.set $5
       (local.get $comparator)
      )
-     (call_indirect (type $0)
+     (call_indirect (type $1)
       (call $~lib/rt/__tmptostack
        (i32.load
         (i32.add
@@ -26975,7 +27251,7 @@
            (local.set $6
             (local.get $comparator)
            )
-           (call_indirect (type $0)
+           (call_indirect (type $1)
             (call $~lib/rt/__tmptostack
              (i32.load offset=4
               (i32.add
@@ -27117,7 +27393,7 @@
            (local.set $9
             (local.get $comparator)
            )
-           (call_indirect (type $0)
+           (call_indirect (type $1)
             (call $~lib/rt/__tmptostack
              (i32.load offset=4
               (i32.add
@@ -27325,7 +27601,7 @@
      )
      (if
       (i32.lt_s
-       (call_indirect (type $0)
+       (call_indirect (type $1)
         (call $~lib/rt/__tmptostack
          (local.get $a)
         )
@@ -27485,7 +27761,7 @@
        )
        (local.set $c
         (i32.gt_s
-         (call_indirect (type $0)
+         (call_indirect (type $1)
           (call $~lib/rt/__tmptostack
            (local.get $a)
           )
@@ -27535,7 +27811,7 @@
        )
        (local.set $c
         (i32.gt_s
-         (call_indirect (type $0)
+         (call_indirect (type $1)
           (call $~lib/rt/__tmptostack
            (local.get $a)
           )
@@ -27594,7 +27870,7 @@
       )
       (local.set $c|9
        (i32.gt_s
-        (call_indirect (type $0)
+        (call_indirect (type $1)
          (call $~lib/rt/__tmptostack
           (local.get $a|7)
          )
@@ -28157,7 +28433,7 @@
         (local.set $4
          (local.get $comparator)
         )
-        (call_indirect (type $0)
+        (call_indirect (type $1)
          (call $~lib/rt/__tmptostack
           (call $~lib/array/Array<~lib/string/String>#__get
            (call $~lib/rt/__tmptostack
