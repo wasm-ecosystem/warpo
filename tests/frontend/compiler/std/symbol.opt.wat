@@ -1585,6 +1585,22 @@
   memory.fill
   local.get $1
  )
+ (func $~lib/arraybuffer/ArrayBuffer#constructor (param $0 i32) (result i32)
+  local.get $0
+  i32.const 1073741820
+  i32.gt_u
+  if
+   i32.const 64
+   i32.const 112
+   i32.const 50
+   i32.const 43
+   call $~lib/builtins/abort
+   unreachable
+  end
+  local.get $0
+  i32.const 1
+  return_call $~lib/rt/itcms/__new
+ )
  (func $~lib/rt/itcms/__link (param $0 i32) (param $1 i32) (param $2 i32)
   (local $3 i32)
   local.get $1
@@ -1646,7 +1662,7 @@
   (local $1 i32)
   local.get $0
   i32.const 16
-  call $~lib/arraybuffer/ArrayBuffer#constructor@new
+  call $~lib/arraybuffer/ArrayBuffer#constructor
   local.tee $1
   i32.store
   local.get $0
@@ -1658,7 +1674,7 @@
   i32.store offset=4
   local.get $0
   i32.const 48
-  call $~lib/arraybuffer/ArrayBuffer#constructor@new
+  call $~lib/arraybuffer/ArrayBuffer#constructor
   local.tee $1
   i32.store offset=8
   local.get $0
@@ -1822,7 +1838,7 @@
     local.tee $3
     i32.const 2
     i32.shl
-    call $~lib/arraybuffer/ArrayBuffer#constructor@new
+    call $~lib/arraybuffer/ArrayBuffer#constructor
     local.set $8
     global.get $~lib/memory/__stack_pointer
     local.get $8
@@ -1835,7 +1851,7 @@
     local.tee $12
     i32.const 12
     i32.mul
-    call $~lib/arraybuffer/ArrayBuffer#constructor@new
+    call $~lib/arraybuffer/ArrayBuffer#constructor
     local.set $6
     global.get $~lib/memory/__stack_pointer
     local.get $6
@@ -1873,7 +1889,22 @@
      local.get $0
      i32.load offset=20
      i32.sub
-     call $~lib/staticarray/StaticArray<i32>#constructor@new
+     local.tee $4
+     i32.const 268435455
+     i32.gt_u
+     if
+      i32.const 64
+      i32.const 576
+      i32.const 52
+      i32.const 62
+      call $~lib/builtins/abort
+      unreachable
+     end
+     local.get $4
+     i32.const 2
+     i32.shl
+     i32.const 7
+     call $~lib/rt/itcms/__new
     else
      i32.const 0
     end
@@ -2296,7 +2327,7 @@
    i32.const 0
    return
   end
-  block $__inlined_func$~lib/util/string/compareImpl$44 (result i32)
+  block $__inlined_func$~lib/util/string/compareImpl$45 (result i32)
    local.get $0
    local.tee $2
    i32.const 7
@@ -2356,7 +2387,7 @@
       local.get $3
       local.get $4
       i32.sub
-      br $__inlined_func$~lib/util/string/compareImpl$44
+      br $__inlined_func$~lib/util/string/compareImpl$45
      end
      local.get $2
      i32.const 2
@@ -2478,7 +2509,7 @@
     local.tee $1
     i32.const 2
     i32.shl
-    call $~lib/arraybuffer/ArrayBuffer#constructor@new
+    call $~lib/arraybuffer/ArrayBuffer#constructor
     local.set $7
     global.get $~lib/memory/__stack_pointer
     local.get $7
@@ -2491,7 +2522,7 @@
     local.tee $12
     i32.const 12
     i32.mul
-    call $~lib/arraybuffer/ArrayBuffer#constructor@new
+    call $~lib/arraybuffer/ArrayBuffer#constructor
     local.set $3
     global.get $~lib/memory/__stack_pointer
     local.get $3
@@ -2529,13 +2560,28 @@
      local.get $2
      i32.load offset=20
      i32.sub
-     call $~lib/staticarray/StaticArray<i32>#constructor@new
+     local.tee $5
+     i32.const 268435455
+     i32.gt_u
+     if
+      i32.const 64
+      i32.const 576
+      i32.const 52
+      i32.const 62
+      call $~lib/builtins/abort
+      unreachable
+     end
+     local.get $5
+     i32.const 2
+     i32.shl
+     i32.const 7
+     call $~lib/rt/itcms/__new
     else
      i32.const 0
     end
-    local.set $5
+    local.set $6
     global.get $~lib/memory/__stack_pointer
-    local.get $5
+    local.get $6
     i32.store align=1
     loop $while-continue|0
      local.get $4
@@ -2547,15 +2593,15 @@
       i32.const 1
       i32.and
       if
-       local.get $5
+       local.get $6
        if
         local.get $15
-        local.tee $6
+        local.tee $5
         i32.const 1
         i32.add
         local.set $15
-        local.get $5
         local.get $6
+        local.get $5
         i32.const 2
         i32.shl
         i32.add
@@ -2570,7 +2616,7 @@
        local.get $1
        local.get $4
        i32.load
-       local.tee $6
+       local.tee $5
        i32.store
        local.get $1
        local.get $4
@@ -2578,17 +2624,17 @@
        i32.store offset=4
        local.get $1
        local.get $7
-       local.get $6
+       local.get $5
        call $~lib/util/hash/HASH<~lib/string/String>
        local.get $9
        i32.and
        i32.const 2
        i32.shl
        i32.add
-       local.tee $6
+       local.tee $5
        i32.load
        i32.store offset=8
-       local.get $6
+       local.get $5
        local.get $1
        i32.store
        local.get $1
@@ -2620,14 +2666,14 @@
     local.get $3
     i32.const 0
     call $~lib/rt/itcms/__link
-    local.get $5
+    local.get $6
     i32.const 0
     local.get $10
     select
     if
      local.get $2
      local.get $10
-     local.get $5
+     local.get $6
      call $~lib/map/MapIteratorVersion#transition
      local.tee $1
      i32.store offset=24
@@ -3399,72 +3445,6 @@
    i32.add
    global.set $~lib/memory/__stack_pointer
   end
- )
- (func $~lib/arraybuffer/ArrayBuffer#constructor@new (param $0 i32) (result i32)
-  (local $1 i32)
-  i32.const 4
-  call $~lib/rt/__decrease_sp
-  i32.const 0
-  i32.const 1
-  call $~lib/rt/itcms/__new
-  local.set $1
-  global.get $~lib/memory/__stack_pointer
-  local.get $1
-  i32.store align=1
-  local.get $0
-  i32.const 1073741820
-  i32.gt_u
-  if
-   i32.const 64
-   i32.const 112
-   i32.const 50
-   i32.const 43
-   call $~lib/builtins/abort
-   unreachable
-  end
-  local.get $0
-  i32.const 1
-  call $~lib/rt/itcms/__new
-  local.set $0
-  global.get $~lib/memory/__stack_pointer
-  i32.const 4
-  i32.add
-  global.set $~lib/memory/__stack_pointer
-  local.get $0
- )
- (func $~lib/staticarray/StaticArray<i32>#constructor@new (param $0 i32) (result i32)
-  (local $1 i32)
-  i32.const 4
-  call $~lib/rt/__decrease_sp
-  i32.const 0
-  i32.const 7
-  call $~lib/rt/itcms/__new
-  local.set $1
-  global.get $~lib/memory/__stack_pointer
-  local.get $1
-  i32.store align=1
-  local.get $0
-  i32.const 268435455
-  i32.gt_u
-  if
-   i32.const 64
-   i32.const 576
-   i32.const 52
-   i32.const 62
-   call $~lib/builtins/abort
-   unreachable
-  end
-  local.get $0
-  i32.const 2
-  i32.shl
-  i32.const 7
-  call $~lib/rt/itcms/__new
-  local.set $0
-  global.get $~lib/memory/__stack_pointer
-  i32.const 4
-  i32.add
-  global.set $~lib/memory/__stack_pointer
-  local.get $0
  )
  (func $~lib/rt/__decrease_sp (param $0 i32)
   global.get $~lib/memory/__stack_pointer

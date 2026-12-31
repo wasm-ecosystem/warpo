@@ -23,18 +23,13 @@
 
 #include "ConstructorNewOutlining.hpp"
 #include "helper/CFG.hpp"
+#include "helper/ConstructorName.hpp"
 #include "warpo/support/Debug.hpp"
 
 #define PASS_NAME "ConstructorNewOutlining"
 
 namespace warpo::passes {
 namespace {
-
-inline bool endsWith(std::string_view value, std::string_view suffix) noexcept {
-  return value.size() >= suffix.size() && value.substr(value.size() - suffix.size()) == suffix;
-}
-
-inline bool isConstructorName(wasm::Name const &name) noexcept { return endsWith(name.view(), "#constructor"); }
 
 inline bool isRuntimeNewName(wasm::Name const &name) noexcept {
   std::string_view const view = name.view();

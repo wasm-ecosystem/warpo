@@ -30,6 +30,7 @@
 #include "InstrSimplifier.hpp"
 #include "MergeDataSection.hpp"
 #include "Runner.hpp"
+#include "UnusedConstructorReceiverEliminating.hpp"
 #include "UnusedFieldStoreEliminating.hpp"
 #include "UnusedNewEliminating.hpp"
 #include "binaryen-c.h"
@@ -108,6 +109,7 @@ static void lowering(AsModule const &m, Config const &config) {
     passRunner->add(std::unique_ptr<wasm::Pass>{createInlinedDecoratorLower(m.forceInlineHints_)});
     if (passRunner->options.shrinkLevel > 0 || passRunner->options.optimizeLevel > 0) {
       passRunner->add(std::unique_ptr<wasm::Pass>{createUnusedFieldStoreEliminatingPass(&m.variableInfo_)});
+      passRunner->add(std::unique_ptr<wasm::Pass>{createUnusedConstructorReceiverEliminatingPass()});
       passRunner->add(std::unique_ptr<wasm::Pass>{createUnusedNewEliminatingPass()});
     }
     passRunner->add(std::unique_ptr<wasm::Pass>{createConstructorNewOutliningPass()});

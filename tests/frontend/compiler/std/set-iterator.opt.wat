@@ -131,7 +131,7 @@
    end
    global.set $~lib/rt/itcms/iter
   end
-  block $__inlined_func$~lib/rt/itcms/Object#unlink$49
+  block $__inlined_func$~lib/rt/itcms/Object#unlink$48
    local.get $0
    i32.load offset=4
    i32.const -4
@@ -155,7 +155,7 @@
      call $~lib/builtins/abort
      unreachable
     end
-    br $__inlined_func$~lib/rt/itcms/Object#unlink$49
+    br $__inlined_func$~lib/rt/itcms/Object#unlink$48
    end
    local.get $0
    i32.load offset=8
@@ -990,7 +990,7 @@
     local.set $2
     loop $do-loop|0
      local.get $2
-     block $__inlined_func$~lib/rt/itcms/step$55 (result i32)
+     block $__inlined_func$~lib/rt/itcms/step$54 (result i32)
       block $break|0
        block $case2|0
         block $case1|0
@@ -1006,7 +1006,7 @@
          global.get $~lib/rt/itcms/toSpace
          global.set $~lib/rt/itcms/iter
          global.get $~lib/rt/itcms/visitCount
-         br $__inlined_func$~lib/rt/itcms/step$55
+         br $__inlined_func$~lib/rt/itcms/step$54
         end
         global.get $~lib/rt/itcms/white
         i32.eqz
@@ -1045,7 +1045,7 @@
            i32.add
            call $~lib/rt/__visit_members
            global.get $~lib/rt/itcms/visitCount
-           br $__inlined_func$~lib/rt/itcms/step$55
+           br $__inlined_func$~lib/rt/itcms/step$54
           end
           local.get $2
           i32.load offset=4
@@ -1137,7 +1137,7 @@
          global.set $~lib/rt/itcms/state
         end
         global.get $~lib/rt/itcms/visitCount
-        br $__inlined_func$~lib/rt/itcms/step$55
+        br $__inlined_func$~lib/rt/itcms/step$54
        end
        global.get $~lib/rt/itcms/iter
        local.tee $2
@@ -1236,7 +1236,7 @@
          end
         end
         i32.const 10
-        br $__inlined_func$~lib/rt/itcms/step$55
+        br $__inlined_func$~lib/rt/itcms/step$54
        end
        global.get $~lib/rt/itcms/toSpace
        global.get $~lib/rt/itcms/toSpace
@@ -1510,6 +1510,22 @@
   memory.fill
   local.get $1
  )
+ (func $~lib/arraybuffer/ArrayBuffer#constructor (param $0 i32) (result i32)
+  local.get $0
+  i32.const 1073741820
+  i32.gt_u
+  if
+   i32.const 32
+   i32.const 80
+   i32.const 50
+   i32.const 43
+   call $~lib/builtins/abort
+   unreachable
+  end
+  local.get $0
+  i32.const 1
+  return_call $~lib/rt/itcms/__new
+ )
  (func $~lib/rt/itcms/__link (param $0 i32) (param $1 i32)
   local.get $1
   if
@@ -1619,7 +1635,7 @@
   local.tee $3
   i32.const 2
   i32.shl
-  call $~lib/arraybuffer/ArrayBuffer#constructor@new
+  call $~lib/arraybuffer/ArrayBuffer#constructor
   local.set $5
   global.get $~lib/memory/__stack_pointer
   local.get $5
@@ -1632,7 +1648,7 @@
   local.tee $7
   i32.const 3
   i32.shl
-  call $~lib/arraybuffer/ArrayBuffer#constructor@new
+  call $~lib/arraybuffer/ArrayBuffer#constructor
   local.set $6
   local.get $0
   i32.load offset=8
@@ -2240,7 +2256,7 @@
   i32.store align=1
   local.get $0
   i32.const 16
-  call $~lib/arraybuffer/ArrayBuffer#constructor@new
+  call $~lib/arraybuffer/ArrayBuffer#constructor
   local.tee $1
   i32.store
   local.get $0
@@ -2251,7 +2267,7 @@
   i32.store offset=4
   local.get $0
   i32.const 32
-  call $~lib/arraybuffer/ArrayBuffer#constructor@new
+  call $~lib/arraybuffer/ArrayBuffer#constructor
   local.tee $1
   i32.store offset=8
   local.get $0
@@ -2350,38 +2366,6 @@
   call $std/set-iterator/set_iterator_reassign
   return_call $std/set-iterator/set_iterator_clear
  )
- (func $~lib/arraybuffer/ArrayBuffer#constructor@new (param $0 i32) (result i32)
-  (local $1 i32)
-  i32.const 4
-  call $~lib/rt/__decrease_sp
-  i32.const 0
-  i32.const 1
-  call $~lib/rt/itcms/__new
-  local.set $1
-  global.get $~lib/memory/__stack_pointer
-  local.get $1
-  i32.store align=1
-  local.get $0
-  i32.const 1073741820
-  i32.gt_u
-  if
-   i32.const 32
-   i32.const 80
-   i32.const 50
-   i32.const 43
-   call $~lib/builtins/abort
-   unreachable
-  end
-  local.get $0
-  i32.const 1
-  call $~lib/rt/itcms/__new
-  local.set $0
-  global.get $~lib/memory/__stack_pointer
-  i32.const 4
-  i32.add
-  global.set $~lib/memory/__stack_pointer
-  local.get $0
- )
  (func $~lib/set/Set<i32>#constructor@new (result i32)
   (local $0 i32)
   (local $1 i32)
@@ -2396,7 +2380,7 @@
   i32.store align=1
   local.get $0
   i32.const 16
-  call $~lib/arraybuffer/ArrayBuffer#constructor@new
+  call $~lib/arraybuffer/ArrayBuffer#constructor
   local.tee $1
   i32.store
   local.get $0
@@ -2407,7 +2391,7 @@
   i32.store offset=4
   local.get $0
   i32.const 32
-  call $~lib/arraybuffer/ArrayBuffer#constructor@new
+  call $~lib/arraybuffer/ArrayBuffer#constructor
   local.tee $1
   i32.store offset=8
   local.get $0
