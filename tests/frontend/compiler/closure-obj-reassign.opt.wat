@@ -3,8 +3,8 @@
  (type $1 (func (param i32)))
  (type $2 (func (param i32 i32)))
  (type $3 (func (param i32 i32) (result i32)))
- (type $4 (func (param i32 i32 i32 i32)))
- (type $5 (func (param i32 i32 i32)))
+ (type $4 (func (param i32 i32 i32)))
+ (type $5 (func (param i32 i32 i32 i32)))
  (type $6 (func (param i32 i32 i64)))
  (type $7 (func (result i32)))
  (import "env" "abort" (func $~lib/builtins/abort (param i32 i32 i32 i32)))
@@ -19,6 +19,7 @@
  (global $~lib/rt/itcms/white (mut i32) (i32.const 0))
  (global $~lib/rt/itcms/fromSpace (mut i32) (i32.const 0))
  (global $~lib/rt/tlsf/ROOT (mut i32) (i32.const 0))
+ (global $~lib/rt/tlsf/reserve (mut i32) (i32.const 0))
  (global $~lib/rt/closure/env (mut i32) (i32.const 0))
  (memory $0 1)
  (data $0 (i32.const 12) "<")
@@ -68,7 +69,7 @@
     if
      i32.const 0
      i32.const 96
-     i32.const 159
+     i32.const 160
      i32.const 16
      call $~lib/builtins/abort
      unreachable
@@ -126,14 +127,14 @@
    else
     i32.const 0
     i32.const 96
-    i32.const 147
+    i32.const 148
     i32.const 30
     call $~lib/builtins/abort
     unreachable
    end
    global.set $~lib/rt/itcms/iter
   end
-  block $__inlined_func$~lib/rt/itcms/Object#unlink$48
+  block $__inlined_func$~lib/rt/itcms/Object#unlink$52
    local.get $0
    i32.load offset=4
    i32.const -4
@@ -152,12 +153,12 @@
     if
      i32.const 0
      i32.const 96
-     i32.const 127
+     i32.const 128
      i32.const 18
      call $~lib/builtins/abort
      unreachable
     end
-    br $__inlined_func$~lib/rt/itcms/Object#unlink$48
+    br $__inlined_func$~lib/rt/itcms/Object#unlink$52
    end
    local.get $0
    i32.load offset=8
@@ -166,7 +167,7 @@
    if
     i32.const 0
     i32.const 96
-    i32.const 131
+    i32.const 132
     i32.const 16
     call $~lib/builtins/abort
     unreachable
@@ -966,19 +967,250 @@
    end
   end
  )
+ (func $~lib/rt/tlsf/prepareBlock (param $0 i32) (param $1 i32) (param $2 i32)
+  (local $3 i32)
+  (local $4 i32)
+  local.get $1
+  i32.load
+  local.set $3
+  local.get $2
+  i32.const 4
+  i32.add
+  i32.const 15
+  i32.and
+  if
+   i32.const 0
+   i32.const 368
+   i32.const 336
+   i32.const 14
+   call $~lib/builtins/abort
+   unreachable
+  end
+  local.get $3
+  i32.const -4
+  i32.and
+  local.get $2
+  i32.sub
+  local.tee $4
+  i32.const 16
+  i32.ge_u
+  if
+   local.get $1
+   local.get $2
+   local.get $3
+   i32.const 2
+   i32.and
+   i32.or
+   i32.store
+   local.get $1
+   i32.const 4
+   i32.add
+   local.get $2
+   i32.add
+   local.tee $1
+   local.get $4
+   i32.const 4
+   i32.sub
+   i32.const 1
+   i32.or
+   i32.store
+   local.get $0
+   local.get $1
+   return_call $~lib/rt/tlsf/insertBlock
+  else
+   local.get $1
+   local.get $3
+   i32.const -2
+   i32.and
+   i32.store
+   local.get $1
+   i32.const 4
+   i32.add
+   local.get $1
+   i32.load
+   i32.const -4
+   i32.and
+   i32.add
+   local.tee $0
+   local.get $0
+   i32.load
+   i32.const -3
+   i32.and
+   i32.store
+  end
+ )
+ (func $~lib/rt/tlsf/allocateBlock (param $0 i32) (param $1 i32) (result i32)
+  (local $2 i32)
+  (local $3 i32)
+  local.get $1
+  i32.const 1073741820
+  i32.gt_u
+  if
+   i32.const 32
+   i32.const 368
+   i32.const 435
+   i32.const 29
+   call $~lib/builtins/abort
+   unreachable
+  end
+  local.get $0
+  i32.const 12
+  local.get $1
+  i32.const 19
+  i32.add
+  i32.const -16
+  i32.and
+  i32.const 4
+  i32.sub
+  local.get $1
+  i32.const 12
+  i32.le_u
+  select
+  local.tee $2
+  call $~lib/rt/tlsf/searchBlock
+  local.set $1
+  i32.const 0
+  global.get $~lib/rt/tlsf/reserve
+  local.get $1
+  select
+  if
+   global.get $~lib/rt/tlsf/reserve
+   local.tee $1
+   if
+    i32.const 0
+    global.set $~lib/rt/tlsf/reserve
+    local.get $1
+    local.get $1
+    i32.load
+    i32.const 1
+    i32.or
+    i32.store
+    global.get $~lib/rt/tlsf/ROOT
+    local.get $1
+    call $~lib/rt/tlsf/insertBlock
+   end
+   local.get $0
+   local.get $2
+   call $~lib/rt/tlsf/searchBlock
+   local.set $1
+  end
+  local.get $1
+  i32.eqz
+  if
+   i32.const 4
+   local.get $0
+   i32.load offset=1568
+   memory.size
+   local.tee $1
+   i32.const 16
+   i32.shl
+   i32.const 4
+   i32.sub
+   i32.ne
+   i32.shl
+   local.get $2
+   i32.const 1
+   i32.const 27
+   local.get $2
+   i32.clz
+   i32.sub
+   i32.shl
+   i32.add
+   i32.const 1
+   i32.sub
+   local.get $2
+   local.get $2
+   i32.const 536870910
+   i32.lt_u
+   select
+   local.get $2
+   local.get $2
+   i32.const 256
+   i32.ge_u
+   select
+   i32.add
+   i32.const 65535
+   i32.add
+   i32.const -65536
+   i32.and
+   i32.const 16
+   i32.shr_u
+   local.set $3
+   local.get $1
+   local.get $3
+   local.get $1
+   local.get $3
+   i32.gt_s
+   select
+   memory.grow
+   i32.const 0
+   i32.lt_s
+   if
+    local.get $3
+    memory.grow
+    i32.const 0
+    i32.lt_s
+    if
+     unreachable
+    end
+   end
+   local.get $0
+   local.get $1
+   i32.const 16
+   i32.shl
+   memory.size
+   i64.extend_i32_s
+   i64.const 16
+   i64.shl
+   call $~lib/rt/tlsf/addMemory
+   local.get $0
+   local.get $2
+   call $~lib/rt/tlsf/searchBlock
+   local.tee $1
+   i32.eqz
+   if
+    i32.const 0
+    i32.const 368
+    i32.const 515
+    i32.const 16
+    call $~lib/builtins/abort
+    unreachable
+   end
+  end
+  local.get $2
+  local.get $1
+  i32.load
+  i32.const -4
+  i32.and
+  i32.gt_u
+  if
+   i32.const 0
+   i32.const 368
+   i32.const 517
+   i32.const 14
+   call $~lib/builtins/abort
+   unreachable
+  end
+  local.get $0
+  local.get $1
+  call $~lib/rt/tlsf/removeBlock
+  local.get $0
+  local.get $1
+  local.get $2
+  call $~lib/rt/tlsf/prepareBlock
+  local.get $1
+ )
  (func $~lib/rt/itcms/__new (param $0 i32) (param $1 i32) (result i32)
   (local $2 i32)
   (local $3 i32)
   (local $4 i32)
-  (local $5 i32)
-  (local $6 i32)
   local.get $0
   i32.const 1073741804
   i32.ge_u
   if
    i32.const 32
    i32.const 96
-   i32.const 262
+   i32.const 263
    i32.const 31
    call $~lib/builtins/abort
    unreachable
@@ -987,12 +1219,12 @@
   global.get $~lib/rt/itcms/threshold
   i32.ge_u
   if
-   block $__inlined_func$~lib/rt/itcms/interrupt$26
+   block $__inlined_func$~lib/rt/itcms/interrupt$30
     i32.const 2048
     local.set $2
     loop $do-loop|0
      local.get $2
-     block $__inlined_func$~lib/rt/itcms/step$52 (result i32)
+     block $__inlined_func$~lib/rt/itcms/step$58 (result i32)
       block $break|0
        block $case2|0
         block $case1|0
@@ -1008,7 +1240,7 @@
          global.get $~lib/rt/itcms/toSpace
          global.set $~lib/rt/itcms/iter
          global.get $~lib/rt/itcms/visitCount
-         br $__inlined_func$~lib/rt/itcms/step$52
+         br $__inlined_func$~lib/rt/itcms/step$58
         end
         global.get $~lib/rt/itcms/white
         i32.eqz
@@ -1047,7 +1279,7 @@
            i32.add
            call $~lib/rt/__visit_members
            global.get $~lib/rt/itcms/visitCount
-           br $__inlined_func$~lib/rt/itcms/step$52
+           br $__inlined_func$~lib/rt/itcms/step$58
           end
           local.get $2
           i32.load offset=4
@@ -1139,7 +1371,7 @@
          global.set $~lib/rt/itcms/state
         end
         global.get $~lib/rt/itcms/visitCount
-        br $__inlined_func$~lib/rt/itcms/step$52
+        br $__inlined_func$~lib/rt/itcms/step$58
        end
        global.get $~lib/rt/itcms/iter
        local.tee $2
@@ -1161,7 +1393,7 @@
         if
          i32.const 0
          i32.const 96
-         i32.const 229
+         i32.const 230
          i32.const 20
          call $~lib/builtins/abort
          unreachable
@@ -1221,7 +1453,7 @@
           if
            i32.const 0
            i32.const 368
-           i32.const 532
+           i32.const 575
            i32.const 3
            call $~lib/builtins/abort
            unreachable
@@ -1238,7 +1470,7 @@
          end
         end
         i32.const 10
-        br $__inlined_func$~lib/rt/itcms/step$52
+        br $__inlined_func$~lib/rt/itcms/step$58
        end
        global.get $~lib/rt/itcms/toSpace
        global.get $~lib/rt/itcms/toSpace
@@ -1262,7 +1494,7 @@
       i32.const 1024
       i32.add
       global.set $~lib/rt/itcms/threshold
-      br $__inlined_func$~lib/rt/itcms/interrupt$26
+      br $__inlined_func$~lib/rt/itcms/interrupt$30
      end
      local.get $2
      i32.const 0
@@ -1281,169 +1513,149 @@
     global.set $~lib/rt/itcms/threshold
    end
   end
-  global.get $~lib/rt/tlsf/ROOT
-  i32.eqz
-  if
-   call $~lib/rt/tlsf/initialize
-  end
-  global.get $~lib/rt/tlsf/ROOT
-  local.tee $4
-  local.get $0
-  i32.const 16
-  i32.add
-  local.tee $2
-  i32.const 1073741820
-  i32.gt_u
-  if
-   i32.const 32
-   i32.const 368
-   i32.const 435
-   i32.const 29
-   call $~lib/builtins/abort
-   unreachable
-  end
-  i32.const 12
-  local.get $2
-  i32.const 19
-  i32.add
-  i32.const -16
-  i32.and
-  i32.const 4
-  i32.sub
-  local.get $2
-  i32.const 12
-  i32.le_u
-  select
-  local.tee $3
-  call $~lib/rt/tlsf/searchBlock
-  local.tee $2
-  i32.eqz
-  if
-   i32.const 4
-   local.get $4
-   i32.load offset=1568
-   memory.size
-   local.tee $2
+  block $__inlined_func$~lib/rt/tlsf/allocateManaged$59 (result i32)
+   local.get $0
    i32.const 16
-   i32.shl
-   i32.const 4
-   i32.sub
-   i32.ne
-   i32.shl
-   local.get $3
-   i32.const 1
-   i32.const 27
-   local.get $3
-   i32.clz
-   i32.sub
-   i32.shl
    i32.add
-   i32.const 1
-   i32.sub
-   local.get $3
-   local.get $3
-   i32.const 536870910
-   i32.lt_u
-   select
-   local.get $3
-   local.get $3
-   i32.const 256
-   i32.ge_u
-   select
-   i32.add
-   i32.const 65535
-   i32.add
-   i32.const -65536
-   i32.and
-   i32.const 16
-   i32.shr_u
-   local.set $5
-   local.get $2
-   local.get $5
-   local.get $2
-   local.get $5
-   i32.gt_s
-   select
-   memory.grow
-   i32.const 0
-   i32.lt_s
+   local.tee $4
+   i32.const 252
+   i32.gt_u
    if
-    local.get $5
-    memory.grow
-    i32.const 0
-    i32.lt_s
+    global.get $~lib/rt/tlsf/ROOT
+    i32.eqz
     if
-     unreachable
+     call $~lib/rt/tlsf/initialize
     end
+    global.get $~lib/rt/tlsf/ROOT
+    local.get $4
+    call $~lib/rt/tlsf/allocateBlock
+    i32.const 4
+    i32.add
+    br $__inlined_func$~lib/rt/tlsf/allocateManaged$59
    end
+   i32.const 12
    local.get $4
-   local.get $2
-   i32.const 16
-   i32.shl
-   memory.size
-   i64.extend_i32_s
-   i64.const 16
-   i64.shl
-   call $~lib/rt/tlsf/addMemory
+   i32.const 19
+   i32.add
+   i32.const -16
+   i32.and
+   i32.const 4
+   i32.sub
    local.get $4
-   local.get $3
-   call $~lib/rt/tlsf/searchBlock
+   i32.const 12
+   i32.le_u
+   select
+   i32.const 4
+   i32.add
+   local.set $3
+   global.get $~lib/rt/tlsf/reserve
    local.tee $2
-   i32.eqz
-   if
-    i32.const 0
-    i32.const 368
-    i32.const 472
-    i32.const 16
-    call $~lib/builtins/abort
-    unreachable
+   if (result i32)
+    local.get $3
+    i32.const 12
+    i32.add
+    local.get $2
+    i32.load
+    i32.const -4
+    i32.and
+    i32.gt_u
+   else
+    i32.const 1
    end
-  end
-  local.get $3
-  local.get $2
-  i32.load
-  i32.const -4
-  i32.and
-  i32.gt_u
-  if
-   i32.const 0
-   i32.const 368
-   i32.const 474
-   i32.const 14
-   call $~lib/builtins/abort
-   unreachable
-  end
-  local.get $4
-  local.get $2
-  call $~lib/rt/tlsf/removeBlock
-  local.get $2
-  i32.load
-  local.set $5
-  local.get $3
-  i32.const 4
-  i32.add
-  i32.const 15
-  i32.and
-  if
-   i32.const 0
-   i32.const 368
-   i32.const 336
-   i32.const 14
-   call $~lib/builtins/abort
-   unreachable
-  end
-  local.get $5
-  i32.const -4
-  i32.and
-  local.get $3
-  i32.sub
-  local.tee $6
-  i32.const 16
-  i32.ge_u
-  if
+   if
+    global.get $~lib/rt/tlsf/reserve
+    local.tee $2
+    if
+     i32.const 0
+     global.set $~lib/rt/tlsf/reserve
+     local.get $2
+     local.get $2
+     i32.load
+     i32.const 1
+     i32.or
+     i32.store
+     global.get $~lib/rt/tlsf/ROOT
+     local.get $2
+     call $~lib/rt/tlsf/insertBlock
+    end
+    global.get $~lib/rt/tlsf/ROOT
+    i32.eqz
+    if
+     call $~lib/rt/tlsf/initialize
+    end
+    global.get $~lib/rt/tlsf/ROOT
+    local.get $3
+    i32.const 4
+    i32.sub
+    call $~lib/rt/tlsf/searchBlock
+    local.tee $2
+    i32.eqz
+    if
+     global.get $~lib/rt/tlsf/ROOT
+     i32.eqz
+     if
+      call $~lib/rt/tlsf/initialize
+     end
+     global.get $~lib/rt/tlsf/ROOT
+     local.get $4
+     call $~lib/rt/tlsf/allocateBlock
+     i32.const 4
+     i32.add
+     br $__inlined_func$~lib/rt/tlsf/allocateManaged$59
+    end
+    global.get $~lib/rt/tlsf/ROOT
+    local.get $2
+    call $~lib/rt/tlsf/removeBlock
+    local.get $2
+    i32.load
+    i32.const -4
+    i32.and
+    local.tee $4
+    local.get $3
+    i32.const 12
+    i32.add
+    i32.lt_u
+    if
+     global.get $~lib/rt/tlsf/ROOT
+     local.get $2
+     local.get $3
+     i32.const 4
+     i32.sub
+     call $~lib/rt/tlsf/prepareBlock
+     local.get $2
+     i32.const 4
+     i32.add
+     br $__inlined_func$~lib/rt/tlsf/allocateManaged$59
+    end
+    global.get $~lib/rt/tlsf/ROOT
+    local.get $2
+    i32.const 16380
+    local.get $4
+    local.get $4
+    i32.const 16380
+    i32.ge_u
+    select
+    call $~lib/rt/tlsf/prepareBlock
+   end
+   local.get $2
+   i32.load
+   local.set $4
    local.get $2
    local.get $3
-   local.get $5
+   i32.add
+   global.set $~lib/rt/tlsf/reserve
+   global.get $~lib/rt/tlsf/reserve
+   local.get $4
+   i32.const -4
+   i32.and
+   local.get $3
+   i32.sub
+   i32.store
+   local.get $2
+   local.get $3
+   i32.const 4
+   i32.sub
+   local.get $4
    i32.const 2
    i32.and
    i32.or
@@ -1451,40 +1663,10 @@
    local.get $2
    i32.const 4
    i32.add
-   local.get $3
-   i32.add
-   local.tee $3
-   local.get $6
-   i32.const 4
-   i32.sub
-   i32.const 1
-   i32.or
-   i32.store
-   local.get $4
-   local.get $3
-   call $~lib/rt/tlsf/insertBlock
-  else
-   local.get $2
-   local.get $5
-   i32.const -2
-   i32.and
-   i32.store
-   local.get $2
-   i32.const 4
-   i32.add
-   local.get $2
-   i32.load
-   i32.const -4
-   i32.and
-   i32.add
-   local.tee $3
-   local.get $3
-   i32.load
-   i32.const -3
-   i32.and
-   i32.store
   end
-  local.get $2
+  i32.const 4
+  i32.sub
+  local.tee $2
   local.get $1
   i32.store offset=12
   local.get $2
@@ -1520,7 +1702,7 @@
    if
     i32.const 0
     i32.const 96
-    i32.const 296
+    i32.const 297
     i32.const 14
     call $~lib/builtins/abort
     unreachable

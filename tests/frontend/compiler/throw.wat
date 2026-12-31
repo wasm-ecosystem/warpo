@@ -244,7 +244,7 @@
         (call $~lib/builtins/abort
          (i32.const 0)
          (i32.const 368)
-         (i32.const 159)
+         (i32.const 160)
          (i32.const 16)
         )
         (unreachable)
@@ -345,7 +345,7 @@
       (call $~lib/builtins/abort
        (i32.const 0)
        (i32.const 368)
-       (i32.const 127)
+       (i32.const 128)
        (i32.const 18)
       )
       (unreachable)
@@ -370,7 +370,7 @@
     (call $~lib/builtins/abort
      (i32.const 0)
      (i32.const 368)
-     (i32.const 131)
+     (i32.const 132)
      (i32.const 16)
     )
     (unreachable)
@@ -510,7 +510,7 @@
        (call $~lib/builtins/abort
         (i32.const 0)
         (i32.const 368)
-        (i32.const 147)
+        (i32.const 148)
         (i32.const 30)
        )
        (unreachable)
@@ -1854,7 +1854,7 @@
     (call $~lib/builtins/abort
      (i32.const 0)
      (i32.const 608)
-     (i32.const 532)
+     (i32.const 575)
      (i32.const 3)
     )
     (unreachable)
@@ -2186,7 +2186,7 @@
         (call $~lib/builtins/abort
          (i32.const 0)
          (i32.const 368)
-         (i32.const 229)
+         (i32.const 230)
          (i32.const 20)
         )
         (unreachable)

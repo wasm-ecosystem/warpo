@@ -31,6 +31,7 @@
  (global $~lib/rt/itcms/fromSpace (mut i32) (i32.const 0))
  (global $~lib/rt/tlsf/ROOT (mut i32) (i32.const 0))
  (global $~lib/native/ASC_LOW_MEMORY_LIMIT i32 (i32.const 0))
+ (global $~lib/rt/tlsf/reserve (mut i32) (i32.const 0))
  (global $~lib/native/ASC_SHRINK_LEVEL i32 (i32.const 0))
  (global $~lib/rt/__rtti_base i32 (i32.const 2400))
  (global $~lib/memory/__data_end i32 (i32.const 2424))
@@ -252,7 +253,7 @@
         (call $~lib/builtins/abort
          (i32.const 0)
          (i32.const 496)
-         (i32.const 159)
+         (i32.const 160)
          (i32.const 16)
         )
         (unreachable)
@@ -353,7 +354,7 @@
       (call $~lib/builtins/abort
        (i32.const 0)
        (i32.const 496)
-       (i32.const 127)
+       (i32.const 128)
        (i32.const 18)
       )
       (unreachable)
@@ -378,7 +379,7 @@
     (call $~lib/builtins/abort
      (i32.const 0)
      (i32.const 496)
-     (i32.const 131)
+     (i32.const 132)
      (i32.const 16)
     )
     (unreachable)
@@ -518,7 +519,7 @@
        (call $~lib/builtins/abort
         (i32.const 0)
         (i32.const 496)
-        (i32.const 147)
+        (i32.const 148)
         (i32.const 30)
        )
        (unreachable)
@@ -1862,7 +1863,7 @@
     (call $~lib/builtins/abort
      (i32.const 0)
      (i32.const 768)
-     (i32.const 532)
+     (i32.const 575)
      (i32.const 3)
     )
     (unreachable)
@@ -2194,7 +2195,7 @@
         (call $~lib/builtins/abort
          (i32.const 0)
          (i32.const 496)
-         (i32.const 229)
+         (i32.const 230)
          (i32.const 20)
         )
         (unreachable)
@@ -2595,6 +2596,24 @@
    (local.get $head)
   )
  )
+ (func $~lib/rt/tlsf/flushReserve
+  (local $p i32)
+  (local.set $p
+   (global.get $~lib/rt/tlsf/reserve)
+  )
+  (if
+   (local.get $p)
+   (then
+    (global.set $~lib/rt/tlsf/reserve
+     (i32.const 0)
+    )
+    (call $~lib/rt/tlsf/freeBlock
+     (global.get $~lib/rt/tlsf/ROOT)
+     (local.get $p)
+    )
+   )
+  )
+ )
  (func $~lib/rt/tlsf/growMemory (param $root i32) (param $size i32)
   (local $pagesBefore i32)
   (local $pagesNeeded i32)
@@ -2846,6 +2865,28 @@
    )
   )
   (if
+   (if (result i32)
+    (i32.eqz
+     (local.get $block)
+    )
+    (then
+     (global.get $~lib/rt/tlsf/reserve)
+    )
+    (else
+     (i32.const 0)
+    )
+   )
+   (then
+    (call $~lib/rt/tlsf/flushReserve)
+    (local.set $block
+     (call $~lib/rt/tlsf/searchBlock
+      (local.get $root)
+      (local.get $payloadSize)
+     )
+    )
+   )
+  )
+  (if
    (i32.eqz
     (local.get $block)
    )
@@ -2871,7 +2912,7 @@
       (call $~lib/builtins/abort
        (i32.const 0)
        (i32.const 768)
-       (i32.const 472)
+       (i32.const 515)
        (i32.const 16)
       )
       (unreachable)
@@ -2901,7 +2942,7 @@
     (call $~lib/builtins/abort
      (i32.const 0)
      (i32.const 768)
-     (i32.const 474)
+     (i32.const 517)
      (i32.const 14)
     )
     (unreachable)
@@ -2939,6 +2980,206 @@
    )
   )
  )
+ (func $~lib/rt/tlsf/allocateManaged (param $size i32) (result i32)
+  (local $bytes i32)
+  (local $p i32)
+  (local $block i32)
+  (local $capacity i32)
+  (local $5 i32)
+  (local $6 i32)
+  (local $info i32)
+  (if
+   (i32.gt_u
+    (local.get $size)
+    (i32.sub
+     (i32.const 256)
+     (i32.const 4)
+    )
+   )
+   (then
+    (return
+     (call $~lib/rt/tlsf/__alloc
+      (local.get $size)
+     )
+    )
+   )
+  )
+  (local.set $bytes
+   (i32.add
+    (call $~lib/rt/tlsf/computeSize
+     (local.get $size)
+    )
+    (i32.const 4)
+   )
+  )
+  (local.set $p
+   (global.get $~lib/rt/tlsf/reserve)
+  )
+  (if
+   (if (result i32)
+    (i32.eqz
+     (local.get $p)
+    )
+    (then
+     (i32.const 1)
+    )
+    (else
+     (i32.lt_u
+      (i32.and
+       (i32.load
+        (local.get $p)
+       )
+       (i32.xor
+        (i32.const 3)
+        (i32.const -1)
+       )
+      )
+      (i32.add
+       (local.get $bytes)
+       (i32.const 12)
+      )
+     )
+    )
+   )
+   (then
+    (call $~lib/rt/tlsf/flushReserve)
+    (if
+     (i32.eqz
+      (global.get $~lib/rt/tlsf/ROOT)
+     )
+     (then
+      (call $~lib/rt/tlsf/initialize)
+     )
+    )
+    (local.set $block
+     (call $~lib/rt/tlsf/searchBlock
+      (global.get $~lib/rt/tlsf/ROOT)
+      (i32.sub
+       (local.get $bytes)
+       (i32.const 4)
+      )
+     )
+    )
+    (if
+     (i32.eqz
+      (local.get $block)
+     )
+     (then
+      (return
+       (call $~lib/rt/tlsf/__alloc
+        (local.get $size)
+       )
+      )
+     )
+    )
+    (call $~lib/rt/tlsf/removeBlock
+     (global.get $~lib/rt/tlsf/ROOT)
+     (local.get $block)
+    )
+    (local.set $capacity
+     (i32.and
+      (call $~lib/rt/common/BLOCK#get:mmInfo
+       (local.get $block)
+      )
+      (i32.xor
+       (i32.const 3)
+       (i32.const -1)
+      )
+     )
+    )
+    (if
+     (i32.lt_u
+      (local.get $capacity)
+      (i32.add
+       (local.get $bytes)
+       (i32.const 12)
+      )
+     )
+     (then
+      (call $~lib/rt/tlsf/prepareBlock
+       (global.get $~lib/rt/tlsf/ROOT)
+       (local.get $block)
+       (i32.sub
+        (local.get $bytes)
+        (i32.const 4)
+       )
+      )
+      (return
+       (i32.add
+        (local.get $block)
+        (i32.const 4)
+       )
+      )
+     )
+    )
+    (call $~lib/rt/tlsf/prepareBlock
+     (global.get $~lib/rt/tlsf/ROOT)
+     (local.get $block)
+     (select
+      (local.tee $5
+       (local.get $capacity)
+      )
+      (local.tee $6
+       (i32.sub
+        (i32.const 16384)
+        (i32.const 4)
+       )
+      )
+      (i32.lt_u
+       (local.get $5)
+       (local.get $6)
+      )
+     )
+    )
+    (local.set $p
+     (local.get $block)
+    )
+   )
+  )
+  (local.set $info
+   (i32.load
+    (local.get $p)
+   )
+  )
+  (global.set $~lib/rt/tlsf/reserve
+   (i32.add
+    (local.get $p)
+    (local.get $bytes)
+   )
+  )
+  (i32.store
+   (global.get $~lib/rt/tlsf/reserve)
+   (i32.sub
+    (i32.and
+     (local.get $info)
+     (i32.xor
+      (i32.const 3)
+      (i32.const -1)
+     )
+    )
+    (local.get $bytes)
+   )
+  )
+  (i32.store
+   (local.get $p)
+   (i32.or
+    (i32.sub
+     (local.get $bytes)
+     (i32.const 4)
+    )
+    (i32.and
+     (local.get $info)
+     (i32.const 2)
+    )
+   )
+  )
+  (return
+   (i32.add
+    (local.get $p)
+    (i32.const 4)
+   )
+  )
+ )
  (func $~lib/rt/itcms/Object#set:rtId (param $this i32) (param $rtId i32)
   (i32.store offset=12
    (local.get $this)
@@ -2963,7 +3204,7 @@
     (call $~lib/builtins/abort
      (i32.const 432)
      (i32.const 496)
-     (i32.const 262)
+     (i32.const 263)
      (i32.const 31)
     )
     (unreachable)
@@ -2980,7 +3221,7 @@
   )
   (local.set $obj
    (i32.sub
-    (call $~lib/rt/tlsf/__alloc
+    (call $~lib/rt/tlsf/allocateManaged
      (i32.add
       (i32.const 16)
       (local.get $size)

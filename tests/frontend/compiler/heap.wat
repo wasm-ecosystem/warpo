@@ -2,9 +2,9 @@
  (type $0 (func (param i32) (result i32)))
  (type $1 (func (param i32 i32)))
  (type $2 (func (param i32 i32) (result i32)))
- (type $3 (func (param i32 i32 i32)))
- (type $4 (func (param i32 i32 i32) (result i32)))
- (type $5 (func))
+ (type $3 (func))
+ (type $4 (func (param i32 i32 i32)))
+ (type $5 (func (param i32 i32 i32) (result i32)))
  (type $6 (func (param i32 i32 i32 i32)))
  (type $7 (func (param i32)))
  (type $8 (func (param i32 i32 i64) (result i32)))
@@ -13,6 +13,7 @@
  (import "as-builtin-fn" "~lib/rt/__tmptostack" (func $~lib/rt/__tmptostack (param i32) (result i32)))
  (global $~lib/rt/tlsf/ROOT (mut i32) (i32.const 0))
  (global $~lib/native/ASC_LOW_MEMORY_LIMIT i32 (i32.const 0))
+ (global $~lib/rt/tlsf/reserve (mut i32) (i32.const 0))
  (global $heap/ptr (mut i32) (i32.const 0))
  (global $~lib/memory/__data_end i32 (i32.const 140))
  (global $~lib/memory/__stack_pointer (mut i32) (i32.const 32908))
@@ -1494,6 +1495,39 @@
    (local.get $head)
   )
  )
+ (func $~lib/rt/tlsf/freeBlock (param $root i32) (param $block i32)
+  (call $~lib/rt/common/BLOCK#set:mmInfo
+   (local.get $block)
+   (i32.or
+    (call $~lib/rt/common/BLOCK#get:mmInfo
+     (local.get $block)
+    )
+    (i32.const 1)
+   )
+  )
+  (call $~lib/rt/tlsf/insertBlock
+   (local.get $root)
+   (local.get $block)
+  )
+ )
+ (func $~lib/rt/tlsf/flushReserve
+  (local $p i32)
+  (local.set $p
+   (global.get $~lib/rt/tlsf/reserve)
+  )
+  (if
+   (local.get $p)
+   (then
+    (global.set $~lib/rt/tlsf/reserve
+     (i32.const 0)
+    )
+    (call $~lib/rt/tlsf/freeBlock
+     (global.get $~lib/rt/tlsf/ROOT)
+     (local.get $p)
+    )
+   )
+  )
+ )
  (func $~lib/rt/tlsf/growMemory (param $root i32) (param $size i32)
   (local $pagesBefore i32)
   (local $pagesNeeded i32)
@@ -1745,6 +1779,28 @@
    )
   )
   (if
+   (if (result i32)
+    (i32.eqz
+     (local.get $block)
+    )
+    (then
+     (global.get $~lib/rt/tlsf/reserve)
+    )
+    (else
+     (i32.const 0)
+    )
+   )
+   (then
+    (call $~lib/rt/tlsf/flushReserve)
+    (local.set $block
+     (call $~lib/rt/tlsf/searchBlock
+      (local.get $root)
+      (local.get $payloadSize)
+     )
+    )
+   )
+  )
+  (if
    (i32.eqz
     (local.get $block)
    )
@@ -1770,7 +1826,7 @@
       (call $~lib/builtins/abort
        (i32.const 0)
        (i32.const 32)
-       (i32.const 472)
+       (i32.const 515)
        (i32.const 16)
       )
       (unreachable)
@@ -1800,7 +1856,7 @@
     (call $~lib/builtins/abort
      (i32.const 0)
      (i32.const 32)
-     (i32.const 474)
+     (i32.const 517)
      (i32.const 14)
     )
     (unreachable)
@@ -1892,28 +1948,13 @@
     (call $~lib/builtins/abort
      (i32.const 0)
      (i32.const 32)
-     (i32.const 532)
+     (i32.const 575)
      (i32.const 3)
     )
     (unreachable)
    )
   )
   (return
-   (local.get $block)
-  )
- )
- (func $~lib/rt/tlsf/freeBlock (param $root i32) (param $block i32)
-  (call $~lib/rt/common/BLOCK#set:mmInfo
-   (local.get $block)
-   (i32.or
-    (call $~lib/rt/common/BLOCK#get:mmInfo
-     (local.get $block)
-    )
-    (i32.const 1)
-   )
-  )
-  (call $~lib/rt/tlsf/insertBlock
-   (local.get $root)
    (local.get $block)
   )
  )

@@ -1,6 +1,6 @@
 (module
- (type $0 (func (param i32 i32) (result i32)))
- (type $1 (func (param i32 i32)))
+ (type $0 (func (param i32 i32)))
+ (type $1 (func (param i32 i32) (result i32)))
  (type $2 (func))
  (type $3 (func (param i32 i32 i32 i32)))
  (type $4 (func (param i32 i32 i64)))
@@ -738,6 +738,17 @@
    end
   end
  )
+ (func $~lib/rt/tlsf/freeBlock (param $0 i32) (param $1 i32)
+  local.get $1
+  local.get $1
+  i32.load
+  i32.const 1
+  i32.or
+  i32.store
+  local.get $0
+  local.get $1
+  return_call $~lib/rt/tlsf/insertBlock
+ )
  (func $~lib/rt/tlsf/prepareBlock (param $0 i32) (param $1 i32) (param $2 i32)
   (local $3 i32)
   (local $4 i32)
@@ -916,7 +927,7 @@
    if
     i32.const 0
     i32.const 32
-    i32.const 472
+    i32.const 515
     i32.const 16
     call $~lib/builtins/abort
     unreachable
@@ -931,7 +942,7 @@
   if
    i32.const 0
    i32.const 32
-   i32.const 474
+   i32.const 517
    i32.const 14
    call $~lib/builtins/abort
    unreachable
@@ -968,7 +979,7 @@
   if
    i32.const 0
    i32.const 32
-   i32.const 532
+   i32.const 575
    i32.const 3
    call $~lib/builtins/abort
    unreachable
@@ -995,15 +1006,9 @@
   i32.const 32908
   i32.ge_u
   if
-   local.get $1
-   local.get $1
-   i32.load
-   i32.const 1
-   i32.or
-   i32.store
    local.get $0
    local.get $1
-   call $~lib/rt/tlsf/insertBlock
+   call $~lib/rt/tlsf/freeBlock
   end
   local.get $2
  )
@@ -1041,7 +1046,7 @@
    call $~lib/rt/tlsf/checkUsedBlock
    call $~lib/rt/tlsf/moveBlock
   else
-   block $__inlined_func$~lib/rt/tlsf/reallocateBlock$7 (result i32)
+   block $__inlined_func$~lib/rt/tlsf/reallocateBlock$5 (result i32)
     global.get $~lib/rt/tlsf/ROOT
     local.set $1
     block $folding-inner0
@@ -1097,7 +1102,7 @@
      local.get $1
      local.get $0
      call $~lib/rt/tlsf/moveBlock
-     br $__inlined_func$~lib/rt/tlsf/reallocateBlock$7
+     br $__inlined_func$~lib/rt/tlsf/reallocateBlock$5
     end
     local.get $1
     local.get $0
@@ -1120,18 +1125,9 @@
     call $~lib/rt/tlsf/initialize
    end
    global.get $~lib/rt/tlsf/ROOT
-   local.set $1
    local.get $0
    call $~lib/rt/tlsf/checkUsedBlock
-   local.tee $0
-   local.get $0
-   i32.load
-   i32.const 1
-   i32.or
-   i32.store
-   local.get $1
-   local.get $0
-   return_call $~lib/rt/tlsf/insertBlock
+   return_call $~lib/rt/tlsf/freeBlock
   end
  )
 )
