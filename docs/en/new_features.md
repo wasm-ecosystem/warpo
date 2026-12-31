@@ -47,6 +47,7 @@ Comparison with AS, we support some new features and breaks.
 <Badge type="tip" text="nightly" />
 
 - unused field store elimination
+- [unused constructor receiver elimination](/tech/transform/unused_constructor_receiver) (skips allocations for constructors that do not read `this`)
 - [shared GC return epilogue (`return-to-br`)](/en/using_compiler/config#return-to-br)
 - [class object literal initialization order](/en/using_language/details/object_literal_initialization)
 - [optional chaining](./using_language/details/optional_chaining.md)

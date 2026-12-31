@@ -152,7 +152,7 @@
    end
    global.set $~lib/rt/itcms/iter
   end
-  block $__inlined_func$~lib/rt/itcms/Object#unlink$247
+  block $__inlined_func$~lib/rt/itcms/Object#unlink$245
    local.get $0
    i32.load offset=4
    i32.const -4
@@ -176,7 +176,7 @@
      call $~lib/builtins/abort
      unreachable
     end
-    br $__inlined_func$~lib/rt/itcms/Object#unlink$247
+    br $__inlined_func$~lib/rt/itcms/Object#unlink$245
    end
    local.get $0
    i32.load offset=8
@@ -1535,6 +1535,22 @@
   memory.fill
   local.get $1
  )
+ (func $~lib/arraybuffer/ArrayBuffer#constructor (param $0 i32) (result i32)
+  local.get $0
+  i32.const 1073741820
+  i32.gt_u
+  if
+   i32.const 32
+   i32.const 80
+   i32.const 50
+   i32.const 43
+   call $~lib/builtins/abort
+   unreachable
+  end
+  local.get $0
+  i32.const 1
+  return_call $~lib/rt/itcms/__new
+ )
  (func $~lib/rt/itcms/__link (param $0 i32) (param $1 i32)
   local.get $1
   if
@@ -1686,6 +1702,24 @@
   i32.const 0
   i32.ne
  )
+ (func $~lib/staticarray/StaticArray<i32>#constructor (param $0 i32) (result i32)
+  local.get $0
+  i32.const 268435455
+  i32.gt_u
+  if
+   i32.const 32
+   i32.const 592
+   i32.const 52
+   i32.const 62
+   call $~lib/builtins/abort
+   unreachable
+  end
+  local.get $0
+  i32.const 2
+  i32.shl
+  i32.const 7
+  return_call $~lib/rt/itcms/__new
+ )
  (func $~lib/map/MapIteratorVersion#transition (param $0 i32) (param $1 i32) (result i32)
   local.get $0
   local.get $1
@@ -1729,7 +1763,7 @@
   local.tee $4
   i32.const 2
   i32.shl
-  call $~lib/arraybuffer/ArrayBuffer#constructor@new
+  call $~lib/arraybuffer/ArrayBuffer#constructor
   local.set $2
   global.get $~lib/memory/__stack_pointer
   local.get $2
@@ -1744,7 +1778,7 @@
   local.tee $9
   i32.const 12
   i32.mul
-  call $~lib/arraybuffer/ArrayBuffer#constructor@new
+  call $~lib/arraybuffer/ArrayBuffer#constructor
   local.set $4
   global.get $~lib/memory/__stack_pointer
   local.get $4
@@ -1782,7 +1816,7 @@
    local.get $0
    i32.load offset=20
    i32.sub
-   call $~lib/staticarray/StaticArray<i32>#constructor@new
+   call $~lib/staticarray/StaticArray<i32>#constructor
   else
    i32.const 0
   end
@@ -2448,7 +2482,7 @@
   local.tee $4
   i32.const 2
   i32.shl
-  call $~lib/arraybuffer/ArrayBuffer#constructor@new
+  call $~lib/arraybuffer/ArrayBuffer#constructor
   local.set $2
   global.get $~lib/memory/__stack_pointer
   local.get $2
@@ -2463,7 +2497,7 @@
   local.tee $9
   i32.const 12
   i32.mul
-  call $~lib/arraybuffer/ArrayBuffer#constructor@new
+  call $~lib/arraybuffer/ArrayBuffer#constructor
   local.set $4
   global.get $~lib/memory/__stack_pointer
   local.get $4
@@ -2501,7 +2535,7 @@
    local.get $0
    i32.load offset=20
    i32.sub
-   call $~lib/staticarray/StaticArray<i32>#constructor@new
+   call $~lib/staticarray/StaticArray<i32>#constructor
   else
    i32.const 0
   end
@@ -2789,7 +2823,7 @@
   local.tee $4
   i32.const 2
   i32.shl
-  call $~lib/arraybuffer/ArrayBuffer#constructor@new
+  call $~lib/arraybuffer/ArrayBuffer#constructor
   local.set $2
   global.get $~lib/memory/__stack_pointer
   local.get $2
@@ -2804,7 +2838,7 @@
   local.tee $9
   i32.const 12
   i32.mul
-  call $~lib/arraybuffer/ArrayBuffer#constructor@new
+  call $~lib/arraybuffer/ArrayBuffer#constructor
   local.set $4
   global.get $~lib/memory/__stack_pointer
   local.get $4
@@ -2842,7 +2876,7 @@
    local.get $0
    i32.load offset=20
    i32.sub
-   call $~lib/staticarray/StaticArray<i32>#constructor@new
+   call $~lib/staticarray/StaticArray<i32>#constructor
   else
    i32.const 0
   end
@@ -3217,7 +3251,7 @@
   local.tee $4
   i32.const 2
   i32.shl
-  call $~lib/arraybuffer/ArrayBuffer#constructor@new
+  call $~lib/arraybuffer/ArrayBuffer#constructor
   local.set $2
   global.get $~lib/memory/__stack_pointer
   local.get $2
@@ -3232,7 +3266,7 @@
   local.tee $9
   i32.const 12
   i32.mul
-  call $~lib/arraybuffer/ArrayBuffer#constructor@new
+  call $~lib/arraybuffer/ArrayBuffer#constructor
   local.set $4
   global.get $~lib/memory/__stack_pointer
   local.get $4
@@ -3270,7 +3304,7 @@
    local.get $0
    i32.load offset=20
    i32.sub
-   call $~lib/staticarray/StaticArray<i32>#constructor@new
+   call $~lib/staticarray/StaticArray<i32>#constructor
   else
    i32.const 0
   end
@@ -3659,7 +3693,7 @@
   local.tee $4
   i32.const 2
   i32.shl
-  call $~lib/arraybuffer/ArrayBuffer#constructor@new
+  call $~lib/arraybuffer/ArrayBuffer#constructor
   local.set $2
   global.get $~lib/memory/__stack_pointer
   local.get $2
@@ -3674,7 +3708,7 @@
   local.tee $9
   i32.const 12
   i32.mul
-  call $~lib/arraybuffer/ArrayBuffer#constructor@new
+  call $~lib/arraybuffer/ArrayBuffer#constructor
   local.set $4
   global.get $~lib/memory/__stack_pointer
   local.get $4
@@ -3712,7 +3746,7 @@
    local.get $0
    i32.load offset=20
    i32.sub
-   call $~lib/staticarray/StaticArray<i32>#constructor@new
+   call $~lib/staticarray/StaticArray<i32>#constructor
   else
    i32.const 0
   end
@@ -4139,7 +4173,7 @@
   local.tee $4
   i32.const 2
   i32.shl
-  call $~lib/arraybuffer/ArrayBuffer#constructor@new
+  call $~lib/arraybuffer/ArrayBuffer#constructor
   local.set $2
   global.get $~lib/memory/__stack_pointer
   local.get $2
@@ -4154,7 +4188,7 @@
   local.tee $9
   i32.const 12
   i32.mul
-  call $~lib/arraybuffer/ArrayBuffer#constructor@new
+  call $~lib/arraybuffer/ArrayBuffer#constructor
   local.set $4
   global.get $~lib/memory/__stack_pointer
   local.get $4
@@ -4192,7 +4226,7 @@
    local.get $0
    i32.load offset=20
    i32.sub
-   call $~lib/staticarray/StaticArray<i32>#constructor@new
+   call $~lib/staticarray/StaticArray<i32>#constructor
   else
    i32.const 0
   end
@@ -4578,7 +4612,7 @@
   local.tee $4
   i32.const 2
   i32.shl
-  call $~lib/arraybuffer/ArrayBuffer#constructor@new
+  call $~lib/arraybuffer/ArrayBuffer#constructor
   local.set $2
   global.get $~lib/memory/__stack_pointer
   local.get $2
@@ -4593,7 +4627,7 @@
   local.tee $9
   i32.const 4
   i32.shl
-  call $~lib/arraybuffer/ArrayBuffer#constructor@new
+  call $~lib/arraybuffer/ArrayBuffer#constructor
   local.set $4
   global.get $~lib/memory/__stack_pointer
   local.get $4
@@ -4631,7 +4665,7 @@
    local.get $0
    i32.load offset=20
    i32.sub
-   call $~lib/staticarray/StaticArray<i32>#constructor@new
+   call $~lib/staticarray/StaticArray<i32>#constructor
   else
    i32.const 0
   end
@@ -5079,7 +5113,7 @@
   local.tee $4
   i32.const 2
   i32.shl
-  call $~lib/arraybuffer/ArrayBuffer#constructor@new
+  call $~lib/arraybuffer/ArrayBuffer#constructor
   local.set $2
   global.get $~lib/memory/__stack_pointer
   local.get $2
@@ -5094,7 +5128,7 @@
   local.tee $9
   i32.const 4
   i32.shl
-  call $~lib/arraybuffer/ArrayBuffer#constructor@new
+  call $~lib/arraybuffer/ArrayBuffer#constructor
   local.set $4
   global.get $~lib/memory/__stack_pointer
   local.get $4
@@ -5132,7 +5166,7 @@
    local.get $0
    i32.load offset=20
    i32.sub
-   call $~lib/staticarray/StaticArray<i32>#constructor@new
+   call $~lib/staticarray/StaticArray<i32>#constructor
   else
    i32.const 0
   end
@@ -5508,7 +5542,7 @@
   local.tee $4
   i32.const 2
   i32.shl
-  call $~lib/arraybuffer/ArrayBuffer#constructor@new
+  call $~lib/arraybuffer/ArrayBuffer#constructor
   local.set $2
   global.get $~lib/memory/__stack_pointer
   local.get $2
@@ -5523,7 +5557,7 @@
   local.tee $9
   i32.const 12
   i32.mul
-  call $~lib/arraybuffer/ArrayBuffer#constructor@new
+  call $~lib/arraybuffer/ArrayBuffer#constructor
   local.set $4
   global.get $~lib/memory/__stack_pointer
   local.get $4
@@ -5561,7 +5595,7 @@
    local.get $0
    i32.load offset=20
    i32.sub
-   call $~lib/staticarray/StaticArray<i32>#constructor@new
+   call $~lib/staticarray/StaticArray<i32>#constructor
   else
    i32.const 0
   end
@@ -5951,7 +5985,7 @@
   local.tee $4
   i32.const 2
   i32.shl
-  call $~lib/arraybuffer/ArrayBuffer#constructor@new
+  call $~lib/arraybuffer/ArrayBuffer#constructor
   local.set $2
   global.get $~lib/memory/__stack_pointer
   local.get $2
@@ -5966,7 +6000,7 @@
   local.tee $9
   i32.const 4
   i32.shl
-  call $~lib/arraybuffer/ArrayBuffer#constructor@new
+  call $~lib/arraybuffer/ArrayBuffer#constructor
   local.set $4
   global.get $~lib/memory/__stack_pointer
   local.get $4
@@ -6004,7 +6038,7 @@
    local.get $0
    i32.load offset=20
    i32.sub
-   call $~lib/staticarray/StaticArray<i32>#constructor@new
+   call $~lib/staticarray/StaticArray<i32>#constructor
   else
    i32.const 0
   end
@@ -6730,7 +6764,7 @@
                               local.tee $0
                               i32.const 2
                               i32.shl
-                              call $~lib/arraybuffer/ArrayBuffer#constructor@new
+                              call $~lib/arraybuffer/ArrayBuffer#constructor
                               local.set $19
                               global.get $~lib/memory/__stack_pointer
                               local.get $19
@@ -6743,7 +6777,7 @@
                               local.tee $23
                               i32.const 3
                               i32.shl
-                              call $~lib/arraybuffer/ArrayBuffer#constructor@new
+                              call $~lib/arraybuffer/ArrayBuffer#constructor
                               local.set $10
                               global.get $~lib/memory/__stack_pointer
                               local.get $10
@@ -6781,7 +6815,7 @@
                                local.get $2
                                i32.load offset=20
                                i32.sub
-                               call $~lib/staticarray/StaticArray<i32>#constructor@new
+                               call $~lib/staticarray/StaticArray<i32>#constructor
                               else
                                i32.const 0
                               end
@@ -7336,7 +7370,7 @@
                               local.tee $0
                               i32.const 2
                               i32.shl
-                              call $~lib/arraybuffer/ArrayBuffer#constructor@new
+                              call $~lib/arraybuffer/ArrayBuffer#constructor
                               local.set $19
                               global.get $~lib/memory/__stack_pointer
                               local.get $19
@@ -7349,7 +7383,7 @@
                               local.tee $23
                               i32.const 3
                               i32.shl
-                              call $~lib/arraybuffer/ArrayBuffer#constructor@new
+                              call $~lib/arraybuffer/ArrayBuffer#constructor
                               local.set $10
                               global.get $~lib/memory/__stack_pointer
                               local.get $10
@@ -7387,7 +7421,7 @@
                                local.get $2
                                i32.load offset=20
                                i32.sub
-                               call $~lib/staticarray/StaticArray<i32>#constructor@new
+                               call $~lib/staticarray/StaticArray<i32>#constructor
                               else
                                i32.const 0
                               end
@@ -7946,7 +7980,7 @@
                               local.tee $0
                               i32.const 2
                               i32.shl
-                              call $~lib/arraybuffer/ArrayBuffer#constructor@new
+                              call $~lib/arraybuffer/ArrayBuffer#constructor
                               local.set $19
                               global.get $~lib/memory/__stack_pointer
                               local.get $19
@@ -7959,7 +7993,7 @@
                               local.tee $23
                               i32.const 3
                               i32.shl
-                              call $~lib/arraybuffer/ArrayBuffer#constructor@new
+                              call $~lib/arraybuffer/ArrayBuffer#constructor
                               local.set $10
                               global.get $~lib/memory/__stack_pointer
                               local.get $10
@@ -7997,7 +8031,7 @@
                                local.get $2
                                i32.load offset=20
                                i32.sub
-                               call $~lib/staticarray/StaticArray<i32>#constructor@new
+                               call $~lib/staticarray/StaticArray<i32>#constructor
                               else
                                i32.const 0
                               end
@@ -8556,7 +8590,7 @@
                               local.tee $0
                               i32.const 2
                               i32.shl
-                              call $~lib/arraybuffer/ArrayBuffer#constructor@new
+                              call $~lib/arraybuffer/ArrayBuffer#constructor
                               local.set $19
                               global.get $~lib/memory/__stack_pointer
                               local.get $19
@@ -8569,7 +8603,7 @@
                               local.tee $23
                               i32.const 3
                               i32.shl
-                              call $~lib/arraybuffer/ArrayBuffer#constructor@new
+                              call $~lib/arraybuffer/ArrayBuffer#constructor
                               local.set $10
                               global.get $~lib/memory/__stack_pointer
                               local.get $10
@@ -8607,7 +8641,7 @@
                                local.get $2
                                i32.load offset=20
                                i32.sub
-                               call $~lib/staticarray/StaticArray<i32>#constructor@new
+                               call $~lib/staticarray/StaticArray<i32>#constructor
                               else
                                i32.const 0
                               end
@@ -9480,7 +9514,7 @@
                               local.tee $0
                               i32.const 2
                               i32.shl
-                              call $~lib/arraybuffer/ArrayBuffer#constructor@new
+                              call $~lib/arraybuffer/ArrayBuffer#constructor
                               local.set $19
                               global.get $~lib/memory/__stack_pointer
                               local.get $19
@@ -9493,7 +9527,7 @@
                               local.tee $23
                               i32.const 12
                               i32.mul
-                              call $~lib/arraybuffer/ArrayBuffer#constructor@new
+                              call $~lib/arraybuffer/ArrayBuffer#constructor
                               local.set $10
                               global.get $~lib/memory/__stack_pointer
                               local.get $10
@@ -9531,7 +9565,7 @@
                                local.get $2
                                i32.load offset=20
                                i32.sub
-                               call $~lib/staticarray/StaticArray<i32>#constructor@new
+                               call $~lib/staticarray/StaticArray<i32>#constructor
                               else
                                i32.const 0
                               end
@@ -10128,7 +10162,7 @@
                               local.tee $0
                               i32.const 2
                               i32.shl
-                              call $~lib/arraybuffer/ArrayBuffer#constructor@new
+                              call $~lib/arraybuffer/ArrayBuffer#constructor
                               local.set $19
                               global.get $~lib/memory/__stack_pointer
                               local.get $19
@@ -10141,7 +10175,7 @@
                               local.tee $23
                               i32.const 24
                               i32.mul
-                              call $~lib/arraybuffer/ArrayBuffer#constructor@new
+                              call $~lib/arraybuffer/ArrayBuffer#constructor
                               local.set $10
                               global.get $~lib/memory/__stack_pointer
                               local.get $10
@@ -10179,7 +10213,7 @@
                                local.get $1
                                i32.load offset=20
                                i32.sub
-                               call $~lib/staticarray/StaticArray<i32>#constructor@new
+                               call $~lib/staticarray/StaticArray<i32>#constructor
                               else
                                i32.const 0
                               end
@@ -10780,7 +10814,7 @@
                               local.tee $0
                               i32.const 2
                               i32.shl
-                              call $~lib/arraybuffer/ArrayBuffer#constructor@new
+                              call $~lib/arraybuffer/ArrayBuffer#constructor
                               local.set $19
                               global.get $~lib/memory/__stack_pointer
                               local.get $19
@@ -10793,7 +10827,7 @@
                               local.tee $23
                               i32.const 24
                               i32.mul
-                              call $~lib/arraybuffer/ArrayBuffer#constructor@new
+                              call $~lib/arraybuffer/ArrayBuffer#constructor
                               local.set $10
                               global.get $~lib/memory/__stack_pointer
                               local.get $10
@@ -10831,7 +10865,7 @@
                                local.get $1
                                i32.load offset=20
                                i32.sub
-                               call $~lib/staticarray/StaticArray<i32>#constructor@new
+                               call $~lib/staticarray/StaticArray<i32>#constructor
                               else
                                i32.const 0
                               end
@@ -11416,7 +11450,7 @@
                               local.tee $0
                               i32.const 2
                               i32.shl
-                              call $~lib/arraybuffer/ArrayBuffer#constructor@new
+                              call $~lib/arraybuffer/ArrayBuffer#constructor
                               local.set $19
                               global.get $~lib/memory/__stack_pointer
                               local.get $19
@@ -11429,7 +11463,7 @@
                               local.tee $23
                               i32.const 12
                               i32.mul
-                              call $~lib/arraybuffer/ArrayBuffer#constructor@new
+                              call $~lib/arraybuffer/ArrayBuffer#constructor
                               local.set $10
                               global.get $~lib/memory/__stack_pointer
                               local.get $10
@@ -11467,7 +11501,7 @@
                                local.get $2
                                i32.load offset=20
                                i32.sub
-                               call $~lib/staticarray/StaticArray<i32>#constructor@new
+                               call $~lib/staticarray/StaticArray<i32>#constructor
                               else
                                i32.const 0
                               end
@@ -12093,7 +12127,7 @@
                               local.tee $0
                               i32.const 2
                               i32.shl
-                              call $~lib/arraybuffer/ArrayBuffer#constructor@new
+                              call $~lib/arraybuffer/ArrayBuffer#constructor
                               local.set $19
                               global.get $~lib/memory/__stack_pointer
                               local.get $19
@@ -12106,7 +12140,7 @@
                               local.tee $23
                               i32.const 24
                               i32.mul
-                              call $~lib/arraybuffer/ArrayBuffer#constructor@new
+                              call $~lib/arraybuffer/ArrayBuffer#constructor
                               local.set $10
                               global.get $~lib/memory/__stack_pointer
                               local.get $10
@@ -12144,7 +12178,7 @@
                                local.get $1
                                i32.load offset=20
                                i32.sub
-                               call $~lib/staticarray/StaticArray<i32>#constructor@new
+                               call $~lib/staticarray/StaticArray<i32>#constructor
                               else
                                i32.const 0
                               end
@@ -12613,72 +12647,6 @@
   call $~lib/builtins/abort
   unreachable
  )
- (func $~lib/arraybuffer/ArrayBuffer#constructor@new (param $0 i32) (result i32)
-  (local $1 i32)
-  i32.const 4
-  call $~lib/rt/__decrease_sp
-  i32.const 0
-  i32.const 1
-  call $~lib/rt/itcms/__new
-  local.set $1
-  global.get $~lib/memory/__stack_pointer
-  local.get $1
-  i32.store align=1
-  local.get $0
-  i32.const 1073741820
-  i32.gt_u
-  if
-   i32.const 32
-   i32.const 80
-   i32.const 50
-   i32.const 43
-   call $~lib/builtins/abort
-   unreachable
-  end
-  local.get $0
-  i32.const 1
-  call $~lib/rt/itcms/__new
-  local.set $0
-  global.get $~lib/memory/__stack_pointer
-  i32.const 4
-  i32.add
-  global.set $~lib/memory/__stack_pointer
-  local.get $0
- )
- (func $~lib/staticarray/StaticArray<i32>#constructor@new (param $0 i32) (result i32)
-  (local $1 i32)
-  i32.const 4
-  call $~lib/rt/__decrease_sp
-  i32.const 0
-  i32.const 7
-  call $~lib/rt/itcms/__new
-  local.set $1
-  global.get $~lib/memory/__stack_pointer
-  local.get $1
-  i32.store align=1
-  local.get $0
-  i32.const 268435455
-  i32.gt_u
-  if
-   i32.const 32
-   i32.const 592
-   i32.const 52
-   i32.const 62
-   call $~lib/builtins/abort
-   unreachable
-  end
-  local.get $0
-  i32.const 2
-  i32.shl
-  i32.const 7
-  call $~lib/rt/itcms/__new
-  local.set $0
-  global.get $~lib/memory/__stack_pointer
-  i32.const 4
-  i32.add
-  global.set $~lib/memory/__stack_pointer
-  local.get $0
- )
  (func $~lib/array/Array<i32>#constructor@new (param $0 i32) (result i32)
   (local $1 i32)
   i32.const 4
@@ -12779,7 +12747,7 @@
  (func $"byn$mgfn-shared$~lib/map/Map<i8,i32>#clear" (param $0 i32) (param $1 i32)
   local.get $0
   i32.const 16
-  call $~lib/arraybuffer/ArrayBuffer#constructor@new
+  call $~lib/arraybuffer/ArrayBuffer#constructor
   call $"~lib/map/Map<i8,i32>#set:buckets"
   local.get $0
   i32.const 3
@@ -12788,7 +12756,7 @@
   call $~lib/rt/__decrease_sp
   local.get $0
   local.get $1
-  call $~lib/arraybuffer/ArrayBuffer#constructor@new
+  call $~lib/arraybuffer/ArrayBuffer#constructor
   call $"~lib/map/Map<i8,i32>#set:entries"
   global.get $~lib/memory/__stack_pointer
   local.get $0
@@ -12820,14 +12788,14 @@
  (func $"byn$mgfn-shared$~lib/map/Map<i8,i32>#constructor" (param $0 i32) (param $1 i32) (result i32)
   local.get $0
   i32.const 16
-  call $~lib/arraybuffer/ArrayBuffer#constructor@new
+  call $~lib/arraybuffer/ArrayBuffer#constructor
   call $"~lib/map/Map<i8,i32>#set:buckets"
   local.get $0
   i32.const 3
   i32.store offset=4
   local.get $0
   local.get $1
-  call $~lib/arraybuffer/ArrayBuffer#constructor@new
+  call $~lib/arraybuffer/ArrayBuffer#constructor
   call $"~lib/map/Map<i8,i32>#set:entries"
   local.get $0
   i32.const 4

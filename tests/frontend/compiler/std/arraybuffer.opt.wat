@@ -130,7 +130,7 @@
    end
    global.set $~lib/rt/itcms/iter
   end
-  block $__inlined_func$~lib/rt/itcms/Object#unlink$69
+  block $__inlined_func$~lib/rt/itcms/Object#unlink$55
    local.get $0
    i32.load offset=4
    i32.const -4
@@ -154,7 +154,7 @@
      call $~lib/builtins/abort
      unreachable
     end
-    br $__inlined_func$~lib/rt/itcms/Object#unlink$69
+    br $__inlined_func$~lib/rt/itcms/Object#unlink$55
    end
    local.get $0
    i32.load offset=8
@@ -1740,13 +1740,6 @@
   i32.store
   i32.const 432
   global.set $~lib/rt/itcms/fromSpace
-  i32.const 0
-  i32.const 1
-  call $~lib/rt/itcms/__new
-  local.set $0
-  global.get $~lib/memory/__stack_pointer
-  local.get $0
-  i32.store align=1
   i32.const 8
   i32.const 1
   call $~lib/rt/itcms/__new

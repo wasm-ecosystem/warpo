@@ -6,6 +6,7 @@
 #include <vector>
 
 #include "UnusedNewEliminating.hpp"
+#include "helper/ConstructorName.hpp"
 #include "pass.h"
 #include "wasm-builder.h"
 #include "wasm-traversal.h"
@@ -14,7 +15,6 @@
 namespace warpo::passes {
 namespace {
 
-constexpr std::string_view CONSTRUCTOR_MARKER = "#constructor";
 constexpr std::string_view OBJECT_CONSTRUCTOR = "~lib/object/Object#constructor";
 constexpr std::string_view TMP_TO_STACK_FUNCTION = "~lib/rt/__tmptostack";
 constexpr std::string_view LOCAL_TO_STACK_FUNCTION = "~lib/rt/__localtostack";
@@ -44,12 +44,6 @@ bool isRuntimeNew(wasm::Call const *const call) noexcept {
     if (!operand->is<wasm::Const>())
       return false;
   return true;
-}
-
-bool isConstructorName(wasm::Name const name) noexcept {
-  std::string_view const value = name.view();
-  return value.size() >= CONSTRUCTOR_MARKER.size() &&
-         value.substr(value.size() - CONSTRUCTOR_MARKER.size()) == CONSTRUCTOR_MARKER;
 }
 
 bool isLocalGet(wasm::Expression const *const expression, wasm::Index const index) noexcept {
